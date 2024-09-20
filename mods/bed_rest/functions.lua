@@ -244,36 +244,41 @@ local function get_look_yaw(pos)
 	end
 end
 
-minetest.register_entity("bed_rest:bedspot", {
-   initial_properties = {collisionbox = {0, -0.025, 0, 0.01, 0.01, 0.01},
-			 visual="upright_sprite",
-			 textures = { "empty.png" },
-			 physical = true
-			},
-   on_activate = function(self) -- fall down until we hit the bed, aka pomf
-      self.object:set_velocity(vector.new(0,-2,0))
-   end,
-   on_step = function(self, dtime, moveresult)
-      if not self.timer then self.timer = 0.1 return end
-      self.timer = self.timer - dtime
-      if self.timer > 0 then return end
-      self.timer = nil
-      self.count = ( self.count or 0 ) + 1
-      local chrilden = self.object:get_children()
-      if #chrilden < 1 or self.count > 9 then -- cannot frigth back?!
-	 self.object:remove()
-	 return
-      end
-      local player = chrilden[1]
-      self.object:set_yaw(player:get_look_horizontal())
-   end,
-   on_attach_child = function(self, child)
-      self.object:set_yaw(child:get_look_horizontal())
-   end,
-   on_detach_child = function(self, child)
-      self.object:remove()
-   end
-})
+local bedspot = {
+    initial_properties = {collisionbox = {0, -0.025, 0, 0.01, 0.01, 0.01},
+                          visual="upright_sprite",
+                          textures = { "empty.png" },
+                          physical = true
+                         },
+    on_activate = function(self) -- fall down until we hit the bed, aka pomf
+        self.object:set_velocity(vector.new(0,-2,0))
+    end,
+    on_step = function(self, dtime, moveresult)
+        if not self.timer then self.timer = 0.1 return end
+        self.timer = self.timer - dtime
+        if self.timer > 0 then return end
+        self.timer = nil
+        self.count = ( self.count or 0 ) + 1
+        local chrilden = self.object:get_children()
+        if self.count > 9 and #chrilden > 0 then
+            chrilden[1]:set_detach()
+            table.remove(chrilden, 1) -- to new york, too lady to rest
+        end
+        if #chrilden < 1 then -- cannot frigth back?!
+            self.object:remove()
+            return
+        end
+        local player = chrilden[1]
+        self.object:set_yaw(player:get_look_horizontal())
+    end,
+    on_attach_child = function(self, child)
+        self.object:set_yaw(child:get_look_horizontal())
+    end,
+    on_detach_child = function(self, child)
+        self.object:remove()
+    end
+}
+minetest.register_entity("bed_rest:bedspot", bedspot)
 
 local function stopmove(player, pos)
     if (not player) or (not player:is_player()) then return end
