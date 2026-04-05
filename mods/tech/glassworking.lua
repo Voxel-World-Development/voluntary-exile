@@ -395,22 +395,39 @@ minetest.override_item(
         end,
 
 })
+
+-- replace a node at `pos` by a burnt pile with potash
+local function burn_wooden_potash_pot(pos)
+    -- create node meta with potash  in 1x1 inv
+    local meta = core.get_meta(pos)
+    meta:from_table({
+         inventory = {main = {[1] = "tech:potash"}}
+    })
+    -- add formspec params for burnt storage pile
+    meta:set_int("formspec_width", 8) -- looks odd with only 1 -> 8
+    meta:set_int("formspec_height", 1)
+    -- switch node, running on_construct
+    EXILE.switch_node(pos, {name = "minimal:burnt_storage_pile"})
+    -- replace default infotext
+    meta:set_string("infotext", S("Burnt Wood with Potash"))
+end
+
 minetest.override_item("tech:wooden_water_pot_potash",
 {
-	on_construct = function(pos)
-		minetest.get_node_timer(pos):start(math.random(10,20))
-	end,
-        on_burn = function(pos)
-            minetest.swap_node(pos, {name = "tech:potash"})
-        end,
-	on_timer = function(pos, _elapsed)
-		if climate.get_point_temp(pos) > 100 then
-			minetest.swap_node(pos, {name = "tech:potash"})
-			return false
-		end
+    on_construct = function(pos)
+        core.get_node_timer(pos):start(math.random(10, 20))
+    end,
+    on_burn = function(pos)
+        burn_wooden_potash_pot(pos)
+    end,
+    on_timer = function(pos, _elapsed)
+        if climate.get_point_temp(pos) > 100 then
+            burn_wooden_potash_pot(pos)
+            return false
+        end
 
-		return true
-	end,
+        return true
+    end,
 
 })
 
