@@ -149,6 +149,60 @@ EXILE.register_on_player_setting_change = function(func)
     changed_callbacks[#changed_callbacks + 1] = func
 end
 
+-- per player maps of function parameters required to apply a delayed change of
+-- a setting
+local scheduled_change = {}
+
+-- A function to apply a delayed change of a player setting.
+-- `player_name`: name of a player
+local function apply_player_settings(player_name)
+    -- player is gone? -> cancel update
+    local player = core.get_player_by_name(player_name)
+    if not player then
+        scheduled_change[player_name] = nil
+        return
+    end
+
+    -- is there a pending update?
+    local scheduled = scheduled_change[player_name]
+    if not scheduled then return end
+
+    -- all ok -> apply change, with latest player meta
+    local meta = player:get_meta()
+    setting_changed(player, scheduled.name,
+                    scheduled.value, meta)
+    scheduled_change[player_name] = nil  -- done
+end
+
+-- Servers cannot send unlimited updates to clients per second.
+-- This function helps to limit updates to 10 per second, but makes sure,
+-- no change is lost (unless a player looses connection or quits the client).
+-- `player`: the player
+-- `name`: setting name
+-- `value`: new value
+-- `meta`: player meta
+local function schedule_settings_changed(player, name, value)
+    local player_name = player:get_player_name()
+    local scheduled = scheduled_change[player_name]
+    -- can only compress changes for one type of setting at a time:
+    -- different setting? -> process pending change now,
+    if scheduled and scheduled.name ~= name then
+        local meta = player:get_meta()
+        setting_changed(player, scheduled.name,
+                        scheduled.value, meta)
+        scheduled.job:cancel()
+        scheduled = nil
+    end
+    -- make sure, the change will be applied
+    if not scheduled then
+        scheduled = {job = core.after(0.1, apply_player_settings, player_name)}
+    end
+    -- set/update the change to apply
+    scheduled.name = name
+    scheduled.value = value
+    scheduled_change[player_name] = scheduled -- required if it was nil
+end
+
 -- to deal with clicking on the button in sfinv
 core.register_on_player_receive_fields(function(player, formname, fields)
     -- check if we are in sfinv form
@@ -205,7 +259,13 @@ local function process_receive_fields(player, formname, fields)
         local ev = core.explode_scrollbar_event(fields.HudOpac)
         if ev.type == "CHG" then
             meta:set_string("hud_opacity", ev.value)
-            setting_changed(player, "hud_opacity", tonumber(ev.value), meta)
+            -- NOTE: found > 170 events/sec/player possible with Luanti 5.15,
+            --       while updating the hud once takes a server about
+            --       0.3ms @~3GHz for settings_changed() alone
+            --       -> compress multiple updates to one per 0.1s,
+            --       should also reduce required network traffic significantly
+            schedule_settings_changed(player, "hud_opacity",
+                                      tonumber(ev.value))
         end
     end
     -- setting large HUD
