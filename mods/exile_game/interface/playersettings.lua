@@ -205,28 +205,27 @@ end
 
 -- to deal with clicking on the button in sfinv
 core.register_on_player_receive_fields(function(player, formname, fields)
-    -- check if we are in sfinv form
-	if formname ~= "" or not sfinv.enabled then
-		return false
-	end
+    -- not settings button pushed or in sfinv form? -> not for us
+    if not fields.player_settings
+        or formname ~= "" or not sfinv.enabled then
+        return false
+    end
     -- Get Context
     local name = player:get_player_name()
     local context = sfinv.contexts[name]
     if not context then -- shouldn't happen since opening sfinv generates it
         return false
     end
-    -- was settings button pushed ?
-    if fields.player_settings then
-        -- leave current page (= run the function to close them)
-        local oldpage = sfinv.pages[context.page]
-        -- run quit function of the old page
-        if oldpage and oldpage.on_player_receive_fields then
-            oldpage:on_player_receive_fields(player, context, {quit = true})
-        end
-        --sfinv.set_page(player, "minimal:player_settings")
-        EXILE.show_player_settings(name, player:get_meta())
-        return true -- don't call remaining functions
+
+    -- leave current page (= run the function to close them)
+    local oldpage = sfinv.pages[context.page]
+    -- run quit function of the old page
+    if oldpage and oldpage.on_player_receive_fields then
+        oldpage:on_player_receive_fields(player, context, {quit = true})
     end
+    --sfinv.set_page(player, "minimal:player_settings")
+    EXILE.show_player_settings(name, player:get_meta())
+    return true -- don't call remaining functions
 end)
 
 -- return true if something changed, false else
