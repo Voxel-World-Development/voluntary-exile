@@ -25,15 +25,15 @@ local function pirnt(...) -- lol print
     for i = 1, #tab do
         out = table.concat({out, tostring(tab[i]) })
     end
-    minetest.log("action", out)
+    core.log("action", out)
 end
 
 -- Config options
-local wide_spawn = minetest.settings:get_bool("exile_wide_spawn") or false
+local wide_spawn = core.settings:get_bool("exile_wide_spawn") or false
 local disabled = {} -- players the spawn is temporarily disabled for
 
 -- Load hex tools
-local modpath = minetest.get_modpath("spawnex")
+local modpath = core.get_modpath("spawnex")
 local dirstring, hexnum,
     hex2string, string2hex,
     hex2map, map2hex,
@@ -52,7 +52,7 @@ local function fallback_spawn_pos(hex)
     repeat
         tries = tries + 1
         xo = math.random(0,600)-300 zo = math.random(0,600)-300
-        sl = minetest.get_spawn_level(pos.x + xo, pos.z + zo)
+        sl = core.get_spawn_level(pos.x + xo, pos.z + zo)
     until tries == 30 or ( sl and sl > vgl )
     if sl and vgl > sl then
         sl = vgl
@@ -90,7 +90,7 @@ local function spawn_offset(hex1, max_count)
         local check =
             vector.round(hexctr:add(
                              vector.rotate_around_axis(dist,axis,angle)))
-        sl = minetest.get_spawn_level(check.x, check.z)
+        sl = core.get_spawn_level(check.x, check.z)
         if not sl then
             slcount = slcount + 1
         else
@@ -98,10 +98,10 @@ local function spawn_offset(hex1, max_count)
             local chunk = ms.mapchunk_hash(check)
             local label_store = ms.label_store.new(chunk)
             local bname =
-                minetest.get_biome_name(minetest.get_biome_data(
-                                            vector.new(check.x,
-                                                       sl or 19,
-                                                       check.z)).biome)
+                core.get_biome_name(core.get_biome_data(
+                                        vector.new(check.x,
+                                                   sl or 19,
+                                                   check.z)).biome)
             if not isagoodbiome(bname) then biomecount = biomecount + 1 end
             if  sl > vgl and -- not at a volcano
                 not label_store:contains_labels(badplaces)
@@ -146,7 +146,7 @@ local function addportal(object)
     portals[hex2string(ourhex)] = object
 end
 
-minetest.register_entity(
+core.register_entity(
     "spawnex:gate",{
         initial_properties = {
             visual = "upright_sprite",
@@ -202,7 +202,7 @@ minetest.register_entity(
                     self.size = max_size
                     self.state = "open"
                     self.timelimit = open_time
-                    self._gatesound = minetest.sound_play(
+                    self._gatesound = core.sound_play(
                         "spawnex_portal",
                         { gain = 1.0, fade = 0.2, pitch = 2.0,
                           loop = true, object = self.object }  )
@@ -211,7 +211,7 @@ minetest.register_entity(
             elseif self.state == "open" then
                 self.state = "closing"
                 if self._gatesound then
-                    minetest.sound_fade(self._gatesound, 0.5, 0)
+                    core.sound_fade(self._gatesound, 0.5, 0)
                 end
                 self.timelimit = size_change_rate
             elseif self.state == "closing" then
@@ -231,32 +231,32 @@ minetest.register_entity(
 --------------------------------------------------------------------------
 -- Region layer
 
-local storage = minetest.get_mod_storage()
+local storage = core.get_mod_storage()
 
 region = {}
-rgns = minetest.deserialize(storage:get_string("regions")) or {}
+rgns = core.deserialize(storage:get_string("regions")) or {}
 --[[
     { ["0:0"] = { [currentgate] = pos, ["nextgate"] = pos,
     ["open"] = true, ["gate"] = ObjRef, [..] = ... } }
 ]]--
 
-local jobs = minetest.deserialize(storage:get_string("jobs")) or {}
--- jobs: could have used minetest.after, but we want to save it on restart
+local jobs = core.deserialize(storage:get_string("jobs")) or {}
+-- jobs: could have used core.after, but we want to save it on restart
 
 local function load_rgns()
     local idxstring = storage:get_string("rgn_index")
     if idxstring == "" then return end
-    local idx = minetest.parse_json(idxstring) or {}
+    local idx = core.parse_json(idxstring) or {}
     for i = 1, #idx do
         local nm = idx[i]
         local str = storage:get_string(nm)
-        rgns[nm] = minetest.parse_json(str, nil) or minetest.deserialize(str)
+        rgns[nm] = core.parse_json(str, nil) or core.deserialize(str)
     end
 end
 
 local function save_rgns(hex)
     local function writeout(hx, tb)
-        local str, err = minetest.write_json(tb, nil)
+        local str, err = core.write_json(tb, nil)
         if err then
             pirnt("Spawnex: Error saving region ",hx)
             pirnt("Dump of region data: ",dump(tb))
@@ -273,7 +273,7 @@ local function save_rgns(hex)
         table.insert(idx, nm)
     end
 
-    storage:set_string("rgn_index", minetest.write_json(idx))
+    storage:set_string("rgn_index", core.write_json(idx))
 end
 
 if rgns["0:0"] then -- Convert old regions storage format
@@ -286,7 +286,7 @@ else
 end
 
 local function save_jobs()
-    storage:set_string("jobs", minetest.serialize(jobs))
+    storage:set_string("jobs", core.serialize(jobs))
 end
 
 function add_job(name, time, hex)
@@ -315,8 +315,8 @@ local function load_gate(hex) -- forceload a gate's location to prep for a spawn
                               math.floor(def.currentgate.y / 16) * 16,
                               math.floor(def.currentgate.z / 16) * 16)
     local mb_max = vector.new(mb_min.x + 15, mb_min.y + 15, mb_min.z + 15)
-    minetest.emerge_area(mb_min, mb_max)
-    minetest.forceload_block(def.currentgate)
+    core.emerge_area(mb_min, mb_max)
+    core.forceload_block(def.currentgate)
     def.forceloaded = true
     save_rgns(hex)
 end
@@ -330,7 +330,7 @@ local function setup_gate(hex) -- create potential gate
             return false
         else
             pirnt("setup new gate for ",hex2string(hex),
-                  " - got: ",minetest.pos_to_string(def.currentgate))
+                  " - got: ",core.pos_to_string(def.currentgate))
             save_rgns(hex)
         end
         return true
@@ -370,8 +370,8 @@ end
 local function close_gate(hex)
     local def = region.get(hex)
     local oldgate = def.currentgate
-    if def.forceloaded then minetest.forceload_free_block(oldgate) end
-    local static = minetest.setting_get_pos("static_spawnpoint")
+    if def.forceloaded then core.forceload_free_block(oldgate) end
+    local static = core.setting_get_pos("static_spawnpoint")
     if static and ( hexnum(map2hex(static)) == hexnum(hex) ) then
         def.currentgate = static
     else
@@ -434,8 +434,8 @@ end
 function region.prespawn(player, centrhx) -- Ready a spawn gate for this player
     if not player or not player:is_player() then return end
     local pname = player:get_player_name()
-    if disabled[pname] or minetest.settings:get_bool("disable_spawnex",
-                                                     false) then return end
+    if disabled[pname] or core.settings:get_bool("disable_spawnex",
+                                                 false) then return end
     pirnt("region prespawn")
     local meta = player and player:get_meta()
     local home = centrhx or string2hex(meta:get("exile_spawnhome")) or defhex
@@ -452,11 +452,11 @@ function region.prespawn(player, centrhx) -- Ready a spawn gate for this player
 end
 
 local function walkable_and_open(pos)
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     if node.name == "ignore" then
         return nil
     end
-    local def = minetest.registered_nodes[node.name]
+    local def = core.registered_nodes[node.name]
     if not def or def.walkable == true
         or def.liquidtype and def.liquidtype ~= "none" then
 
@@ -473,14 +473,14 @@ end
 -- Spawning
 
 local function fixplayer(player, quiet)
-    if not minetest.is_player(player) then return end
+    if not core.is_player(player) then return end
     if not quiet then
         pirnt("Fixplayer needed for "..player:get_player_name() )
     end
     local pos = player:get_pos()
     local function go_up()
         player:set_pos(vector.new(pos.x, pos.y + 5, pos.z))
-        minetest.after(0, fixplayer, player, true)
+        core.after(0, fixplayer, player, true)
     end
     local good = walkable_and_open(pos)
     if good == true then return end
@@ -489,7 +489,7 @@ local function fixplayer(player, quiet)
         return
     end
     -- Not loaded, try again
-    minetest.after(0.1, fixplayer, player, true)
+    core.after(0.1, fixplayer, player, true)
     return
 end
 
@@ -506,20 +506,20 @@ function region.spawn(player)
             return
         end
         -- Not loaded, try again
-        minetest.after(0.1, checkplayer, pos)
+        core.after(0.1, checkplayer, pos)
         return
     end
 
     pirnt("region spawn for ",pname)
     local meta = player:get_meta()
     local spawning = meta:get_string("spawning")
-    if minetest.settings:get_bool("disable_spawnex", false)
+    if core.settings:get_bool("disable_spawnex", false)
         and spawning ~= "" then -- this clause is just-in-case, may be unneeded
-        local pos = minetest.string_to_pos(spawning)
+        local pos = core.string_to_pos(spawning)
         if pos:distance(vector.zero()) <  100 then -- Inside Mt. Meru!
             pos = fallback_spawn_pos(string2hex("0:0")) -- Grab a fallback spot
         end
-        minetest.add_entity(vector.new(pos.x, pos.y+1.5, pos.z), "spawnex:gate")
+        core.add_entity(vector.new(pos.x, pos.y+1.5, pos.z), "spawnex:gate")
         player:set_pos(pos)
         checkplayer(pos)
         return
@@ -540,19 +540,19 @@ function region.spawn(player)
     end
     sadef.open = true
     pirnt("spawn: ",hex2string(spawnat)," : ",
-          minetest.pos_to_string(sadef.currentgate))
-    minetest.add_entity(gate, "spawnex:gate")
+          core.pos_to_string(sadef.currentgate))
+    core.add_entity(gate, "spawnex:gate")
     player:set_pos(gate)
     checkplayer(gate)
 
     -- get a new spawn location, but wait until this gate is closed!
-    minetest.after(70, function() region.prespawn(player) end )
+    core.after(70, function() region.prespawn(player) end )
     add_job("queue", 20, spawnat)
     add_job("close", 60, spawnat)
     save_jobs()
 end
 
-if minetest.settings:get_bool("disable_spawnex", false) == true then
+if core.settings:get_bool("disable_spawnex", false) == true then
     return -- shouldn't need any of this
 end
 
@@ -650,7 +650,7 @@ local function spawnex_global(dtime)
     timer = timer + dtime
     if timer > 27 then
         timer = 0 -- Check for players who have moved
-        for _, player in pairs(minetest.get_connected_players()) do
+        for _, player in pairs(core.get_connected_players()) do
             local pname = player:get_player_name()
             if not disabled[pname] then
                 handle_player(player, pname)
@@ -658,7 +658,7 @@ local function spawnex_global(dtime)
         end
     end
 end
-minetest.register_globalstep(spawnex_global)
+core.register_globalstep(spawnex_global)
 
 function region.disable_spawnex(playername)
     disabled[playername] = true
@@ -670,7 +670,7 @@ end
 
 --------------------------------------------------------------------------
 -- Shutdown
-minetest.register_on_shutdown(function()
+core.register_on_shutdown(function()
         save_jobs()
         save_rgns()
 end)
@@ -679,7 +679,7 @@ end)
 -- Startup and new player setup
 
 local function spawnex_startup()
-    local static = minetest.setting_get_pos("static_spawnpoint")
+    local static = core.setting_get_pos("static_spawnpoint")
     if static then
         defhex = map2hex(static)
         rgns[hex2string(defhex)] = { ["currentgate"] = static }
@@ -695,11 +695,11 @@ local function spawnex_startup()
         setup_gate(defhex)
     end
 end
-minetest.register_on_mods_loaded(function()
-        minetest.after(0.1,spawnex_startup)
+core.register_on_mods_loaded(function()
+        core.after(0.1,spawnex_startup)
 end)
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         local pname = player:get_player_name()
         local meta = player:get_meta()
         local home = string2hex(meta:get_string("exile_spawnhome"))
@@ -711,7 +711,7 @@ minetest.register_on_joinplayer(function(player)
         homecache[pname] = home
 end)
 
-minetest.register_on_dieplayer(function(player)
+core.register_on_dieplayer(function(player)
         local pname = player:get_player_name()
         if disabled[pname] then return end
 
@@ -723,7 +723,7 @@ end)
 --------------------------------------------------------------------------
 -- Commands
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "fixplayer",{
         description = "Fix a player who is stuck underground,"..
             " probably from the use of /fbspawn",
@@ -732,10 +732,10 @@ minetest.register_chatcommand(
         func = function(name,param)
             local player
             if param then
-                player = minetest.get_player_by_name(param)
+                player = core.get_player_by_name(param)
             end
             if not player then
-                player = minetest.get_player_by_name(name)
+                player = core.get_player_by_name(name)
             end
             fixplayer(player)
         end
@@ -746,7 +746,7 @@ minetest.register_chatcommand(
 
 if not __DEBUG__ then return end
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "d2hex",{
         description = "Find the distance from your position to the center"..
             "of a region",
@@ -757,21 +757,21 @@ minetest.register_chatcommand(
             if not hex then
                 return false, "Invalid parameters, must be <hex #, x> <hex #, z>"
             end
-            local ppos = minetest.get_player_by_name(name):get_pos():round()
+            local ppos = core.get_player_by_name(name):get_pos():round()
             local hexpos = hex2map(hex)
             local dist = vector.distance(ppos, hexpos)
             return true, "Distance: "..tostring(dist)
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "checkhex",{
         description = "Find the distance to the center of your (or a player's) current region",
         params = "<playername, optional>",
         --privs = "server",
         func = function(name,param)
-            local player = minetest.get_player_by_name(param)
-                or minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(param)
+                or core.get_player_by_name(name)
             local ppos = player:get_pos():round()
             local nearest = map2hex(ppos)
             local num = hexnum(nearest)
@@ -781,17 +781,17 @@ minetest.register_chatcommand(
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "hexneighbors",{
         description = "List neighboring regions",
         --privs = "server",
         func = function(name,_param)
-            local ppos = minetest.get_player_by_name(name):get_pos():round()
+            local ppos = core.get_player_by_name(name):get_pos():round()
             local nearest = map2hex(ppos)
             local wontyoube = get_neighbors(nearest)
             local num = hexnum(nearest)
-            minetest.chat_send_player(name, "You are in hex #"..tostring(num)
-                                      ..": "..hex2string(nearest))
+            core.chat_send_player(name, "You are in hex #"..tostring(num)
+                                  ..": "..hex2string(nearest))
             local liststring = "Neighbors: "
             for dir, hex in pairs(wontyoube) do
                 liststring = liststring.."\n "..dirstring[dir][2]..": "..
@@ -802,12 +802,12 @@ minetest.register_chatcommand(
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "hexlook",{
         --privs = "server",
         description = "Name the neighboring region that you're looking towards",
         func = function(name,_param)
-            local player = minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(name)
             local look = player:get_look_horizontal()
             local ppos = player:get_pos()
             local dir = hexdir_from_look_horiz(look)
@@ -818,14 +818,14 @@ minetest.register_chatcommand(
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "hexportu",{
         privs = "server",
         description = "Teleport player to the specified region's hex",
         params = "<player> <Hx:Hz>",
         func = function(_name,param)
             local pname, tgtstr = unpack(param:split(" ", false, 1))
-            local player = minetest.get_player_by_name(pname:gsub(",",""))
+            local player = core.get_player_by_name(pname:gsub(",",""))
             local tgt = string2hex(tgtstr)
             if not tgt or not player then
                 return false, "Invalid parameters, must be playername, <hex #, x> <hex #, z>"
@@ -835,11 +835,11 @@ minetest.register_chatcommand(
             if spos == nil then return false, "can't find a valid pos" end
             player:set_pos(spos)
             return true, pname.." hexported: "..
-                minetest.pos_to_string(ppos).." -> "..
-                minetest.pos_to_string(spos)
+                core.pos_to_string(ppos).." -> "..
+                core.pos_to_string(spos)
         end
 })
-minetest.register_chatcommand(
+core.register_chatcommand(
     "hexport",{
         privs = "server",
         description = "Teleport to the specified region's hex",
@@ -849,49 +849,49 @@ minetest.register_chatcommand(
             if not tgt then
                 return false, "Invalid parameters, must be <hex #, x> <hex #, z>"
             end
-            local ppos = minetest.get_player_by_name(name):get_pos():round()
+            local ppos = core.get_player_by_name(name):get_pos():round()
             local spos = spawn_offset(tgt)
             if spos == nil then return false, "can't find a valid pos" end
-            minetest.get_player_by_name(name):set_pos(spos)
-            return true, minetest.pos_to_string(ppos).." -> "..
-                minetest.pos_to_string(spos)
+            core.get_player_by_name(name):set_pos(spos)
+            return true, core.pos_to_string(ppos).." -> "..
+                core.pos_to_string(spos)
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "spawnlevel",{
         description = "Get results of get_spawn_level() at your position",
         --privs = "server",
         func = function(name,_param)
             pirnt("Checking SL")
-            local player = minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(name)
             local ppos = player:get_pos()
-            local sl = minetest.get_spawn_level(ppos.x, ppos.z)
+            local sl = core.get_spawn_level(ppos.x, ppos.z)
             pirnt("SPAWN LEVEL: ",sl)
             pirnt("VOLCANO LEVEL: ",volcano.estimate_ground_level(ppos))
             return true, sl
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "biome",{
         --privs = "server",
         description = "Name the biome you're standing in",
         params = "",
         func = function(name,_param)
-            local player = minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(name)
             local ppos = player:get_pos()
-            local dat = minetest.get_biome_data(ppos)
-            return true, minetest.get_biome_name(dat.biome)
+            local dat = core.get_biome_data(ppos)
+            return true, core.get_biome_name(dat.biome)
         end
 })
-minetest.register_chatcommand(
+core.register_chatcommand(
     "hexstat",{
         description = "Get stats for your current region, or specify one",
         params = "none or <Hx:Hz>",
         privs = "server",
         func = function(name,param)
-            local player = minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(name)
             local ppos = player:get_pos()
             local hex = string2hex(param) or map2hex(ppos)
             local r = region.get(hex)
@@ -907,21 +907,21 @@ minetest.register_chatcommand(
             end
             return true, "Hex at "..hex2string(hex).." : \n"..
                 (r.currentgate and "Current gate: "..
-                 minetest.pos_to_string(r.currentgate) or "No current gate")..
+                 core.pos_to_string(r.currentgate) or "No current gate")..
                 (r.forceloaded and "[Loaded]" or "")..
                 (r.open and "[Open]" or "")..
                 (r.nextgate and "\nNext gate: "..
-                 minetest.pos_to_string(r.currentgate) or "")..
+                 core.pos_to_string(r.currentgate) or "")..
                 jobnames
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "myhex",{
         description = "List the region you will spawn in next",
         --privs = "server",
         func = function(name,_param)
-            local player = minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(name)
             local meta = player:get_meta()
             return true, "Your hex home is :"..
                 meta:get_string("exile_spawnhome")..
@@ -932,7 +932,7 @@ minetest.register_chatcommand(
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "newgate",{
         privs = "server",
         description = "Create a new gate in the specified region",
@@ -950,11 +950,11 @@ minetest.register_chatcommand(
             end
             return true,
                 "Set up new gate for "..hex2string(hex)..
-                " at ".. minetest.pos_to_string(pos)
+                " at ".. core.pos_to_string(pos)
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "fbspawn",{
         description = "Test the last-resort fallback spawn system",
         privs = "server",
@@ -963,23 +963,23 @@ minetest.register_chatcommand(
             if not tgt then
                 return false, "Invalid parameters, must be <hex #, x> <hex #, z>"
             end
-            local player = minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(name)
             local ppos = player:get_pos():round()
             local spos = fallback_spawn_pos(tgt)
             if spos == nil then return false, "can't find a valid pos" end
             player:set_pos(spos)
-            return true, minetest.pos_to_string(ppos).." -> "..
-                minetest.pos_to_string(spos)
+            return true, core.pos_to_string(ppos).." -> "..
+                core.pos_to_string(spos)
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "toggleloadgate",{
         description = "Load or unload the gate for a specified region",
         params = "<Hx:Hz>",
         privs = "server",
         func = function(name,param)
-            local player = minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(name)
             local ppos = player:get_pos()
             local hex = string2hex(param) or map2hex(ppos)
             local r = region.get(hex)
@@ -996,7 +996,7 @@ minetest.register_chatcommand(
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "spawnex_inspect",{
         description = "Dumps all data concerning spawnex to log",
         params = "storage",
@@ -1011,7 +1011,7 @@ minetest.register_chatcommand(
                 pirnt("--- Storage (rgn_index) ---")
                 pirnt(storage:get_string("rgn_index"))
                 pirnt("--- Storage (jobs) ---")
-                pirnt(dump(minetest.deserialize(storage:get_string("jobs"))))
+                pirnt(dump(core.deserialize(storage:get_string("jobs"))))
             end
         end
 })
