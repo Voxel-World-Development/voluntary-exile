@@ -34,7 +34,7 @@ local rtype = {
 for i = 1,#rtype do
    for len = 1,9 do
       local name = "ropes:"..rtype[i]..len.."rope_block"
-      if minetest.registered_nodes[name] then
+      if core.registered_nodes[name] then
 	 rln(name, nil, rtype[i]..len.."ropeblock_")
       end
    end
