@@ -1,9 +1,9 @@
-local S = minetest.get_translator("spears")
+local S = core.get_translator("spears")
 
 function spears_register_spear(
         spear_type, desc, base_damage, toughness, material, exilectype)
 
-    minetest.register_tool(
+    core.register_tool(
         "spears:spear_" .. spear_type, {
             description = S("@1 spear", desc),
             wield_image = "spears_spear_" .. spear_type ..
@@ -36,10 +36,10 @@ function spears_register_spear(
 
     local SPEAR_ENTITY = spears_set_entity(spear_type, base_damage, toughness)
 
-    minetest.register_entity(
+    core.register_entity(
         "spears:spear_" .. spear_type .. "_entity", SPEAR_ENTITY)
 
-    if minetest.get_modpath("exile_game") then
+    if core.get_modpath("exile_game") then
         crafting.register_recipe({
                 type = exilectype,
                 output = 'spears:spear_' .. spear_type,
@@ -50,12 +50,12 @@ function spears_register_spear(
     end
 end
 
-if minetest.get_modpath("exile_game") then
+if core.get_modpath("exile_game") then
     --TODO Make spears_register_spear() allow registering multiple crafting stations
     spears_register_spear('stone', S('Stone'), 8, 20,
                           'tech:stone_chopper', "hand_tools")
     spears_register_spear('iron', S('Iron'), 14, 30,
                           'tech:iron_ingot', "anvil")
-    minetest.register_alias("spears:spear_steel",
-                            "spears:spear_iron")
+    core.register_alias("spears:spear_steel",
+                        "spears:spear_iron")
 end

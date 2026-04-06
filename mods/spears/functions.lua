@@ -2,8 +2,8 @@ function spears_throw (itemstack, player, pointed_thing)
     local pointed_a = pointed_thing.above
     local pointed_b = pointed_thing.under
     if pointed_thing.type == "node" then
-        local node = minetest.get_node(pointed_b)
-        local def = minetest.registered_nodes[node.name]
+        local node = core.get_node(pointed_b)
+        local def = core.registered_nodes[node.name]
         if def and def.on_rightclick then
             def.on_rightclick(pointed_b, node, player,
                               itemstack, pointed_thing)
@@ -22,19 +22,19 @@ function spears_throw (itemstack, player, pointed_thing)
     local rotation = vector.new(0, yaw + math.pi/2, pitch + math.pi/6)
     local wear = itemstack:get_wear()
     if pointed_thing.type == "node" and vector.distance(pointed_a, throw_pos) < 1 then -- Stick into node
-        local node = minetest.get_node(pointed_b)
+        local node = core.get_node(pointed_b)
         local check_node = spears_check_node(node.name)
         if check_node == SPEARS_NODE_UNKNOWN then
             return false
         elseif check_node == SPEARS_NODE_CRACKY then
-            minetest.sound_play("default_metal_footstep", {pos = pointed_a}, true)
+            core.sound_play("default_metal_footstep", {pos = pointed_a}, true)
             return false
         elseif check_node == SPEARS_NODE_STICKY then
-            local spear_object = minetest.add_entity(vector.divide(vector.add(vector.multiply(pointed_a, 2), pointed_b), 3), spear)
+            local spear_object = core.add_entity(vector.divide(vector.add(vector.multiply(pointed_a, 2), pointed_b), 3), spear)
             spear_object:set_rotation(rotation)
             spear_object:get_luaentity()._wear = wear
             spear_object:get_luaentity()._stickpos = pointed_b
-            minetest.sound_play("default_place_node", {pos = pointed_a}, true)
+            core.sound_play("default_place_node", {pos = pointed_a}, true)
             return true
         end
     else -- Avoid hitting yourself and throw
@@ -43,10 +43,10 @@ function spears_throw (itemstack, player, pointed_thing)
             throw_pos = vector.add(throw_pos, vector.multiply(direction, 0.1))
         end
         local player_vel = player:get_velocity()
-        local spear_object = minetest.add_entity(throw_pos, spear)
+        local spear_object = core.add_entity(throw_pos, spear)
         spear_object:set_velocity(vector.add(player_vel, vector.multiply(direction, throw_speed)))
         spear_object:set_rotation(rotation)
-        minetest.sound_play("spears_throw", {pos = player_pos}, true)
+        core.sound_play("spears_throw", {pos = player_pos}, true)
         spear_object:get_luaentity()._wear = wear
         spear_object:get_luaentity()._stickpos = nil
         return true
@@ -68,7 +68,7 @@ function spears_set_entity(spear_type, base_damage, toughness)
         end,
 
         on_punch = function (self, puncher)
-            if minetest.settings:get_bool("creative_mode") then
+            if core.settings:get_bool("creative_mode") then
                 local wi = puncher:get_wielded_item(puncher)
                 if wi then
                     local nm = wi:get_name()
@@ -98,67 +98,67 @@ function spears_set_entity(spear_type, base_damage, toughness)
             local velocity = self.object:get_velocity()
             local speed = vector.length(velocity)
             if self._stickpos ~= nil then -- Spear is stuck
-                local node = minetest.get_node(self._stickpos)
+                local node = core.get_node(self._stickpos)
                 local check_node = spears_check_node(node.name)
                 if check_node ~= SPEARS_NODE_STICKY then -- Fall when node is removed
                     self.object:remove()
-                    minetest.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
+                    core.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
                     return false
                 end
             else -- Spear is flying
                 local direction = vector.normalize(velocity)
-                local yaw = minetest.dir_to_yaw(direction)
+                local yaw = core.dir_to_yaw(direction)
                 local pitch = math.acos(velocity.y/speed) - math.pi/3
                 local spearhead_pos = vector.add(pos, vector.multiply(direction, 0.8))
                 local spearbutt_pos = vector.add(pos, vector.multiply(direction, -0.8))                         
                 self.object:set_rotation({x = 0, y = yaw + math.pi/2, z = pitch})
                 -- Hit someone?
-                local objects_in_radius = minetest.get_objects_inside_radius(spearhead_pos, 0.6)
+                local objects_in_radius = core.get_objects_inside_radius(spearhead_pos, 0.6)
                 for _,object in ipairs(objects_in_radius) do
                     if object:get_luaentity() ~= self and object:get_armor_groups().fleshy then
                         local damage = (speed + base_damage)^1.15 - 20
                         object:punch(self.object, 1.0, {full_punch_interval = 1.0, damage_groups = {fleshy=damage},}, direction)
                         self.object:remove()
-                        minetest.sound_play("spears_hit", {pos = pos}, true)
+                        core.sound_play("spears_hit", {pos = pos}, true)
                         wear = spears_wear(wear, toughness)
-                        minetest.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
+                        core.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
                         return true
                     end
                 end
                 -- Hit a node?
-                local node = minetest.get_node(vector.add(spearhead_pos, vector.multiply(direction, 0.3)))
-                local middle_node = minetest.get_node(spearbutt_pos)                            
+                local node = core.get_node(vector.add(spearhead_pos, vector.multiply(direction, 0.3)))
+                local middle_node = core.get_node(spearbutt_pos)
                 local check_node = spears_check_node(node.name)
                 local check_middle_node = spears_check_node(middle_node.name)
                 if check_node == SPEARS_NODE_UNKNOWN then
                     self.object:remove()
-                    minetest.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
+                    core.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
                 elseif check_node ~= SPEARS_NODE_THROUGH or check_middle_node ~= SPEARS_NODE_THROUGH then
                     wear = spears_wear(wear, toughness)
                     if wear >= 65535 then
-                        minetest.sound_play("default_tool_breaks", {pos = pos}, true)
+                        core.sound_play("default_tool_breaks", {pos = pos}, true)
                         self.object:remove()
-                        minetest.add_item(pos, {name='defaut:stick'})
+                        core.add_item(pos, {name='defaut:stick'})
                         return false
                     elseif check_middle_node ~= SPEARS_NODE_THROUGH then
-                        minetest.sound_play("default_metal_footstep", {pos = pos}, true)
+                        core.sound_play("default_metal_footstep", {pos = pos}, true)
                         self.object:remove()
-                        minetest.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
+                        core.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
                         return false
                     elseif check_node == SPEARS_NODE_CRACKY then
-                        minetest.sound_play("default_metal_footstep", {pos = pos}, true)
+                        core.sound_play("default_metal_footstep", {pos = pos}, true)
                         self.object:remove()
-                        minetest.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
+                        core.add_item(pos, {name='spears:spear_' .. spear_type, wear = wear})
                         return false
                     elseif check_node == SPEARS_NODE_STICKY and check_middle_node == SPEARS_NODE_THROUGH then
                         self.object:set_acceleration(SPEARS_V_ZERO)
                         self.object:set_velocity(SPEARS_V_ZERO)
-                        minetest.sound_play("default_place_node", {pos = pos}, true)
+                        core.sound_play("default_place_node", {pos = pos}, true)
                         self._stickpos = vector.add(spearhead_pos,vector.multiply(direction, 0.2))
                         self._wear = wear
                     end
                 else -- Get drag
-                    local viscosity = minetest.registered_nodes[node.name].liquid_viscosity
+                    local viscosity = core.registered_nodes[node.name].liquid_viscosity
                     local drag = math.max(viscosity, SPEARS_DRAG_COEFF)
                     local acceleration = vector.multiply(velocity, -drag)
                     acceleration.y = acceleration.y - 10 * ((7 - drag) / 7)
@@ -171,7 +171,7 @@ function spears_set_entity(spear_type, base_damage, toughness)
 end
 
 function spears_check_node(node_name)
-    local node = minetest.registered_nodes[node_name]
+    local node = core.registered_nodes[node_name]
     if node == nil then
         return SPEARS_NODE_UNKNOWN
     elseif node.groups.cracky ~= nil and node.groups.cracky < SPEARS_NODE_CRACKY_LIMIT then
@@ -184,7 +184,7 @@ function spears_check_node(node_name)
 end
 
 function spears_wear(initial_wear, toughness)
-    if not minetest.settings:get_bool("creative_mode") then
+    if not core.settings:get_bool("creative_mode") then
         local wear = initial_wear + 65535/toughness
         return wear
     else
