@@ -218,7 +218,7 @@ end
 
 -- Create a dummy inventory with a single slot that prevents players to put
 -- anything into it. Required for `make_main_inv_fs()`.
-local dummy_slot = minetest.create_detached_inventory(
+local dummy_slot = core.create_detached_inventory(
     "sfinv_dummy_slot", {
          allow_put = function(inv, listname, index, stack, player)
              return 0
@@ -355,7 +355,7 @@ function sfinv.get_formspec(player, context)
 		local home_page = sfinv.get_homepage_name(player)
 
 		if old_page == home_page then
-			minetest.log("error", "[sfinv] Couldn't find " .. dump(old_page) ..
+			core.log("error", "[sfinv] Couldn't find " .. dump(old_page) ..
 					", which is also the old page")
 
 			return ""
@@ -363,7 +363,7 @@ function sfinv.get_formspec(player, context)
 
 		context.page = home_page
 		assert(sfinv.pages[context.page], "[sfinv] Invalid homepage")
-		minetest.log("warning", "[sfinv] Couldn't find " .. dump(old_page) ..
+		core.log("warning", "[sfinv] Couldn't find " .. dump(old_page) ..
 				" so switching to homepage")
 
 		return sfinv.get_formspec(player, context)
@@ -445,7 +445,7 @@ end
 -- Sets a default page for each player. (for demo, debugging, fallback)
 -- Mods preferring a different one should set it in another on_join_player()
 -- after all prerequisites for their page are being set up.
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
     if sfinv.enabled then
         -- always start with a safe homepage (not one of homepage_overrides)
         local context = {page = homepage_name}
@@ -453,7 +453,7 @@ minetest.register_on_joinplayer(function(player)
     end
 end)
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
     -- prevent custom pages to be set before per player initialization is done
     -- otherwise some data required for the page might be nil
     local player_name = player:get_player_name()
@@ -461,7 +461,7 @@ minetest.register_on_leaveplayer(function(player)
     homepage_names[player_name] = nil
 end)
 
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
 	if formname ~= "" or not sfinv.enabled then
 		return false
 	end
