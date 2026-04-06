@@ -9,7 +9,7 @@ ropes.ropeLadderLength =  12
 
 
 
-dofile( minetest.get_modpath( ropes.name ) .. "/functions.lua" )
-dofile( minetest.get_modpath( ropes.name ) .. "/ropeboxes.lua" )
-dofile( minetest.get_modpath( ropes.name ) .. "/ladder.lua" )
-dofile( minetest.get_modpath( ropes.name ) .. "/crafts.lua" )
+dofile( core.get_modpath( ropes.name ) .. "/functions.lua" )
+dofile( core.get_modpath( ropes.name ) .. "/ropeboxes.lua" )
+dofile( core.get_modpath( ropes.name ) .. "/ladder.lua" )
+dofile( core.get_modpath( ropes.name ) .. "/crafts.lua" )

@@ -1,21 +1,21 @@
-local S = minetest.get_translator("ropes")
+local S = core.get_translator("ropes")
 
 ----------------------------------------
 local function ladder_place(pos, placer,length)
     local pos_below = {x=pos.x, y=pos.y-1, z=pos.z}
-    local node_below = minetest.get_node(pos_below)
-    local this_node = minetest.get_node(pos)
+    local node_below = core.get_node(pos_below)
+    local this_node = core.get_node(pos)
     local placer_name = placer:get_player_name()
     -- param2 holds the facing direction of this node.
     --  If it's 0 or 1 the node is "flat" and we don't want
     --  the ladder to extend.
     if node_below.name == "air" and this_node.param2 > 1
-        and (not minetest.is_protected(pos_below, placer_name)
-             or minetest.check_player_privs(placer_name,
-                                            "protection_bypass")) then
-        minetest.add_node(pos_below, {name="ropes:ropeladder_bottom",
-                                      param2=this_node.param2})
-        local meta = minetest.get_meta(pos_below)
+        and (not core.is_protected(pos_below, placer_name)
+             or core.check_player_privs(placer_name,
+                                        "protection_bypass")) then
+        core.add_node(pos_below, {name="ropes:ropeladder_bottom",
+                                  param2=this_node.param2})
+        local meta = core.get_meta(pos_below)
         meta:set_int("length_remaining", length)
         meta:set_string("placer", placer_name)
     end
@@ -64,9 +64,9 @@ if ropes.ropeLadderLength == 0 then
     rope_ladder_top_def.groups.not_in_creative_inventory = 1
 end
 
-minetest.register_node("ropes:ropeladder_top", rope_ladder_top_def)
+core.register_node("ropes:ropeladder_top", rope_ladder_top_def)
 
-minetest.register_node(
+core.register_node(
     "ropes:ropeladder", {
         description = S("Rope Ladder"),
         drop = "",
@@ -100,7 +100,7 @@ minetest.register_node(
 
 local ladder_extender = ropes.make_rope_on_timer("ropes:ropeladder")
 
-minetest.register_node(
+core.register_node(
     "ropes:ropeladder_bottom", {
         description = S("Rope Ladder"),
         drop = "",
@@ -125,7 +125,7 @@ minetest.register_node(
         groups = {choppy=2, flammable=1, not_in_creative_inventory=1},
         sounds = nodes_nature.node_sound_wood_defaults(),
         on_construct = function( pos )
-            local timer = minetest.get_node_timer( pos )
+            local timer = core.get_node_timer( pos )
             timer:start( 1 )
         end,
         on_timer = ladder_extender,
@@ -138,7 +138,7 @@ minetest.register_node(
         end,
 })
 
-minetest.register_node(
+core.register_node(
     "ropes:ropeladder_falling", {
         description = S("Rope Ladder"),
         drop = "",
@@ -162,20 +162,20 @@ minetest.register_node(
         groups = {flammable=1, not_in_creative_inventory=1},
         sounds = nodes_nature.node_sound_wood_defaults(),
         on_construct = function( pos )
-            local timer = minetest.get_node_timer( pos )
+            local timer = core.get_node_timer( pos )
             timer:start( 1 )
         end,
         on_timer = function( pos, _elapsed )
             local pos_below = {x=pos.x, y=pos.y-1, z=pos.z}
-            local node_below = minetest.get_node(pos_below)
+            local node_below = core.get_node(pos_below)
 
             if (node_below.name ~= "ignore") then
                 ropes.destroy_rope(pos_below, {'ropes:ropeladder',
                                                'ropes:ropeladder_bottom',
                                                'ropes:ropeladder_falling'})
-                minetest.swap_node(pos, {name="air"})
+                core.swap_node(pos, {name="air"})
             else
-                local timer = minetest.get_node_timer( pos )
+                local timer = core.get_node_timer( pos )
                 timer:start( 1 )
             end
         end
