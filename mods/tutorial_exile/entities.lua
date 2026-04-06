@@ -46,9 +46,9 @@ local blocker_ent = {
         if self.timer < .5 then return end
         self.timer = 0
 
-        local node = minetest.get_node(self.poscheck)
+        local node = core.get_node(self.poscheck)
         local solid = self.object:get_properties().physical
-        local water = minetest.get_item_group(node.name, "water") > 0
+        local water = core.get_item_group(node.name, "water") > 0
         if water and solid then
             self.object:set_properties({ collide_with_objects = false })
             self.disabled = true
@@ -57,7 +57,7 @@ local blocker_ent = {
         end
     end,
 }
-minetest.register_entity("tutorial_exile:place_blocker", blocker_ent)
+core.register_entity("tutorial_exile:place_blocker", blocker_ent)
 
 
 -- Exit transporter pad, special effects include light, particles and a hum
@@ -141,22 +141,22 @@ local pad_effects = {
         end
     end,
 }
-minetest.register_entity("tutorial_exile:pad_effect", pad_effects)
+core.register_entity("tutorial_exile:pad_effect", pad_effects)
 
 
 --- Debug commands
 
-if minetest.settings:get("exile_debug") ~= "true" then return end
+if core.settings:get("exile_debug") ~= "true" then return end
 
 local loaded_ents = {}
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "place_blocker",{
         privs = "server",
         func = function(name, _param)
             local pointed = EXILE.get_pointed_thing(name)
             local tgt = vector.round(pointed.above)
-            local ent = minetest.add_entity(tgt, "tutorial_exile:place_blocker")
+            local ent = core.add_entity(tgt, "tutorial_exile:place_blocker")
             if not ent then return false, "Failed to place!" end
             ent:set_properties({ textures = {"metal_plasma.png"} })
             ent:get_luaentity().debug = true
@@ -164,7 +164,7 @@ minetest.register_chatcommand(
         end
 
 })
-minetest.register_chatcommand(
+core.register_chatcommand(
     "clear_blockers",{
         privs = "server",
         func = function(_name, _param)

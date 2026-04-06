@@ -45,9 +45,9 @@ return
             entry = function(_self, _player, _name, instance)
                 local tgt = instance.offset -- absolute map location
                     + vector.new(6,4.5,9) -- where to put the entity
-                local ent = minetest.get_objects_inside_radius(tgt, 1)
+                local ent = core.get_objects_inside_radius(tgt, 1)
                 if not ent or #ent == 0 then
-                    minetest.add_entity( tgt, "tutorial_exile:place_blocker" )
+                    core.add_entity( tgt, "tutorial_exile:place_blocker" )
                 end
             end,
         },
@@ -59,7 +59,7 @@ return
             start = vector.new(5,2,16),
             facing = 2.023,
             exit = function(_self, _player, _name, _instance)
-                --minetest.chat_send_player(name, "Area complete")
+                --core.chat_send_player(name, "Area complete")
             end,
         },
         [3] = {
