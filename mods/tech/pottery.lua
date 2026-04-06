@@ -21,7 +21,7 @@ lightsource_description = lightsource_description
 --if you smash it up, or from failed firings
 local ruined_pottery_timer = 12000 -- 10 Exile days
 --slab
-minetest.register_node(
+core.register_node(
     "tech:ruined_pottery_slab", {
         description = S("Broken Pottery Slab"),
         tiles = {"tech_ruined_pottery.png"},
@@ -41,15 +41,15 @@ minetest.register_node(
               EXILE.get_usable_position(pointed_thing))
         end,
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(ruined_pottery_timer/2)
+            core.get_node_timer(pos):start(ruined_pottery_timer/2)
         end,
         on_timer = function(pos,_elapsed)
-            minetest.set_node(pos,{name = "stairs:slab_clay"})
+            core.set_node(pos,{name = "stairs:slab_clay"})
         end,
 })
 
 -- Broken pottery full block
-minetest.register_node(
+core.register_node(
     "tech:ruined_pottery",{
         description = S("Broken Pottery"),
         groups = {falling_node = 1, crumbly = sediment.hardness.soft},
@@ -57,15 +57,15 @@ minetest.register_node(
         tiles = {"tech_ruined_pottery.png"},
         stack_max = EXILE.stack_max_bulky,
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(ruined_pottery_timer)
+            core.get_node_timer(pos):start(ruined_pottery_timer)
         end,
         on_timer = function(pos,_elapsed)
-            minetest.set_node(pos,{name = "nodes_nature:clay"})
+            core.set_node(pos,{name = "nodes_nature:clay"})
         end,
 })
 -- #TODO remove lbm after v4 release
 -- replace legacy ruined pottery sediment registration
-minetest.register_lbm({
+core.register_lbm({
         label = "Update ruined pottery",
         name = "tech:legacy_ruined_pottery_replace",
         nodenames = {
@@ -85,12 +85,12 @@ minetest.register_lbm({
             "tech:slope_pike_ruined_pottery_wet_salty"
         },
         action = function(pos, _node, _dtime_s)
-            minetest.set_node(pos,{name = "tech:ruined_pottery"})
+            core.set_node(pos,{name = "tech:ruined_pottery"})
         end
 })
 
 --unfired
-minetest.register_node(
+core.register_node(
     "tech:clay_water_pot_unfired", {
         description = S("Clay Water Pot (unfired)"),
         tiles = {
@@ -135,7 +135,7 @@ minetest.register_node(
 
 --------------------------------------
 --unfired storage pot (see storage for fired version)
-minetest.register_node(
+core.register_node(
     "tech:clay_storage_pot_unfired", {
         description = S("Clay Storage Pot (unfired)"),
         tiles = {
@@ -181,7 +181,7 @@ minetest.register_node(
 --OIL LAMP
 
 --unfired oil clay lamp
-minetest.register_node(
+core.register_node(
     "tech:clay_oil_lamp_unfired", {
         description = S("Clay Oil Lamps (x4) (unfired)"),
         tiles = {
@@ -261,7 +261,7 @@ minetest.register_node(
         end,
 })
 
-minetest.register_node(
+core.register_node(
     "tech:clay_oil_lamps",{ -- ^[multiply:#493625
         description = S("Clay Oil Lamps (x4)"),
         tiles = {"tech_pottery.png"},
@@ -310,7 +310,7 @@ minetest.register_node(
         groups = {dig_immediate=3, pottery = 1, temp_pass = 1, falling_node = 1},
         sounds = tech.node_sound_earthenware_defaults(),
         on_flood = function(pos, _oldnode, _newnode)
-            minetest.add_item(pos, ItemStack("tech:clay_oil_lamps 1"))
+            core.add_item(pos, ItemStack("tech:clay_oil_lamps 1"))
             return false
         end,
         drop = "tech:clay_oil_lamp_unlit 4",
@@ -318,7 +318,7 @@ minetest.register_node(
 
 local spilltimer = {}
 
-minetest.register_entity(
+core.register_entity(
     "tech:oil_spiller", {
         initial_properties = {collisionbox = {0, 0, 0, 0.01, 0.01, 0.01},
                               visual="sprite",
@@ -340,7 +340,7 @@ local function spilled_oil(pos, fuel_lost) -- particles for oil loss
     -- ~1 particle per 4.1 units, max 2000 for 100% of fuel, which won't happen
     --print("AMOUNT: ",amt," Fuel_lost: ",fuel_lost)
     local spread = .10 + ( .001 * amt )
-    minetest.add_particlespawner({
+    core.add_particlespawner({
             amount = math.ceil(amt)+5,
             time = 3,
             minexptime = 3, maxexptime = 4,
@@ -350,7 +350,7 @@ local function spilled_oil(pos, fuel_lost) -- particles for oil loss
             maxacc = {x=0, y=-9.5, z=0},
             minsize = .3, maxsize = .3,
             collisiondetection = true,
-            attached = minetest.add_entity(pos, "tech:oil_spiller"),
+            attached = core.add_entity(pos, "tech:oil_spiller"),
             texture = "tech_vegetable_oil.png",
     })
 end
@@ -388,12 +388,12 @@ local function register_lamps(desc, oil_lamp_data, alterscript)
         sounds = tech.node_sound_earthenware_defaults(),
         floodable = true,
         on_flood = function(pos, _oldnode, _newnode)
-            local fuel = minetest.get_meta(pos):get_int("fuel")
+            local fuel = core.get_meta(pos):get_int("fuel")
             fuel = (fuel/3100)*100 - math.random(2,4)
             if fuel >= 50 then
-                minetest.add_item(pos,oil_lamp_data.fuel_name)
+                core.add_item(pos,oil_lamp_data.fuel_name)
             end
-            minetest.add_item(pos, ItemStack(oil_lamp_data.unlit_name))
+            core.add_item(pos, ItemStack(oil_lamp_data.unlit_name))
             return false
         end,
         on_construct = function(pos)
@@ -452,11 +452,11 @@ local function register_lamps(desc, oil_lamp_data, alterscript)
         alterscript(basedef, litdef, oil_lamp_data)
     end
 
-    minetest.register_node(oil_lamp_data.unlit_name, basedef)
+    core.register_node(oil_lamp_data.unlit_name, basedef)
     litdef.on_dig = function(pos, _node, digger)
             lightsource.save_to_inventory(oil_lamp_data, pos, digger, true)
     end
-    minetest.register_node(oil_lamp_data.lit_name, litdef)
+    core.register_node(oil_lamp_data.lit_name, litdef)
 end
 
 --fired oil clay lamp
@@ -509,16 +509,16 @@ register_lamps(
             def.on_place = function(itemstack, placer, pointed_thing)
                 local dest = pointed_thing.above
                 local over = vector.new(dest.x, dest.y + 1,dest.z)
-                local hangfrom = minetest.get_node(over).name
+                local hangfrom = core.get_node(over).name
                 local valid = false
-                if minetest.registered_nodes[hangfrom]
-                    and minetest.registered_nodes[hangfrom].walkable == true then
+                if core.registered_nodes[hangfrom]
+                    and core.registered_nodes[hangfrom].walkable == true then
                     valid = true
                 end
                 if not valid then
                     return itemstack
                 end
-                return minetest.item_place_node(itemstack, placer, pointed_thing, 0)
+                return core.item_place_node(itemstack, placer, pointed_thing, 0)
             end
             def.preserve_metadata = function(pos, _oldnode, oldmeta, drops, imeta)
                 if not (oldmeta and oldmeta.fuel) then return end
@@ -536,7 +536,7 @@ register_lamps(
 
 
 --unfired watering can
-minetest.register_node(
+core.register_node(
     "tech:clay_watering_can_unfired", {
         description = S("Clay Watering Can (unfired)"),
         tiles = {

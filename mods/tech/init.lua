@@ -4,12 +4,12 @@
 tech = {}
 
 -- Internationalization
-tech.S = minetest.get_translator("tech")
+tech.S = core.get_translator("tech")
 tech.FS = function(...)
-    return minetest.formspec_escape(tech.S(...))
+    return core.formspec_escape(tech.S(...))
 end
 
-local modpath = minetest.get_modpath('tech')
+local modpath = core.get_modpath('tech')
 
 dofile(modpath .. "/sounds.lua")
 dofile(modpath .. "/lightsource_api.lua")

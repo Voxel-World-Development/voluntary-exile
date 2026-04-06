@@ -45,7 +45,7 @@
 local S = tech.S
 
 --Requires retting ie soak and semi-rot
-minetest.register_node(
+core.register_node(
     'tech:unretted_cana_bundle', {
         description = S('Unretted Cana Bundle'),
         tiles = {"tech_unretted_cana_bundle.png"},
@@ -55,9 +55,9 @@ minetest.register_node(
         on_burn = function(pos)
             if math.random()<0.5 then
                 EXILE.switch_node(pos, "tech:small_wood_fire")
-                minetest.check_for_falling(pos)
+                core.check_for_falling(pos)
             else
-                minetest.remove_node(pos)
+                core.remove_node(pos)
             end
         end,
         on_construct = function(pos)
@@ -73,7 +73,7 @@ minetest.register_node(
 
 
 --Retted, ie. has removed unwanted plant matter
-minetest.register_node(
+core.register_node(
     'tech:retted_cana_bundle', {
         description = S('Retted Cana Bundle'),
         tiles = {"tech_retted_cana_bundle.png"},
@@ -92,7 +92,7 @@ minetest.register_node(
 
 --processed and spun
 --coarse fibre
-minetest.register_craftitem(
+core.register_craftitem(
     "tech:coarse_fibre", {
         description = S("Coarse Fibre"),
         inventory_image = "tech_coarse_fibre.png",
@@ -101,7 +101,7 @@ minetest.register_craftitem(
 })
 
 --fine fibre
-minetest.register_craftitem(
+core.register_craftitem(
     "tech:fine_fibre", {
         description = S("Fine Fibre"),
         inventory_image = "tech_fine_fibre.png",
@@ -112,7 +112,7 @@ minetest.register_craftitem(
 
 --woven
 --coarse fabric
-minetest.register_craftitem(
+core.register_craftitem(
     "tech:coarse_fabric", {
         description = S("Coarse Fabric"),
         inventory_image = "tech_coarse_fabric_thumb.png",
@@ -121,7 +121,7 @@ minetest.register_craftitem(
 })
 
 --fine fabric
-minetest.register_craftitem(
+core.register_craftitem(
     "tech:fine_fabric", {
         description = S("Fine Fabric"),
         inventory_image = "tech_fine_fabric_thumb.png",

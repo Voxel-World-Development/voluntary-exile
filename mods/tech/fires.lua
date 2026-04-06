@@ -41,24 +41,24 @@ local function can_smolder(pos, meta, fire_name, ash_name)
     local f = meta:get_int("fuel")
     --extinguish in water
     if climate.get_rain(pos)
-        or minetest.find_node_near(pos, 1, {"group:puts_out_fire"}) then
+        or core.find_node_near(pos, 1, {"group:puts_out_fire"}) then
 
         f = f - wet_loss
         if f <= 0 then
             EXILE.switch_node(pos, ash_name)
         else
-            local ext_name = minetest.get_node(pos).name:gsub(
+            local ext_name = core.get_node(pos).name:gsub(
                 "_smoldering",
                 "_ext")
             EXILE.switch_node(pos, ext_name)
         end
-        minetest.sound_play("nodes_nature_cool_lava",
-                            {pos = pos, max_hear_distance = 16, gain = 0.25})
+        core.sound_play("nodes_nature_cool_lava",
+                        {pos = pos, max_hear_distance = 16, gain = 0.25})
         return false
     end
 
     --check for the presence of air
-    if minetest.find_node_near(pos, 1, {"air"}) then
+    if core.find_node_near(pos, 1, {"air"}) then
         --air, roar back to full flame
         EXILE.switch_node(pos, fire_name)
         return false
@@ -72,22 +72,22 @@ local function can_burn_air(pos, meta, smolder_name, ash_name)
     local f = meta:get_int("fuel")
     --extinguish
     if climate.get_rain(pos)
-        or minetest.find_node_near(pos, 1, {"group:puts_out_fire"}) then
+        or core.find_node_near(pos, 1, {"group:puts_out_fire"}) then
 
         f = f - wet_loss
         if f <= 0 then
             EXILE.switch_node(pos, ash_name)
         else
-            local ext_name = minetest.get_node(pos).name.."_ext"
+            local ext_name = core.get_node(pos).name.."_ext"
             EXILE.switch_node(pos, ext_name)
         end
-        minetest.sound_play("nodes_nature_cool_lava",
-                            {pos = pos, max_hear_distance = 16, gain = 0.25})
+        core.sound_play("nodes_nature_cool_lava",
+                        {pos = pos, max_hear_distance = 16, gain = 0.25})
         return false
     end
 
     --check for the presence of air
-    if minetest.find_node_near(pos, 1, {"air"}) then
+    if core.find_node_near(pos, 1, {"air"}) then
         return true
     else
         --smolder
@@ -100,11 +100,11 @@ end
 
 local function hearth_fire_on(pos)
     if math.random()<0.6 then
-        minetest.sound_play("tech_fire_small",
-                            {pos=pos, max_hear_distance = 15,
-                             loop=false, gain=0.2})
+        core.sound_play("tech_fire_small",
+                        {pos=pos, max_hear_distance = 15,
+                         loop=false, gain=0.2})
         --Smoke
-        minetest.add_particlespawner({
+        core.add_particlespawner({
                 amount = 4,
                 time = 0.5,
                 minpos = {x = pos.x - 0.1, y = pos.y + 0.5, z = pos.z - 0.1},
@@ -125,7 +125,7 @@ local function hearth_fire_on(pos)
     end
 
     --flames
-    minetest.add_particlespawner({
+    core.add_particlespawner({
             amount = 6,
             time = 1,
             minpos = {x = pos.x - 0.1, y = pos.y + 0.1, z = pos.z - 0.1},
@@ -170,20 +170,20 @@ end
 --players will be using wood ash to punch depleted agricultural soil
 --make sure they can't accidentally right click and crush their crops
 local function on_place_fert(itemstack, placer, pointed_thing)
-    local onnode = minetest.get_node(pointed_thing.under)
-    local innode = minetest.get_node(pointed_thing.above)
-    if minetest.get_item_group(onnode.name, "attached_node") > 0
-        or minetest.get_item_group(innode.name,  "attached_node") > 0 then
+    local onnode = core.get_node(pointed_thing.under)
+    local innode = core.get_node(pointed_thing.above)
+    if core.get_item_group(onnode.name, "attached_node") > 0
+        or core.get_item_group(innode.name,  "attached_node") > 0 then
         return itemstack
     else
-        minetest.item_place(itemstack, placer, pointed_thing)
+        core.item_place(itemstack, placer, pointed_thing)
         return itemstack
     end
 end
 
 
 --wood_ash
-minetest.register_node(
+core.register_node(
     "tech:wood_ash_block", {
         description = S("Wood Ash Block"),
         tiles = {"tech_wood_ash.png"},
@@ -207,7 +207,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     "tech:wood_ash", {
         description = S("Wood Ash"),
         tiles = {"tech_wood_ash.png"},
@@ -261,7 +261,7 @@ local function combine_fuel(_player, itemstack, _def, pos, _node, _swap_def)
 end
 
 --Charcoal
-minetest.register_node(
+core.register_node(
     "tech:charcoal_block", {
         description = S("Charcoal Block"),
         tiles = {"tech_charcoal.png"},
@@ -274,12 +274,12 @@ minetest.register_node(
         _split_by_hand = split_fuel,
         on_burn = function(pos)
             EXILE.switch_node(pos, "tech:large_charcoal_fire")
-            minetest.check_for_falling(pos)
+            core.check_for_falling(pos)
         end,
 })
 
 
-minetest.register_node(
+core.register_node(
     "tech:charcoal", {
         description = S("Charcoal"),
         tiles = {"tech_charcoal.png"},
@@ -294,7 +294,7 @@ minetest.register_node(
         sounds = nodes_nature.node_sound_dirt_defaults(),
         on_burn = function(pos)
             EXILE.switch_node(pos, "tech:small_charcoal_fire")
-            minetest.check_for_falling(pos)
+            core.check_for_falling(pos)
         end,
         _use_tip = S("Combine with another slab"),
         _combines_by_hand = "tech:charcoal_block",
@@ -323,10 +323,10 @@ local function extinguish_fire(pos, puncher, ext_name)
     ist_name = ist_name:gsub("stairs:stair_outer_",nn)
     ist_name = ist_name:gsub("stairs:stair_",nn)
 
-    if minetest.get_item_group(ist_name, "sediment") >= 1
+    if core.get_item_group(ist_name, "sediment") >= 1
     then
         EXILE.switch_node(pos, ext_name)
-        minetest.sound_play("nodes_nature_cool_lava",   {pos = pos, max_hear_distance = 16, gain = 0.25})
+        core.sound_play("nodes_nature_cool_lava",   {pos = pos, max_hear_distance = 16, gain = 0.25})
 
     else
         local hp = puncher:get_hp()
@@ -340,7 +340,7 @@ end
 --
 
 --unlit wood fires
-minetest.register_node(
+core.register_node(
     'tech:small_wood_fire_unlit', {
         description = S('Small Wood Fire (unlit)'),
         drawtype = "nodebox",
@@ -363,11 +363,11 @@ minetest.register_node(
         _combined_by_hand = combine_fuel,
         on_burn = function(pos)
             EXILE.switch_node(pos, "tech:small_wood_fire")
-            minetest.check_for_falling(pos)
+            core.check_for_falling(pos)
         end
 })
 
-minetest.register_node(
+core.register_node(
     'tech:large_wood_fire_unlit', {
         description = S('Large Wood Fire (unlit)'),
         tiles = {"tech_wood_fire_unlit.png"},
@@ -381,12 +381,12 @@ minetest.register_node(
         _split_by_hand = split_fuel,
         on_burn = function(pos)
             EXILE.switch_node(pos, "tech:large_wood_fire")
-            minetest.check_for_falling(pos)
+            core.check_for_falling(pos)
         end
 })
 
 --lit wood fires
-minetest.register_node(
+core.register_node(
     'tech:small_wood_fire', {
         description = S('Small Wood Fire'),
         drawtype = "nodebox",
@@ -412,17 +412,17 @@ minetest.register_node(
 
         on_construct = function(pos)
             --duration of burn
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             if not meta:contains("fuel") then
                 meta:set_int("fuel", base_fuel)
             end
 
             --fire effects..
-            minetest.get_node_timer(pos):start(
+            core.get_node_timer(pos):start(
                 math.random(base_burn_rate-1,base_burn_rate+1))
         end,
         on_timer =function(pos, _elapsed)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local fuel = meta:get_int("fuel")
             if fuel < 1 then
                 EXILE.switch_node(pos, "tech:wood_ash")
@@ -441,7 +441,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     'tech:large_wood_fire', {
         description = S('Large Wood Fire'),
         tiles = {"tech_coal_bed.png"},
@@ -462,16 +462,16 @@ minetest.register_node(
 
         on_construct = function(pos)
             --duration of burn
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             if not meta:contains("fuel") then
                 meta:set_int("fuel", base_fuel*2)
             end
             --fire effects
-            minetest.get_node_timer(pos):start(
+            core.get_node_timer(pos):start(
                 math.random(base_burn_rate-1,base_burn_rate+1))
         end,
         on_timer =function(pos, _elapsed)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local fuel = meta:get_int("fuel")
             if fuel < 1 then
                 EXILE.switch_node(pos, "tech:wood_ash_block")
@@ -495,7 +495,7 @@ minetest.register_node(
 -- smoldering wood fires (can turn into charcoal)
 --colder and flameless
 --
-minetest.register_node(
+core.register_node(
     'tech:small_wood_fire_smoldering', {
         description = S('Small Wood Fire (smoldering)'),
         drawtype = "nodebox",
@@ -522,10 +522,10 @@ minetest.register_node(
         on_construct = function(pos)
             --no meta , should only be made from a pre-existing fire
             --checks
-            minetest.get_node_timer(pos):start(base_burn_rate * 1.5)
+            core.get_node_timer(pos):start(base_burn_rate * 1.5)
         end,
         on_timer =function(pos, elapsed)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local fuel = meta:get_int("fuel")
 
             -- Limit catchup: Charcoal making requires careful monitoring,
@@ -548,7 +548,7 @@ minetest.register_node(
                 or fuel
             if fuel < 1 then
                 -- Charcoal must  start w/ fresh fuel value so no swap_node here
-                minetest.set_node(pos, {name = "tech:charcoal"})
+                core.set_node(pos, {name = "tech:charcoal"})
                 return false
             else
                 if can_smolder(pos, meta, 'tech:small_wood_fire',
@@ -565,7 +565,7 @@ minetest.register_node(
         end,
 })
 
-minetest.register_node(
+core.register_node(
     'tech:large_wood_fire_smoldering', {
         description = S('Large Wood Fire (smoldering)'),
         tiles = {"tech_coal_bed.png"},
@@ -587,10 +587,10 @@ minetest.register_node(
         on_construct = function(pos)
             --no meta , should only be made from a pre-existing fire
             --checks
-            minetest.get_node_timer(pos):start(base_burn_rate * 1.5)
+            core.get_node_timer(pos):start(base_burn_rate * 1.5)
         end,
         on_timer =function(pos, elapsed)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local fuel = meta:get_int("fuel")
             -- see notes on small_wood_fire_smoldering for info on this
             if elapsed > 300 then elapsed = 300 end -- 5 minutes = 1/4 day
@@ -601,7 +601,7 @@ minetest.register_node(
                 or fuel
             if fuel < 1 then
                 -- Charcoal must start w/ fresh fuel value so no swap_node here
-                minetest.set_node(pos, {name = "tech:charcoal_block"})
+                core.set_node(pos, {name = "tech:charcoal_block"})
                 return false
             else
                 if can_smolder(pos, meta, 'tech:large_wood_fire',
@@ -625,7 +625,7 @@ minetest.register_node(
 --Charcoal fires
 --hotter than wood
 --
-minetest.register_node(
+core.register_node(
     'tech:small_charcoal_fire', {
         description = S('Small Charcoal Fire'),
         drawtype = "nodebox",
@@ -651,15 +651,15 @@ minetest.register_node(
 
         on_construct = function(pos)
             --duration of burn ...less than wood due to loss
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             if not meta:contains("fuel") then
                 meta:set_int("fuel", base_fuel *0.75)
             end
             --fire effects...more consistent burn.
-            minetest.get_node_timer(pos):start(base_burn_rate)
+            core.get_node_timer(pos):start(base_burn_rate)
         end,
         on_timer =function(pos, _elapsed)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local fuel = meta:get_int("fuel")
             if fuel < 1 then
                 EXILE.switch_node(pos, "tech:wood_ash")
@@ -680,7 +680,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     'tech:large_charcoal_fire', {
         description = S('Large Charcoal Fire'),
         tiles = {"tech_coal_bed.png"},
@@ -701,16 +701,16 @@ minetest.register_node(
 
         on_construct = function(pos)
             --duration of burn
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             if not meta:contains("fuel") then
                 meta:set_int("fuel", base_fuel *2*0.75)
             end
 
             --fire effects
-            minetest.get_node_timer(pos):start(base_burn_rate)
+            core.get_node_timer(pos):start(base_burn_rate)
         end,
         on_timer =function(pos, _elapsed)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local fuel = meta:get_int("fuel")
             if fuel < 1 then
                 EXILE.switch_node(pos, "tech:wood_ash_block")
@@ -735,7 +735,7 @@ minetest.register_node(
 -- smoldering charcoal fires
 --colder and flameless...reduce to ash
 --
-minetest.register_node(
+core.register_node(
     'tech:small_charcoal_fire_smoldering', {
         description = S('Small Charcoal Fire (smoldering)'),
         drawtype = "nodebox",
@@ -762,10 +762,10 @@ minetest.register_node(
         on_construct = function(pos)
             --no meta , should only be made from a pre-existing fire
             --checks
-            minetest.get_node_timer(pos):start(base_burn_rate * 1.5)
+            core.get_node_timer(pos):start(base_burn_rate * 1.5)
         end,
         on_timer =function(pos, _elapsed)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local fuel = meta:get_int("fuel")
             if fuel < 1 then
                 EXILE.switch_node(pos, "tech:wood_ash")
@@ -785,7 +785,7 @@ minetest.register_node(
         end,
 })
 
-minetest.register_node(
+core.register_node(
     'tech:large_charcoal_fire_smoldering', {
         description = S('Large Charcoal Fire (smoldering)'),
         tiles = {"tech_coal_bed.png"},
@@ -806,10 +806,10 @@ minetest.register_node(
 
         on_construct = function(pos)
             --duration of burn
-            minetest.get_node_timer(pos):start(base_burn_rate * 1.5)
+            core.get_node_timer(pos):start(base_burn_rate * 1.5)
         end,
         on_timer =function(pos, _elapsed)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local fuel = meta:get_int("fuel")
             if fuel < 1 then
                 EXILE.switch_node(pos, "tech:wood_ash_block")
@@ -843,11 +843,11 @@ minetest.register_node(
 
 --save usage into inventory
 local on_dig_fire = function(pos, node, digger)
-    if not digger or minetest.is_protected(pos, digger:get_player_name()) then
+    if not digger or core.is_protected(pos, digger:get_player_name()) then
         return false
     end
 
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local fuel = meta:get_int("fuel")
 
     local new_stack = ItemStack(node.name)
@@ -858,10 +858,10 @@ local on_dig_fire = function(pos, node, digger)
     local digger_inv = digger:get_inventory()
     if digger_inv:room_for_item("main", new_stack) then
         digger_inv:add_item("main", new_stack)
-        minetest.remove_node(pos)
+        core.remove_node(pos)
     elseif not EXILE.stop_on_inv_full(digger) then
-        minetest.add_item(pos, new_stack)
-        minetest.remove_node(pos)
+        core.add_item(pos, new_stack)
+        core.remove_node(pos)
     end
 end
 
@@ -876,7 +876,7 @@ local after_place_fire = function(pos, _placer, itemstack, _pt, nmeta, imeta)
 end
 
 -- wood fires
-minetest.register_node(
+core.register_node(
     'tech:small_wood_fire_ext', {
         description = S('Small Wood Fire (extinguished)'),
         drawtype = "nodebox",
@@ -906,7 +906,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     'tech:large_wood_fire_ext', {
         description = S('Large Wood Fire (extinguished)'),
         tiles = {"tech_fire_ext.png"},
@@ -928,7 +928,7 @@ minetest.register_node(
 
 
 -- charcoal fires
-minetest.register_node(
+core.register_node(
     'tech:small_charcoal_fire_ext', {
         description = S('Small Charcoal Fire (extinguished)'),
         drawtype = "nodebox",
@@ -957,7 +957,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     'tech:large_charcoal_fire_ext', {
         description = S('Large Charcoal Fire (extinguished)'),
         tiles = {"tech_fire_ext.png"},

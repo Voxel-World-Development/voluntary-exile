@@ -11,7 +11,7 @@ local c_alpha = EXILE.compat_alpha
 local legacy_stations = true
 local legacy_station_recipes = false
 
---if not minetest.is_creative_enabled() then
+--if not core.is_creative_enabled() then
 --    crafting.make_global_inventory_tab("crafting", ("Crafting"), "hand")
 --    crafting.make_global_inventory_tab("pottery", ("Pottery"), "hand_pottery")
 --    crafting.make_global_inventory_tab("wattle", ("Wattle"), "hand_wattle")
@@ -161,7 +161,7 @@ crafting.register_type('breadmaking',
 local function on_place_loclim_spot(itemstack, placer, pointed_thing,
                                     grouplist, nodelist, msg, banlistg,
                                     banlistn)
-    local ground = minetest.get_node(pointed_thing.under)
+    local ground = core.get_node(pointed_thing.under)
 
     --check lists to see if it's a valid substrate
     local valid = false
@@ -172,7 +172,7 @@ local function on_place_loclim_spot(itemstack, placer, pointed_thing,
         for i in ipairs(grouplist) do
             local group = grouplist[i][1]
             local num = grouplist[i][2]
-            if minetest.get_item_group(
+            if core.get_item_group(
                 ground.name,group) == num then
                 valid = true
                 break
@@ -197,7 +197,7 @@ local function on_place_loclim_spot(itemstack, placer, pointed_thing,
         for i in ipairs(banlistg) do
             local group = banlistg[i][1]
             local num = banlistg[i][2]
-            if minetest.get_item_group(ground.name,group) == num then
+            if core.get_item_group(ground.name,group) == num then
                 banned = true
                 break
             end
@@ -221,11 +221,11 @@ local function on_place_loclim_spot(itemstack, placer, pointed_thing,
     --or above.name ~= "air"
         or (vcheck == true and valid == false) then
 
-        minetest.chat_send_player(
+        core.chat_send_player(
             placer:get_player_name(),
             S("Cannot place here! Needs a whole block of: ")..msg..".")
 
-        if not (minetest.is_player(placer)
+        if not (core.is_player(placer)
                 and placer:get_player_control().sneak) then
             local on_click = EXILE.on_rightclick(itemstack, placer,
                                                    pointed_thing)
@@ -235,14 +235,14 @@ local function on_place_loclim_spot(itemstack, placer, pointed_thing,
         end
     end
 
-    return minetest.item_place_node(itemstack,placer,pointed_thing)
+    return core.item_place_node(itemstack,placer,pointed_thing)
 end
 
 
 ---- Stations ---------------------------
 --Entry level --equivalent to sitting down to make stuff
 --crafting spot--basic crafts
-minetest.register_node(
+core.register_node(
     "tech:crafting_spot", {
         description   = S("Crafting Spot"),
         tiles         = {"tech_station_crafting_spot.png"},
@@ -276,12 +276,12 @@ minetest.register_node(
         end,
         -- on_rightclick = crafting.make_on_rightclick("crafting_spot", 2, { x = 8, y = 3 }),
         on_punch      = function(pos, _node, _player)
-            minetest.remove_node(pos)
+            core.remove_node(pos)
         end
 })
 --Mixing spot
 --rearranging previously existing stuff (e.g. stairs, slabs)
-minetest.register_node(
+core.register_node(
     "tech:mixing_spot", {
         description   = S("Mixing Spot"),
         exile_crafting = {
@@ -314,12 +314,12 @@ minetest.register_node(
         end,
         --on_rightclick = crafting.make_on_rightclick("mixing_spot", 2, { x = 8, y = 3 }),
         on_punch      = function(pos, _node, _player)
-            minetest.remove_node(pos)
+            core.remove_node(pos)
         end
 })
 --Threshing spot
 --extracting seeds from plants
-minetest.register_node(
+core.register_node(
     "tech:threshing_spot", {
         description       = S("Threshing Spot"),
         tiles             = {"tech_station_threshing_spot.png"},
@@ -358,7 +358,7 @@ minetest.register_node(
                                      {{'puts_out_fire', 1}}, {})
         end,
         on_punch          = function(pos, _node, _player)
-            minetest.remove_node(pos)
+            core.remove_node(pos)
         end
 })
 
@@ -366,7 +366,7 @@ minetest.register_node(
 --Location limited --------------------
 
 --weaving spot
-minetest.register_node(
+core.register_node(
     "tech:weaving_spot",{
         description   = S("Weaving Spot"),
         exile_crafting = {
@@ -404,12 +404,12 @@ minetest.register_node(
                                         {{'puts_out_fire', 1}}, {})
         end,
         on_punch      = function(pos, _node, _player)
-            minetest.remove_node(pos)
+            core.remove_node(pos)
         end
 })
 --grinding spot
 --for grinding stone tools
-minetest.register_node(
+core.register_node(
     "tech:grinding_spot",{
         description   = S("Grinding Spot"),
         exile_crafting = {
@@ -449,12 +449,12 @@ minetest.register_node(
                                         "hard stone, masonry, or sandstone")
         end,
         on_punch      = function(pos, _node, _player)
-            minetest.remove_node(pos)
+            core.remove_node(pos)
         end
 })
 --hammering_block
 --crude hammering crushing jobs,
-minetest.register_node(
+core.register_node(
     "tech:hammering_spot",{
         description   = S("Hammering Spot"),
         exile_crafting = {
@@ -494,7 +494,7 @@ minetest.register_node(
                 {}, "stone, masonry, tree, or a log")
         end,
         on_punch      = function(pos, _node, _player)
-            minetest.remove_node(pos)
+            core.remove_node(pos)
         end
 })
 
@@ -508,7 +508,7 @@ minetest.register_node(
 
 --IB ----Duplicate and depricated. See legacy stations below
 --IB --chopping_block --crude wood crafts,
---IB minetest.register_node("tech:chopping_block", {
+--IB core.register_node("tech:chopping_block", {
 --IB    description   = ("Chopping Block"),
 --IB    tiles         = {
 --IB            "tech_chopping_block_top.png",
@@ -713,7 +713,7 @@ end
 
 -- Brick_makers_bench
 --     for fired bricks and associated crafts
-minetest.register_node(
+core.register_node(
     "tech:brick_makers_bench", {
         description   = S("Brick Maker's Bench"),
         exile_crafting = {
@@ -776,7 +776,7 @@ crafting.register_recipe({ -- from sticks
 --------------------------------------------
 
 -- Anvil : metal working
-minetest.register_node(
+core.register_node(
     "tech:anvil", {
         description   = S("Anvil"),
         exile_crafting = {
@@ -820,7 +820,7 @@ crafting.register_recipe({ -- crafted from ingots, using hammer
 
 
 -- Carpentry_bench : more sophisticated wood working
-minetest.register_node(
+core.register_node(
     "tech:carpentry_bench", {
         description   = S("Carpentry Bench"),
         exile_crafting = {
@@ -865,7 +865,7 @@ crafting.register_recipe({ -- from logs for bench and iron for tools
 
 
 -- Masonry_bench : more sophisticated stone crafts
-minetest.register_node(
+core.register_node(
     "tech:masonry_bench", {
         description   = S("Masonry Bench"),
         exile_crafting = {
@@ -917,7 +917,7 @@ crafting.register_recipe({ -- from logs for bench and iron for tools
 -- Spinning_wheel :
 -- turn raw fibres into spun fibre
 -- including steps here that in reality would require their own equipment
-minetest.register_node(
+core.register_node(
     "tech:spinning_wheel", {
         description   = S("Spinning Wheel"),
         exile_crafting = {
@@ -963,7 +963,7 @@ crafting.register_recipe({  -- from wood
 
 
 -- Loom : turn fibre into fabric items
-minetest.register_node(
+core.register_node(
     "tech:loom", {
         description   = S("Loom"),
         exile_crafting = {
@@ -1017,7 +1017,7 @@ crafting.register_recipe({ -- from wood and fibre for mechanisms
 
 -- Glassworking Furnace :
 -- Glassblowing and similar
-minetest.register_node(
+core.register_node(
     "tech:glass_furnace", {
         description   = S("Glass furnace"),
         exile_crafting = {
@@ -1067,7 +1067,7 @@ crafting.register_recipe({ -- from bricks for the main structure and iron for th
 --------------------------------------------
 
 -- Weaving_frame needs to return for tool based crafting
-minetest.register_node(
+core.register_node(
     "tech:weaving_frame",{
         description   = S("Weaving Frame"),
         exile_crafting = {
@@ -1132,7 +1132,7 @@ minetest.register_node(
 
 --Granite grinding stone
 --for grinding stone tools
-minetest.register_node(
+core.register_node(
     "tech:grinding_stone_granite",{
         description = S("Granite Grinding Stone"),
         exile_crafting = {
@@ -1172,7 +1172,7 @@ minetest.register_node(
 
 --Limestone grinding stone
 --for grinding stone tools
-minetest.register_node(
+core.register_node(
     "tech:grinding_stone_limestone",{
         description = S("Limestone Grinding Stone"),
         exile_crafting = {
@@ -1213,7 +1213,7 @@ minetest.register_node(
 
 --Basalt grinding stone
 --for grinding stone tools
-minetest.register_node(
+core.register_node(
     "tech:grinding_stone_basalt",{
         description = S("Basalt Grinding Stone"),
         exile_crafting = {
@@ -1255,7 +1255,7 @@ minetest.register_node(
 
 if legacy_stations == true then
     --chopping_block --crude wood crafts,
-    minetest.register_node(
+    core.register_node(
         "tech:chopping_block", {
             description   = S("Chopping Block"),
             exile_crafting = {
@@ -1293,7 +1293,7 @@ if legacy_stations == true then
 
     --hammering_block
     --crude hammering crushing jobs,
-    minetest.register_node(
+    core.register_node(
         "tech:hammering_block", {
             description   = S("Hammering Block"),
             exile_crafting = {

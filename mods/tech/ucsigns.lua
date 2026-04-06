@@ -4,7 +4,7 @@
 -- Internationalisaton
 local S = tech.S
 
-local ucsigns_available = minetest.get_modpath("ucsigns")
+local ucsigns_available = core.get_modpath("ucsigns")
 if not ucsigns_available then return end
 
 print("UCSIGNS AVAILABLE: ",ucsigns_available)

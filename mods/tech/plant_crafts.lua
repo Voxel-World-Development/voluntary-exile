@@ -39,10 +39,10 @@ local stick_def =
         climbable = true,
         floodable = true,
         on_flood = function(pos, _oldnode, _newnode)
-            minetest.add_item(pos, ItemStack("tech:stick"))
+            core.add_item(pos, ItemStack("tech:stick"))
             pos.y = pos.y + 1
-            minetest.after(0, function()
-                               minetest.check_for_falling(pos)
+            core.after(0, function()
+                              core.check_for_falling(pos)
             end)
             return false
         end,
@@ -72,13 +72,13 @@ local stick_def =
                 countbit = countbit + 8
 
                 local flipdir = (p2wm % 2) * -2 + p2wm + 1
-                local enddir = minetest.wallmounted_to_dir(flipdir)
+                local enddir = core.wallmounted_to_dir(flipdir)
                 local newpos = vector.add(pos,enddir)
-                local stickend = minetest.get_node(newpos)
+                local stickend = core.get_node(newpos)
                 if stickend.name == "air" then -- extend an existing stick
-                    minetest.item_place_node(itemstack, clicker,
-                                             {type = "node", under=pos,
-                                              above=newpos}, p2wm + countbit)
+                    core.item_place_node(itemstack, clicker,
+                                         {type = "node", under=pos,
+                                          above=newpos}, p2wm + countbit)
                     return itemstack
                 end
             else -- only allow placing things on top of a stick, for support beams etc
@@ -86,8 +86,8 @@ local stick_def =
                 local facing = vector.direction(pos, pointed_thing.above)
                 if  vector.equals(facing, { x=0, y=1, z=0}) then
                     if itemstack:get_definition().type == "node" then
-                        return minetest.item_place_node(itemstack, clicker,
-                                                        pointed_thing)
+                        return core.item_place_node(itemstack, clicker,
+                                                    pointed_thing)
                     end
                 end
             end
@@ -99,11 +99,11 @@ core.register_node("tech:stick", stick_def)
 ncrafting.register_sieve("tech:stick")
 
 
-minetest.register_craftitem("tech:grass_fibre",{
-                                description = S('Plant Fibre'),
-                                inventory_image = "tech_fibrous_bundle.png",
-                                stack_max = EXILE.stack_max_medium,
-                                groups = {flammable=1, fibrous_plant=1, compostable = 1}
+core.register_craftitem("tech:grass_fibre",{
+                            description = S('Plant Fibre'),
+                            inventory_image = "tech_fibrous_bundle.png",
+                            stack_max = EXILE.stack_max_medium,
+                            groups = {flammable=1, fibrous_plant=1, compostable = 1}
 })
 
 
@@ -112,7 +112,7 @@ minetest.register_craftitem("tech:grass_fibre",{
 
 
 --vegetable oil
-minetest.register_craftitem(
+core.register_craftitem(
     "tech:vegetable_oil", {
         description = S("Vegetable Oil"),
         inventory_image = "tech_vegetable_oil.png",

@@ -49,10 +49,10 @@ end
 -- For attached wallmounted nodes: returns true if rotation is valid
 -- simplified version of minetest:builtin/game/falling.lua#L148.
 local function check_attached_node(pos, rotation)
-    local d = minetest.wallmounted_to_dir(rotation)
+    local d = core.wallmounted_to_dir(rotation)
     local p2 = vector.add(pos, d)
-    local n = minetest.get_node(p2).name
-    local def2 = minetest.registered_nodes[n]
+    local n = core.get_node(p2).name
+    local def2 = core.registered_nodes[n]
     if def2 and not def2.walkable then
         return false
     end
@@ -98,7 +98,7 @@ lever.rotate.wallmounted = function(pos, node, mode)
     local rotation = node.param2 % 8 -- get first 3 bits
     local other = node.param2 - rotation
     rotation = wallmounted_tbl[mode][rotation] or 0
-    if minetest.get_item_group(node.name, "attached_node") ~= 0 then
+    if core.get_item_group(node.name, "attached_node") ~= 0 then
         -- find an acceptable orientation
         for _ = 1, 5 do
             if not check_attached_node(pos, rotation) then
@@ -122,13 +122,13 @@ lever.handler = function(itemstack, user, pointed_thing, mode)
     local pos = pointed_thing.under
     local player_name = user and user:get_player_name() or ""
 
-    if minetest.is_protected(pos, player_name) then
-        minetest.record_protection_violation(pos, player_name)
+    if core.is_protected(pos, player_name) then
+        core.record_protection_violation(pos, player_name)
         return
     end
 
-    local node = minetest.get_node(pos)
-    local ndef = minetest.registered_nodes[node.name]
+    local node = core.get_node(pos)
+    local ndef = core.registered_nodes[node.name]
     if not ndef then
         return itemstack
     end
@@ -149,8 +149,8 @@ lever.handler = function(itemstack, user, pointed_thing, mode)
                      new_param2, mode) then
         if new_param2 ~= node.param2 then
             node.param2 = new_param2
-            minetest.swap_node(pos, node)
-            minetest.check_for_falling(pos)
+            core.swap_node(pos, node)
+            core.check_for_falling(pos)
             if not (EXILE.player_in_creative(user)) then
                 itemstack:add_wear(65535 / ((ndef._uses or 200) - 1))
             end
@@ -160,7 +160,7 @@ lever.handler = function(itemstack, user, pointed_thing, mode)
 end
 
 -- lever
-minetest.register_tool(
+core.register_tool(
     "tech:lever", {
         description = S("lever"),
         inventory_image = "tech_tool_lever.png",
@@ -203,19 +203,19 @@ local function aligner(itemstack, user, pointed_thing, grab)
     local pos = pointed_thing.under
     local player_name = user and user:get_player_name() or ""
 
-    if minetest.is_protected(pos, player_name) then
-        minetest.record_protection_violation(pos, player_name)
+    if core.is_protected(pos, player_name) then
+        core.record_protection_violation(pos, player_name)
         return
     end
 
-    local node = minetest.get_node(pos)
-    local ndef = minetest.registered_nodes[node.name]
+    local node = core.get_node(pos)
+    local ndef = core.registered_nodes[node.name]
     if not ndef then
         return itemstack
     end
     local p2type = ndef.paramtype2
     local p2 = node.param2
-    local color = minetest.strip_param2_color(p2, p2type) or 0
+    local color = core.strip_param2_color(p2, p2type) or 0
     local nocolor = node.param2 - color
     -- can we rotate this paramtype2?
     local fn = lever.rotate[p2type]
@@ -235,7 +235,7 @@ local function aligner(itemstack, user, pointed_thing, grab)
         local new_param2 = color + alp2 -- combine our node color with the new p2
         if should_rotate(ndef, node, pos, itemstack, user, new_param2) then
             node.param2 = new_param2
-            minetest.swap_node(pos, node) -- and set it
+            core.swap_node(pos, node) -- and set it
             if not EXILE.player_in_creative(user) then
                 itemstack:add_wear(65535 / ((ndef._uses or 200) - 1))
             end
@@ -244,7 +244,7 @@ local function aligner(itemstack, user, pointed_thing, grab)
     end
 end
 
-minetest.register_tool(
+core.register_tool(
     "tech:aligner", {
         description = S("alignment tool"),
         inventory_image = "tech_tool_lever.png^[transformFX",

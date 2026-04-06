@@ -31,19 +31,19 @@ local S = tech.S
 --pre-roast and smelting functions
 local function set_roast(pos, length, interval)
     -- and firing count
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     meta:set_int("roast", length)
     --check heat interval
-    minetest.get_node_timer(pos):start(interval)
+    core.get_node_timer(pos):start(interval)
 end
 
 local function do_roast(pos, selfname, name, _length, heat, smelt)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local roast = meta:get_int("roast")
 
     --check if wet stop
     if climate.get_rain(pos)
-        or minetest.find_node_near(pos, 1, {"group:water"}) then
+        or core.find_node_near(pos, 1, {"group:water"}) then
         return true
     end
 
@@ -62,11 +62,11 @@ local function do_roast(pos, selfname, name, _length, heat, smelt)
             temp = meta:get_float("temp")
             EXILE.switch_node(pos, name)
             meta:set_float("temp", temp)
-            minetest.check_for_falling(pos)
+            core.check_for_falling(pos)
             return false
         else
             EXILE.switch_node(pos, name)
-            minetest.check_for_falling(pos)
+            core.check_for_falling(pos)
             return false
         end
     elseif temp < fire_temp then
@@ -89,30 +89,30 @@ local function do_roast(pos, selfname, name, _length, heat, smelt)
             }
             local cn = 0
             for _, p in pairs(posb) do
-                local n = minetest.get_node(p).name
+                local n = core.get_node(p).name
                 --must drain into air or other slag mix
                 local target = p
                 local tn = n
                 if tn == "tech:molten_slag_flowing" then
                     repeat -- add a tail onto existing slag plumes
                         target = vector.add(target, {x = 0, y = -1, z = 0})
-                        tn = minetest.get_node(target).name
+                        tn = core.get_node(target).name
                     until tn ~= 'tech:molten_slag_flowing'
                 end
                 if tn == 'air' or tn == 'climate:air_temp' or
                     tn == 'tech:iron_and_slag' then
-                    minetest.sound_play("nodes_nature_cool_lava",
-                                        {pos = pos, max_hear_distance = 8,
-                                         gain = 0.1})
+                    core.sound_play("nodes_nature_cool_lava",
+                                    {pos = pos, max_hear_distance = 8,
+                                     gain = 0.1})
                     if tn ~= 'tech:iron_and_slag' then
-                        minetest.set_node(target,
-                                          {name = 'tech:molten_slag_flowing'})
+                        core.set_node(target,
+                                      {name = 'tech:molten_slag_flowing'})
                         --only drain to one place (i.e. so they all drain the same amount)
                         cn = cn + 1
                         break
                     else
                         --undo progress of the one it is draining into.
-                        local meta_under = minetest.get_meta(target)
+                        local meta_under = core.get_meta(target)
                         local roast_under = meta_under:get_int("roast")
                         --only if still has room (i.e. can't infinitely fill it)
                         if roast_under < 100 then
@@ -152,7 +152,7 @@ end
 
 --crushed_iron_ore
 --raw ore broken into gravel
-minetest.register_node(
+core.register_node(
     "tech:crushed_iron_ore", {
         description = S("Crushed Iron Ore"),
         tiles = {"tech_crushed_iron_ore.png"},
@@ -189,7 +189,7 @@ crafting.register_recipe({
 
 --roasted_iron_ore
 --crushed ore pre-roasted
-minetest.register_node(
+core.register_node(
     "tech:roasted_iron_ore", {
         description = S("Roasted Iron Ore"),
         tiles = {"tech_roasted_iron_ore.png"},
@@ -201,7 +201,7 @@ minetest.register_node(
 
 --roasted iron ore powder
 --more smelting prep
-minetest.register_node(
+core.register_node(
     "tech:roasted_iron_ore_powder", {
         description = S("Roasted Iron Ore Powder"),
         tiles = {"tech_roasted_iron_ore_powder.png"},
@@ -223,7 +223,7 @@ crafting.register_recipe({
 --iron smelting mix
 --mix of charcoal blocks and roasted iron ore powder, ready for smelting
 --initial heating turns it into slag and iron mix, which continues actual smelt
-minetest.register_node(
+core.register_node(
     "tech:iron_smelting_mix", {
         description = S("Iron Smelting Mix"),
         tiles = {"tech_iron_smelting_mix.png"},
@@ -256,7 +256,7 @@ crafting.register_recipe({
 local on_dig_iron_and_slag = function(pos, node, digger)
     if not core.is_player(digger) then return end
     local meta = core.get_meta(pos)
-    if minetest.is_protected(pos, digger, meta) then
+    if core.is_protected(pos, digger, meta) then
         return false
     end
     local roast = meta:get_int("roast")
@@ -270,10 +270,10 @@ local on_dig_iron_and_slag = function(pos, node, digger)
     local player_inv = digger:get_inventory()
     if player_inv:room_for_item("main", new_stack) then
         player_inv:add_item("main", new_stack)
-        minetest.remove_node(pos)
+        core.remove_node(pos)
     elseif not EXILE.stop_on_inv_full(digger) then
-        minetest.add_item(pos, new_stack)
-        minetest.remove_node(pos)
+        core.add_item(pos, new_stack)
+        core.remove_node(pos)
     end
 end
 
@@ -290,7 +290,7 @@ end
 
 --iron and slag
 --unseperated iron and impurities
-minetest.register_node(
+core.register_node(
     "tech:iron_and_slag", {
         description = S("Iron and Slag"),
         tiles = {"tech_iron_and_slag.png"},
@@ -316,7 +316,7 @@ minetest.register_node(
 --------------------
 --iron bloom
 --smelted iron seperated from bulk of slag, but still not useable
-minetest.register_node(
+core.register_node(
     "tech:iron_bloom", {
         description = S("Iron Bloom"),
         tiles = {"tech_iron_and_slag.png"},
@@ -336,7 +336,7 @@ minetest.register_node(
 ----------------
 --iron ingot
 --iron seperated from remainder of slag, finished product
-minetest.register_node(
+core.register_node(
     "tech:iron_ingot", {
         description = S("Iron Ingot"),
         tiles = {"tech_iron.png"},
@@ -365,7 +365,7 @@ crafting.register_recipe({
 -----------------
 --slag
 --waste product (cooled)
-minetest.register_node(
+core.register_node(
     "tech:slag", {
         description = S("Slag"),
         tiles = {"tech_iron_and_slag.png"},
@@ -394,7 +394,7 @@ local lava_light = 6
 local lava_temp_effect = 6
 local lava_heater = 1350
 
-minetest.register_node(
+core.register_node(
     "tech:molten_slag_source", {
         description = S("Molten Slag"),
         drawtype = "liquid",
@@ -441,15 +441,15 @@ minetest.register_node(
         groups = {igniter = 1, temp_effect = 1},
         --cooling
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(10)
+            core.get_node_timer(pos):start(10)
         end,
         on_timer = function(pos, _elapsed)
             if math.random()>0.87 then
-                minetest.sound_play("nodes_nature_cool_lava",
-                                    {pos = pos, max_hear_distance = 8,
-                                     gain = 0.1})
-                minetest.set_node(pos, {name = 'tech:slag'})
-                minetest.check_for_falling(pos)
+                core.sound_play("nodes_nature_cool_lava",
+                                {pos = pos, max_hear_distance = 8,
+                                 gain = 0.1})
+                core.set_node(pos, {name = 'tech:slag'})
+                core.check_for_falling(pos)
                 return false
             else
                 return true
@@ -457,7 +457,7 @@ minetest.register_node(
         end,
 })
 
-minetest.register_node(
+core.register_node(
     "tech:molten_slag_flowing", {
         description = S("Flowing Molten Slag"),
         drawtype = "flowingliquid",
@@ -511,7 +511,7 @@ minetest.register_node(
             -- possible as the molten slag will move out of the timer's
             -- position within an unspecified short delay and not synchronized
             -- with evaluation of node timers)
-            minetest.get_node_timer(pos):start(0.1)
+            core.get_node_timer(pos):start(0.1)
         end,
         on_timer = function(pos, _elapsed)
             local chance = math.random()
@@ -522,11 +522,11 @@ minetest.register_node(
             -- result in this function being called. According to some tests a
             -- slightly higher chance of 2.2% should compensate.
             if chance>0.978 then
-                minetest.sound_play("nodes_nature_cool_lava",
-                                    {pos = pos, max_hear_distance = 8,
-                                     gain = 0.1})
-                minetest.set_node(pos, {name = 'tech:slag'})
-                minetest.check_for_falling(pos)
+                core.sound_play("nodes_nature_cool_lava",
+                                {pos = pos, max_hear_distance = 8,
+                                 gain = 0.1})
+                core.set_node(pos, {name = 'tech:slag'})
+                core.check_for_falling(pos)
             end
             -- stop timer (otherwise placing of molten slag by the roast
             -- function allows for exploits to get much more slag)
@@ -540,10 +540,10 @@ minetest.register_node(
 -- a catch all item to use in crafts
 --e.g. bolts, nails, locks, screws, hinges
 --metal content equivalent to enough hinges for one door
-minetest.register_craftitem("tech:iron_fittings", {
-                                description = S("Iron Fittings"),
-                                inventory_image = "tech_iron_fittings.png",
-                                stack_max = EXILE.stack_max_medium *2,
+core.register_craftitem("tech:iron_fittings", {
+                            description = S("Iron Fittings"),
+                            inventory_image = "tech_iron_fittings.png",
+                            stack_max = EXILE.stack_max_medium *2,
 })
 
 
@@ -565,7 +565,7 @@ crafting.register_recipe({
 })
 
 -- Protection Nails
-minetest.register_craftitem(
+core.register_craftitem(
     "tech:nails", {
         description = S("Protection Nails"),
         inventory_image = "tech_iron_nails.png",
@@ -584,7 +584,7 @@ minetest.register_craftitem(
         end
 })
 
-minetest.register_craftitem(
+core.register_craftitem(
     "tech:iron_key", {
         description = S("Iron Key"),
         inventory_image = "tech_iron_key.png",
@@ -604,7 +604,7 @@ minetest.register_craftitem(
 
 
 
-if not minetest.is_singleplayer() then
+if not core.is_singleplayer() then
     crafting.register_recipe({
             type = "anvil",
             output = "tech:nails 8",

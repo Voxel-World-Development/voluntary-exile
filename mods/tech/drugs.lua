@@ -18,7 +18,7 @@ local random = math.random
 -- removes energy cost of plants healing effects
 --can heal certain health effects (check HEALTH/data_food.lua and HEALTH.cure_table)
 --a restorative anti-bacterial/anti-parasitic
-minetest.register_craftitem(
+core.register_craftitem(
     "tech:herbal_medicine", {
         description = S("Herbal Medicine"),
         inventory_image = "tech_herbal_medicine.png",
@@ -54,7 +54,7 @@ minetest.register_craftitem(
 --Tiku
 -- stimulant drug
 -- gets you high (HEALTH/data_food.lua)
-minetest.register_craftitem(
+core.register_craftitem(
     "tech:tiku", {
         description = S("Tiku (stimulant)"),
         inventory_image = "tech_tiku.png",
@@ -159,11 +159,11 @@ ncrafting.register_spreadable_microbe("mother_of_tang",{
 --Tang, alcoholic drink
 
 local function drink_tang(pos, node, clicker, itemstack, pointed_thing, ininv)
-    if not minetest.is_player(clicker) then
+    if not core.is_player(clicker) then
         return
     end
     local empty = liquid_store.stored_liquids[node.name].nodename_empty
-    if not minetest.registered_nodes[empty] then
+    if not core.registered_nodes[empty] then
         -- no empty node, prevent functionality
         return
     end
@@ -172,20 +172,20 @@ local function drink_tang(pos, node, clicker, itemstack, pointed_thing, ininv)
     --only drink if thirsty
     if meta:get_int("thirst") < 100 then
         if not ininv then
-            minetest.swap_node(pos, {name = empty})
+            core.swap_node(pos, {name = empty})
         else
             pos = clicker:get_pos()
             node.name = itemstack
         end
-        minetest.sound_play("nodes_nature_slurp",
-                            {pos = pos, max_hear_distance = 3, gain = 0.25})
+        core.sound_play("nodes_nature_slurp",
+                        {pos = pos, max_hear_distance = 3, gain = 0.25})
         return HEALTH.eatdrink(node.name, clicker, pointed_thing)
     end
 end
 
 local function mother_infection(_player, pos, _nodedef, _itemstack, idef)
     if not (idef.groups and idef.groups.tang_mother) then return end
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     if meta:contains("mothering") then return end -- already infected
     -- INFECT!
     meta:set_int("mothering",1)
@@ -194,7 +194,7 @@ local function mother_infection(_player, pos, _nodedef, _itemstack, idef)
 end
 
 local function mother_on_timer(pos, elapsed)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     if meta:contains("mothering") then
         return ncrafting.ferment_on_timer(pos, elapsed)
     elseif random() <= 0.05 then
@@ -202,7 +202,7 @@ local function mother_on_timer(pos, elapsed)
         ncrafting.ferment_on_construct(pos)
         return false
     end
-    minetest.get_node_timer(pos):start(random(400,800))
+    core.get_node_timer(pos):start(random(400,800))
     return false
 end
 
@@ -232,7 +232,7 @@ for _, mat in pairs ({"clay", "wooden"}) do
 
         on_microbial_infection = mother_infection,
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(ncrafting.ferment_interval)
+            core.get_node_timer(pos):start(ncrafting.ferment_interval)
         end,
         after_place_node = function(pos, placer, itemstack, pointed_thing, nmeta, imeta)
             imeta = imeta or itemstack:get_meta()

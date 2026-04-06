@@ -14,7 +14,7 @@ local lantern_desc = lightsource_description.new(
      burn_rate = 5, refill_ratio = 1/8, put_out_by_moisture = false})
 
 -- Lantern case
-minetest.register_node(
+core.register_node(
     "tech:lantern_case", {
         description = S("Lantern Case"),
         tiles = {
@@ -39,14 +39,14 @@ minetest.register_node(
         use_texture_alpha = c_alpha.clip,
         sounds = nodes_nature.node_sound_stone_defaults(),
         on_construct = function(pos)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             -- skip translation, we can just get the description of
             --   the pane and coarse fibre
             meta:set_string(
                 "status",
                 S("Status: needs a @1 and a wick (@2)!",
-                  minetest.registered_nodes["tech:pane_clear"].description,
-                  minetest.registered_items["tech:coarse_fibre"].description))
+                  core.registered_nodes["tech:pane_clear"].description,
+                  core.registered_items["tech:coarse_fibre"].description))
             EXILE.infotext_set_new(pos, meta)
             --EXILE.infotext_merge(pos, ("Status: needs a clear glass pane and a wick (coarse fibre)!"), meta)
         end,
@@ -59,7 +59,7 @@ minetest.register_node(
 })
 
 -- Lantern case + wick
-minetest.register_node(
+core.register_node(
     "tech:lantern_case_wick", {
         description = S("Lantern Case with a wick"),
         tiles = {
@@ -87,10 +87,10 @@ minetest.register_node(
         use_texture_alpha = c_alpha.clip,
         sounds = nodes_nature.node_sound_stone_defaults(),
         on_construct = function(pos)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             meta:set_string(
                 "status",S("Status: needs a @1!",
-                           minetest.registered_nodes[
+                           core.registered_nodes[
                                "tech:pane_clear"].description))
             EXILE.infotext_set_new(pos, meta)
             --EXILE.infotext_merge(pos, ("Status: needs a clear glass pane!"),
@@ -104,7 +104,7 @@ minetest.register_node(
 })
 
 -- Lantern case + glass
-minetest.register_node(
+core.register_node(
     "tech:lantern_case_glass", {
         description = S("Lantern Case with Glass"),
         tiles = {
@@ -128,11 +128,11 @@ minetest.register_node(
         groups = {dig_immediate=3, temp_pass = 1, falling_node = 1},
         sounds = nodes_nature.node_sound_stone_defaults(),
         on_construct = function(pos)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             meta:set_string(
                 "status",S(
                     "Status: needs a wick (@1)!",
-                    minetest.registered_items["tech:coarse_fibre"].description))
+                    core.registered_items["tech:coarse_fibre"].description))
             EXILE.infotext_set_new(pos, meta)
             --EXILE.infotext_merge(pos,
             --("Status: needs a wick (coarse fibre)!"),
@@ -146,7 +146,7 @@ minetest.register_node(
 })
 
 -- Lantern case + glass + wick
-minetest.register_node(
+core.register_node(
     "tech:lantern_unlit", {
         description = S("Unlit Lantern"),
         tiles = {
@@ -194,7 +194,7 @@ minetest.register_node(
 })
 
 -- Lantern lit
-minetest.register_node(
+core.register_node(
     "tech:lantern_lit", {
         description = S("Lit Lantern"),
         tiles = {

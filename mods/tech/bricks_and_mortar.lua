@@ -37,7 +37,7 @@ local random = math.random
 --crushed_lime
 --broken into gravel
 --fire into quicklime
-minetest.register_node(
+core.register_node(
     "tech:crushed_lime", {
         description = S("Crushed Lime"),
         tiles = {"tech_crushed_lime.png"},
@@ -59,7 +59,7 @@ minetest.register_node(
 
 --quicklime
 --turns back into lime when exposed to air
-minetest.register_node(
+core.register_node(
     "tech:quicklime", {
         description = S("Quicklime"),
         tiles = {"tech_quicklime.png"},
@@ -67,48 +67,48 @@ minetest.register_node(
         groups = {crumbly = 3, falling_node = 1},
         sounds = nodes_nature.node_sound_sand_defaults(),
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(10)
+            core.get_node_timer(pos):start(10)
         end,
 
         on_timer = function(pos, _elapsed)
 
             --slake
             --XXX This is a bug; should look harder for the water source.
-            local p_water = minetest.find_node_near(pos, 1, {"group:water"})
+            local p_water = core.find_node_near(pos, 1, {"group:water"})
             if p_water then
-                local p_name = minetest.get_node(p_water).name
+                local p_name = core.get_node(p_water).name
                 --check water type. Salt would ruin it.
-                local water_type = minetest.get_item_group(p_name, "water")
+                local water_type = core.get_item_group(p_name, "water")
                 if water_type == 1 then
                     EXILE.switch_node(pos, "tech:slaked_lime")
-                    minetest.set_node(p_water, {name = "air"})
-                    minetest.sound_play("tech_boil",
+                    core.set_node(p_water, {name = "air"})
+                    core.sound_play("tech_boil",
                                         {pos = pos, max_hear_distance = 8, gain = 1})
                 elseif water_type == 2 then
-                    minetest.swap_node(pos, {name = "tech:slaked_lime_ruined"})
-                    minetest.set_node(p_water, {name = "air"})
-                    minetest.sound_play("tech_boil",
+                    core.swap_node(pos, {name = "tech:slaked_lime_ruined"})
+                    core.set_node(p_water, {name = "air"})
+                    core.sound_play("tech_boil",
                                         {pos = pos, max_hear_distance = 8, gain = 1})
                 end
                 return false
             end
 
             --slowly revert to lime by reacting with the air, or slake by rain
-            if minetest.find_node_near(pos, 1, {"air"}) then
+            if core.find_node_near(pos, 1, {"air"}) then
                 if random() > 0.99 and climate.get_rain(pos) then
                     EXILE.switch_node(pos, "tech:slaked_lime")
-                    minetest.sound_play("tech_boil",
+                    core.sound_play("tech_boil",
                                         {pos = pos, max_hear_distance = 8, gain = 1})
                 end
 
-                local node = minetest.get_node(pos)
+                local node = core.get_node(pos)
                 node.param2 = node.param2 + random(2,6)
 
                 if node.param2 > 99 then
                     EXILE.switch_node(pos, "tech:crushed_lime")
                     return false
                 else
-                    minetest.swap_node(pos, node)
+                    core.swap_node(pos, node)
                 end
             end
 
@@ -120,7 +120,7 @@ minetest.register_node(
 
 --slaked lime
 --turns back into lime when exposed to air
-minetest.register_node(
+core.register_node(
     "tech:slaked_lime", {
         description = S("Slaked Lime"),
         tiles = {"tech_flour.png"},
@@ -130,23 +130,23 @@ minetest.register_node(
                 footstep = {name = "nodes_nature_mud", gain = 0.4},
                 dug = {name = "nodes_nature_mud", gain = 0.4}}),
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(60)
+            core.get_node_timer(pos):start(60)
         end,
 
         on_timer = function(pos, _elapsed)
-            local node = minetest.get_node(pos)
+            local node = core.get_node(pos)
             local wet = bit.rshift(bit.band(node.param2,240), 4) -- left 4 bits
             local dry = bit.band(node.param2,15) -- right 4 bits
 
             -- wash it away with rain or water
-            if minetest.find_node_near(pos, 1, {"group:water"})
+            if core.find_node_near(pos, 1, {"group:water"})
                 or climate.get_rain(pos) then
                 wet = wet + 1
                 if wet > 8 then
-                    minetest.set_node(pos, {name = "air"})
+                    core.set_node(pos, {name = "air"})
                     return false
                 end
-            elseif minetest.find_node_near(pos, 1, {"air"}) then
+            elseif core.find_node_near(pos, 1, {"air"}) then
                 -- or slowly revert to lime by reacting with the air
                 dry = dry + 1
                 if dry == 15 then
@@ -156,7 +156,7 @@ minetest.register_node(
             end
 
             node.param2 = bit.lshift(wet, 4) + dry
-            minetest.swap_node(pos, node)
+            core.swap_node(pos, node)
             --it's still here...
             return true
         end,
@@ -167,7 +167,7 @@ minetest.register_node(
 --same as above, but got mixed with salt water, I suspect that's bad...
 --but can't find what would happen
 --turns back into lime when exposed to air
-minetest.register_node(
+core.register_node(
     "tech:slaked_lime_ruined", {
         description = S("Slaked Lime (ruined)"),
         tiles = {"tech_flour.png"},
@@ -177,18 +177,18 @@ minetest.register_node(
                 footstep = {name = "nodes_nature_mud", gain = 0.4},
                 dug = {name = "nodes_nature_mud", gain = 0.4}}),
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(60)
+            core.get_node_timer(pos):start(60)
         end,
 
         on_timer = function(pos, _elapsed)
             --wash it away
-            if minetest.find_node_near(pos, 1, {"group:water"}) or climate.get_rain(pos) then
-                minetest.set_node(pos, {name = "air"})
+            if core.find_node_near(pos, 1, {"group:water"}) or climate.get_rain(pos) then
+                core.set_node(pos, {name = "air"})
                 return false
             end
 
             --slowly revert to lime by reacting with the air
-            if minetest.find_node_near(pos, 1, {"air"}) then
+            if core.find_node_near(pos, 1, {"air"}) then
                 if random() > 0.9 then
                     EXILE.switch_node(pos, "tech:crushed_lime")
                     return false
@@ -245,7 +245,7 @@ end
 --Lime mortar
 --Hooray... the product we actually want. Slaked lime with sand
 --really should set to something, but creates logical mass balance problems
-minetest.register_node(
+core.register_node(
     "tech:lime_mortar_slab", {
         description = S("Lime Mortar Slab"),
         tiles = {"tech_lime_mortar.png"},
@@ -270,7 +270,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     "tech:lime_mortar", {
         description = S("Lime Mortar"),
         tiles = {"tech_lime_mortar.png"},
@@ -344,7 +344,7 @@ crafting.register_recipe({
 --step one bricks, it's same deal as pottery
 --
 
-minetest.register_node(
+core.register_node(
     'tech:loose_brick_unfired', {
         description = S('Loose Bricks (unfired)'),
         tiles = {"tech_roof_tiles_unfired.png"},
@@ -396,7 +396,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     'tech:fired_bricks', {
         description = S('Loose Bricks'),
         tiles = {"tech_roof_tiles.png"},
@@ -458,7 +458,7 @@ stairs.register_stair_and_slab({
 })
 
 
-minetest.register_node("tech:fired_bricks_mortar", {
+core.register_node("tech:fired_bricks_mortar", {
                            description = S("Brick and Mortar"),
                            tiles = {"tech_bricks_and_mortar.png"},
                            stack_max = EXILE.stack_max_bulky * 4,
@@ -503,7 +503,7 @@ crafting.register_recipe({
 --ROOF TILES
 
 --loose tiles allow for bulk firing, later craft into usable tile
-minetest.register_node(
+core.register_node(
     "tech:roof_tile_loose_unfired", {
         description = S("Loose Roof Tile (unfired)"),
         tiles = {"tech_roof_tiles_unfired.png"},
@@ -579,7 +579,7 @@ minetest.register_node(
         end,
 })
 
-minetest.register_node(
+core.register_node(
     "tech:roof_tile_loose", {
         description = S("Loose Roof Tile"),
         tiles = {"tech_roof_tiles.png"},
@@ -645,7 +645,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     "tech:roof_tile", {
         description = S("Roof Tile"),
         tiles = {"tech_roof_tiles.png"},
@@ -678,7 +678,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     "tech:roof_tile_oc", {
         description = S("Roof Tile (outer corner)"),
         tiles = {"tech_roof_tiles.png"},
@@ -712,7 +712,7 @@ minetest.register_node(
 
 
 
-minetest.register_node(
+core.register_node(
     "tech:roof_tile_ic", {
         description = S("Roof Tile (inner corner)"),
         tiles = {"tech_roof_tiles.png"},
@@ -807,7 +807,7 @@ crafting.register_recipe({
 
 -- solid block of tiles, fired, matches the roof tiles, can make tiled stairs
 
-minetest.register_node(
+core.register_node(
     "tech:tile_block_unfired", {
         description = S("Tile Block (unfired)"),
         tiles = {"tech_roof_tiles_unfired.png"},
@@ -836,12 +836,12 @@ local loose_tile_texture = "tech_roof_tiles.png^[colorize:#AAA:40"
 local loose_tile_after_place_node = function(pos, placer, _itemstack, _pt)
     -- placed by player? -> start timer
     if core.is_player(placer) then
-        minetest.get_node_timer(pos):start(30)
+        core.get_node_timer(pos):start(30)
         --core.log("loose tile timer started")
     end
 end
 
-minetest.register_node(
+core.register_node(
     "tech:tile_block_loose", {
         description = S("Tile Block (Loose)"),
         tiles = {loose_tile_texture},
@@ -853,12 +853,12 @@ minetest.register_node(
         sounds = nodes_nature.node_sound_stone_defaults(),
         after_place_node = loose_tile_after_place_node,
         on_timer = function(pos, _elapsed)
-            local p2 = minetest.get_node(pos).param2
-            minetest.set_node(pos, { name = "tech:tile_block", param2 = p2 })
+            local p2 = core.get_node(pos).param2
+            core.set_node(pos, { name = "tech:tile_block", param2 = p2 })
         end
 })
 
-minetest.register_node(
+core.register_node(
     "tech:tile_block", {
         description = S("Tile Block"),
         tiles = {"tech_roof_tiles.png"},
@@ -906,8 +906,8 @@ for _, type in pairs(stairs_type) do
             after_place_node = loose_tile_after_place_node,
             on_timer = function(pos, _elapsed)
                 --core.log(type.."_tile_loose to "..type.."_tile")
-                local p2 = minetest.get_node(pos).param2
-                minetest.set_node(pos, { name = "stairs:"..type.."_tile", param2 = p2 })
+                local p2 = core.get_node(pos).param2
+                core.set_node(pos, { name = "stairs:"..type.."_tile", param2 = p2 })
             end
         }
     )
@@ -956,7 +956,7 @@ function register_mortar_nodes (list, _mortar_type, brick_mortar_type, block_mor
 
         --blocks and bricks
         --Bricks
-        minetest.register_node(
+        core.register_node(
             "tech:"..name.."_brick_mortar", {
                 description = S("@1 Brick with Mortar", desc),
                 tiles = {brick.tiles[1].."^tech_mortar_brick.png"},
@@ -968,7 +968,7 @@ function register_mortar_nodes (list, _mortar_type, brick_mortar_type, block_mor
         })
 
         --block
-        minetest.register_node(
+        core.register_node(
             "tech:"..name.."_block_mortar", {
                 description = S("@1 Block with Mortar", desc),
                 tiles = {block.tiles[1].."^tech_mortar_block.png"},
