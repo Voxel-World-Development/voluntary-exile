@@ -144,7 +144,7 @@ local plant_list = {
      seasonal_type = "tuber"},
 
     {name = "hakimi", description = S("Hakimi"),
-     waving = true, seasonal_type = "mainly_flower", 
+     waving = true, seasonal_type = "mainly_flower",
      dye_candidate = true, dominant_color = "blue",
      plant_type = "herbaceous_plant", mesh_type = 3,
      growing_time = nn.plant_base_growing_time * 2,
@@ -386,12 +386,12 @@ local plant_list = {
      dominant_color = "black", dye_candidate = true,
      growing_time = nn.plant_base_growing_time * 2,
      texture_scale = 1.8, seasonal_type = "whole_season_seedling"},
-     
+
     {name = "jalakin", description = S("Jalakin"),
      mesh_type = 2, plant_type = "fibrous_plant", waving = true,
      dominant_color = "black", dye_candidate = true,
      growing_time = nn.plant_base_growing_time * 2,
-     texture_scale = 1.8, seasonal_type = "whole_season_seedling"}, 
+     texture_scale = 1.8, seasonal_type = "whole_season_seedling"},
 
     {name = "thoka", description = S("Thoka"),
      mesh_type = 4, dye_candidate = true,
@@ -500,7 +500,7 @@ minetest.override_item(
             -- not prohibited -> place seedling5
             minetest.set_node(pointed_thing.above, { name = "nodes_nature:rzepicha_seedling5"})
             plant.set_to_domesticated(pointed_thing.above)
-            if not minimal.player_in_creative(placer) then
+            if not EXILE.player_in_creative(placer) then
                 itemstack:take_item()
             end
             return itemstack
@@ -605,7 +605,7 @@ do -- local scope to prevent global access
         -- override fruit stack size
         minetest.override_item(
             "nodes_nature:rhuya"..rhuya.."_fruit",  {
-                stack_max = minimal.stack_max_medium/2
+                stack_max = EXILE.stack_max_medium/2
         })
     end
 

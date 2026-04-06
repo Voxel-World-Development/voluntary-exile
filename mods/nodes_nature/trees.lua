@@ -14,7 +14,6 @@
 -- Internationalization
 local S = nodes_nature.S
 
-nodes_nature = nodes_nature
 local nn = nodes_nature
 
 nn.trees = {
@@ -28,7 +27,6 @@ local trees = nn.trees
 
 local random = math.random
 local seasons = nn.seasons
-minimal = minimal
 ---------------------------------------------------------
 --
 -- Leafdecay
@@ -162,7 +160,7 @@ end
 local function tree_mark_can_regrow(pos, def)
     def = type(def) == "string" and minetest.registered_nodes[def]
         or type(def) == "table" and minetest.registered_nodes[def.name]
-        or minimal.get_nodedef(def)
+        or EXILE.get_nodedef(def)
     if not def then return false end
     -- get tree variant for information
     local tree_def = minetest.registered_nodes[def.tree]
@@ -367,7 +365,7 @@ function trees.register_leaves(name, def, tree)
     def.paramtype2 = def.paramtype2 or "meshoptions"
     def.visual_scale = def.visual_scale
         or def.paramtype2 == "meshoptions" and 1 or nil
-    def.stack_max = def.stack_max or minimal.stack_max_bulky * 3
+    def.stack_max = def.stack_max or EXILE.stack_max_bulky * 3
     def.place_param2 = def.place_param2 or 4
     -- leaves not walkable normally
     if type(def.walkable) ~= "boolean" then def.walkable = false end
@@ -378,12 +376,12 @@ function trees.register_leaves(name, def, tree)
     -- functions
     def.after_place_node = def.after_place_node or function(pos, placer,
                                                             _itemstack)
-        if minimal.player_in_creative(placer)
+        if EXILE.player_in_creative(placer)
             or not minetest.is_player(placer) then
 
             return
         end
-        minimal.switch_node(pos, {name=def.name,
+        EXILE.switch_node(pos, {name=def.name,
                                   param2 = def.place_param2 + 128})
     end
 
@@ -464,7 +462,7 @@ function trees.register_fruit(name, def, tree)
     end
     def.selection_box.type = def.selection_box.type or "fixed"
     def.drawtype = def.drawtype or "plantlike"
-    def.stack_max = def.stack_max or minimal.stack_max_medium
+    def.stack_max = def.stack_max or EXILE.stack_max_medium
     -- imagery
     local texture_base = name:gsub(":","_")
     def.tiles = def.tiles or {texture_base..".png"}
@@ -502,12 +500,12 @@ function trees.register_fruit(name, def, tree)
     -- functions
     def.after_place_node = def.after_place_node or function(pos, placer,
                                                             _itemstack)
-        if minimal.player_in_creative(placer)
+        if EXILE.player_in_creative(placer)
             or not minetest.is_player(placer) then
 
             return
         end
-        minimal.switch_node(pos, {name=def.name,
+        EXILE.switch_node(pos, {name=def.name,
                                   param2 = def.place_param2 + 128})
     end
 
@@ -607,7 +605,7 @@ function trees.register_tree(name,def)
     def.groups.flammable = def.groups.flammable
         or (10 - (def.groups.choppy * -2))
     -- other trunk stuff
-    def.stack_max = def.stack_max or minimal.stack_max_bulky
+    def.stack_max = def.stack_max or EXILE.stack_max_bulky
     def.tiles = def.tiles or {
         texture_base.."_tree_top.png",
         texture_base.."_tree_top.png",

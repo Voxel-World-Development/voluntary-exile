@@ -216,7 +216,7 @@ function stairs.register_slab(params, droptype)
             end
 
             -- else attempt to place node with proper param2
-            if minimal.player_in_creative(placer) then
+            if EXILE.player_in_creative(placer) then
                 minetest.item_place_node(itemstack, placer, pointed_thing, p2)
                 return itemstack
             end
@@ -305,7 +305,7 @@ end
         [7] = images, -- for tiles, ex: {brick[2]}
         [8] = desc_stair, -- desc for stairs, ex: S("@1 Brick Stair",desc)
         [9] = desc_slab, -- desc for stairs, ex: S("@1 Brick Slab",desc)
-        [10] = stack_size, -- ex: minimal.stack_max_bulky * 6
+        [10] = stack_size, -- ex: EXILE.stack_max_bulky * 6
         [11] = sounds, - ex: nodes_nature.node_sound_stone_defaults()
         [12] = worldaligntex,
         [13] = droptypemain

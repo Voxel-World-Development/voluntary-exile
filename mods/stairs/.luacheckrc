@@ -17,5 +17,5 @@ read_globals = {
 	"intllib", "string.split",
 	"math.round", "PcgRandom",
         -- mods, mandatory dependencies for this mod
-        "minimal", "crafting"
+        "EXILE", "crafting"
 }
