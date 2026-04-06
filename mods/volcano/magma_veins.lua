@@ -3,7 +3,7 @@ local height_min = -31000
 local height_max = -256
 
 
-minetest.register_ore({
+core.register_ore({
         ore_type = "vein",
         ore = "nodes_nature:basalt",
         wherein = {
@@ -29,7 +29,7 @@ minetest.register_ore({
 })
 
 
-minetest.register_ore({
+core.register_ore({
         ore_type = "vein",
         ore = "nodes_nature:lava_source",
         wherein = {

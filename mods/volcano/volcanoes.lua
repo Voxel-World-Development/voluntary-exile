@@ -6,15 +6,15 @@
 -- https://github.com/minetest/minetest/issues/7878
 -- https://github.com/minetest/minetest/issues/7864
 
-local modpath = minetest.get_modpath(minetest.get_current_modname())
+local modpath = core.get_modpath(core.get_current_modname())
 
 local ms = mapchunk_shepherd
 
 local volcano = volcano or {}
 
 --
-local water_level = tonumber(minetest.get_mapgen_setting("water_level"))
-local mapgen_seed = tonumber(minetest.get_mapgen_setting("seed"))
+local water_level = tonumber(core.get_mapgen_setting("water_level"))
+local mapgen_seed = tonumber(core.get_mapgen_setting("seed"))
 
 --volcano size
 local max_height = 500
@@ -23,7 +23,7 @@ local depth_root = -2000
 
 --volcano spacing
 local region_mapblocks = 32 --ie 16x80 = 1280 between
-local mapgen_chunksize = tonumber(minetest.get_mapgen_setting("chunksize"))
+local mapgen_chunksize = tonumber(core.get_mapgen_setting("chunksize"))
 local volcano_region_size = region_mapblocks * mapgen_chunksize * 16
 
 --type probabilities
@@ -35,8 +35,8 @@ local state_extinct = 1 - p_active - p_dormant
 local state_none = 1 - p_active - p_dormant - p_extinct
 
 if p_active + p_dormant + p_extinct > 1.0 then
-    minetest.log("error", "[volcano] probabilities of various volcano types "..
-                 "adds up to more than 1")
+    core.log("error", "[volcano] probabilities of various volcano types "..
+             "adds up to more than 1")
 end
 
 --shape
@@ -61,34 +61,34 @@ local depth_maxwidth_dist = depth_maxwidth-depth_base
 --nodes
 
 local c_ocean_sed =
-    minetest.get_content_id("nodes_nature:gravel_wet_salty") --TODO: black sand
+    core.get_content_id("nodes_nature:gravel_wet_salty") --TODO: black sand
 
-local c_ash = minetest.get_content_id("nodes_nature:volcanic_ash")
-local c_sand = minetest.get_content_id("nodes_nature:sand") --TODO: black sand?
-local c_gravel = minetest.get_content_id("nodes_nature:gravel")
-local c_soil = minetest.get_content_id("nodes_nature:highland_soil")
+local c_ash = core.get_content_id("nodes_nature:volcanic_ash")
+local c_sand = core.get_content_id("nodes_nature:sand") --TODO: black sand?
+local c_gravel = core.get_content_id("nodes_nature:gravel")
+local c_soil = core.get_content_id("nodes_nature:highland_soil")
 --#TODO: maybe have a unique soil for volcano?
 
-local c_moss = minetest.get_content_id("nodes_nature:moss")
+local c_moss = core.get_content_id("nodes_nature:moss")
 
-local c_lava =  minetest.get_content_id("nodes_nature:lava_source")
-local c_basalt = minetest.get_content_id("nodes_nature:basalt")
-local c_scoria = minetest.get_content_id("nodes_nature:scoria")
+local c_lava =  core.get_content_id("nodes_nature:lava_source")
+local c_basalt = core.get_content_id("nodes_nature:basalt")
+local c_scoria = core.get_content_id("nodes_nature:scoria")
 
-local c_boulder_basalt = minetest.get_content_id("nodes_nature:basalt_boulder")
-local c_boulder_scoria = minetest.get_content_id("nodes_nature:scoria_boulder")
+local c_boulder_basalt = core.get_content_id("nodes_nature:basalt_boulder")
+local c_boulder_scoria = core.get_content_id("nodes_nature:scoria_boulder")
 
 local c_cobble_basalt = {}
-c_cobble_basalt[1] = minetest.get_content_id("nodes_nature:basalt_cobble1")
-c_cobble_basalt[2] = minetest.get_content_id("nodes_nature:basalt_cobble2")
-c_cobble_basalt[3] = minetest.get_content_id("nodes_nature:basalt_cobble3")
+c_cobble_basalt[1] = core.get_content_id("nodes_nature:basalt_cobble1")
+c_cobble_basalt[2] = core.get_content_id("nodes_nature:basalt_cobble2")
+c_cobble_basalt[3] = core.get_content_id("nodes_nature:basalt_cobble3")
 
 local c_cobble_scoria = {}
-c_cobble_scoria[1] = minetest.get_content_id("nodes_nature:scoria_cobble1")
-c_cobble_scoria[2] = minetest.get_content_id("nodes_nature:scoria_cobble2")
-c_cobble_scoria[3] = minetest.get_content_id("nodes_nature:scoria_cobble3")
+c_cobble_scoria[1] = core.get_content_id("nodes_nature:scoria_cobble1")
+c_cobble_scoria[2] = core.get_content_id("nodes_nature:scoria_cobble2")
+c_cobble_scoria[3] = core.get_content_id("nodes_nature:scoria_cobble3")
 
-local c_air = minetest.get_content_id("air")
+local c_air = core.get_content_id("air")
 
 local c_cone_1 = c_basalt
 local c_cone_2 = c_scoria
@@ -152,7 +152,7 @@ function volcano.nearby(pos)
     math.randomseed(corner_xz.x + corner_xz.z * 2 ^ 8 + mapgen_seed)
 
     local state = math.random()
-    math.randomseed(minetest.get_gametime()) -- fix randomness
+    math.randomseed(core.get_gametime()) -- fix randomness
     if state < state_none then
         return false
     end
@@ -165,7 +165,7 @@ function volcano.estimate_ground_level(pos)
     if volc.state < state_none then
         return
     end
-    math.randomseed(minetest.get_gametime()) -- fix randomness
+    math.randomseed(core.get_gametime()) -- fix randomness
     local dist2peak = pos:distance(volc.location)
     return volc.depth_peak - dist2peak / volc.slope + 10
 end
@@ -201,7 +201,7 @@ local p2data = {}
 
 
 -----------------------------------------------------------
-minetest.register_on_generated(function(vm, minp, maxp, seed)
+core.register_on_generated(function(vm, minp, maxp, seed)
 	--outside range
 	if minp.y > max_height or maxp.y < depth_root then
 		return
@@ -247,12 +247,12 @@ minetest.register_on_generated(function(vm, minp, maxp, seed)
                                z = sidelen} --table of chunk edges
 
         nobj_perlin = nobj_perlin
-            or minetest.get_perlin_map(perlin_params, chunk_lengths)
+            or core.get_perlin_map(perlin_params, chunk_lengths)
         local nvals_perlin = nobj_perlin:get_3d_map_flat(minp,
                                                          nvals_perlin_buffer)
 
         nobj_perlin_caves = nobj_perlin_caves
-            or minetest.get_perlin_map(perlin_caves, chunk_lengths)
+            or core.get_perlin_map(perlin_caves, chunk_lengths)
         local nvals_perlin_caves =
             nobj_perlin_caves:get_3d_map_flat(minp,
                                               nvals_perlin_caves_buffer)
