@@ -62,7 +62,7 @@ player_api.update_equipment_effects = function(player, naked)
     HEALTH.set_int(player, meta, "clothing_temp_min", temp_min)
     HEALTH.set_int(player, meta, "clothing_temp_max", temp_max)
     -- Apply armorgroups changes
-    if minetest.settings:get_bool("enable_damage") then
+    if core.settings:get_bool("enable_damage") then
         player:set_armor_groups(armorgroups)
     end
     -- update clothing tab formspec if that is the one beeing set in sfinv

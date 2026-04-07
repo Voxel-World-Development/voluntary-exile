@@ -4,7 +4,7 @@ local playerstates = {} -- holds all player state objects, indexed by pname
 
 -- Internationalization
 local S = player_api.S
-local health_S = minetest.get_translator("health")
+local health_S = core.get_translator("health")
 
 
 --[[
@@ -69,7 +69,7 @@ end
 function player_api.get_state_by_name(playername, _modname)
     local state = playerstates[playername]
     if not state then
-        minetest.log('error', "No state found for "..playername)
+        core.log('error', "No state found for "..playername)
         return table.copy(pstate) -- give 'em a blank so it don't crash I guess
     end
     return state
@@ -160,8 +160,8 @@ function pstate.add_progress(self, state, adjustment)
 
     local stbl = self.list[state]
     if not stbl then -- can't just add it, with no progress or severity
-        minetest.log("error",
-                     "Tried to alter progress on non-existant state:"..state)
+        core.log("error",
+                 "Tried to alter progress on non-existant state:"..state)
         return
     end
     local sev = progress_to_severity(stbl)
@@ -195,7 +195,7 @@ local function get_old_effects_list(player, list)
             S("(severe)"), S("(extreme)") }
     local meta = player:get_meta()
     local effects_list_str = meta:get_string("effects_list")
-    local effects_list = minetest.deserialize(effects_list_str) or {}
+    local effects_list = core.deserialize(effects_list_str) or {}
     for _, effect in ipairs(effects_list) do
         -- effect_list is only modified in health/health_effects.lua and
         -- health/init.lua and texts there are marked for translation
@@ -246,23 +246,23 @@ function pstate.read_labels(self)
     return list
 end
 
-minetest.register_on_newplayer(function(player)
+core.register_on_newplayer(function(player)
         local pname = player:get_player_name()
         blank_states(player, pname)
 end)
 
-minetest.register_on_joinplayer(function(player, _lastlogin)
+core.register_on_joinplayer(function(player, _lastlogin)
         local pname = player:get_player_name()
         load_states(player, pname)
 end)
 
-minetest.register_on_dieplayer(function(player)
+core.register_on_dieplayer(function(player)
         local pname = player:get_player_name()
         blank_states(player, pname)
 end)
 
 --[[
-    minetest.register_chatcommand("states", {
+    core.register_chatcommand("states", {
     description = "Show your player states",
     func = function(name, param)
     print(dump(player_api.get_state_by_name(name).list))

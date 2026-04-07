@@ -1,7 +1,7 @@
 -- cloth composing -------------------------------------------------------------
 
 -- Internationalization---------------------------------------------------------
-local S = minetest.get_translator("player_api")
+local S = core.get_translator("player_api")
 --------------------------------------------------------------------------------
 
 local cloth_pos = {
@@ -14,7 +14,7 @@ local cloth_pos = {
 }
 
 function player_api.compose_cloth(player)
-    if not minetest.is_player(player) then print("NOT A PLAYER") return end
+    if not core.is_player(player) then print("NOT A PLAYER") return end
     local gender = player_api.get_gender(player)
     local inv = player:get_inventory()
     local upper_ItemStack, lower_ItemStack, footwear_ItemStack, head_ItemStack, cape_ItemStack, blanket_ItemStack
@@ -26,10 +26,10 @@ function player_api.compose_cloth(player)
     for _, name in ipairs(player_api.get_inv_names()) do
         local stack = inv:get_stack(name, 1)
         local item_name = stack:get_name()
-        local cloth_itemstack = minetest.registered_items[item_name]
-        --minetest.chat_send_all(item_name)
-        local cloth_type = minetest.get_item_group(item_name, "cloth")
-        --if cloth_type then minetest.chat_send_all(cloth_type) end
+        local cloth_itemstack = core.registered_items[item_name]
+        --core.chat_send_all(item_name)
+        local cloth_type = core.get_item_group(item_name, "cloth")
+        --if cloth_type then core.chat_send_all(cloth_type) end
         local color = ""
         local indx = stack:get_meta():get_int("palette_index") / 8
         local dye = ncrafting.dye_to_colorstring(indx)
@@ -105,9 +105,9 @@ function player_api.compose_cloth(player)
         for i = 1, #attached_cloth do
             local attached_item_name = attached_cloth[i]
             local attached_itemstack =
-                minetest.registered_items[attached_item_name]
+                core.registered_items[attached_item_name]
             local attached_cloth_type =
-                minetest.get_item_group(attached_item_name, "cloth")
+                core.get_item_group(attached_item_name, "cloth")
             cloth = cloth .. ":"..cloth_pos[attached_cloth_type]..
                 "="..attached_itemstack._cloth_texture
         end

@@ -1,6 +1,6 @@
 
 
-local modpath = minetest.get_modpath(minetest.get_current_modname())
+local modpath = core.get_modpath(core.get_current_modname())
 
 local colors = {
     white = "FFFFFF",
@@ -22,7 +22,7 @@ for color, hex in pairs(colors) do
         on_equip = clothing.default_equip,
         on_unequip = clothing.default_unequip
     }
-    minetest.register_craftitem("clothing:hat_"..color, def)
+    core.register_craftitem("clothing:hat_"..color, def)
 
     def = {
         description = desc.." Cotton Shirt",
@@ -34,7 +34,7 @@ for color, hex in pairs(colors) do
         on_equip = clothing.default_equip,
         on_unequip = clothing.default_unequip
     }
-    minetest.register_craftitem("clothing:shirt_"..color, def)
+    core.register_craftitem("clothing:shirt_"..color, def)
 
     def = {
         description = desc.." Cotton Pants",
@@ -46,7 +46,7 @@ for color, hex in pairs(colors) do
         on_equip = clothing.default_equip,
         on_unequip = clothing.default_unequip
     }
-    minetest.register_craftitem("clothing:pants_"..color, def)
+    core.register_craftitem("clothing:pants_"..color, def)
 
     def = {
         description = desc.." Cotton Cape",
@@ -58,7 +58,7 @@ for color, hex in pairs(colors) do
         on_equip = clothing.default_equip,
         on_unequip = clothing.default_unequip
     }
-    minetest.register_craftitem("clothing:cape_"..color, def)
+    core.register_craftitem("clothing:cape_"..color, def)
 
     def = {
         description = desc.." Shoes",
@@ -70,6 +70,6 @@ for color, hex in pairs(colors) do
         on_equip = clothing.default_equip,
         on_unequip = clothing.default_unequip
     }
-    minetest.register_craftitem("clothing:shoes_"..color, def)
+    core.register_craftitem("clothing:shoes_"..color, def)
 
 end

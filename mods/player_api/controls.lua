@@ -12,8 +12,8 @@ local csm_players = {}
 local aux_fire_rate = 500000 -- 0.5 sec in us
 
 -- Prevent knockback for attached players
-local old_calculate_knockback = minetest.calculate_knockback
-function minetest.calculate_knockback(player, ...)
+local old_calculate_knockback = core.calculate_knockback
+function core.calculate_knockback(player, ...)
     if player_attached[player:get_player_name()] then
         return 0
     end
@@ -73,7 +73,7 @@ local function move_head(player, tilt_up, dtime)
     local head_rotation = --the head movement {pitch, yaw, roll}
         vector.new(pitch, 0, 0)
     local head_offset
-    if minetest.get_modpath("3d_armor")~=nil then
+    if core.get_modpath("3d_armor")~=nil then
         head_offset = 6.75
     else
         head_offset = 6.3
@@ -106,13 +106,13 @@ local function check_player_surroundings(player, pos, name)
     if cn.pos and vector.equals(cn.pos, vector.round(pos)) then
         return cn[1], cn[2], cn[3], cn[4]
     end
-    local mrn = minetest.registered_nodes
+    local mrn = core.registered_nodes
 
-    local node_name = minetest.get_node(pos).name
+    local node_name = core.get_node(pos).name
     local pos_above = {x= pos.x, y= pos.y+1, z= pos.z}
-    local node_name_above = minetest.get_node(pos_above).name
+    local node_name_above = core.get_node(pos_above).name
     local pos_below = {x= pos.x, y= pos.y-1, z= pos.z}
-    local node_name_below = minetest.get_node(pos_below).name
+    local node_name_below = core.get_node(pos_below).name
 
     local node_def = mrn[node_name] or mrn["air"]
     local node_above_def = mrn[node_name_above] or mrn["ignore"]
@@ -162,16 +162,16 @@ end
 local a_timelimit = {}
 local function handle_use_key(player, name, _held)
     if a_timelimit[name] ~= nil
-        and minetest.get_us_time() - a_timelimit[name] < aux_fire_rate then
+        and core.get_us_time() - a_timelimit[name] < aux_fire_rate then
         return end
-    a_timelimit[name] = minetest.get_us_time()
+    a_timelimit[name] = core.get_us_time()
 
     local using_tool = false -- whether we've done a thing yet
     local witem = player:get_wielded_item()
     local pointed_thing = EXILE.get_pointed_thing(player, nil, true)
     if pointed_thing and pointed_thing.type == "node" then
-        local pointed_node = minetest.get_node(pointed_thing.under)
-        local pdef = minetest.registered_nodes[pointed_node.name]
+        local pointed_node = core.get_node(pointed_thing.under)
+        local pdef = core.registered_nodes[pointed_node.name]
         if pdef and pdef._on_use_node then -- use pointed node's definition first
             using_tool = pdef._on_use_node(player, pointed_node,
                                            pointed_thing, witem)
@@ -185,7 +185,7 @@ local function handle_use_key(player, name, _held)
         end
     end
     local wnm = witem:get_name()
-    local wdef = minetest.registered_items[wnm]
+    local wdef = core.registered_items[wnm]
     if not using_tool and wdef then
         if wdef._on_use_item then
             -- get new itemstack to be put in wielded item
@@ -271,7 +271,7 @@ local function controls(dtime)
         spawnbubbles = true
         bub_timer = 0
     end
-    for _, player in pairs(minetest.get_connected_players()) do
+    for _, player in pairs(core.get_connected_players()) do
         local name = player:get_player_name()
         local pinfo = get_anim(player, name)
         local model_name = pinfo.model
@@ -353,7 +353,7 @@ local function controls(dtime)
                         -- #TODO: use player surroundings instead of y pos
                         if spawnbubbles then
                             player_pos.y = player_pos.y + 1
-                            minetest.add_particlespawner(bubbles(player_pos))
+                            core.add_particlespawner(bubbles(player_pos))
                         end
                     end
                 end
@@ -372,50 +372,50 @@ local function controls(dtime)
     end
     spawnbubbles = false
 end
-minetest.register_globalstep(controls)
+core.register_globalstep(controls)
 
-minetest.register_on_mods_loaded(function()
-        minetest.mod_channel_join("exilecsm")
+core.register_on_mods_loaded(function()
+        core.mod_channel_join("exilecsm")
 end)
 
 local c_timelimit = {}
-minetest.register_on_modchannel_message(function(channel, sender, message)
+core.register_on_modchannel_message(function(channel, sender, message)
         if channel ~= "exilecsm" then return end
-        local ply = minetest.get_player_by_name(sender)
+        local ply = core.get_player_by_name(sender)
         if not ply then return end
         local name = ply:get_player_name()
         if message == "ENABLE" then
             csm_players[sender] = true
-            minetest.log("action", "CSM enabled for "..tostring(sender))
-            minetest.chat_send_player(
+            core.log("action", "CSM enabled for "..tostring(sender))
+            core.chat_send_player(
                 name, "[Exile-CSM has been detected and enabled]")
         end
         if message == "AUX1" or message == "AUX1H" then
             handle_use_key(ply, name, message == "AUX1H")
         end
         if message == "CRAWL" and ( c_timelimit[name] == nil or
-                                    minetest.get_us_time()
+                                    core.get_us_time()
                                     - c_timelimit[name] > aux_fire_rate*2 )
         then
 
             toggle_crawl(ply, sender, not player_crawl[sender])
-            c_timelimit[name] = minetest.get_us_time()
+            c_timelimit[name] = core.get_us_time()
         end
 end)
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
         local name = player:get_player_name()
         player_sneak[name] = nil
         player_crawl[name] = nil
         csm_players[name] = nil
 end)
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "crouch", {
         params = "true | false",
         description = "Switches crouch mode, for use in multiplayer during lag",
         func = function(name, param)
-            local player = minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(name)
             local toggle = not player_crawl[name]
             if param == "true" then toggle = true end
             if param == "false" then toggle = false end

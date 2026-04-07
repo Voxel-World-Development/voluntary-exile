@@ -83,11 +83,11 @@ player_api.skin_colors = {
 
 ---register wieldhand skin variants for each skin texture
 for nm, val in pairs(player_api.skin_colors) do
-    local newdef = table.copy(minetest.registered_items["player_api:hand"])
+    local newdef = table.copy(core.registered_items["player_api:hand"])
     newdef.wield_image = "player_hand.png" ..
         "^[multiply:" .. val.multiply_color
     newdef.inventory_image = newdef.wield_image
-    minetest.register_item("player_api:hand_"..nm, newdef)
+    core.register_item("player_api:hand_"..nm, newdef)
 end
 
 function player_api.load_base_texture_table(player)
@@ -97,13 +97,13 @@ function player_api.load_base_texture_table(player)
         player_api.set_base_textures(player)
         base_texture_str = player:get_meta():get_string("base_texture")
     end
-    local base_texture = minetest.deserialize(base_texture_str)
+    local base_texture = core.deserialize(base_texture_str)
     return base_texture
 end
 
 function player_api.save_base_texture(player, base_texture)
     local meta = player:get_meta()
-    meta:set_string("base_texture", minetest.serialize(base_texture))
+    meta:set_string("base_texture", core.serialize(base_texture))
 end
 
 function player_api.set_base_textures(player)

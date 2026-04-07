@@ -1,7 +1,7 @@
 -- clothes groups definitions --------------------------------------------------
 
 -- Internationalization---------------------------------------------------------
-local S = minetest.get_translator("player_api")
+local S = core.get_translator("player_api")
 --------------------------------------------------------------------------------
 
 -- defines cloth groups and inventories
@@ -78,7 +78,7 @@ end
 local function load_clothing_metadata(player, player_inv)
     local meta = player:get_meta()
     local clothing_meta = meta:get_string("clothing:inventory")
-    local clothes = clothing_meta and minetest.deserialize(clothing_meta) or {}
+    local clothes = clothing_meta and core.deserialize(clothing_meta) or {}
     if clothing_meta == "" then
         return
     end
@@ -147,7 +147,7 @@ function player_api.register_cloth(name, def)
             gender = S("Unisex")
             gender_color = "#9400d3"
         end
-        tooltip = tooltip.."\n".. minetest.colorize(gender_color, gender)
+        tooltip = tooltip.."\n".. core.colorize(gender_color, gender)
         description = def.description .. "\n" .. tooltip
     end
     local newdef = {
@@ -178,7 +178,7 @@ function player_api.register_cloth(name, def)
         end
     end
 
-    minetest.register_craftitem(name, newdef)
+    core.register_craftitem(name, newdef)
 end
 
 -- Default clothing only needed in creative mod
@@ -249,11 +249,11 @@ player_api.register_cloth(
 })
 
 --Not available except through creative
-minetest.override_item("player_api:cloth_unisex_footwear_default", {
+core.override_item("player_api:cloth_unisex_footwear_default", {
                            temp_min = 50,
                            temp_max = 50,
                            adminclothes = true,
 })
 
-minetest.register_alias("admin_shoes",
-                        "player_api:cloth_unisex_footwear_default")
+core.register_alias("admin_shoes",
+                    "player_api:cloth_unisex_footwear_default")

@@ -5,7 +5,7 @@ player_api = {}
 -- Internationalization
 player_api.S = core.get_translator("player_api")
 
-local modpath = minetest.get_modpath("player_api")
+local modpath = core.get_modpath("player_api")
 
 -- register the formspec page using player's state to display
 --[[ thoses pages are refreshed on globalsteps (every 1 min and every 4 sec +)
@@ -109,7 +109,7 @@ local function initialize_player (player)
 end
 
 -- Update appearance when the player joins
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
     initialize_player (player)
 
     --[[by default, if no context is created,

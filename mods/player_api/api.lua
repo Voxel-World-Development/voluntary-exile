@@ -123,7 +123,7 @@ function player_api.set_animation(player, anim_name, speed)
     player:set_animation(anim, speed or model.animation_speed, animation_blend)
 end
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
         local name = player:get_player_name()
         player_model[name] = nil
         player_anim[name] = nil
@@ -137,7 +137,7 @@ function player_api.get_gender_formspec(_name)
     local formspec = {
         "formspec_version[3]",
         "size[3.2,2.476]",
-        "label[0.375,0.5;", minetest.formspec_escape(text), "]",
+        "label[0.375,0.5;", core.formspec_escape(text), "]",
         "image_button_exit[0.375,1;1,1;player_male_face.png;btn_male;"..
             S("Male").."]",
         "image_button_exit[1.7,1;1,1;player_female_face.png;btn_female;"..
@@ -149,12 +149,12 @@ function player_api.get_gender_formspec(_name)
 end
 
 function player_api.select_gender(player_name)
-    minetest.show_formspec(player_name, "player_api:gender",
+    core.show_formspec(player_name, "player_api:gender",
                            player_api.get_gender_formspec(player_name))
 end
 
 function player_api.set_texture(player)
-    if minetest.get_modpath("skinsdb") then
+    if core.get_modpath("skinsdb") then
         return
     end
     local name = player:get_player_name()
@@ -170,7 +170,7 @@ function player_api.set_texture(player)
     player_api.set_textures(player, textures)
 end
 
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
         if formname ~= "player_api:gender" then
             return
         end
