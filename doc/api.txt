@@ -79,6 +79,7 @@ minimal.pointed_thing_on_rightclick(itemstack, placer, pointed_thing)
 minimal.on_rightclick(itemstack, user, pointed_thing, aboveorunder)
 		- looks for a rightclick function, runs it. Returns false
 		  if there is none, or passes the itemstack/etc of on_rightclick
+minimal.pos_group(pos, group) - returns group value (or nil) of the node at pos
 minimal.safe_landing_spot(pos)
 		- returns true if it's safe for a player to be placed here
 minimal.node_set_int(meta/pos, name, value)
