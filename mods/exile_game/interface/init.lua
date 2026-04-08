@@ -92,55 +92,13 @@ function EXILE.make_search_string(str)
     return EXILE.remove_accented(str):lower()
 end
 
--- sorts player and player_name for send_messages functionality (maybe make into a proper EXILE function?)
--- returns back as player, player_name or nil on failure
-local function sort_player_and_name(player, player_name)
-    if minetest.is_player(player_name) then
-        -- switch player and player_name
-        if type(player) == "string" then
-            -- we're replacing player with player_name, creating a temporary value to set player_name
-            local temp = player
-            player = player_name
-            player_name = temp
-        -- switch player to player_name, get player's name for player_name
-        else
-            player = player_name
-            player_name = player:get_player_name()
-        end
-    elseif type(player) == "string" then
-        -- switch player_name and player
-        if minetest.is_player(player_name) then
-            -- we're replacing player_name with player, creating a temporary value to set player
-            local temp = player_name
-            player_name = player
-            player = temp
-        -- switch player_name to player, get player obj from player_name
-        else
-            player_name = player
-            player = minetest.get_player_by_name(player)
-        end
-    -- ascertain values if one is nil
-    -- get player_name from player or get player from player_name
-    else
-        player = minetest.is_player(player) and player
-        player_name = type(player_name) == "string" and player_name
-        -- don't overwrite if already fine, otherwise try to seek proper values
-        player = player or player_name and minetest.get_player_by_name(player_name)
-        player_name = player_name or player and player:get_player_name()
-    end
-    -- only return results on success
-    if minetest.is_player(player) and type(player_name) == "string" then
-        return player, player_name
-    end
-end
-
 -- messages displayed stored in "messages_occupied" to not display over an other message
 local messages_occupied = {}
 local message_offset = { x = -40, y = 20 }
 
-function EXILE.send_message(player, player_name, message, duration)
-    player, player_name = sort_player_and_name(player, player_name)
+function EXILE.send_message(player_name, message, duration)
     -- player might've left, let's not error
+    local player = core.get_player_by_name(player_name)
     if not player then return end
     if type(message) ~= "string" then
         error("EXILE.send_message: got invalid type for message, got '"..type(message).."'")
@@ -213,12 +171,9 @@ function EXILE.send_message(player, player_name, message, duration)
 end
 
 -- produces error noise if successfully sends message
-function EXILE.warn_message(player, player_name, ...)
-    player, player_name = sort_player_and_name(player, player_name)
-    -- player might've signed off, don't error
-    if not player then return end
+function EXILE.warn_message(player_name, ...)
     -- only play sound on success
-    if EXILE.send_message(player, player_name, ...) then
+    if EXILE.send_message(player_name, ...) then
         minetest.sound_play("failure", {to_player = player_name})
     end
 end

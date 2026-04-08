@@ -70,7 +70,7 @@ local function wet_soil(player, pos, suffix)
             -- #TODO translate
             message = "You can't water that node with this liquid"
         end
-        EXILE.send_message(player, nil, message)
+        EXILE.send_message(player:get_player_name(), message)
     else
         -- replace with watered version
         -- keeping the node orientation

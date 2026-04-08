@@ -145,7 +145,7 @@ local function allow_cloth_equip (player, inventory, stack, to_slot)
         -- else refuse if this is a blanket and I am not in bed
         if item_group == 6 and player_api.get_state(player, "health"):is("resting") == false then
             EXILE.send_message(
-                player, nil,
+                player:get_player_name(),
                 S("You can't equip a blanket outside of a bed."))
             return 0 -- no move is allowed
         end
@@ -157,7 +157,7 @@ local function allow_cloth_equip (player, inventory, stack, to_slot)
         -- else, if I am already wearing the same thing
         if inventory:get_stack(rightplace, 1):get_name() == stack:get_name() then
             EXILE.send_message(
-                player, nil,
+                player:get_player_name(),
                 S("You already wear that!"))
             return 0 -- no move is allowed
         else
@@ -225,7 +225,7 @@ local function redirect(player, inventory, from_list, from_index, fromslot)
         inventory:add_item(from_list,in_dest)
     else
         minetest.item_drop(in_dest, player, player:get_pos())
-        --EXILE.send_message(player, nil, ("Inventory is full : the clothing you wore was thrown on the floor."),2)
+        --EXILE.send_message(player:get_player_name(), ("Inventory is full : the clothing you wore was thrown on the floor."),2)
         EXILE.warn_inv_full(player)
     end
     -- empty cloths slot
@@ -296,7 +296,7 @@ function player_api._on_use_item(itemstack, user, _pointed_thing)
 
     -- add our new clothing in destination
     p_inv:add_item(destination, new_cloth)
-    EXILE.send_message(user, nil, S("@1 equipped!", new_cloth:get_short_description()))
+    EXILE.send_message(user:get_player_name(), S("@1 equipped!", new_cloth:get_short_description()))
     -- update player settings (temperature and formspec)
     player_api.update_player(user)
 
@@ -312,7 +312,7 @@ function player_api._on_use_item(itemstack, user, _pointed_thing)
             return itemstack
         else
             minetest.item_drop(in_dest, user, user:get_pos())
-            --EXILE.send_message(user, nil, ("Inventory is full : the clothing you wore was thrown on the floor."))
+            --EXILE.send_message(user:get_player_name(), ("Inventory is full : the clothing you wore was thrown on the floor."))
             EXILE.warn_inv_full(user)
             return itemstack
         end

@@ -190,8 +190,8 @@ function airboat.on_step(self, dtime)
                     minetest.sound_play("artifacts_airboat_gear",
                                         {pos = pos, gain = 1,
                                          max_hear_distance = 6})
-                    EXILE.send_message(driver_objref, self.driver,
-                                         S("[airboat] Cruise on"), 3)
+                    EXILE.send_message(self.driver,
+                                       S("[airboat] Cruise on"), 3)
                 end
             elseif ctrl.down then
                 self.v = self.v - 0.1
@@ -200,8 +200,8 @@ function airboat.on_step(self, dtime)
                     minetest.sound_play("artifacts_airboat_gear",
                                         {pos = pos, gain = 1,
                                          max_hear_distance = 6})
-                    EXILE.send_message(driver_objref, self.driver,
-                                         S("[airboat] Cruise off"), 3)
+                    EXILE.send_message(self.driver,
+                                       S("[airboat] Cruise off"), 3)
                 end
             elseif ctrl.up or self.auto then
                 self.v = self.v + 0.1

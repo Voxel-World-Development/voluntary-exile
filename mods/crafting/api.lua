@@ -281,7 +281,7 @@ local function perform_craft(r, name, inv, listname, outlistname, craft_count, s
     local player = minetest.get_player_by_name(name)
     -- if not craftable, stop
     if not r.craftable then
-        EXILE.warn_message(player, name, S("Missing required items!"))
+        EXILE.warn_message(name, S("Missing required items!"))
         return false
     end
 
