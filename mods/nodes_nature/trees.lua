@@ -254,7 +254,7 @@ local function tree_mark_timer(pos, elapsed)
     local timeout = ntimer:get_timeout()
     -- timer is unnecessarily long, shorten back down
     if timeout > timer_data.max then
-        timeout = timer_data:get_new_time()
+        timeout = timer_data.get_new_time()
     end
     -- can we grow from this tree mark?
     if tree_mark_can_regrow(pos, nodedef) then
@@ -269,7 +269,7 @@ local function tree_mark_timer(pos, elapsed)
             minetest.set_node(pos, {name=saved_name, param2 = node.param2})
             -- no rain, so wait, but for a shorter time
         else
-            minetest.get_node_timer(pos):set(timer_data:mutate_time(timeout), 0)
+            minetest.get_node_timer(pos):set(timer_data.mutate_time(timeout), 0)
             return true
         end
     else
@@ -403,7 +403,7 @@ function trees.register_leaves(name, def, tree)
                              " was destroyed outside winter")
                 -- nodetimer time
                 local timer_data = get_mark_timer_data(def,"leaves")
-                minetest.get_node_timer(pos):start(timer_data:get_new_time())
+                minetest.get_node_timer(pos):start(timer_data.get_new_time())
             end
         end
     end
@@ -414,7 +414,7 @@ function trees.register_leaves(name, def, tree)
         if oldnode.param2 < 128 and minetest.is_creative_enabled() == false then
             save_to_tree_mark(pos, oldnode, true)
             local timer_data = get_mark_timer_data(def,"leaves")
-            minetest.get_node_timer(pos):start(timer_data:get_new_time())
+            minetest.get_node_timer(pos):start(timer_data.get_new_time())
         end
     end
 
@@ -524,7 +524,7 @@ function trees.register_fruit(name, def, tree)
             else
                 -- nodetimer time
                 local timer_data = get_mark_timer_data(def,"fruit")
-                minetest.get_node_timer(pos):start(timer_data:get_new_time())
+                minetest.get_node_timer(pos):start(timer_data.get_new_time())
             end
         end
     end
@@ -534,7 +534,7 @@ function trees.register_fruit(name, def, tree)
         if oldnode.param2 < 128 and minetest.is_creative_enabled() == false then
             save_to_tree_mark(pos, oldnode, true)
             local timer_data = get_mark_timer_data(def,"fruit")
-            minetest.get_node_timer(pos):start(timer_data:get_new_time())
+            minetest.get_node_timer(pos):start(timer_data.get_new_time())
         end
     end
 
@@ -626,7 +626,7 @@ function trees.register_tree(name,def)
         if node.param2 < 128 and minetest.is_creative_enabled() == false then
             save_to_tree_mark(pos, node, true)
             local timer_data = get_mark_timer_data(def)
-            minetest.get_node_timer(pos):start(timer_data:get_new_time())
+            minetest.get_node_timer(pos):start(timer_data.get_new_time())
         end
     end
     -- tree log (when a tree trunk is cut)
@@ -636,7 +636,7 @@ function trees.register_tree(name,def)
     log_def.groups = log_def.groups or {}
     log_def.groups.log = 1
     log_def.groups.choppy = log_def.groups.choppy or def.groups.choppy
-    log_def.groups.flammable = log_def.groups.flamamble or def.groups.flammable
+    log_def.groups.flammable = log_def.groups.flammable or def.groups.flammable
     log_def.groups.hard_wood = def.groups.hard_tree and 1 or nil
     log_def.groups.craft_ground = 1
     log_def.tiles = log_def.tiles or {
