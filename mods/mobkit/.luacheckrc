@@ -1,14 +1,18 @@
-allow_defined_top = true
+-- .luacheckrc for 'mobkit'
 
-read_globals = { -- Read only, writing to them generates a warning
-	"DIR_DELIM",
-	"minetest", "core",
-	"dump", "dump2", "table",
-	"vector", "nodeupdate",
-	"VoxelManip", "VoxelArea",
-	"PseudoRandom", "ItemStack",
-	"intllib", "string.split",
-	"math.round",
+return {
+    allow_defined_top = true,
+
+    read_globals = { -- Read only, writing to them generates a warning
+        "DIR_DELIM",
+        "minetest", "core",
+        "dump", "dump2", "table",
+        "vector", "nodeupdate",
+        "VoxelManip", "VoxelArea",
+        "PseudoRandom", "ItemStack",
+        "intllib", "string.split",
+        "math.round",
+    },
+
+    globals = {"mobkit"}
 }
-
-globals = {"mobkit"}

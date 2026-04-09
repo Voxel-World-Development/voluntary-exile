@@ -1,18 +1,24 @@
-unused_args = false
-allow_defined_top = true
+-- .luacheckrc for 'backpacks'
 
-read_globals = { -- Read only, writing to them generates a warning
-	"DIR_DELIM",
-	"core",
-	"dump", "dump2", "table",
-	"vector", "nodeupdate",
-	"VoxelManip", "VoxelArea",
-	"PseudoRandom", "ItemStack",
-	"intllib", "string.split",
-	"math.round",
+return {
+    unused_args = false,
+    allow_defined_top = true,
+
+    read_globals = { -- Read only, writing to them generates a warning
+        "DIR_DELIM",
+        "core",
+        "dump", "dump2", "table",
+        "vector", "nodeupdate",
+        "VoxelManip", "VoxelArea",
+        "PseudoRandom", "ItemStack",
+        "intllib", "string.split",
+        "math.round",
+
         -- dependencies in mod.conf
         "EXILE",
+
         -- Also used:
         "storage"
+    },
+    globals = {"backpacks"}
 }
-globals = {"backpacks"}
