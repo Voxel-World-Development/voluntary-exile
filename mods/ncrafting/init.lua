@@ -18,6 +18,7 @@ dofile(modpath..'/switches.lua')
 dofile(modpath..'/fermentation.lua')
 dofile(modpath..'/microbial.lua')
 dofile(modpath..'/place_physics.lua')
+dofile(modpath..'/item_and_node.lua')
 
 local store = minetest.get_mod_storage()
 

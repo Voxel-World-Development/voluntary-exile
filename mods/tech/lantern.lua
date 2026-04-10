@@ -13,27 +13,6 @@ local lantern_desc = lightsource_description.new(
      fuel_name = "tech:vegetable_oil", max_fuel = 3000,
      burn_rate = 5, refill_ratio = 1/8, put_out_by_moisture = false})
 
--- #TODO: Move to ncrafting
--- right click on a node with an item to craft another node
-local function take_item_replace_node(pos, _node, clicker, itemstack,
-                                      _pointed_thing, item_name, node_name)
-    local stack_name = itemstack:get_name()
-    if not clicker:is_player() then return end
-    local name = clicker:get_player_name()
-    if minetest.is_protected(pos, name) then return end
-    if stack_name == item_name then
-        if not EXILE.player_in_creative(name) then
-            itemstack:take_item()
-        end
-        minetest.swap_node(pos, {name = node_name})
-        -- run node's on_construct function (updates infotext properly)
-        local on_construct = minetest.registered_nodes[node_name]
-        on_construct = on_construct and on_construct.on_construct
-        if on_construct then on_construct(pos) end
-        return itemstack
-    end
-end
-
 -- Lantern case
 minetest.register_node(
     "tech:lantern_case", {
@@ -71,11 +50,10 @@ minetest.register_node(
             EXILE.infotext_set_new(pos, meta)
             --EXILE.infotext_merge(pos, ("Status: needs a clear glass pane and a wick (coarse fibre)!"), meta)
         end,
-        on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-            take_item_replace_node(pos, node, clicker, itemstack, pointed_thing,
-                                   "tech:coarse_fibre", "tech:lantern_case_wick")
-            take_item_replace_node(pos, node, clicker, itemstack, pointed_thing,
-                                   "tech:pane_clear", "tech:lantern_case_glass")
+        on_rightclick = function(...)
+            ncrafting.item_changes_node({
+                    ["tech:coarse_fibre"] = "tech:lantern_case_wick",
+                    ["tech:pane_clear"] = "tech:lantern_case_glass" }, ...)
         end,
         on_infotext = lightsource.infotext_get
 })
@@ -118,9 +96,9 @@ minetest.register_node(
             --EXILE.infotext_merge(pos, ("Status: needs a clear glass pane!"),
             --meta)
         end,
-        on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-            take_item_replace_node(pos, node, clicker, itemstack, pointed_thing,
-                                   "tech:pane_clear", "tech:lantern_unlit")
+        on_rightclick = function(...)
+            ncrafting.item_changes_node({
+                    ["tech:pane_clear"] = "tech:lantern_unlit"}, ...)
         end,
         on_infotext = lightsource.infotext_get
 })
@@ -160,9 +138,9 @@ minetest.register_node(
             --("Status: needs a wick (coarse fibre)!"),
             --meta)
         end,
-        on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-            take_item_replace_node(pos, node, clicker, itemstack, pointed_thing,
-                                   "tech:coarse_fibre", "tech:lantern_unlit")
+        on_rightclick = function(...)
+            ncrafting.item_changes_node({
+                    ["tech:coarse_fibre"] = "tech:lantern_unlit"}, ...)
         end,
         on_infotext = lightsource.infotext_get
 })
