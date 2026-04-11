@@ -941,8 +941,10 @@ stairs.register_stair_and_slab({
 --added mortar binds them so not diggable by hand or falling.
 --drop unmortared stone.
 
-function register_mortar_nodes (list, _mortar_type, brick_mortar_type, block_mortar_type,
-                                brick_mortar_recycle_type, block_mortar_recycle_type, sediment)
+local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
+                                      block_mortar_type,
+                                      brick_mortar_recycle_type,
+                                      block_mortar_recycle_type, sediment)
     brick_mortar_recycle_type = brick_mortar_recycle_type or brick_mortar_type
     block_mortar_recycle_type = block_mortar_recycle_type or block_mortar_type
 

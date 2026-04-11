@@ -334,7 +334,7 @@ crafting.register_recipe({
 -- Soil tilling function
 
 -- dirt particles
-function dirt_particle(pos, node_name)
+local function dirt_particle(pos, node_name)
     return {
         amount = 10,
         time = 0.5,

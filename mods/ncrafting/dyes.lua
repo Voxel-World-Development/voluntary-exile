@@ -207,7 +207,7 @@ end)
 -----------------------------------------------
 -- Bundled plants
 
-bundlelist = {["none"] = 0}
+local bundlelist = {["none"] = 0}
 for k, v in pairs(dyelist) do
     bundlelist[k] = v
 end
@@ -241,7 +241,7 @@ local function bundlename(meta, plant, treatment)
     return S("@1bundle of @2, @3", prefix, fmt_plant, fmt_treatment)
 end
 
-bundledef = {
+local bundledef = {
     description = S("Bundle of plants"),
     inventory_image = "tech_retted_cana_bundle.png", -- #TODO: proper texture
     tiles = { {name="tech_retted_cana_bundle.png"} },

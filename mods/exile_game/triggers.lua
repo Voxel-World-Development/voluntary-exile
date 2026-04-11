@@ -393,7 +393,7 @@ local function setformspec(pos)
     nodemeta:set_string("formspec", spec)
 end
 
-function recfields(pos, formname, fields, sender)
+local function recfields(pos, formname, fields, sender)
     local node = core.get_node(pos)
     local trtype = core.get_item_group(node.name, "trigger")
     if trtype == nil or trtype == 0 then return end

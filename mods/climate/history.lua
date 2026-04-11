@@ -18,7 +18,7 @@
 local S = core.get_translator("climate")
 
 local floor = math.floor
-climate_history = ""
+local climate_history = ""
 climate = climate
 
 function climate.load_history(chist)

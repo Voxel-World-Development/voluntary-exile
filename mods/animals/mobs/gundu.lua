@@ -21,7 +21,7 @@ end
 -- `vel_inc_y` will be added anyways, but the result will be limited to a max.
 -- of vel.y = +1m/s. Finally the result is set as new velocity of `self`.
 -- use cases: e.g. avoid diving into nodes with air
-function pull_up(self, vel, vel_inc_y)
+local function pull_up(self, vel, vel_inc_y)
     -- just adding increments to vel.y sometimes is not enough
     if vel.y < 0 then vel.y = 0.5 * vel.y end  -- vel.y < -1.5 is possible
     vel.y = vel.y + vel_inc_y                -- accelerate vertically

@@ -6,7 +6,7 @@
 local S = tech.S
 
 -- Set up namespace
-lever = {}
+local lever = {}
 
 lever.ROTATE_FACE = 1
 lever.ROTATE_AXIS = 2

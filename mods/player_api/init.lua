@@ -38,7 +38,7 @@ dofile(modpath .. "/api.lua")
 dofile(modpath .. "/controls.lua")
 dofile(modpath .. "/clothing/init.lua") -- ex cloths.lua + ex "clothing" mod
 
-animation_table = {
+local animation_table = {
     -- Standard animations.
     stand         = {x = 0,   y = 80},
     sit           = {x = 81,  y = 161},
