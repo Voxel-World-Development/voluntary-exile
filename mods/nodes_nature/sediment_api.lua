@@ -334,6 +334,10 @@ sediment.do_slopes = do_slopes_for_node_name
 
 -- Soils
 -----------------------------------
+ -- agricultural_soil is implemented further down, but its functions are
+ -- referenced in the folowing functions, already. Therefore the local
+ -- variable is introduced here.
+local agricultural_soil = {}
 
 soil.get_dry_name = sediment.get_dry_name
 soil.get_wet_name = sediment.get_wet_name
@@ -544,7 +548,7 @@ soil.do_slopes = do_slopes_for_node_name
 
 -- Fertile soil mixes
 -----------------------------------
-fertile_soil = {}
+local fertile_soil = {}
 
 function fertile_soil.get_dry_name(basename)
     return sediment.get_dry_name(basename).."_fertile_soil"
@@ -695,7 +699,6 @@ fertile_soil.do_slopes = do_slopes_for_node_name
 
 -- Agricultural soils
 -----------------------------------
-agricultural_soil = {}
 
 function agricultural_soil.get_dry_name(basename)
     return sediment.get_dry_name(basename.."_agricultural_soil")

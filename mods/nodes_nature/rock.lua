@@ -8,7 +8,7 @@ local S = nodes_nature.S
 local stone_list = nodes_nature.stone_list
 local rock_list  = nodes_nature.rock_list
 
-function cobble_on_place(itemstack, placer, pointed_thing, name)
+local function cobble_on_place(itemstack, placer, pointed_thing, name)
     local on_click = EXILE.on_rightclick(itemstack, placer, pointed_thing)
     if on_click ~= false then
         return on_click
@@ -51,15 +51,15 @@ for i in ipairs(stone_list) do
     local brick = raw[1].."_brick"
     brick = {brick, raw[2].."^"..brickpattern}
     -- group
-    g = {cracky = hardness, crumbly = 1, soft_stone = 1, craft_ground = 1}
-    dropped = { max_items = 1,
+    local g = {cracky = hardness, crumbly = 1, soft_stone = 1, craft_ground = 1}
+    local dropped = { max_items = 1,
                 items = {
                     { tools = { "artifacts:antiquorium_chisel" },
                       items = { block[1] } },
                     { items = { sediment } }
                 }
     }
-    s = nodes_nature.node_sound_gravel_defaults(
+    local s = nodes_nature.node_sound_gravel_defaults(
         {footstep = {name = "nodes_nature_hard_footstep", gain = 0.25},})
 
     --register raw

@@ -15,7 +15,7 @@ local bones = dofile(deco.path.."/bones.lua")
 
 ----Register----
 
-function register_from_list(name, decor_list)
+local function register_from_list(name, decor_list)
     if not decor_list then
         core.log("error", "Mapgen: Deco: "..name.." is nil!")
         return
