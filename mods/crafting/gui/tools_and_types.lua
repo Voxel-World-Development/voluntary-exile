@@ -220,7 +220,8 @@ local function get_craft_tabs(cache)
         pan_t[#pan_t + 1] = button_type .. coords .. ';0.8,0.8;'.. item_name .. ';sCraftTab_'..i..';]'
 
         pan_t[#pan_t + 1] = 'tooltip[sCraftTab_'.. i ..';'
-        .. minetest.formspec_escape(crafting.get_type(cTabs[i]).label)
+            .. core.formspec_escape(crafting.get_type(cTabs[i]).label
+                                    or cTabs[i])
         ..';#000000;#ffffff]'
     end
 

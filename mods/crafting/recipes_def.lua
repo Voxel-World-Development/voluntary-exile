@@ -28,7 +28,7 @@ end
 
 -- get type table for that `name`
 function crafting.get_type(name)
-    return craft_types[name]
+    return craft_types[name] or { }
 end
 
 -- get recipes table for that crafting type
