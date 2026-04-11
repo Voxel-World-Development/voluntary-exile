@@ -7,8 +7,7 @@
 -- Internationalization
 local S = tech.S
 
---inferno = inferno
---#TODO: circular dependency: tech and inferno each use things from the other
+inferno = inferno
 
 --interval
 local base_burn_rate = 4
@@ -28,8 +27,6 @@ local wood_air_c = 0.65
 local char_temp_effect = wood_temp_effect * 2
 local char_temp_max = wood_temp_max * 2
 local char_air_c = 0.45
-
-inferno = inferno
 
 -------------------------------
 --Functions
