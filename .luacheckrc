@@ -68,3 +68,52 @@ files["mods/tgcr"] = dofile("mods/tgcr/.luacheckrc")
 files["mods/tutorial_exile"] = dofile("mods/tutorial_exile/.luacheckrc")
 files["mods/volcano"] = dofile("mods/volcano/.luacheckrc")
 files["mods/wielded_light"] = dofile("mods/wielded_light/.luacheckrc")
+
+
+-- special exceptions for specific files:
+-- The following config options extend the arrays `globals` and/or
+-- `read_globals` for specific files, while other options override
+-- those given above.
+-- When running luacheck from a mods' directory, the same exceptions have
+-- to be added to the mod's config file (with the path's adapted).
+
+-- mods/creative/init.lua explicitly overrides a core functions
+files["mods/creative/init.lua"] = {
+        globals = {
+            core = {
+                read_only = true,
+                other_fields = true,
+                -- exceptions from being read_only
+                fields = {
+                    handle_node_drops = {read_only = false}
+                }
+            }
+        }
+    }
+
+-- mods/exile_game/overrides.lua explicitly overrides minetest functions
+files["mods/exile_game/overrides.lua"] = {
+        globals = {
+            core = {
+                read_only = true,
+                other_fields = true,
+                -- exceptions from being read_only
+                fields = {
+                    item_place = {read_only = false},
+                    is_protected = {read_only = false},
+                    node_dig = {read_only = false},
+                    check_single_for_falling = {read_only = false}
+                }
+            }
+        }
+    }
+
+-- allow extra long lines in plans.lua
+files["mods/megamorph/plans.lua"] = {
+        max_line_length = false
+    }
+
+-- allow extra long lines in break_taker.lua for the quotes
+files["mods/bed_rest/break_taker.lua"] = {
+        max_line_length = false
+    }

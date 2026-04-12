@@ -1,5 +1,15 @@
 -- .luacheckrc for 'megamorph'
 
+-- special exceptions
+-- (keep exceptions in sync with config in base path!)
+local exceptions = {}
+-- allow extra long lines in plans.lua
+exceptions["plans.lua"] = {
+        max_line_length = false
+    }
+
+
+-- config shared with config in Exile's base path
 return {
     ignore = {"581"},
 
@@ -20,5 +30,9 @@ return {
     globals = {
         "megamorph",
         "Geomorph"
-    }
+    },
+
+    -- The following exceptions only have effect, when luacheck is run in the
+    -- path of this config file:
+    files = exceptions
 }
