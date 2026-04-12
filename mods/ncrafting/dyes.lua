@@ -7,6 +7,8 @@ local NS = function(s) return s end
 local spins = 24 -- how many 1/4 turns to stir before dye takes hold
 local stirspeed = 0.25 -- How many second per 1/4 turn
 local stirringplayers = {}
+local no_excluded_bundles = true -- prevents making bundles of excluded plants
+local hardmode = false -- Include fruit, +etc? --  #TODO: add a setting?
 
 local dyelist = { [NS("red")] = 1, [NS("crimson")] = 4, [NS("yellow")] = 7,
     [NS("green")] = 10, [NS("blue")] = 13, [NS("indigo")] = 16 , [NS("black")] = 19 }
@@ -103,12 +105,12 @@ end
 local function is_excluded(candidate_name, def)
     if not (candidate_name == candidate_name:gsub("wielded_light","")) then
         return true
-    elseif def and def.drop then
-        -- digging this gives something else, exclude it
-        return true
-    else
-        return false
+    elseif def and def.drop ~= nil then
+        return true  -- digging this gives something else, exclude it
     end
+    if hardmode == true then return false end -- Easy mode exclusions below
+    if candidate_name:match("_fruit$") then return true end
+    return false
 end
 
 local function CandidateList()
@@ -117,7 +119,7 @@ local function CandidateList()
     dye_candidates = ncrafting.loadstore("dye_candidates") or {}
 
     for nm, def in pairs(minetest.registered_items) do
-        if is_excluded(nm, def) then
+        if def.groups.ncrafting_dye_candidate and is_excluded(nm, def) then
             def.groups.ncrafting_dye_candidate = nil
             dye_candidates[nm] = nil
             if dye_source[nm] then
@@ -435,6 +437,12 @@ minetest.register_node(
                 return 0
             end
             local def = stack:get_definition()
+            if no_excluded_bundles == true
+                and is_excluded(def.name, def)
+                and not dye_source[def.name] then -- a legacy world dye source?
+
+                return 0
+            end
             local meta = minetest.get_meta(pos)
             if def.groups.ncrafting_dye_candidate then -- plants to be bundled
                 local craftslot = meta:get_inventory():get_stack(listname,
