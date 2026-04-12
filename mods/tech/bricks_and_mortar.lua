@@ -200,6 +200,46 @@ minetest.register_node(
         end,
 })
 
+-- Mortar placing effect
+local function place_mortar(itemstack, user, pointed_thing)
+    if pointed_thing.type ~= "node" then return end
+    local pos = pointed_thing.under
+    local node = core.get_node(pos)
+
+    -- For some reason carved bricks without mortar are natural, with are tech
+    node.name = string.gsub(node.name, "nodes_nature", "tech")
+
+    node.name = node.name.."_mortar" -- Does a mortared version exist?
+    local result = core.registered_nodes[node.name]
+    if not result then -- no such match, do standard on_place instead
+        return core.item_place_node(itemstack, user, pointed_thing)
+    end
+
+    core.set_node(pos, node) -- Matching node found, set it
+
+    local pname = user:get_player_name() -- Creative check
+    if core.is_player(pname)
+        and core.is_creative_enabled(pname)
+        or core.check_player_privs(pname, "creative") then
+        return -- don't modify creative inv
+    end
+
+    if itemstack:get_name() == "tech:lime_mortar" then -- full node, return half
+        itemstack:take_item()
+        local inv = user:get_inventory()
+
+        if itemstack:is_empty() then
+            itemstack = "tech:lime_mortar_slab"
+        elseif inv:room_for_item("main", "tech:lime_mortar_slab") then
+            inv:add_item("main", "tech:lime_mortar_slab")
+        else
+            core.add_item(pos + vector.new(0,1,0), "tech:lime_mortar_slab")
+        end
+    else
+        itemstack:take_item()
+    end
+    return itemstack
+end
 
 
 --Lime mortar
@@ -220,11 +260,13 @@ minetest.register_node(
                 footstep = {name = "nodes_nature_mud", gain = 0.4},
                 dug = {name = "nodes_nature_mud", gain = 0.4}}),
         _use_tip = S("Combine with another slab"),
+        _place_tip = S("Place on bricks or blocks"),
         _combines_by_hand = "tech:lime_mortar",
         _on_use_item = function(player, wielded_item, pointed_thing)
             return EXILE.slabs_combine(player, wielded_item,
               EXILE.get_usable_position(pointed_thing))
         end,
+        on_place = place_mortar
 })
 
 
@@ -238,8 +280,10 @@ minetest.register_node(
                 footstep = {name = "nodes_nature_mud", gain = 0.4},
                 dug = {name = "nodes_nature_mud", gain = 0.4}
         }),
+        _place_tip = S("Place on bricks or blocks"),
         _splits_by_hand = "tech:lime_mortar_slab",
         _on_use_node = EXILE.slabs_split_hand,
+        on_place = place_mortar
 })
 
 crafting.register_recipe({
@@ -353,7 +397,7 @@ minetest.register_node(
 
 
 minetest.register_node(
-    'tech:loose_brick', {
+    'tech:fired_bricks', {
         description = S('Loose Bricks'),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_bulky *4,
@@ -392,27 +436,44 @@ minetest.register_node(
         sounds = nodes_nature.node_sound_stone_defaults(),
 })
 
+core.register_alias("tech:loose_bricks", "tech:fired_bricks")
 
 
 --------------------------------------
 --Mortared Bricks
 
-minetest.register_node("tech:bricks_and_mortar", {
+stairs.register_stair_and_slab({
+    "fired_bricks",
+    "tech:fired_bricks",
+    "brick_makers_bench",
+    "false",
+    "brick_makers_bench_mixing",
+    {cracky = 2, craft_ground = 1},
+    {"tech_roof_tiles.png"},
+    S("Loose Brick Stair"),
+    S("Loose Brick Slab"),
+    EXILE.stack_max_medium,
+    nodes_nature.node_sound_stone_defaults(),
+    nil,
+})
+
+
+minetest.register_node("tech:fired_bricks_mortar", {
                            description = S("Brick and Mortar"),
                            tiles = {"tech_bricks_and_mortar.png"},
                            stack_max = EXILE.stack_max_bulky * 4,
                            paramtype2 = "facedir",
-                           drop = "tech:loose_brick",
+                           drop = "tech:fired_bricks",
                            groups = {cracky = 2, masonry = 1, craft_ground = 1},
                            sounds = nodes_nature.node_sound_stone_defaults(),
 })
 
 
 stairs.register_stair_and_slab({
-    "bricks_and_mortar",
-    "tech:bricks_and_mortar",
+    "fired_bricks_mortar",
+    "tech:fired_bricks_mortar",
     "brick_makers_bench",
-    "true",
+    "false",
     "brick_makers_bench_mixing",
     {cracky = 2, craft_ground = 1},
     {"tech_bricks_and_mortar.png"},
@@ -421,7 +482,7 @@ stairs.register_stair_and_slab({
     EXILE.stack_max_medium,
     nodes_nature.node_sound_stone_defaults(),
     nil,
-    "tech:loose_brick"
+    "tech:fired_bricks"
 })
 
 
@@ -437,17 +498,6 @@ crafting.register_recipe({
         always_known = true,
         sound = {name = "nodes_nature_dirt_footstep", pitch={0.6, 0.85}}
 })
-
---mix with mortar
-crafting.register_recipe({
-        type = "brick_makers_bench",
-        output = "tech:bricks_and_mortar 8",
-        items = {"tech:lime_mortar_slab", "tech:loose_brick 8"},
-        level = 1,
-        always_known = true,
-})
-
-
 
 --------------------------------------
 --ROOF TILES
@@ -887,8 +937,7 @@ stairs.register_stair_and_slab({
 
 --------------------------------------------------------------------
 --MASONRY WITH MORTAR
---made at masonry bench,
---(except mortared blocks can also be done by brick maker)
+--made by applying mortar to regular bricks and blocks
 --added mortar binds them so not diggable by hand or falling.
 --drop unmortared stone.
 
@@ -930,31 +979,13 @@ function register_mortar_nodes (list, _mortar_type, brick_mortar_type, block_mor
                 sounds = nodes_nature.node_sound_stone_defaults(),
         })
 
-        --
-        crafting.register_recipe({
-                type = brick_mortar_type,
-                output = "tech:"..name.."_brick_mortar 4",
-                items = {brick.name.." 4", "tech:lime_mortar_slab"},
-                level = 1,
-                always_known = true,
-        })
-
-        crafting.register_recipe({
-                type = block_mortar_type,
-                output = "tech:"..name.."_block_mortar 4",
-                items = {block.name.." 4", "tech:lime_mortar_slab"},
-                level = 1,
-                always_known = true,
-        })
-
-
         --stairs and slabs
         --brick
         stairs.register_stair_and_slab({
             name.."_brick_mortar",
             "tech:"..name.."_brick_mortar",
-            brick_mortar_type,
-            "true",
+            "",
+            "false",
             brick_mortar_recycle_type,
             {cracky = hardness, craft_ground = 1},
             {brick.tiles[1].."^tech_mortar_brick.png"},
@@ -971,7 +1002,7 @@ function register_mortar_nodes (list, _mortar_type, brick_mortar_type, block_mor
             stairs.register_stair_and_slab({
                 name.."_block_mortar",
                 "tech:"..name.."_block_mortar",
-                block_mortar_type,
+                "",
                 "false",
                 block_mortar_recycle_type,
                 {cracky = hardness, craft_ground = 1},
@@ -1011,9 +1042,9 @@ local mb = 'masonry_bench'
 local mb_bricks = 'masonry_bench_bricks'
 --local mb_bricks_m = 'masonry_bench_bricks_mortar'
 
-local mb_blocks = 'masonry_bench_blocks'
+local mb_blocks = nil -- 'masonry_bench_blocks'
 --local mb_blocks_m = 'masonry_bench_blocks_mortar'
-local mb_mixing = 'masonry_bench_mixing'
+local mb_mixing = nil -- 'masonry_bench_mixing'
 --register_mortar_nodes (list, mortar_type,brick_mortar_type, block_mortar_type,
 --              brick_mortar_recycle_type, block_mortar_recycle_type, sediment)
 

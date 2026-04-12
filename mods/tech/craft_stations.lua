@@ -60,6 +60,7 @@ crafting.register_type("brick_makers_bench",
                        S("Crafting"),
                        "tech:brick_makers_bench",
                        "nodes_nature_hard_footstep")
+--[[
 crafting.register_type("brick_makers_bench_bricks",
                        S("Bricks"),
                        "stairs:stair_limestone_brick_mortar",
@@ -68,6 +69,7 @@ crafting.register_type("brick_makers_bench_blocks",
                        S("Blocks"),
                        "tech:conglomerate_block_mortar",
                        "nodes_nature_hard_footstep")
+]]--
 crafting.register_type("brick_makers_bench_mixing",
                        S("Mixing"),
                        "stairs:stair_mudbrick",
@@ -716,8 +718,7 @@ minetest.register_node(
         description   = S("Brick Maker's Bench"),
         exile_crafting = {
             craft_types = {
-                "brick_makers_bench", "brick_makers_bench_blocks",
-                "brick_makers_bench_bricks", "brick_makers_bench_mixing"
+                "brick_makers_bench", "brick_makers_bench_mixing"
             },
             craft_level = 2,
         },

@@ -7,6 +7,17 @@ core.register_alias("minimal:zone_trigger", "exile_game:zone_trigger")
 core.register_alias("minimal:trigger", "exile_game:trigger")
 core.register_alias("minimal:burnt_storage_pile",
                     "exile_game:burnt_storage_pile")
+-- regularizing fired clay brick names to match stone blocks/bricks
+core.register_alias("tech:loose_brick", "tech:fired_bricks")
+core.register_alias("tech:bricks_and_mortar", "tech:fired_bricks_mortar")
+core.register_alias("stairs:slab_bricks_and_mortar",
+                    "stairs:slab_fired_bricks_mortar")
+core.register_alias("stairs:stair_bricks_and_mortar",
+                    "stairs:stair_fired_bricks_mortar")
+core.register_alias("stairs:stair_inner_bricks_and_mortar",
+                    "stairs:stair_inner_fired_bricks_mortar")
+core.register_alias("stairs:stair_outer_bricks_and_mortar",
+                    "stairs:stair_outer_fired_bricks_mortar")
 
 --Changed in Exile 0.3.5c/0.2.8c
 --Swapping illumination out for wielded_light
