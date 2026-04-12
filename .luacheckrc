@@ -13,15 +13,3 @@ read_globals = { -- Read only, writing to them generates a warning
 }
 
 exclude_files = {".luacheckrc"}
-
-files["mods/mobkit"] = {
-    globals = {"mobkit"}
-}
-
-files["mods/tgcr"] = {
-    globals = {"tgcr"},
-    read_globals = {
-        -- optional dependencies in mod.conf
-        "naturalslopeslib"
-    }
-}
