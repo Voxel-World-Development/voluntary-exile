@@ -1,7 +1,6 @@
 -- .luacheckrc for 'megamorph'
 
 return {
-    allow_defined_top = true,
     ignore = {"581"},
 
     read_globals = { -- Read only, writing to them generates a warning
@@ -18,5 +17,8 @@ return {
         "nodes_nature", "tech", "artifacts"
     },
 
-    globals = {"megamorph"}
+    globals = {
+        "megamorph",
+        "Geomorph"
+    }
 }

@@ -1,7 +1,6 @@
 -- .luacheckrc for 'spawnex'
 
 return {
-    allow_defined_top = true,
     ignore = {"581"},
 
     read_globals = { -- Read only, writing to them generates a warning
@@ -15,7 +14,11 @@ return {
         "math.round", "PcgRandom",
 
         -- dependencies in mod.conf
-        "mapchunk_shepherd", "volcano", "EXILE"
-    }
+        "mapchunk_shepherd", "volcano", "EXILE",
 
+        -- debugging dependencies
+        "__DEBUG__"
+    },
+
+    globals = {"region"}
 }

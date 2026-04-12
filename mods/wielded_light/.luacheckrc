@@ -1,7 +1,6 @@
 -- .luacheckrc for 'wielded_light'
 
 return {
-    allow_defined_top = true,
     ignore = {"581"},
 
     read_globals = { -- Read only, writing to them generates a warning
@@ -14,7 +13,7 @@ return {
         "intllib", "string.split",
         "math.round", "PcgRandom",
 
-        -- dependencies in mod.conf
+        -- optional dependencies in mod.conf
         "default", "hades_core"
     },
 

@@ -1,7 +1,6 @@
 -- .luacheckrc for 'volcano'
 
 return {
-    allow_defined_top = true,
     ignore = {"581"},
 
     read_globals = { -- Read only, writing to them generates a warning
@@ -15,7 +14,10 @@ return {
         "math.round", "PcgRandom",
 
         -- dependencies in mod.conf
-        "nodes_nature"
+        "nodes_nature",
+
+        -- optional dependencies in mod.conf
+        "mapchunk_shepherd"
     },
 
     globals = {"volcano"}

@@ -1,7 +1,6 @@
 -- .luacheckrc for 'tech'
 
 return {
-    allow_defined_top = true,
     ignore = {"581"},
 
     read_globals = { -- Read only, writing to them generates a warning
@@ -18,6 +17,10 @@ return {
         "EXILE", "nodes_nature", "stairs", "crafting", "climate",
         "liquid_store", "backpacks", "doors", "ncrafting", "HEALTH",
         "sfinv", "bed_rest", "player_api", "tgcr", "grafitti",
+        "inferno",
+
+        -- other mandatory startup dependencies
+        "storage",  -- see exile_game/storage_api.lua
 
         -- optional dependencies
         "ucsigns"
@@ -25,6 +28,6 @@ return {
 
 
     globals = {
-        "tech", "lightsource", "lightsource_description",
+        "tech", "lightsource", "lightsource_description"
     }
 }

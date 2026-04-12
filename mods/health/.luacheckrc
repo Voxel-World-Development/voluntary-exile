@@ -1,7 +1,6 @@
 -- .luacheckrc for 'health'
 
 return {
-    allow_defined_top = true,
     ignore = {"581"},
 
     read_globals = { -- Read only, writing to them generates a warning
@@ -19,7 +18,10 @@ return {
 
         -- runtime dependencies
         "player_api",
+
+        -- debugging dependencies
+        "__DEBUG__"
     },
 
-    globals = {"HEALTH"}
+    globals = {"HEALTH", "wielded_hud"}
 }

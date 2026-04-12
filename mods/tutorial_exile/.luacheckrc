@@ -1,7 +1,6 @@
 -- .luacheckrc for 'tutorial_exile'
 
 return {
-    allow_defined_top = true,
     ignore = {"581"},
 
     read_globals = { -- Read only, writing to them generates a warning
@@ -22,7 +21,11 @@ return {
         "worldedit",
 
         -- runtime dependencies
-        "region", "triggers", "zone"
+        "region", "triggers", "zone",
+
+        -- debugging dependencies
+        "__DEBUG__",
+        "worldedit"
     },
 
     globals = {"tutorial"}

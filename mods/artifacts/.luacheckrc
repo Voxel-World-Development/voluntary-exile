@@ -1,8 +1,6 @@
 -- .luacheckrc for 'artifacts'
 
 return {
-    allow_defined_top = true,
-
     read_globals = { -- Read only, writing to them generates a warning
         "DIR_DELIM",
         "core",
@@ -15,7 +13,7 @@ return {
 
         -- dependencies in mod.conf
         "EXILE", "climate", "nodes_nature", "doors", "HEALTH", "tech", "sfinv",
-        "mobkit",
+        "mobkit", "storage",
 
         -- optional dependencies in mod.conf
         "creative"

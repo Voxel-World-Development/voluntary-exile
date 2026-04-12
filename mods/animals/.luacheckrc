@@ -2,7 +2,6 @@
 
 return {
     unused_args = false,
-    allow_defined_top = true,
 
     read_globals = { -- Read only, writing to them generates a warning
         "DIR_DELIM",
@@ -15,7 +14,13 @@ return {
         "math.round",
 
         -- dependencies in mod.conf
-        "EXILE", "mobkit", "nodes_nature", "HEALTH", "climate"
+        "EXILE", "mobkit", "nodes_nature", "HEALTH", "climate",
+
+        -- other mandatory dependencies
+        "stats", -- exile_game
+
+        -- optional dependencies
+        "VH1"
     },
 
     globals = {"animals"}

@@ -1,8 +1,6 @@
 -- .luacheckrc for 'climate'
 
 return {
-    allow_defined_top = true,
-
     read_globals = { -- Read only, writing to them generates a warning
         "DIR_DELIM",
         "core",
@@ -14,7 +12,13 @@ return {
         "math.round",
 
         -- dependencies in mod.conf
-        "EXILE", "lightning"
+        "EXILE", "lightning",
+
+        -- other mandatory dependencies
+        "zone", -- exile_game
+
+        -- optional dependencies
+        "beerchat"
     },
 
     globals = {"climate"}

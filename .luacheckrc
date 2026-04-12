@@ -1,4 +1,3 @@
-allow_defined_top = true
 ignore = {"581"}
 
 read_globals = { -- Read only, writing to them generates a warning

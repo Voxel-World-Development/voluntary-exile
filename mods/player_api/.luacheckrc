@@ -1,7 +1,6 @@
 -- .luacheckrc for 'player_api'
 
 return {
-    allow_defined_top = true,
     ignore = {"581"},
 
     read_globals = { -- Read only, writing to them generates a warning
@@ -21,5 +20,5 @@ return {
         "HEALTH", "triggers", "crafting"
     },
 
-    globals = {"player_api"}
+    globals = {"player_api", "clothing"}
 }

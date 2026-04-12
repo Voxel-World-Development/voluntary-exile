@@ -1,8 +1,6 @@
 -- .luacheckrc for 'canoe'
 
 return {
-    allow_defined_top = true,
-
     read_globals = { -- Read only, writing to them generates a warning
         "DIR_DELIM",
         "core",
