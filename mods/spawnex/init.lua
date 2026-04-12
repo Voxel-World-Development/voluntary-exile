@@ -16,7 +16,6 @@
 
 
 -- Dependencies
-__DEBUG__ = __DEBUG__
 local ms = mapchunk_shepherd
 
 local function pirnt(...) -- lol print

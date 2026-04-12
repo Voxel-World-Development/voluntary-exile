@@ -22,9 +22,9 @@ local mo_check_radius = 40 -- maxobject check radius
 local S = animals.S
 
 local use_vh1 = core.get_modpath("visual_harm_1ndicators")
-if use_vh1 then
-    VH1 = VH1
-end
+-- if use_vh1 then
+--     VH1 = VH1
+-- end
 
 -- table to emulate time_from_last_punch for rightclick
 -- NOTE currently not used; pattern was:  per clicker store time of last

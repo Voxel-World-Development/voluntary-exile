@@ -6,7 +6,6 @@
 local S = tech.S
 
 local c_alpha = EXILE.compat_alpha
-storage = storage
 
 ----------------------------------------------------
 --Clay pot (see pottery for unfired version)

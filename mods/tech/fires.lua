@@ -7,8 +7,6 @@
 -- Internationalization
 local S = tech.S
 
-inferno = inferno
-
 --interval
 local base_burn_rate = 4
 --how much to burn (for small fire)

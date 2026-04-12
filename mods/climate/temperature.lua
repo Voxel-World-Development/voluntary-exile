@@ -216,8 +216,6 @@ end
 -------------------------------
 --TEMPERATURE ZONES
 
-zone = zone -- defined in exile_game
-
 local function zonespec(def)
     local mode = def["mode"] or "relative"
     local prefix = ""
@@ -245,6 +243,7 @@ local function handlefields(fields)
     return { mode = mode, value = value }
 end
 
+-- `zone` defined in exile_game
 zone.register("cli-tmp",
               { "Temperature zone", "Alters temperature inside it" },
               zonespec,

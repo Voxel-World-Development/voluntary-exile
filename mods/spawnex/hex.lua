@@ -5,7 +5,6 @@
 -- centerline 0, 15.5 hexes vert, 7 north/7 south, 17.7 horiz,8 east/8 west
 -- total +/0 30,000 nodes north/south, +/- 29,444 west/east, 255 hexes total
 
-math = math
 local clamp = EXILE.math_clamp
 
 

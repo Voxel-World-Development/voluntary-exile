@@ -4,7 +4,6 @@
 ------------------------------
 
 local snowstorm = {}
-lightning = lightning
 
 snowstorm.name = 'snowstorm'
 

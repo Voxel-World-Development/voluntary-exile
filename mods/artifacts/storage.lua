@@ -2,8 +2,6 @@
 --STORAGE
 --e.g. for chests, pots etc
 
-artifacts = artifacts
-storage = storage
 local S = artifacts.S
 
 ---------------------------------------------------

@@ -366,8 +366,6 @@ end)
 --     triggers.register("tr_mytrigger", mytriggerfunc, false,
 --                       {"My Trigger", "This does custom stuff"})
 
-tutorial = tutorial
-triggers = triggers
 local used_before = {}
 
 local function stage_trigger(player, pname, _pos, _nmeta, _metastring)
@@ -385,7 +383,6 @@ triggers.register("tr_tutnext", stage_trigger, true,
 
 -- Utilities -------------------------------------------------------------
 
-__DEBUG__ = __DEBUG__
 if not __DEBUG__ then return stage end
 
 function stage.distance_to_base(playername)

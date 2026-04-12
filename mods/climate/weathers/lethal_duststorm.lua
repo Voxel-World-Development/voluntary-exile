@@ -5,7 +5,6 @@
 ------------------------------
 
 local lethal_duststorm = {}
-lightning = lightning
 
 lethal_duststorm.name = 'lethal_duststorm'
 
