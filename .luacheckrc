@@ -12,7 +12,25 @@ read_globals = { -- Read only, writing to them generates a warning
     "math.round", "PcgRandom",
 }
 
-exclude_files = {".luacheckrc"}
+-- files / paths ignored by default
+exclude_files = {
+    ".luacheckrc",
+    "utilities",
+    "mods/crafting/tests",
+    "mods/mobkit/behaviors2override.lua",
+
+    -- external mods, whilch are often installed or developed alongside Exile
+    "mods/beerchat",
+    "mods/exile_meals",
+    "mods/exile_snow",
+    "mods/hypertrace",
+    "mods/mapchunk_shepherd",
+    "mods/naturalslopeslib",
+    "mods/poschangelib",
+    "mods/tph_eating",
+    "mods/vis_harm_1nd",
+    "mods/worldedit"
+}
 
 -- include options for each mod
 files["mods/animals"] = dofile("mods/animals/.luacheckrc")
