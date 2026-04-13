@@ -6,20 +6,20 @@
 inferno = {}
 
 -- Internationalization
-local S = minetest.get_translator("inferno")
+local S = core.get_translator("inferno")
 
 -- 'Enable fire' setting
 
 
 local fire_enabled
 local function check_enabled()
-    fire_enabled = minetest.settings:get_bool("enable_fire")
+    fire_enabled = core.settings:get_bool("enable_fire")
     if fire_enabled == nil then
         -- enable_fire setting not specified, check for disable_fire
-        local fire_disabled = minetest.settings:get_bool("disable_fire")
+        local fire_disabled = core.settings:get_bool("disable_fire")
         if fire_disabled == nil then
             -- Neither setting specified, check whether singleplayer
-            fire_enabled = minetest.is_singleplayer()
+            fire_enabled = core.is_singleplayer()
         else
             fire_enabled = not fire_disabled
         end
@@ -36,9 +36,9 @@ fire_enabled = check_enabled()
 
 local function flood_flame(pos, _oldnode, newnode)
     -- Play flame extinguish sound if liquid is not an 'igniter'
-    if minetest.get_item_group(newnode.name, "flames") > 0 then
-        minetest.sound_play("inferno_extinguish_flame",
-                            {pos = pos, max_hear_distance = 16, gain = 0.15})
+    if core.get_item_group(newnode.name, "flames") > 0 then
+        core.sound_play("inferno_extinguish_flame",
+                        {pos = pos, max_hear_distance = 16, gain = 0.15})
     end
     -- Remove the flame
     return false
@@ -46,25 +46,25 @@ end
 
 local function burn_cane(pos)
     local above = vector.add(pos, vector.new(0,1,0))
-    local anode = minetest.get_node(above)
-    if minetest.get_item_group(anode.name, "cane_plant") > 0 then
-        local tgt = minetest.find_node_near(above, 1, "group:air")
+    local anode = core.get_node(above)
+    if core.get_item_group(anode.name, "cane_plant") > 0 then
+        local tgt = core.find_node_near(above, 1, "group:air")
         if tgt then -- not at the top, extend the flames up
-            minetest.set_node(tgt, { name = "inferno:basic_flame"} )
+            core.set_node(tgt, { name = "inferno:basic_flame"} )
             return false -- didn't burn up yet
         end
     end
     -- at the top, burn this cane
-    minetest.set_node(pos, { name = "inferno:basic_flame"} )
+    core.set_node(pos, { name = "inferno:basic_flame"} )
     return true -- fuel used
 end
 
 local function do_burn(fsrc, fuel_pos, fuel_def, fuel_node, is_igniter)
-    local fnode = minetest.get_node(fsrc)
+    local fnode = core.get_node(fsrc)
     local function remove_flame() -- Remove flames, not other igniters
         if not is_igniter -- called from flame timer, it's always a flame
-            or minetest.get_item_group(fnode.name, "flames") > 0 then
-            minetest.remove_node(fsrc)
+            or core.get_item_group(fnode.name, "flames") > 0 then
+            core.remove_node(fsrc)
             return
         end
     end
@@ -77,15 +77,15 @@ local function do_burn(fsrc, fuel_pos, fuel_def, fuel_node, is_igniter)
     end
 
     -- multiplayer spread reduction, including no flame ignition
-    if ( not minetest.is_singleplayer and
+    if ( not core.is_singleplayer and
          math.random(1,5) > 3 and
-         minetest.find_node_near(fuel_pos, 1, "group:igniter") == nil ) then
+         core.find_node_near(fuel_pos, 1, "group:igniter") == nil ) then
         remove_flame()
         return false
     end
     if not fuel_def then -- The flame timer doesn't know details of nearby fuel
-        fuel_node = minetest.get_node(fuel_pos) -- so find one
-        fuel_def = minetest.registered_nodes[fuel_node.name]
+        fuel_node = core.get_node(fuel_pos) -- so find one
+        fuel_def = core.registered_nodes[fuel_node.name]
     end
 
     -- Check the flames versus flammability of this fuel node
@@ -98,28 +98,28 @@ local function do_burn(fsrc, fuel_pos, fuel_def, fuel_node, is_igniter)
     if fuel_def.on_burn then -- first try on_burn
         fuel_def.on_burn(fuel_pos)
         fuelused = true
-    elseif minetest.get_item_group(fuel_node.name,  -- then do tree ignition
-                                   "tree") >= 1
-        or minetest.get_item_group(fuel_node.name, "log") >= 1 then
-        minetest.set_node(fuel_pos, {name = "tech:large_wood_fire"})
+    elseif core.get_item_group(fuel_node.name,  -- then do tree ignition
+                               "tree") >= 1
+        or core.get_item_group(fuel_node.name, "log") >= 1 then
+        core.set_node(fuel_pos, {name = "tech:large_wood_fire"})
         fuelused = true
         if math.random(1,4) == 1 then -- chance of branch collapse
-            minetest.check_for_falling(fuel_pos)
+            core.check_for_falling(fuel_pos)
         end
-    elseif minetest.get_item_group(fuel_node.name,  -- then handle cane ignition
-                                   "cane_plant") >= 1 then
+    elseif core.get_item_group(fuel_node.name,  -- then handle cane ignition
+                               "cane_plant") >= 1 then
         fuelused = burn_cane(fuel_pos)
     else -- finally, increase flames or burn up
-        local air = minetest.find_node_near(fuel_pos, 1, {"group:air"})
+        local air = core.find_node_near(fuel_pos, 1, {"group:air"})
         if air and math.random(1,10) < 8 then
             -- 70% chance to add a fire if there's room, else burn up
-            minetest.set_node(air, {name = "inferno:basic_flame"})
+            core.set_node(air, {name = "inferno:basic_flame"})
         else -- no room/missed chance, burn up
-            minetest.remove_node(fuel_pos)
+            core.remove_node(fuel_pos)
             fuelused = true
         end
         if math.random(1,4) == 1 then
-            minetest.check_for_falling(fuel_pos)
+            core.check_for_falling(fuel_pos)
         end
     end
 
@@ -129,27 +129,27 @@ end
 local function fire_timer(pos)
     local min = vector.new(vector.subtract(pos, 1))
     local max = vector.new(vector.add(pos, 1))
-    local f = minetest.find_nodes_in_area(min, max,
-                                          "group:flammable")
+    local f = core.find_nodes_in_area(min, max,
+                                      "group:flammable")
     if not f or #f == 0 then
-        minetest.remove_node(pos)
+        core.remove_node(pos)
         return
     end
 
     --rain, water etc puts it out
     if (climate.get_rain(pos)
-        or minetest.find_node_near(pos, 1,
-                                   {"group:puts_out_fire"})) then
-        minetest.remove_node(pos)
+        or core.find_node_near(pos, 1,
+                               {"group:puts_out_fire"})) then
+        core.remove_node(pos)
         return
     end
 
     if not fire_enabled then
-        local node = minetest.get_node(pos)
+        local node = core.get_node(pos)
         if node.name == "inferno:basic_flame" then
             local roll = math.random(1,8)
             if roll <= 2 then
-                minetest.remove_node(pos)
+                core.remove_node(pos)
                 return false
             end
             if roll <= 4 then
@@ -163,9 +163,9 @@ local function fire_timer(pos)
 
     local still_lit, fuel_used = do_burn(pos, fuel)
     if fuel_used then -- check again soon
-        minetest.get_node_timer(pos):start(5)
+        core.get_node_timer(pos):start(5)
     elseif still_lit then
-        minetest.get_node_timer(pos):start(math.random(30, 60))
+        core.get_node_timer(pos):start(math.random(30, 60))
     end
 end
 
@@ -202,27 +202,27 @@ local flame_def = {
     on_timer = fire_timer,
 
     on_construct = function(pos)
-        minetest.get_node_timer(pos):start(math.random(3, 12))
+        core.get_node_timer(pos):start(math.random(3, 12))
     end,
 
     on_flood = flood_flame,
 }
 
-minetest.register_node("inferno:hungry_flame", table.copy(flame_def))
+core.register_node("inferno:hungry_flame", table.copy(flame_def))
 
 if not fire_enabled then
     flame_def.groups = {flames = 1, dig_immediate = 3,
                         not_in_creative_inventory = 1,
                         temp_effect = 1, temp_pass = 1}
 end
-minetest.register_node("inferno:basic_flame", flame_def)
+core.register_node("inferno:basic_flame", flame_def)
 
 
 --
 -- Sound
 --
 
-local flame_sound = minetest.settings:get_bool("flame_sound")
+local flame_sound = core.settings:get_bool("flame_sound")
 if flame_sound == nil then
     -- Enable if no setting present
     flame_sound = true
@@ -246,7 +246,7 @@ if flame_sound then
         local ppos = player:get_pos()
         local areamin = vector.subtract(ppos, radius)
         local areamax = vector.add(ppos, radius)
-        local fpos, num = minetest.find_nodes_in_area(
+        local fpos, num = core.find_nodes_in_area(
             areamin,
             areamax,
             {"group:flames"}
@@ -256,7 +256,7 @@ if flame_sound then
         flames = flames + (num["inferno:hungry_flame"] or 0)
         -- Stop previous sound
         if handles[player_name] then
-            minetest.sound_stop(handles[player_name])
+            core.sound_stop(handles[player_name])
             handles[player_name] = nil
         end
         -- If flames
@@ -291,7 +291,7 @@ if flame_sound then
                 fposmid = vector.divide(vector.add(fposmin, fposmax), 2)
             end
             -- Play sound
-            local handle = minetest.sound_play(
+            local handle = core.sound_play(
                 "inferno_fire",
                 {
                     pos = fposmid,
@@ -310,14 +310,14 @@ if flame_sound then
 
     -- Cycle for updating players sounds
 
-    minetest.register_globalstep(function(dtime)
+    core.register_globalstep(function(dtime)
             timer = timer + dtime
             if timer < cycle then
                 return
             end
 
             timer = 0
-            local players = minetest.get_connected_players()
+            local players = core.get_connected_players()
             for n = 1, #players do
                 inferno.update_player_sound(players[n])
             end
@@ -325,10 +325,10 @@ if flame_sound then
 
     -- Stop sound and clear handle on player leave
 
-    minetest.register_on_leaveplayer(function(player)
+    core.register_on_leaveplayer(function(player)
             local player_name = player:get_player_name()
             if handles[player_name] then
-                minetest.sound_stop(handles[player_name])
+                core.sound_stop(handles[player_name])
                 handles[player_name] = nil
             end
     end)
@@ -342,7 +342,7 @@ end
 --remember to set on_burn for the registered node where suitable
 -- e.g. to turn trees into tech large fire
 
-minetest.register_abm({
+core.register_abm({
         label = "Ignite flammable nodes",
         nodenames = {"group:flammable"},
         neighbors = {"group:flames", "group:igniter"},
@@ -354,17 +354,17 @@ minetest.register_abm({
                 -- fire spread is by igniter flames, if fire spread is disabled
                 -- then we only get igniter flames from lightning strike,
                 -- so remove regular flames over time
-                local f = minetest.find_node_near(pos, 1, "group:flames")
+                local f = core.find_node_near(pos, 1, "group:flames")
                 if f then
-                    minetest.remove_node(f)
+                    core.remove_node(f)
                 end
                 return
             end
 
             local flammable_node = node
-            local def = minetest.registered_nodes[flammable_node.name]
+            local def = core.registered_nodes[flammable_node.name]
 
-            local ignition = minetest.find_node_near(pos, 1, "group:igniter")
+            local ignition = core.find_node_near(pos, 1, "group:igniter")
             if not ignition then find_and_dieout() return end
 
             do_burn(ignition, pos, def, node, true)
@@ -372,7 +372,7 @@ minetest.register_abm({
 })
 
 -- QoL hack: no need to ignite each node separately.
-minetest.register_abm({
+core.register_abm({
         label = "Ignite nearby fires in a charcoal kiln",
         nodenames = {"tech:large_wood_fire_unlit",
                      "tech:small_wood_fire_unlit"},
@@ -382,7 +382,7 @@ minetest.register_abm({
         chance = 3,
         catch_up = false,
         action = function(pos, flammable_node)
-            local def = minetest.registered_nodes[flammable_node.name]
+            local def = core.registered_nodes[flammable_node.name]
             if def.on_burn then
                 def.on_burn(pos)
             end
@@ -399,8 +399,8 @@ local function add_wear(player_name, itemstack, sound_pos)
         itemstack:add_wear(2000)
         -- Tool break sound
         if itemstack:get_count() == 0 and wdef.sound and wdef.sound.breaks then
-            minetest.sound_play(wdef.sound.breaks, {pos = sound_pos, gain = 0.5,
-                                                    max_hear_distance = 8})
+            core.sound_play(wdef.sound.breaks, {pos = sound_pos, gain = 0.5,
+                                                max_hear_distance = 8})
         end
         return itemstack
     end
@@ -420,7 +420,7 @@ local lit = {
 
 function inferno.ignite(pos, nodename)
     if nodename == nil or nodename == "" then
-        nodename = minetest.get_node(pos).name
+        nodename = core.get_node(pos).name
     end
     for unl, l in pairs(lit) do
         if nodename == unl then
@@ -432,7 +432,7 @@ function inferno.ignite(pos, nodename)
 end
 
 local function sound_play(spos)
-    minetest.sound_play(
+    core.sound_play(
         "inferno_fire_sticks",
         {pos = spos, gain = 0.5, max_hear_distance = 8}
     )
@@ -448,23 +448,23 @@ local fire_sticks = {
         local sound_pos = pointed_thing.above or user:get_pos()
         local player_name = user:get_player_name()
         if pointed_thing.type ~= "node" then return itemstack end
-        local node_under = minetest.get_node(pointed_thing.under).name
+        local node_under = core.get_node(pointed_thing.under).name
         local pos_under = pointed_thing.under
         if inferno.ignite(pos_under, node_under) then
             sound_play(sound_pos)
-            minetest.log("action", "Ignited "..node_under)
+            core.log("action", "Ignited "..node_under)
             return add_wear(player_name, itemstack, sound_pos)
         end
 
-        local nodedef = minetest.registered_nodes[node_under]
+        local nodedef = core.registered_nodes[node_under]
         if not nodedef then
             return
         end
-        if minetest.is_protected(pointed_thing.under, player_name) then
-            minetest.chat_send_player(player_name, "This area is protected")
-            minetest.log("action",
-                         "Prevented "..player_name.." from lighting "..
-                         "protected node: "..node_under)
+        if core.is_protected(pointed_thing.under, player_name) then
+            core.chat_send_player(player_name, "This area is protected")
+            core.log("action",
+                     "Prevented "..player_name.." from lighting "..
+                     "protected node: "..node_under)
             itemstack:add_wear(16384)
             return itemstack
         end
@@ -473,23 +473,23 @@ local fire_sticks = {
             if nodedef.on_ignite then
                 sound_play(sound_pos)
                 nodedef.on_ignite(pointed_thing.under, user)
-                minetest.log("action", "Ignited "..node_under)
+                core.log("action", "Ignited "..node_under)
                 return add_wear(player_name, itemstack, sound_pos)
-            elseif chance and minetest.get_node(pointed_thing.above).name
+            elseif chance and core.get_node(pointed_thing.above).name
                 == "air" then
                 sound_play(sound_pos)
                 if math.random(1, chance) == 1 then
-                    minetest.set_node(pointed_thing.above,
-                                      {name = "inferno:basic_flame"})
+                    core.set_node(pointed_thing.above,
+                                  {name = "inferno:basic_flame"})
                 end
-                minetest.log("action", "Ignited "..node_under)
+                core.log("action", "Ignited "..node_under)
                 return add_wear(player_name, itemstack, sound_pos)
             end
         end
         return itemstack
     end
 }
-minetest.register_tool("inferno:fire_sticks", fire_sticks)
+core.register_tool("inferno:fire_sticks", fire_sticks)
 
 
 ---------------------------------------
