@@ -6,7 +6,7 @@
 EXILE.register_debug_fun("show_crafting_types",
     function()
         for name, type in pairs(crafting.get_type) do
-            minetest.log('warning', "station: "..name..
-                        "(recipes: "..#type.recipes..")")
+            core.log('warning', "station: "..name..
+                     "(recipes: "..#type.recipes..")")
     end
 end)

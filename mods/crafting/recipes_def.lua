@@ -380,7 +380,7 @@ function crafting.register_recipe(def)
     -- forbid max for tools outputs
     -- if not explicitely set on "I want max possible"
     local o_name = ItemStack(def.output):get_name()
-    if minetest.registered_tools[o_name] and def.no_max ~= false then
+    if core.registered_tools[o_name] and def.no_max ~= false then
         def.no_max = true
     end
 
@@ -457,7 +457,7 @@ end
 -- pre: Has to wait until all modules are loaded before generating lists of
 -- recipes per craft type.
 -- costs: takes about 20ms @3GHz
-minetest.register_on_mods_loaded( function ()
+core.register_on_mods_loaded( function ()
     for _,recipe in ipairs(recipes_by_id) do
         -- doing it now else items in recipes are not registered...
         recipe.items = generate_items_table(recipe.items)

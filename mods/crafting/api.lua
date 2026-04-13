@@ -17,9 +17,9 @@
 --
 -- modified by various Exile devs, lately Izzy for performing craft, and lili for refactoring.
 
-local S = minetest.get_translator("crafting")
+local S = core.get_translator("crafting")
 -- for @1's @2 translation
-local mS = minetest.get_translator("exile_game")
+local mS = core.get_translator("exile_game")
 
 --[[#TODO comment better
  table where functions to launch at craft are stored, like unlocking recipes, level, awards..
@@ -49,7 +49,7 @@ local function set_item_hash_from_list(inv, listname, item_hash)
         -- if stack is not empty
         if not stack:is_empty() then
             local itemname = stack:get_name()
-            local def = minetest.registered_items[itemname]
+            local def = core.registered_items[itemname]
             if not def then
                 -- happends if a mod is missing, with unknown items
                 core.log("no def ! for " .. itemname)
@@ -186,7 +186,7 @@ local function split_and_add (stack, pInv, outlistname, pos)
                 pInv:add_item(outlistname, item)
             else
                 warn = true
-                minetest.add_item(vector.new(pos.x,pos.y+1,pos.z), item)
+                core.add_item(vector.new(pos.x,pos.y+1,pos.z), item)
             end
         end
     end
@@ -278,7 +278,7 @@ local function perform_craft(r, name, inv, listname, outlistname, craft_count, s
         r:update_craftable_state(crafting.get_item_hash(inv, listname))
     end
 
-    local player = minetest.get_player_by_name(name)
+    local player = core.get_player_by_name(name)
     -- if not craftable, stop
     if not r.craftable then
         EXILE.warn_message(name, S("Missing required items!"))

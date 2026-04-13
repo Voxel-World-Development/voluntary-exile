@@ -16,8 +16,8 @@
 -- Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 
 -- placeholder icon for crafting gui
-minetest.register_craftitem("crafting:placeholder",{
-                                inventory_image = "crafting_placeholder.png"
+core.register_craftitem("crafting:placeholder",{
+                            inventory_image = "crafting_placeholder.png"
 })
 
 crafting = {
@@ -40,7 +40,7 @@ dofile(crafting_path .. "/api.lua")
 dofile(crafting_path .. "/search_filter.lua")
 dofile(crafting_path .. "/gui/init.lua")
 
-if minetest.global_exists("awards") then
+if core.global_exists("awards") then
     awards.register_on_unlock(function(name, award)
             if award.unlocks_crafts then
                 crafting.unlock(name, award.unlocks_crafts)
@@ -48,7 +48,7 @@ if minetest.global_exists("awards") then
     end)
 
     crafting.register_on_craft(function(name, recipe)
-            local player = minetest.get_player_by_name(name)
+            local player = core.get_player_by_name(name)
             if player then
                 awards.notify_craft(player, recipe.output, recipe.output_n or 1)
             end

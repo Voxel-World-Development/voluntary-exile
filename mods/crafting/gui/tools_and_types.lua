@@ -33,9 +33,9 @@ local function get_craft_types(tool)
         return tools_craft_tabs[tool]
     end
     -- generate the list if not enough data
-    local def = minetest.registered_nodes[tool]
-        or minetest.registered_tools[tool]
-        or minetest.registered_items[tool]
+    local def = core.registered_nodes[tool]
+        or core.registered_tools[tool]
+        or core.registered_items[tool]
     if def and def.exile_crafting then
         local tabs = def.exile_crafting.craft_types
         if not tabs then
@@ -62,9 +62,9 @@ function crafting.get_tool_level(tool)
         return tools_level[tool]
     else
         -- go get it in registered table else
-        local def = minetest.registered_nodes[tool]
-            or minetest.registered_tools[tool]
-            or minetest.registered_items[tool]
+        local def = core.registered_nodes[tool]
+            or core.registered_tools[tool]
+            or core.registered_items[tool]
         if def and def.exile_crafting then
             tools_level[tool] = def.exile_crafting.craft_level
             return tools_level[tool]

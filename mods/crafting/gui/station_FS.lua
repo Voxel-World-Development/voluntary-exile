@@ -1,4 +1,4 @@
-local S = minetest.get_translator("crafting")
+local S = core.get_translator("crafting")
 local tofstring = function(t) return table.concat(t,"") end
 
 -- Crafting formspec on tool station -------------------------------------------
@@ -122,7 +122,7 @@ crafting.process_station_fields = process_station_fields
 
 -- used when inventory tab was opened with right click on a tool or on
 -- crafting ground
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
         if formname ~= 'exile:crafting' then
             return false -- Not our form.
         else

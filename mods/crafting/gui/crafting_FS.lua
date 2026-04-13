@@ -9,7 +9,7 @@
 
 -- Dealing with crafting tab in inventory formspec
 
-local S = minetest.get_translator("crafting")
+local S = core.get_translator("crafting")
 local tofstring = function(t) return table.concat(t,"") end
 
 local c_color= "#3d5a74" -- craftable color
@@ -89,7 +89,7 @@ local input_options = {
             -- player setting does not yet exist
             -- if present, use server setting, otherwise use Exile's default
             local dflt_exile = false
-            local dflt_srv = minetest.settings:get_bool("exile_hint_button")
+            local dflt_srv = core.settings:get_bool("exile_hint_button")
             local result = (dflt_srv ~= nil) and dflt_srv or dflt_exile
             player_meta:set_string("crafting:hint_button", tostring(result))
             return result
@@ -140,7 +140,7 @@ local input_options = {
 -- option "Use this" for new player by default, but setting has precedence
 local default_option_exile = "Use this"
 local option_to_idx = { ["Save this"] = 1, ["Use this"] = 2 }
-local default_option_server = minetest.settings:get("exile_craft_mode")
+local default_option_server = core.settings:get("exile_craft_mode")
 local default_option_name = default_option_server or default_option_exile
 local default_option_idx = option_to_idx[default_option_name]
 
@@ -356,7 +356,7 @@ local function new_cache(player, station)
     local player_name = player:get_player_name()
     cache.player_name = player_name -- TODO store it or regenerate it ?
     cache.pInv = player:get_inventory() -- TODO store it or regenerate it ?
-    cache.lang = minetest.get_player_information(player_name).lang_code
+    cache.lang = core.get_player_information(player_name).lang_code
 
     -- player settings and input mode ---------------------
     -- input mode--
@@ -462,7 +462,7 @@ EXILE.register_on_player_setting_change(
 
 -- Formspec generation ---------------------------------------------------------
 
-local esc = minetest.formspec_escape
+local esc = core.formspec_escape
 local trash_fs_use_this = storage.make_trash_formpec(0.4, 5.8)
 local trash_fs_safe_this = storage.make_trash_formpec(9.52, 5.8)
 
@@ -506,9 +506,9 @@ function crafting.make_crafting_formspec(player, cache)
     -- re-add worldedit gui button if that exists -----------------------------
     local we_x = (mode == 2) and "3.5" or "9.75"
 
-    if minetest.global_exists("worldedit")
-        and minetest.get_modpath("worldedit_gui")
-        and minetest.check_player_privs(player, {worldedit=true}) then
+    if core.global_exists("worldedit")
+        and core.get_modpath("worldedit_gui")
+        and core.check_player_privs(player, {worldedit=true}) then
         output[#output + 1] = tofstring({
             "image_button[" .. we_x .. ",0.5;0.75,0.75;",
             "inventory_plus_worldedit_gui.png;worldedit_gui;]",
@@ -1031,8 +1031,8 @@ end
 -- putting items into the trash bin or dropping them, but not crafting.
 -- (also called with inventory moves in clothing formspec, into bags, ..., but
 -- not when equipping clothes with right click)
-minetest.register_on_player_inventory_action(function(player, action,
-                                                    inventory, inventory_info)
+core.register_on_player_inventory_action(function(player, action,
+                                                inventory, inventory_info)
     local from_list = inventory_info.from_list -- for move
     local to_list = inventory_info.to_list -- for move
     local listname = inventory_info.listname -- for put and take
