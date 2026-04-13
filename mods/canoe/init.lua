@@ -1,7 +1,7 @@
 -- canoe/init.lua
 
 -- Internationalization
-local S = minetest.get_translator("canoe")
+local S = core.get_translator("canoe")
 
 --
 -- Helper functions
@@ -9,8 +9,8 @@ local S = minetest.get_translator("canoe")
 local random = math.random
 
 local function is_water(pos)
-    local nn = minetest.get_node(pos).name
-    return minetest.get_item_group(nn, "water") ~= 0
+    local nn = core.get_node(pos).name
+    return core.get_item_group(nn, "water") ~= 0
 end
 
 
@@ -62,8 +62,8 @@ function canoe.on_rightclick(self, clicker)
         player_api.set_animation(clicker, "stand" , 30)
         local pos = clicker:get_pos()
         pos = {x = pos.x, y = pos.y + 0.2, z = pos.z}
-        minetest.after(0.1, function()
-                           clicker:set_pos(pos)
+        core.after(0.1, function()
+                       clicker:set_pos(pos)
         end)
         --get on canoe
     elseif not self.driver then
@@ -79,8 +79,8 @@ function canoe.on_rightclick(self, clicker)
         clicker:set_attach(self.object, "",
                            {x = 0.5, y = 1, z = -3}, {x = 0, y = 0, z = 0})
         player_api.player_attached[name] = true
-        minetest.after(0.2, function()
-                           player_api.set_animation(clicker, "sit" , 30)
+        core.after(0.2, function()
+                       player_api.set_animation(clicker, "sit" , 30)
         end)
         clicker:set_look_horizontal(self.object:get_yaw())
     end
@@ -107,7 +107,7 @@ function canoe.get_staticdata(self)
 end
 
 -- wobbling animation
--- "anim" is transferred via minetest.after
+-- "anim" is transferred via core.after
 local function canoe_anim(self, anim)
     -- create anim table if does not exist
     -- phase, num, and rot (rotation)
@@ -133,7 +133,7 @@ local function canoe_anim(self, anim)
     amt = anim.phase%2 == 0 and -amt or amt -- even numbered phases are going left
     anim.rot.z = z + amt -- change z coordinate by amount
     self.object:set_rotation(anim.rot)
-    minetest.after(0.01,canoe_anim,self,anim) -- run function with parameters self and anim
+    core.after(0.01,canoe_anim,self,anim) -- run function with parameters self and anim
 end
 
 -- check if the wobble pseudo-animation is playing, return if so
@@ -152,7 +152,7 @@ function canoe.on_punch(self, puncher, time_from_last_punch,
     end
     if type(puncher) ~= "userdata" and type(puncher) ~= "table" then return end -- not an entity of any sort
     self.hp = self.hp or self.object:get_hp() -- set hp if not set
-    local is_player = minetest.is_player(puncher)
+    local is_player = core.is_player(puncher)
 
     -- get name and check if in creative
     local name = is_player and puncher:get_player_name()
@@ -191,7 +191,7 @@ function canoe.on_punch(self, puncher, time_from_last_punch,
         -- if it's the driver being injected by a sinking canoe, then eject the driver
         -- ensure it's set to a separate driver variable
         local driver = name == self.driver and puncher or
-            self.hp <= 0 and (self.driver and minetest.get_player_by_name(self.driver)) or nil
+            self.hp <= 0 and (self.driver and core.get_player_by_name(self.driver)) or nil
         -- ensure the driver PROPERLY detaches
         if driver then
             driver:set_detach()
@@ -211,15 +211,15 @@ function canoe.on_punch(self, puncher, time_from_last_punch,
                 local leftover = inv:add_item("main", "canoe:canoe")
                 -- if no room in inventory add a replacement canoe to the world
                 if not leftover:is_empty() then
-                    minetest.add_item(self.object:get_pos(), leftover)
+                    core.add_item(self.object:get_pos(), leftover)
                 end
             end
         -- we're being actively destroyed, drop as an item!
         else
-            minetest.add_item(self.object:get_pos(), ItemStack("canoe:canoe"))
+            core.add_item(self.object:get_pos(), ItemStack("canoe:canoe"))
         end
         -- delay remove to ensure player is detached
-        minetest.after(0.1,function()
+        core.after(0.1,function()
             self.object:remove()
         end)
     end
@@ -249,7 +249,7 @@ end
 local steplimit = 0
 function canoe.on_step(self, dtime)
     steplimit = steplimit + dtime
-    if not minetest.is_singleplayer()
+    if not core.is_singleplayer()
         and steplimit < 0.2 then
         return
     end
@@ -266,29 +266,29 @@ function canoe.on_step(self, dtime)
     self.y = math.floor(lvelocity.y * 1000) / 1000 -- vertical speed
     --paddle canoe
     if self.driver then
-        local driver_objref = minetest.get_player_by_name(self.driver)
+        local driver_objref = core.get_player_by_name(self.driver)
         if driver_objref then
             local ctrl = driver_objref:get_player_control()
             if ctrl.down then
                 self.v = self.v - dtime * 1.8
                 if random()>0.9 then
-                    minetest.sound_play("nodes_nature_water_footstep",
-                                        {pos = pos, gain = random(0.1,0.3),
-                                         max_hear_distance = 6})
+                    core.sound_play("nodes_nature_water_footstep",
+                                    {pos = pos, gain = random(0.1,0.3),
+                                     max_hear_distance = 6})
                 end
             elseif ctrl.up then
                 self.v = self.v + dtime * 1.5
                 if random()>0.9 then
-                    minetest.sound_play("nodes_nature_water_footstep",
-                                        {pos = pos, gain = random(0.1,0.3),
-                                         max_hear_distance = 6})
+                    core.sound_play("nodes_nature_water_footstep",
+                                    {pos = pos, gain = random(0.1,0.3),
+                                     max_hear_distance = 6})
                 end
             end
             if ctrl.left then
                 if random()>0.9 then
-                    minetest.sound_play("nodes_nature_water_footstep",
-                                        {pos = pos, gain = random(0.1,0.3),
-                                         max_hear_distance = 6})
+                    core.sound_play("nodes_nature_water_footstep",
+                                    {pos = pos, gain = random(0.1,0.3),
+                                     max_hear_distance = 6})
                 end
                 if self.v < -0.001 then
                     self.object:set_yaw(self.object:get_yaw() - dtime * 0.9)
@@ -333,7 +333,7 @@ function canoe.on_step(self, dtime)
         end
         self.y = 0
     else -- no water below either
-        local nodedef = minetest.registered_nodes[minetest.get_node(below).name]
+        local nodedef = core.registered_nodes[core.get_node(below).name]
         if (not nodedef) or nodedef.walkable then
             --beached, stop
             self.v = 0
@@ -356,7 +356,7 @@ function canoe.on_step(self, dtime)
 end
 
 
-minetest.register_entity("canoe:canoe", canoe)
+core.register_entity("canoe:canoe", canoe)
 
 
 local canoe_def = {
@@ -370,8 +370,8 @@ local canoe_def = {
 
     on_place = function(itemstack, placer, pointed_thing)
         local under = pointed_thing.under
-        --local node = minetest.get_node(under)
-        --local udef = minetest.registered_nodes[node.name]
+        --local node = core.get_node(under)
+        --local udef = core.registered_nodes[node.name]
 
         if pointed_thing.type ~= "node" then
             return itemstack
@@ -380,7 +380,7 @@ local canoe_def = {
             return itemstack
         end
         under.y = under.y + 0.5
-        canoe = minetest.add_entity(under, "canoe:canoe")
+        canoe = core.add_entity(under, "canoe:canoe")
         if canoe then
             if placer then
                 canoe:set_yaw(placer:get_look_horizontal())
@@ -392,7 +392,7 @@ local canoe_def = {
         return itemstack
     end,
 }
-minetest.register_craftitem("canoe:canoe", canoe_def)
+core.register_craftitem("canoe:canoe", canoe_def)
 
 
 --
