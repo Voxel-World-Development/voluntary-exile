@@ -525,6 +525,8 @@ end
 
 
 --[[
+if minetest.settings:get_bool("exile_debug") then
+
     -----------------------------
     --Forms for sfinv
     --only for bug testing
@@ -547,8 +549,10 @@ end
     local thirst_rate = tostring(meta:get_int("thirst_rate"))
     local hunger_rate = tostring(meta:get_int("hunger_rate"))
     local recovery_rate = tostring(meta:get_int("recovery_rate"))
-    local move = tostring(meta:get_int("move"))
-    local jump = tostring(meta:get_int("jump"))
+    local move = tostring(meta:get_int("move")) .. " / "..
+        tostring(player_monoids.speed:value(player))
+    local jump = tostring(meta:get_int("jump")) .. " / " ..
+        tostring(player_monoids.jump:value(player))
 
 
 
@@ -557,8 +561,8 @@ end
     "label[0.1,1.1; Hunger: " .. hunger .. " / 1000]"..
     "label[0.1,1.6; Energy: " .. energy .. " / 1000]"..
     "label[0.1,2.1; Body Temperature: " .. temperature .. " C]"..
-    "label[0.1,3.1; Move Speed: " .. move .. " % change]"..
-    "label[0.1,3.6; Jumping: " .. jump .. " % change]"..
+    "label[0.1,3.1; Move Speed: " .. move .. "   % change]"..
+    "label[0.1,3.6; Jumping: " .. jump .. "   % change]"..
 
     "label[4,0.1; Heal Rate: " .. heal_rate .. " ]"..
     "label[4,0.6; Thirst Rate: " .. thirst_rate .. " ]"..
@@ -571,7 +575,6 @@ end
 
     return formspec
     end
-
 
 
     local function register_tab()
@@ -587,10 +590,10 @@ end
     })
     end
 
+
     register_tab()
-
-
-]]
+end
+]]--
 
 -----------------------------
 --Applies Health Effects
@@ -704,7 +707,7 @@ end
 -- returns the adjusted rates so they can be used if desired
 --
 function HEALTH.malus_bonus(player,meta)
-    local stats = HEALTH.health_calc(player,meta)
+    local stats = HEALTH.quick_physics(player,meta)
     -- get mov + jum before do_effects
     local mov = stats.move
     local jum = stats.jump
