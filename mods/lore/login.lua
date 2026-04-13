@@ -7,8 +7,8 @@ local newplayer = {}
 newplayer["AlwaysNewPlayer"] = true -- For testing purposes
 
 local tutorial_available = false
-minetest.register_on_mods_loaded(function()
-        for _, name in ipairs(minetest.get_modnames()) do
+core.register_on_mods_loaded(function()
+        for _, name in ipairs(core.get_modnames()) do
             if name == "tutorial_exile" and tutorial.enable_tutorial then
                 tutorial_available = true
             end
@@ -56,14 +56,14 @@ local function loginspec(player)
                   "hypertext[0.5,0.75;6,5;introtext;"..logintext.."]"..
                   "image[1.5,6;6,2;logo.png]" )
 
-    minetest.show_formspec(name, "lore:login", spec)
+    core.show_formspec(name, "lore:login", spec)
 end
 
 local function get_motd()
-    local motd = minetest.settings:get("exile_motd")
+    local motd = core.settings:get("exile_motd")
     if ( not motd ) or motd == "" or motd == "\"\"" then return end
     motd = motd:gsub("\\n","\n")
-    local hash = minetest.sha1(motd)
+    local hash = core.sha1(motd)
     return motd, hash
 end
 local function show_motd(player)
@@ -82,7 +82,7 @@ local function show_motd(player)
         spec = spec.."bgcolor[;both;#bbb]"..
             "background9[0,0;7,7.5;9slice-deep.png;false;10]"
     end
-    minetest.show_formspec(playername, "lore:motd", spec)
+    core.show_formspec(playername, "lore:motd", spec)
     return true
 end
 
@@ -95,15 +95,15 @@ local function show_formspec(player, qname)
         end
     end
     local playername = player:get_player_name()
-    minetest.close_formspec(playername, "") -- forcibly close the previous fs
-    minetest.after(0.1, do_it)
+    core.close_formspec(playername, "") -- forcibly close the previous fs
+    core.after(0.1, do_it)
     -- ^ UDP: open may arrive before the close, and doing it again won't hurt
-    minetest.after(0.3, do_it) -- (fails silently if a formspec's open already)
+    core.after(0.3, do_it) -- (fails silently if a formspec's open already)
     return "wait"
 end
 
 local function check_motd(player)
-    if minetest.is_singleplayer() then return end
+    if core.is_singleplayer() then return end
     local _, hash = get_motd()
     local meta = player:get_meta()
     local oldhash = meta:get("seen_motd")
@@ -120,9 +120,9 @@ end
 local function doGatewayFX(player)
     local pos = player:get_pos()
     if not pos then return end
-    minetest.sound_play( {name="lore_gateway", gain=0.75},
+    core.sound_play( {name="lore_gateway", gain=0.75},
         {pos=pos, max_hear_distance=100})
-    minetest.add_particlespawner({
+    core.add_particlespawner({
             amount = 10,
             time = 1,
             minpos = {x=pos.x-1, y=pos.y, z=pos.z-1},
@@ -144,18 +144,18 @@ end
 -- Spawning and Respawning
 ------------------------------------------------------------------------------
 
-minetest.register_on_respawnplayer(function(player)
+core.register_on_respawnplayer(function(player)
         local meta = player:get_meta()
         if meta:get("playtime_suspended") then return end
         region.spawn(player)
-        minetest.after(0.1, function() doGatewayFX(player) end)
+        core.after(0.1, function() doGatewayFX(player) end)
         return true
 end)
 
 local songs_playing = {}
 
 local function play_themesong(name, meta)
-    minetest.after(8, function()
+    core.after(8, function()
         local plr = core.get_player_by_name(name)
         if not core.is_player(plr) then
             return -- Player left during the 8 second delay timer
@@ -164,7 +164,7 @@ local function play_themesong(name, meta)
         if meta:get_string("disable_music") == "true" then
             return -- Player turned off music during the delay
         end
-        songs_playing[name] = minetest.sound_play({
+        songs_playing[name] = core.sound_play({
                name = "exile_theme", gain = 0.75 },
            { to_player = name })
     end)
@@ -173,7 +173,7 @@ end
 function lore.stopmusic(name)
     local handle = songs_playing[name]
     if handle then
-        minetest.sound_stop(handle)
+        core.sound_stop(handle)
     end
     songs_playing[name] = nil
 end
@@ -184,14 +184,14 @@ local function add_media(pname, meta)
         -- Prevents wasting bandwidth if "exile_always_play_music" is on
         return
     end
-    if minetest.features.dynamic_add_media_table then
-        minetest.dynamic_add_media({ filepath = minetest.get_modpath("lore")..
-                                         "/music/exile_theme.ogg",
+    if core.features.dynamic_add_media_table then
+        core.dynamic_add_media({ filepath = core.get_modpath("lore")..
+                                           "/music/exile_theme.ogg",
                                      to_player = pname
-                                   }, play_themesong )
+                               }, play_themesong )
     else
-        minetest.dynamic_add_media(minetest.get_modpath("lore")..
-                                   "/music/exile_theme.ogg")
+        core.dynamic_add_media(core.get_modpath("lore")..
+                               "/music/exile_theme.ogg")
         play_themesong(pname, meta)
     end
 end
@@ -213,18 +213,18 @@ local function first_spawn(player)
     player:override_day_night_ratio()
     add_media(pname, meta)
     -- Bang! new player appears in the world
-    minetest.after(0.15, function()
-                       -- #TODO: check if this .after() still serves a purpose
-                       if not minetest.is_player(player) then return end
-                       region.spawn(player)
-                       doGatewayFX(player)
-                       player_api.set_invisible(player, false)
-                       meta:set_string("spawning", "")
+    core.after(0.15, function()
+                   -- #TODO: check if this .after() still serves a purpose
+                   if not core.is_player(player) then return end
+                   region.spawn(player)
+                   doGatewayFX(player)
+                   player_api.set_invisible(player, false)
+                   meta:set_string("spawning", "")
     end)
 end
 
 local function annoy_ihirc(_, name, meta)
-    if not minetest.settings:get_bool("exile_always_play_theme") then
+    if not core.settings:get_bool("exile_always_play_theme") then
         return
     end
     add_media(name, meta)
@@ -238,8 +238,8 @@ end
 local player_queue = {} -- tracks what needs to be done for a player
 local waiting = {} -- players with open formspecs
 
-local jumpstart_queue_delay = tonumber(minetest.settings:get(
-                                           "exile_jumpstart_queue_delay")) or 20
+local jumpstart_queue_delay = tonumber(core.settings:get(
+                                       "exile_jumpstart_queue_delay")) or 20
 
 function queue_clear(playername) -- actually local, defined above
     player_queue[playername] = {}
@@ -260,7 +260,7 @@ local function queue_pop(name) -- Run the first queued action, remove from list
     return qitem
 end
 local function queue_start(player)
-    if not minetest.is_player(player) then
+    if not core.is_player(player) then
         return
     end
     local name = player:get_player_name()
@@ -286,11 +286,11 @@ local function queue_start(player)
             if jumpstart_queue_delay == 0 then return end -- disabled
             --print("Will restart in ",jumpstart_queue_delay," seconds")
             waiting[name] =
-                minetest.after(jumpstart_queue_delay, function()
-                                   minetest.log("action",
-                                                "forcibly restarted queue for "..
-                                                name)
-                                   queue_start(player)
+                core.after(jumpstart_queue_delay, function()
+                               core.log("action",
+                                        "forcibly restarted queue for "..
+                                        name)
+                               queue_start(player)
                 end)
             return
         end
@@ -319,7 +319,7 @@ local function do_tutorial(player) -- enter, and tell it to call exit_ when done
     return "wait"
 end
 
-minetest.register_on_newplayer(function(player)
+core.register_on_newplayer(function(player)
         player:set_pos(vector.new(-500, 9002, -500))
         local name = player:get_player_name()
         climate.set_weather_override(name, player, "clear")
@@ -331,12 +331,12 @@ minetest.register_on_newplayer(function(player)
         -- so it's not here
 end)
 -- process continues in on_joinplayer
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         local name = player:get_player_name()
         local meta = player:get_meta()
         if newplayer[name] == true and not meta:contains("spawning") then
             meta:set_string("spawning",
-                            minetest.pos_to_string(player:get_pos()))
+                            core.pos_to_string(player:get_pos()))
             -- hide new players until they read the intro
             player_api.set_invisible(player, true, "set_invis")
         end
@@ -368,18 +368,18 @@ minetest.register_on_joinplayer(function(player)
 end)
 
 
-minetest.register_on_player_receive_fields(function(player, formname, _)
+core.register_on_player_receive_fields(function(player, formname, _)
         if formname == "lore:login" or formname == "lore:motd" then
-            minetest.after(0.1, function() queue_start(player) end)
+            core.after(0.1, function() queue_start(player) end)
         end
 end)
 
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "motd",{
         description = S("This command shows the current message of the day."),
         func = function(name)
-            show_motd(minetest.get_player_by_name(name))
+            show_motd(core.get_player_by_name(name))
         end
 })
 
@@ -387,7 +387,7 @@ minetest.register_chatcommand(
 __DEBUG__ = __DEBUG__
 if not __DEBUG__ then return end
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "dumpqueue",{
         description = S("This command prints the login queue for all players."),
         privs = "server",

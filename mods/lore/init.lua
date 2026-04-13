@@ -4,9 +4,9 @@
 
 
 lore = {}
-lore.S = minetest.get_translator("lore")
+lore.S = core.get_translator("lore")
 
-local modpath = minetest.get_modpath('lore')
+local modpath = core.get_modpath('lore')
 
 
 dofile(modpath..'/appearance.lua')

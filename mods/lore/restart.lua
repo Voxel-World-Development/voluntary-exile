@@ -12,7 +12,7 @@ local function stash_inventory(player, stash, list)
     local stash_table = {}
     -- Purge expired entries from the list
     if pmeta:contains(stash) then
-        stash_table=minetest.deserialize(pmeta:get_string(stash))
+        stash_table=core.deserialize(pmeta:get_string(stash))
         for i, stack in ipairs(stash_table) do
             if stack.epoch < timeout then
                 stash_table[i] = nil -- expire old entries
@@ -24,29 +24,29 @@ local function stash_inventory(player, stash, list)
         table.insert(stash_table, stack)
     end
     -- save the stash to player meta
-    pmeta:set_string(stash, minetest.serialize(stash_table))
+    pmeta:set_string(stash, core.serialize(stash_table))
 end
 
 local function dump_stash(player)
     local pos = vector.add(player:get_pos(), vector.new(0,1,0))
     local pmeta = player:get_meta()
     if not pmeta:contains("restart_list") then return false end
-    local stash_table=minetest.deserialize(pmeta:get_string("restart_list"))
+    local stash_table=core.deserialize(pmeta:get_string("restart_list"))
     for _, entry in ipairs(stash_table) do
         local object = ItemStack(entry.stack)
-        object:get_meta():from_table(minetest.deserialize(entry.meta))
-        minetest.add_item(pos, object)
+        object:get_meta():from_table(core.deserialize(entry.meta))
+        core.add_item(pos, object)
     end
 end
 
 local function killplayer(name)
-    local player = minetest.get_player_by_name(name)
+    local player = core.get_player_by_name(name)
     if not player then
         -- exit if the player left or we somehow got garbage
         return
     end
     player:set_hp(1) -- for players who hit the death formspec bug
-    -- See Minetest issues, #11523
+    -- See core issues, #11523
     if not EXILE.player_in_creative(player) then
         -- Don't remove inventory from creative mode players, just kill 'em
         player:set_hp(0)
@@ -64,7 +64,7 @@ local function killplayer(name)
         if not player_inv:is_empty(list_name) then
             for _, stack in ipairs(player_inv:get_list(list_name)) do
                 if stack:get_name() ~= "" then
-                    local meta=minetest.serialize(stack:get_meta():to_table())
+                    local meta=core.serialize(stack:get_meta():to_table())
                     table.insert(restart_list, {
                                      epoch=epoch,
                                      stack=stack:to_string(),
@@ -84,11 +84,11 @@ end
 local function restart_confirm (confirmed, _, player, name)
     if confirmed == true then
         region.prespawn(player)
-        minetest.log("action", S("@1 gave up the ghost.", name))
-        timestamp[name] = minetest.get_gametime()
+        core.log("action", S("@1 gave up the ghost.", name))
+        timestamp[name] = core.get_gametime()
         local remaining = 20
         local function loop()
-            if not minetest.is_player(player) then return end
+            if not core.is_player(player) then return end
             if remaining <= 0 then
                 EXILE.send_message(name, S("POP!"))
                 killplayer(name)
@@ -96,37 +96,37 @@ local function restart_confirm (confirmed, _, player, name)
                 EXILE.send_message(name, S("Restart in: @1 seconds.",
                                                   remaining))
                 remaining = remaining - 5
-                minetest.after(5, loop)
+                core.after(5, loop)
             end
         end
         loop()
     else
-        minetest.chat_send_player(name,S("You've come to your senses and "..
-                                         "decided to keep trying"))
+        core.chat_send_player(name,S("You've come to your senses and "..
+                                     "decided to keep trying"))
     end
 end
 
 local function killthemagain(player)
     -- Players who manage to close the death formspec can get stuck half-dead
     player:set_hp(1) -- so make them alive again
-    minetest.after(2, function() player:set_hp(0) end) -- then try once more
+    core.after(2, function() player:set_hp(0) end) -- then try once more
 end
 
 
 local function restart (name)
-    local nowtime = minetest.get_gametime()
+    local nowtime = core.get_gametime()
     if timestamp[name] and  ( timestamp[name] +3 ) > nowtime then
         return -- 3 second ratelimit: Don't run killthemagain() until it finishes
     end
 
-    local plyr = minetest.get_player_by_name(name)
+    local plyr = core.get_player_by_name(name)
     if plyr and plyr:get_hp() == 0 then -- they're stuck in an invalid state
         killthemagain(plyr) -- so we shouldn't make them wait
         return -- signed, comment doggerel gang
     end
     if timestamp[name] and ( timestamp[name] +300 ) > nowtime then
-        minetest.chat_send_player(name, S("You can't use this command more "..
-                                          "than once per 5 minutes."))
+        core.chat_send_player(name, S("You can't use this command more "..
+                                      "than once per 5 minutes."))
         return
     else
         timestamp[name] = nil
@@ -137,7 +137,7 @@ local function restart (name)
     end
 end
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "restart",{
         privs = {
             interact = true,
@@ -150,7 +150,7 @@ minetest.register_chatcommand(
         func = restart
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "respawn",{
         privs = {
             interact = true,
@@ -160,7 +160,7 @@ minetest.register_chatcommand(
         func = restart
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "recover_inv",{
         params = "<playername>",
         privs = {
@@ -170,7 +170,7 @@ minetest.register_chatcommand(
             "inventory after they have restarted.\n"..
             "Items will be dropped at their feet.",
         func = function(_, param)
-            local ply = minetest.get_player_by_name(param)
+            local ply = core.get_player_by_name(param)
             if not ply then return "Could not find player "..tostring(param) end
             if dump_stash(ply) then
                 return "Dumped all stashed inventory for "..param

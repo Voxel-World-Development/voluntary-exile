@@ -387,7 +387,7 @@ local mythic_terror = {
 }
 
 local function get_string(meta, stringname)
-    --minetest's get_string returns non-nil for an empty string
+    --Luanti's get_string returns non-nil for an empty string
     local get = meta:get_string(stringname)
     if get == "" then
         return nil
@@ -453,7 +453,7 @@ local function get_formspec(meta, letter_text)
 
     local formspec = {
         "size[9,11]",
-        "hypertext[0.75,1;8,10.6;;"..minetest.formspec_escape(letter_text) .."]",
+        "hypertext[0.75,1;8,10.6;;"..core.formspec_escape(letter_text) .."]",
         "button_exit[8.2,10.6;0.8,0.5;exit_form;X]",
         "background[0,0;18,11;lore_exile_letter_bg.png;true]"}
     local pname = meta:get_string("creator")
@@ -466,8 +466,8 @@ end
 
 local function setup_letter(player, imeta)
     if not imeta then
-        minetest.log("error",
-                     "Tried to set up a letter with invalid item metatable")
+        core.log("error",
+                 "Tried to set up a letter with invalid item metatable")
         return nil
     end
     local letter_text = imeta:get_string("lore:letter_text")
@@ -494,12 +494,12 @@ local on_secondary_use = function(itemstack, user, pointed_thing)
     local letter_text = setup_letter(user, meta)
     local form = get_formspec(meta, letter_text)
     local pname = user:get_player_name()
-    minetest.show_formspec(pname, "lore:exile_letter", form)
+    core.show_formspec(pname, "lore:exile_letter", form)
 end
 
 ---------------------------------------------
 --Placeable Node
-minetest.register_node(
+core.register_node(
     "lore:exile_letter", {
         description = S("Sentence of Exile"),
         tiles = {"lore_exile_letter.png"},
@@ -528,7 +528,7 @@ minetest.register_node(
 
 
 --------------------------------------
-minetest.register_on_newplayer(function(player)
+core.register_on_newplayer(function(player)
         local inv = player:get_inventory()
         local letter = ItemStack("lore:exile_letter")
         local stack_meta = letter:get_meta()
@@ -537,7 +537,7 @@ minetest.register_on_newplayer(function(player)
         inv:add_item("main", letter)
 end)
 
-minetest.register_on_respawnplayer(function(player)
+core.register_on_respawnplayer(function(player)
         local meta = player:get_meta()
         if meta:get("playtime_suspended") then return end
         local inv = player:get_inventory()
