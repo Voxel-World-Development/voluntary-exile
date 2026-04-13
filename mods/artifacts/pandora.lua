@@ -20,9 +20,9 @@ local function inject_metastim(itemstack, player, _pointed_thing)
 
     HEALTH.add_new_effect(player, {"Meta-Stim", 1})
     --I am a GOD!
-    minetest.sound_play( {name="health_superpower", gain=1},
+    core.sound_play( {name="health_superpower", gain=1},
         {pos=pos, max_hear_distance=20})
-    minetest.add_particlespawner({
+    core.add_particlespawner({
             amount = 80,
             time = 18,
             minpos = {x=pos.x+7, y=pos.y+7, z=pos.z+7},
@@ -52,10 +52,10 @@ local function inject_metastim(itemstack, player, _pointed_thing)
 end
 
 
-minetest.register_tool('artifacts:metastim', {
-                           description = S('Meta-Stim Injector'),
-                           inventory_image = 'artifacts_metastim.png',
-                           on_use = inject_metastim,
+core.register_tool('artifacts:metastim', {
+                       description = S('Meta-Stim Injector'),
+                       inventory_image = 'artifacts_metastim.png',
+                       on_use = inject_metastim,
 })
 
 
@@ -86,7 +86,7 @@ local void_def = {
     color = {a = 220, r = 0, g = 0, b = 0},
     use_texture_alpha = c_alpha.blend
 }
-minetest.register_node("artifacts:void_space", void_def)
+core.register_node("artifacts:void_space", void_def)
 
 local height_min = -1350
 local height_max = -150
@@ -103,7 +103,7 @@ local exotic_list = {
 }
 
 for i in ipairs(exotic_list) do
-    minetest.register_ore({
+    core.register_ore({
             ore_type = "vein",
             ore = exotic_list[i][01],
             wherein = exotic_list[i][02],

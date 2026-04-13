@@ -6,7 +6,7 @@ local S = artifacts.S
 --ccompass = {}
 
 -- default target to static_spawnpoint or 0/0/0
-local default_target = minetest.setting_get_pos("static_spawnpoint")
+local default_target = core.setting_get_pos("static_spawnpoint")
     or {x=0, y=0, z=0}
 
 
@@ -29,12 +29,12 @@ local function set_target(stack, param)
     end
 
     if param.playername then
-        minetest.chat_send_player(
+        core.chat_send_player(
             param.playername,
-            minetest.colorize("#00ff00",
-                              S("WAYFINDER BONDED TO: @1 @2",
-                                param.target_name,
-                                param.target_pos_string)))
+            core.colorize("#00ff00",
+                          S("WAYFINDER BONDED TO: @1 @2",
+                            param.target_name,
+                            param.target_pos_string)))
     end
 end
 
@@ -47,15 +47,15 @@ local function get_destination(player, stack)
 
     if posstring ~= "" then
 
-        local npos = minetest.string_to_pos(posstring)
-        local node = minetest.get_node(npos).name
+        local npos = core.string_to_pos(posstring)
+        local node = core.get_node(npos).name
 
         if node == "ignore" or node == "artifacts:waystone" then
-            return minetest.string_to_pos(posstring)
+            return core.string_to_pos(posstring)
         else
-            minetest.chat_send_player(player:get_player_name(),
-                                      minetest.colorize("#cc6600",
-                                                        S("WAYFINDER BOND LOST")))
+            core.chat_send_player(player:get_player_name(),
+                                  core.colorize("#cc6600",
+                                                S("WAYFINDER BOND LOST")))
             meta:set_string("target_pos", "")
             meta:set_string("description", "")
             return default_target
@@ -96,36 +96,36 @@ end
 local function on_use_function(itemstack, player, pointed_thing)
     -- possible only on nodes
     if pointed_thing.type ~= "node" then
-        --minetest.chat_send_player(player:get_player_name(),
-        --minetest.colorize("#cc6600",
+        --core.chat_send_player(player:get_player_name(),
+        --core.colorize("#cc6600",
         --"WAYFINDER CAN ONLY BOND TO ANTIQUORIUM"))
         return
     end
 
-    local nodepos = minetest.get_pointed_thing_position(pointed_thing)
-    local node = minetest.get_node(nodepos)
+    local nodepos = core.get_pointed_thing_position(pointed_thing)
+    local node = core.get_node(nodepos)
 
     local destination = itemstack:get_meta():get_string("target_pos")
     if destination ~= "" then
-        minetest.chat_send_player(
+        core.chat_send_player(
             player:get_player_name(),
-            minetest.colorize("#cc6600",
-                              S("WAYFINDER ALREADY BONDED")))
+            core.colorize("#cc6600",
+                          S("WAYFINDER ALREADY BONDED")))
         return
     end
 
     if node.name ~= "artifacts:waystone" then
-        minetest.chat_send_player(
+        core.chat_send_player(
             player:get_player_name(),
-            minetest.colorize("#cc6600",
-                              S("WAYFINDER CAN ONLY BOND TO WAYSTONE")))
+            core.colorize("#cc6600",
+                          S("WAYFINDER CAN ONLY BOND TO WAYSTONE")))
         return
     end
 
 
     -- check if waypoint name set in target node
-    local nodepos_string = minetest.pos_to_string(nodepos)
-    local nodemeta = minetest.get_meta(nodepos)
+    local nodepos_string = core.pos_to_string(nodepos)
+    local nodemeta = core.get_meta(nodepos)
     local waypoint_name = nodemeta:get_string("waypoint_name")
     local waypoint_pos = nodemeta:get_string("waypoint_pos")
     local skip_namechange = nodemeta:get_string("waypoint_skip_namechange")
@@ -145,7 +145,7 @@ local function on_use_function(itemstack, player, pointed_thing)
     else
         -- show the formspec to player
         itemmeta:set_string("tmp_target_pos", nodepos_string) --just save temporary
-        minetest.show_formspec(
+        core.show_formspec(
             player:get_player_name(), "wayfinder",
             "size[10,2.5]" ..
             "field[1,1;8,1;name;"..S("Destination name")..":;"..waypoint_name.."]"..
@@ -156,7 +156,7 @@ local function on_use_function(itemstack, player, pointed_thing)
 end
 
 -- Process the calibration using entered data
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
         if formname == "wayfinder" and fields.name and (fields.ok
                                                         or fields.key_enter) then
             local stack=player:get_wielded_item()
@@ -173,13 +173,13 @@ end)
 
 -- update inventory
 local steplimit = 0
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
         steplimit = steplimit + dtime
-        if not minetest.is_singleplayer and steplimit < 0.4 then
+        if not core.is_singleplayer and steplimit < 0.4 then
             return
         end
         steplimit = 0
-        for _,player in ipairs(minetest.get_connected_players()) do
+        for _,player in ipairs(core.get_connected_players()) do
             if player:get_inventory() then
                 for j,stack in ipairs(player:get_inventory():get_list("main")) do
                     if string.sub(stack:get_name(), 0, 19) == "artifacts:wayfinder" then
@@ -199,12 +199,12 @@ for i = 0, 15 do
     if i > 0 then
         groups.not_in_creative_inventory = 1
     end
-    minetest.register_tool("artifacts:wayfinder_"..i, {
-                               description = S("Wayfinder"),
-                               inventory_image = image,
-                               wield_image = image,
-                               groups = groups,
-                               on_use = on_use_function,
+    core.register_tool("artifacts:wayfinder_"..i, {
+                           description = S("Wayfinder"),
+                           inventory_image = image,
+                           wield_image = image,
+                           groups = groups,
+                           on_use = on_use_function,
     })
 end
 
@@ -243,4 +243,4 @@ local waystone_def = {
     groups = {cracky = 2, temp_pass = 1},
     after_place_node = EXILE.protection_after_place_node,
 }
-minetest.register_node("artifacts:waystone", waystone_def)
+core.register_node("artifacts:waystone", waystone_def)

@@ -2,12 +2,12 @@
 --ARTIFACTS
 ------------------------------------
 artifacts = {}
-artifacts.S = minetest.get_translator("artifacts")
+artifacts.S = core.get_translator("artifacts")
 artifacts.FS = function(...)
-    return minetest.formspec_escape(artifacts.S(...))
+    return core.formspec_escape(artifacts.S(...))
 end
 
-local modpath = minetest.get_modpath('artifacts')
+local modpath = core.get_modpath('artifacts')
 
 dofile(modpath..'/storage.lua')
 dofile(modpath..'/tools.lua')

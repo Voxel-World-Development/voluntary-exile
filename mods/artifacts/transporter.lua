@@ -45,15 +45,15 @@ local pad_time = 20
 --TRANSPORTER PAD
 
 local function set_charging(pos, length, interval)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     meta:set_int("charging", length)
-    minetest.get_node_timer(pos):start(interval)
+    core.get_node_timer(pos):start(interval)
 end
 
 local function transporter_particles(pos, percentage)
     local adjust = math.floor(160 * (0.01 * percentage))
     local adj_str = "^[colorize:#ff0000:"..tostring(adjust)
-    minetest.add_particlespawner({
+    core.add_particlespawner({
             amount = 15,
             time = 0.75,
             minpos = {x=pos.x, y=pos.y+0.3, z=pos.z},
@@ -72,7 +72,7 @@ local function transporter_particles(pos, percentage)
 end
 
 local function send_objects(target_pos, pos)
-    local Ray = minetest.raycast(pos, vector.new(pos.x, pos.y + 4, pos.z), true)
+    local Ray = core.raycast(pos, vector.new(pos.x, pos.y + 4, pos.z), true)
     local point
     repeat
         point = Ray:next()
@@ -89,7 +89,7 @@ local function teleport_effects(target_pos, pos, player, player_name,
     target_pos.y = target_pos.y + 0.5
 
     --effects at source
-    minetest.sound_play( {name="artifacts_transport", gain=1},
+    core.sound_play( {name="artifacts_transport", gain=1},
         {pos=pos, max_hear_distance=100})
     transporter_particles(pos, stretch)
 
@@ -101,16 +101,16 @@ local function teleport_effects(target_pos, pos, player, player_name,
     send_objects(target_pos, pos)
 
     --effects at target
-    minetest.sound_play( {name="artifacts_transport", gain=1},
+    core.sound_play( {name="artifacts_transport", gain=1},
         {pos=target_pos, max_hear_distance=100})
     transporter_particles(target_pos, stretch)
 
     --dangerous effects (super heated air)
     if not regulator then
-        local node = minetest.get_node(target_pos).name
+        local node = core.get_node(target_pos).name
         if node == 'air' then
-            minetest.set_node(target_pos, {name = 'climate:air_temp'})
-            local rmeta = minetest.get_meta(target_pos)
+            core.set_node(target_pos, {name = 'climate:air_temp'})
+            local rmeta = core.get_meta(target_pos)
             rmeta:set_float("temp", 3000)
         end
     end
@@ -121,8 +121,8 @@ local function teleport_effects(target_pos, pos, player, player_name,
     --means you get zapped instead of thrown to a random place,
     -- which serves the purpose of a fail either way
     if random ~= 'locked' then
-        local dest_node = minetest.get_node(target_pos).name
-        local def = minetest.registered_nodes[dest_node]
+        local dest_node = core.get_node(target_pos).name
+        local def = core.registered_nodes[dest_node]
         if dest_node == 'ignore' or (def and def.walkable) then
             --potentially went into a solid
             --return to origin
@@ -136,7 +136,7 @@ local function teleport_effects(target_pos, pos, player, player_name,
 
     -- prevent teleport spamming
     recent_teleports[player_name] = true
-    minetest.after(5, function(name)
+    core.after(5, function(name)
                        recent_teleports[name] = nil
     end,
                    player_name)
@@ -152,8 +152,8 @@ local function check_teleport_distance(dest, pos, range)
     end
     if dist > range then
         if dist > FULL_RANGE then
-            minetest.log("action", "Attempted to teleport too far: "..
-                         dump(dist).." > "..dump(range))
+            core.log("action", "Attempted to teleport too far: "..
+                     dump(dist).." > "..dump(range))
             return false, 100
         else
             local stretch = math.floor(( dist - SAFE_RANGE )/ 3000 * 100)
@@ -169,46 +169,46 @@ local function check_teleport_dest(dest, _pos, _range, random)
     -- check the destination node for pad, and the two nodes
     -- above for "walkthrough"
     -- "ignore" is ok, we could not emerge in time then.
-    local dest_bot = minetest.get_node({ x = dest.x,
-                                         y = dest.y  ,
-                                         z = dest.z })
-    local dest_mid = minetest.get_node({ x = dest.x,
-                                         y = dest.y+1,
-                                         z = dest.z })
-    local dest_top = minetest.get_node({ x = dest.x,
-                                         y = dest.y+2,
-                                         z = dest.z })
+    local dest_bot = core.get_node({ x = dest.x,
+                                     y = dest.y  ,
+                                     z = dest.z })
+    local dest_mid = core.get_node({ x = dest.x,
+                                     y = dest.y+1,
+                                     z = dest.z })
+    local dest_top = core.get_node({ x = dest.x,
+                                     y = dest.y+2,
+                                     z = dest.z })
 
     if random == "locked" then
         if dest_bot.name ~= 'ignore'
             and dest_bot.name ~= 'artifacts:transporter_pad'
             and dest_bot.name ~= 'artifacts:transporter_pad_charging'
             and dest_bot.name ~= 'artifacts:transporter_pad_active' then
-            minetest.log("action",
-                         "Attempted to teleport to non-transporter pad: "..
-                         dest_bot.name)
+            core.log("action",
+                     "Attempted to teleport to non-transporter pad: "..
+                     dest_bot.name)
             dest_ok = false
             return dest_ok
         end
     end
 
     if dest_mid.name ~= 'ignore' and dest_mid.name ~= 'air' then
-        local def = minetest.registered_nodes[dest_mid.name]
+        local def = core.registered_nodes[dest_mid.name]
         if def and def.walkable then
-            minetest.log("action",
-                         "Attempt to teleport blocked by lower node: "..
-                         dest_mid.name)
+            core.log("action",
+                     "Attempt to teleport blocked by lower node: "..
+                     dest_mid.name)
             dest_ok = false
             return dest_ok
         end
     end
 
     if dest_top.name ~= 'ignore' and dest_top.name ~= 'air' then
-        local def = minetest.registered_nodes[dest_top.name]
+        local def = core.registered_nodes[dest_top.name]
         if def and def.walkable then
-            minetest.log("action",
-                         "Attempt to teleport blocked by upper node: "..
-                         dest_top.name)
+            core.log("action",
+                     "Attempt to teleport blocked by upper node: "..
+                     dest_top.name)
             dest_ok = false
             return dest_ok
         end
@@ -248,8 +248,8 @@ local function do_teleport(pos, target_pos, random, player,
         return
     end
 
-    minetest.log("action", "Transporter activated by: "..
-                 player_name.." at "..pos.x.."/"..pos.y.."/"..pos.z)
+    core.log("action", "Transporter activated by: "..
+             player_name.." at "..pos.x.."/"..pos.y.."/"..pos.z)
 
     local inrange, stretch = check_teleport_distance(target_pos, pos, range)
 
@@ -260,12 +260,12 @@ local function do_teleport(pos, target_pos, random, player,
             target_pos = find_random_dest(target_pos)
             if not target_pos then
                 --failed to find a viable spot
-                minetest.sound_play("artifacts_transport_error",
-                                    {pos = pos, gain = 1,
-                                     max_hear_distance = 6})
-                minetest.log("action",
-                             "Attempted to teleport randomly but could "..
-                             "not find a target")
+                core.sound_play("artifacts_transport_error",
+                                {pos = pos, gain = 1,
+                                 max_hear_distance = 6})
+                core.log("action",
+                         "Attempted to teleport randomly but could "..
+                         "not find a target")
                 return
             end
         end
@@ -273,8 +273,8 @@ local function do_teleport(pos, target_pos, random, player,
     end
 
     if not dest_ok then
-        minetest.sound_play("artifacts_transport_fail",
-                            {pos = pos, gain = 1, max_hear_distance = 6})
+        core.sound_play("artifacts_transport_fail",
+                        {pos = pos, gain = 1, max_hear_distance = 6})
     else
         teleport_effects(target_pos, pos, player, player_name,
                          regulator, power, random, stretch)
@@ -285,7 +285,7 @@ end
 --after a time delay to allow for emerge the usual checks can be preformed
 local function get_transporter_target(pos, stabilizer)
 
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local target = meta:get_string('target_pos')
 
 
@@ -294,7 +294,7 @@ local function get_transporter_target(pos, stabilizer)
         --will go to random at source after area is emerged
         return pos, "random"
     elseif target ~= "" then
-        target = minetest.string_to_pos(target)
+        target = core.string_to_pos(target)
 
         --has a target but can't lock on
         if not stabilizer then
@@ -315,31 +315,31 @@ local function assess_transporter(pos)
     local regulator = false
 
     --get the position so it can be swapped out
-    local power = minetest.find_node_near(pos, 1,
-                                          {"artifacts:transporter_power"})
+    local power = core.find_node_near(pos, 1,
+                                      {"artifacts:transporter_power"})
 
-    if minetest.find_node_near(pos, 1,
-                               {"artifacts:transporter_focalizer"}) then
+    if core.find_node_near(pos, 1,
+                           {"artifacts:transporter_focalizer"}) then
         range = SAFE_RANGE
     else
-        minetest.sound_play("artifacts_transport_error",
-                            {pos = pos, gain = 1, max_hear_distance = 6})
+        core.sound_play("artifacts_transport_error",
+                        {pos = pos, gain = 1, max_hear_distance = 6})
     end
 
-    if minetest.find_node_near(pos, 1,
-                               {"artifacts:transporter_stabilizer"}) then
+    if core.find_node_near(pos, 1,
+                           {"artifacts:transporter_stabilizer"}) then
         stabilizer = true
     else
-        minetest.sound_play("artifacts_transport_error",
-                            {pos = pos, gain = 1, max_hear_distance = 6})
+        core.sound_play("artifacts_transport_error",
+                        {pos = pos, gain = 1, max_hear_distance = 6})
     end
 
-    if minetest.find_node_near(pos, 1,
-                               {"artifacts:transporter_regulator"}) then
+    if core.find_node_near(pos, 1,
+                           {"artifacts:transporter_regulator"}) then
         regulator = true
     else
-        minetest.sound_play("artifacts_transport_error",
-                            {pos = pos, gain = 1, max_hear_distance = 6})
+        core.sound_play("artifacts_transport_error",
+                        {pos = pos, gain = 1, max_hear_distance = 6})
     end
 
     return power, range, stabilizer, regulator
@@ -374,33 +374,33 @@ local function transporter_power_rightclick(pos, node, player,
         pInv:add_item("main", new)
         return itemstack
     else
-        minetest.item_drop(new, player, pos)
+        core.item_drop(new, player, pos)
     end
 end
 
 --
 local function finish_emerge(_blockpos, action, calls_remaining, pad_table)
     local pos, start_time = unpack(pad_table)
-    if ( action == minetest.EMERGE_ERRORED
-         or action == minetest.EMERGE_CANCELLED ) then
-        minetest.sound_play("artifacts_transport_error",
-                            {pos = pos, gain = 1, max_hear_distance = 6})
+    if ( action == core.EMERGE_ERRORED
+         or action == core.EMERGE_CANCELLED ) then
+        core.sound_play("artifacts_transport_error",
+                        {pos = pos, gain = 1, max_hear_distance = 6})
        return
     end
     if calls_remaining <= 0 then
         local function charge_pad()
             EXILE.switch_node(pos, "artifacts:transporter_pad_active")
-            minetest.sound_play("artifacts_transport_charged",
-                                {pos = pos, gain = 2, max_hear_distance = 20})
-            local color = tonumber(minetest.get_meta(pos):get("stretch") or 0)
+            core.sound_play("artifacts_transport_charged",
+                            {pos = pos, gain = 2, max_hear_distance = 20})
+            local color = tonumber(core.get_meta(pos):get("stretch") or 0)
             transporter_particles(pos, color)
 
         end
 
-        local total = minetest.get_gametime() - start_time
+        local total = core.get_gametime() - start_time
         if total < pad_time then
             local delay = pad_time - total
-            minetest.after(delay, charge_pad)
+            core.after(delay, charge_pad)
         else
             charge_pad()
         end
@@ -457,24 +457,24 @@ local function transporter_rightclick(pos, _node, _player,
                      y = dpos.y + MIN_DIST,
                      z = dpos.z + MIN_DIST}
 
-        minetest.emerge_area(p1, p2, finish_emerge,
-                             { pos, minetest.get_gametime()
+        core.emerge_area(p1, p2, finish_emerge,
+                         { pos, core.get_gametime()
         })
-        local dest = minetest.pos_to_string(dpos)
+        local dest = core.pos_to_string(dpos)
 
         --create charging pad and copy over meta data
-        local meta_tran = minetest.get_meta(pos)
+        local meta_tran = core.get_meta(pos)
 
         EXILE.switch_node(pos, "artifacts:transporter_pad_charging")
-        minetest.sound_play("artifacts_transport_charge",
-                            {pos = pos, gain = 2, max_hear_distance = 20})
+        core.sound_play("artifacts_transport_charge",
+                        {pos = pos, gain = 2, max_hear_distance = 20})
         meta_tran:set_string("tmp_dest", dest)
         meta_tran:set_string("tmp_random", random)
         meta_tran:set_string("stretch", stretch)
 
     else
-        minetest.sound_play("artifacts_transport_error",
-                            {pos = pos, gain = 1, max_hear_distance = 6})
+        core.sound_play("artifacts_transport_error",
+                        {pos = pos, gain = 1, max_hear_distance = 6})
     end
 
 end
@@ -491,15 +491,15 @@ local function active_transporter_rightclick(pos, _node, player,
     local power, range, _, regulator  = assess_transporter(pos)
     if power then
 
-        local meta_tran = minetest.get_meta(pos)
-        local dest = minetest.string_to_pos(
+        local meta_tran = core.get_meta(pos)
+        local dest = core.string_to_pos(
             meta_tran:get_string("tmp_dest"))
         local random = meta_tran:get_string("tmp_random")
 
         do_teleport(pos, dest, random, player, range, regulator, power)
     else
-        minetest.sound_play("artifacts_transport_error",
-                            {pos = pos, gain = 1, max_hear_distance = 6})
+        core.sound_play("artifacts_transport_error",
+                        {pos = pos, gain = 1, max_hear_distance = 6})
     end
 
 end
@@ -518,20 +518,20 @@ local function set_from_key(itemstack, placer, pointed_thing)
     end
 
     local pt_under = pointed_thing.under
-    local node = minetest.get_node(pt_under).name
+    local node = core.get_node(pt_under).name
     local player_name = placer:get_player_name()
     local pos = placer:get_pos()
 
     if node ~= "artifacts:transporter_pad" then
-        minetest.chat_send_player(player_name,
-                                  minetest.colorize("#cc6600",
-                                                    S("KEY CAN ONLY SET DESTINATIONS FOR TRANSPORTER PAD")))
+        core.chat_send_player(player_name,
+                              core.colorize("#cc6600",
+                                            S("KEY CAN ONLY SET DESTINATIONS FOR TRANSPORTER PAD")))
         return
     end
 
 
     if node == "artifacts:transporter_pad" then
-        local meta_tran = minetest.get_meta(pt_under)
+        local meta_tran = core.get_meta(pt_under)
         --local _, range, _, _  = assess_transporter(pt_under)
         -- really just need range (for what?)
         local ok_string = S("Bond Transporter to Target")
@@ -547,7 +547,7 @@ local function set_from_key(itemstack, placer, pointed_thing)
 
         --use saved location to set transporter's target.
         if posstring ~= ""
-            and not minetest.is_protected(pt_under, player_name) then
+            and not core.is_protected(pt_under, player_name) then
 
 
             -- call a formspec to make it harder to accidently set a
@@ -556,65 +556,65 @@ local function set_from_key(itemstack, placer, pointed_thing)
             -- temporary save transporter position, target pos and name
             -- so it can be used by formspec
             local player_meta = placer:get_meta()
-            local tmp_tran_pos = minetest.pos_to_string(pt_under)
+            local tmp_tran_pos = core.pos_to_string(pt_under)
             local target_name = meta:get_string("target_name")
             player_meta:set_string("tmp_tran_pos", tmp_tran_pos)
             player_meta:set_string("tmp_target_name", target_name)
             player_meta:set_string("tmp_target_pos", posstring)
 
-            minetest.show_formspec(player_name, "set_from_trans_key",
-                                   "size[10,2.5]" ..
-                                   "label[1,1;"..S("Target name")..": "..
-                                   target_name.."]"..
-                                   "button_exit[0.7,2;3,1;cancel;"..S("Cancel").."]"..
-                                   "button_exit[3.7,2;5,1;ok;" ..
-                                   ok_string .. "]" )
+            core.show_formspec(player_name, "set_from_trans_key",
+                               "size[10,2.5]" ..
+                               "label[1,1;"..S("Target name")..": "..
+                               target_name.."]"..
+                               "button_exit[0.7,2;3,1;cancel;"..S("Cancel").."]"..
+                               "button_exit[3.7,2;5,1;ok;" ..
+                               ok_string .. "]" )
 
         elseif posstring == "" then
-            minetest.chat_send_player(player_name,
-                                      minetest.colorize("#cc6600",
-                                                        S("KEY IS BLANK!: use leftclick to save this location")))
-            minetest.sound_play("artifacts_transport_error",
-                                {pos = pos, gain = 1,
-                                 max_hear_distance = 6})
+            core.chat_send_player(player_name,
+                                  core.colorize("#cc6600",
+                                                S("KEY IS BLANK!: use leftclick to save this location")))
+            core.sound_play("artifacts_transport_error",
+                            {pos = pos, gain = 1,
+                             max_hear_distance = 6})
         end
     end
 end
 
 
 -- Set from key from formspec
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
         if formname == "set_from_trans_key" and
             (fields.ok or fields.key_enter) then
 
             --get temp saved data
             local player_meta = player:get_meta()
-            local pos_tran = minetest.string_to_pos(
+            local pos_tran = core.string_to_pos(
                 player_meta:get_string("tmp_tran_pos"))
             local target_name = player_meta:get_string("tmp_target_name")
             local target_pos = player_meta:get_string("tmp_target_pos")
 
 
             --set transporter
-            local meta_tran = minetest.get_meta(pos_tran)
+            local meta_tran = core.get_meta(pos_tran)
             meta_tran:set_string("target_name", target_name)
             meta_tran:set_string("target_pos", target_pos)
             EXILE.infotext_set_new(pos_tran, meta_tran)
 
             local player_name = player:get_player_name()
-            minetest.sound_play( 'artifacts_key',
-                                 { pos = pos_tran, gain = 1,
-                                   max_hear_distance = 5,})
-            minetest.chat_send_player(
+            core.sound_play( 'artifacts_key',
+                             { pos = pos_tran, gain = 1,
+                               max_hear_distance = 5,})
+            core.chat_send_player(
                 player_name,
-                minetest.colorize("#00ff00",
-                                  S("TRANSPORTER DESTINATION SET TO: @1 at @2",
-                                    target_name,target_pos)))
+                core.colorize("#00ff00",
+                              S("TRANSPORTER DESTINATION SET TO: @1 at @2",
+                                target_name,target_pos)))
             --"TRANSPORTER DESTINATION SET TO: "..
             --target_name.." at "..target_pos))
-            minetest.sound_play("artifacts_transport_fail",
-                                {pos = player:get_pos(), gain = 1,
-                                 max_hear_distance = 6})
+            core.sound_play("artifacts_transport_fail",
+                            {pos = player:get_pos(), gain = 1,
+                             max_hear_distance = 6})
 
             --clear temp
             player_meta:set_string("tmp_tran_pos", "")
@@ -636,14 +636,14 @@ local function save_to_key(itemstack, player, pointed_thing)
     end
 
     local pt_under = pointed_thing.under
-    local node = minetest.get_node(pt_under).name
+    local node = core.get_node(pt_under).name
     local player_name = player:get_player_name()
 
     if node ~= "artifacts:transporter_pad" then
-        minetest.chat_send_player(
+        core.chat_send_player(
             player_name,
-            minetest.colorize("#cc6600",
-                              S("KEY CAN ONLY SAVE FROM TRANSPORTER PAD")))
+            core.colorize("#cc6600",
+                          S("KEY CAN ONLY SAVE FROM TRANSPORTER PAD")))
         return
     end
 
@@ -657,7 +657,7 @@ local function save_to_key(itemstack, player, pointed_thing)
         if posstring ~= "" then
             --key already bonded, give chance to wipe it
             local target_name = meta:get_string("target_name")
-            minetest.show_formspec(
+            core.show_formspec(
                 player_name, "wipe_trans_key",
                 "size[10,2.5]" ..
                 "label[1,1;"..S("Key's target name")..": "..
@@ -669,14 +669,14 @@ local function save_to_key(itemstack, player, pointed_thing)
         elseif posstring == "" then
             --save location to the key
             -- show the formspec to player
-            local tmp_target_pos = minetest.pos_to_string(pt_under)
+            local tmp_target_pos = core.pos_to_string(pt_under)
             meta:set_string("tmp_target_pos", tmp_target_pos)
 
             --different form depending on if transporter already has a name
-            local meta_tran = minetest.get_meta(pt_under)
+            local meta_tran = core.get_meta(pt_under)
             local tran_name = meta_tran:get_string("tran_name")
             if tran_name == "" then
-                minetest.show_formspec(
+                core.show_formspec(
                     player_name,
                     "create_transporter_key_nameless",
                     "size[10,2.5]" ..
@@ -685,7 +685,7 @@ local function save_to_key(itemstack, player, pointed_thing)
                     "button_exit[3.7,2;5,1;ok;"..S("Create Bonded Key").."]" )
                 return itemstack
             else
-                minetest.show_formspec(
+                core.show_formspec(
                     player_name, "create_transporter_key",
                     "size[10,2.5]" ..
                     "label[1,1;"..S("Destination name")..": "..tran_name.."]"..
@@ -699,7 +699,7 @@ end
 
 
 --wipe transporter key
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
         if formname == "wipe_trans_key" and fields.ok then
             -- #TODO: test, see if we need to ensure wielded item hasn't changed?
             local stack=player:get_wielded_item()
@@ -708,9 +708,9 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
             meta:set_string("target_name", "target_name")
             meta:set_string("description", S("Transporter Key"))
 
-            minetest.sound_play("artifacts_transport_error",
-                                {pos = player:get_pos(), gain = 1,
-                                 max_hear_distance = 6})
+            core.sound_play("artifacts_transport_error",
+                            {pos = player:get_pos(), gain = 1,
+                             max_hear_distance = 6})
 
             player:set_wielded_item(stack)
 
@@ -720,7 +720,7 @@ end)
 
 
 -- Save key from formspec (first time transporter saved from, sets location name)
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
         if formname == "create_transporter_key_nameless"
             and fields.name and (fields.ok or fields.key_enter) then
             local player_name = player:get_player_name()
@@ -742,19 +742,19 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
             meta:set_string("tmp_target_pos", "")
 
             --set name and infotext of transporter
-            target = minetest.string_to_pos(target)
-            local meta_tran = minetest.get_meta(target)
+            target = core.string_to_pos(target)
+            local meta_tran = core.get_meta(target)
             meta_tran:set_string("tran_name", target_name)
             EXILE.infotext_set_new(target, meta_tran)
 
-            minetest.chat_send_player(
+            core.chat_send_player(
                 player_name,
-                minetest.colorize("#00ff00",
-                                  S("TRANSPORTER KEY CREATED TO: @1",target_name)))
+                core.colorize("#00ff00",
+                              S("TRANSPORTER KEY CREATED TO: @1",target_name)))
             --"TRANSPORTER KEY CREATED TO: "..target_name))
-            minetest.sound_play("artifacts_transport_fail",
-                                {pos = player:get_pos(), gain = 1,
-                                 max_hear_distance = 6})
+            core.sound_play("artifacts_transport_fail",
+                            {pos = player:get_pos(), gain = 1,
+                             max_hear_distance = 6})
 
             player:set_wielded_item(stack)
         end
@@ -763,7 +763,7 @@ end)
 
 
 -- Save key from formspec (location already named)
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
         if formname == "create_transporter_key" and
             (fields.ok or fields.key_enter) then
             local player_name = player:get_player_name()
@@ -773,8 +773,8 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
             local target = meta:get_string("tmp_target_pos")
             meta:set_string("target_pos", target)
 
-            local meta_tran = minetest.get_meta(
-                minetest.string_to_pos(target))
+            local meta_tran = core.get_meta(
+                core.string_to_pos(target))
             local target_name = meta_tran:get_string("tran_name")
 
             meta:set_string("target_name", target_name)
@@ -783,14 +783,14 @@ minetest.register_on_player_receive_fields(function(player, formname, fields)
 
             meta:set_string("tmp_target_pos", "")
 
-            minetest.chat_send_player(
+            core.chat_send_player(
                 player_name,
-                minetest.colorize("#00ff00",
-                                  S("TRANSPORTER KEY CREATED TO: @1",target_name)))
+                core.colorize("#00ff00",
+                              S("TRANSPORTER KEY CREATED TO: @1",target_name)))
             --"TRANSPORTER KEY CREATED TO: "..target_name))
-            minetest.sound_play("artifacts_transport_fail",
-                                {pos = player:get_pos(), gain = 1,
-                                 max_hear_distance = 6})
+            core.sound_play("artifacts_transport_fail",
+                            {pos = player:get_pos(), gain = 1,
+                             max_hear_distance = 6})
 
             player:set_wielded_item(stack)
         end
@@ -805,7 +805,7 @@ end)
 
 
 local function charge_power(pos, selfname, name, _length)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local charging = meta:get_int("charging")
 
     --exchange accumulated heat
@@ -851,7 +851,7 @@ local pad_nodebox = {
     }
 }
 
-minetest.register_node('artifacts:transporter_pad', {
+core.register_node('artifacts:transporter_pad', {
     description = S('Transporter Pad'),
     tiles = {'artifacts_antiquorium.png'},
     stack_max = EXILE.stack_max_bulky,
@@ -879,7 +879,7 @@ minetest.register_node('artifacts:transporter_pad', {
     end
 })
 
-minetest.register_node('artifacts:transporter_pad_charging',  {
+core.register_node('artifacts:transporter_pad_charging',  {
     description = S('Transporter Pad (Charging)'),
     tiles = {'artifacts_antiquorium.png^artifacts_moon_glass.png'},
     stack_max = EXILE.stack_max_bulky,
@@ -904,7 +904,7 @@ minetest.register_node('artifacts:transporter_pad_charging',  {
     sounds = nodes_nature.node_sound_glass_defaults(),
 })
 
-minetest.register_node('artifacts:transporter_pad_active', {
+core.register_node('artifacts:transporter_pad_active', {
     description = S('Transporter Pad (active)'),
     tiles = {'artifacts_antiquorium.png^artifacts_sun_stone.png'},
     stack_max = EXILE.stack_max_bulky,
@@ -929,12 +929,12 @@ minetest.register_node('artifacts:transporter_pad_active', {
     on_rightclick = active_transporter_rightclick,
     sounds = nodes_nature.node_sound_glass_defaults(),
     on_construct = function(pos)
-        minetest.get_node_timer(pos):start(30)
+        core.get_node_timer(pos):start(30)
     end,
     on_timer = function(pos, _elapsed)
         EXILE.switch_node(pos, "artifacts:transporter_pad")
-        minetest.sound_play("artifacts_transport_fail",
-                            {pos = pos, gain = 1, max_hear_distance = 6})
+        core.sound_play("artifacts_transport_fail",
+                        {pos = pos, gain = 1, max_hear_distance = 6})
     end,
 })
 
@@ -957,7 +957,7 @@ local power_core_nodebox = {
     }
 }
 
-minetest.register_node('artifacts:transporter_power', {
+core.register_node('artifacts:transporter_power', {
     description = S('Transporter Power Core (charged)'),
     tiles = {
         'artifacts_sun_stone.png',
@@ -974,7 +974,7 @@ minetest.register_node('artifacts:transporter_power', {
     on_rightclick = transporter_power_rightclick,
 })
 
-minetest.register_node('artifacts:transporter_power_dep', {
+core.register_node('artifacts:transporter_power_dep', {
     description = S('Transporter Power Core (depleted)'),
     tiles = {
         'artifacts_moon_glass.png',
@@ -998,7 +998,7 @@ minetest.register_node('artifacts:transporter_power_dep', {
     on_rightclick = transporter_power_rightclick,
 })
 
-minetest.register_node('artifacts:transporter_focalizer', {
+core.register_node('artifacts:transporter_focalizer', {
     description = S('Transporter Focalizer'),
     tiles = {'artifacts_antiquorium.png'},
     stack_max = EXILE.stack_max_bulky,
@@ -1025,7 +1025,7 @@ minetest.register_node('artifacts:transporter_focalizer', {
     after_place_node = EXILE.protection_after_place_node,
 })
 
-minetest.register_node('artifacts:transporter_stabilizer', {
+core.register_node('artifacts:transporter_stabilizer', {
     description = S('Transporter Stabilizer'),
     tiles = {'artifacts_antiquorium.png'},
     stack_max = EXILE.stack_max_bulky,
@@ -1048,7 +1048,7 @@ minetest.register_node('artifacts:transporter_stabilizer', {
     after_place_node = EXILE.protection_after_place_node,
 })
 
-minetest.register_node('artifacts:transporter_regulator', {
+core.register_node('artifacts:transporter_regulator', {
     description = S('Transporter Regulator'),
     tiles = {'artifacts_antiquorium.png'},
     stack_max = EXILE.stack_max_bulky,
@@ -1075,12 +1075,12 @@ minetest.register_node('artifacts:transporter_regulator', {
     after_place_node = EXILE.protection_after_place_node,
 })
 
-minetest.register_tool('artifacts:transporter_key', {
-                           description = S('Transporter Key'),
-                           inventory_image = 'artifacts_transporter_key.png',
-                           --groups = {},
-                           on_use = save_to_key,
-                           on_place = set_from_key,
+core.register_tool('artifacts:transporter_key', {
+                       description = S('Transporter Key'),
+                       inventory_image = 'artifacts_transporter_key.png',
+                       --groups = {},
+                       on_use = save_to_key,
+                       on_place = set_from_key,
 })
 
 

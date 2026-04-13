@@ -22,7 +22,7 @@ end
 
 -- Set HUD flags 'on joinplayer'
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         update_hud_flags(player)
 end)
 
@@ -30,13 +30,13 @@ end)
 -- Cyclic update of HUD flags
 
 local function cyclic_update()
-    for _, player in ipairs(minetest.get_connected_players()) do
+    for _, player in ipairs(core.get_connected_players()) do
         update_hud_flags(player)
     end
-    minetest.after(5.3, cyclic_update)
+    core.after(5.3, cyclic_update)
 end
 
-minetest.after(5.3, cyclic_update)
+core.after(5.3, cyclic_update)
 
 
 -- Mapping kit item
@@ -52,4 +52,4 @@ local mapkit = {
     end,
 }
 
-minetest.register_craftitem("artifacts:mapping_kit", mapkit)
+core.register_craftitem("artifacts:mapping_kit", mapkit)
