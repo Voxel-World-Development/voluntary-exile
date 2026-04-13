@@ -1,5 +1,5 @@
 -------------------------------------------------------
---local modpath = minetest.get_modpath("exile_env_sounds")
+--local modpath = core.get_modpath("exile_env_sounds")
 
 --dofile(modpath .. "/flowing_water.lua")
 --dofile(modpath .. "/beach_waves.lua")
@@ -43,12 +43,12 @@ local function update_sound(player)
     if ran()<0.7 then
         local water_nodes = {"nodes_nature:freshwater_flowing",
                              "nodes_nature:salt_water_flowing"}
-        local wpos, _ = minetest.find_nodes_in_area(areamin, areamax,
-                                                    water_nodes)
+        local wpos, _ = core.find_nodes_in_area(areamin, areamax,
+                                                water_nodes)
         local waters = #wpos
 
         if waters >= 2 then
-            minetest.sound_play(
+            core.sound_play(
                 "env_sounds_water",
                 {
                     pos = posav(wpos, waters),
@@ -65,16 +65,16 @@ local function update_sound(player)
 
             local water_nodes = {"nodes_nature:salt_water_flowing",
                                  "nodes_nature:salt_water_source"}
-            local wpos, _ = minetest.find_nodes_in_area(areamin, areamax,
-                                                        water_nodes)
+            local wpos, _ = core.find_nodes_in_area(areamin, areamax,
+                                                    water_nodes)
             local waters = #wpos
 
             if waters >= 9 then
                 local ground_nodes = {"group:crumbly", "group:cracky"}
-                local gpos = minetest.find_node_near(ppos, 2, ground_nodes)
+                local gpos = core.find_node_near(ppos, 2, ground_nodes)
 
                 if gpos then
-                    minetest.sound_play(
+                    core.sound_play(
                         "env_sounds_waves",
                         {
                             pos = posav(wpos, waters),
@@ -92,11 +92,11 @@ local function update_sound(player)
 
         local lava_nodes = {"nodes_nature:lava_flowing",
                             "nodes_nature:lava_source"}
-        local lpos, _ = minetest.find_nodes_in_area(areamin, areamax,lava_nodes)
+        local lpos, _ = core.find_nodes_in_area(areamin, areamax,lava_nodes)
         local lavas = #lpos
 
         if lavas >= 1 then
-            minetest.sound_play(
+            core.sound_play(
                 "env_sounds_lava",
                 {
                     pos = posav(lpos, lavas),
@@ -111,7 +111,7 @@ local function update_sound(player)
     if ran()<0.7 then
 
         local nodes = {"artifacts:void_space"}
-        local lpos, _ = minetest.find_nodes_in_area(areamin, areamax, nodes)
+        local lpos, _ = core.find_nodes_in_area(areamin, areamax, nodes)
         local exotics = #lpos
 
         if exotics >= 1 then
@@ -121,7 +121,7 @@ local function update_sound(player)
                 pitch = {0.9, 1.1}, gain = min(0.3 + exotics * 0.01, 1)
             })
 
-            minetest.add_particlespawner({
+            core.add_particlespawner({
                 amount = 12,
                 time = 12,
                 minpos = {x=ppos.x-3, y=ppos.y-1, z=ppos.z-3},
@@ -166,13 +166,13 @@ local function update_sound(player)
 
                     local leafy_nodes = {"group:woody_plant",
                                          "group:fibrous_plant"}
-                    local lpos, _ = minetest.find_nodes_in_area(areamin,
-                                                                areamax,
-                                                                leafy_nodes)
+                    local lpos, _ = core.find_nodes_in_area(areamin,
+                                                            areamax,
+                                                            leafy_nodes)
                     local leafy = #lpos
                     if leafy >= 5 then
 
-                        minetest.sound_play(
+                        core.sound_play(
                             "env_sounds_wind_strong",
                             {
                                 pos = posav(lpos, leafy),
@@ -192,12 +192,12 @@ local function update_sound(player)
 
                     local leafy_nodes = {"group:woody_plant",
                                          "group:fibrous_plant"}
-                    local lpos, _ = minetest.find_nodes_in_area(areamin, areamax,
-                                                                leafy_nodes)
+                    local lpos, _ = core.find_nodes_in_area(areamin, areamax,
+                                                            leafy_nodes)
                     local leafy = #lpos
                     if leafy >= 5 then
 
-                        minetest.sound_play(
+                        core.sound_play(
                             "env_sounds_wind_light",
                             {
                                 pos = posav(lpos, leafy),
@@ -222,11 +222,11 @@ local function update_sound(player)
 
             local r = ran(-15,15)
             local ranpos = {x = ppos.x + r, y = ppos.y + r/10, z = ppos.z + r }
-            local node = minetest.get_node(ranpos).name
+            local node = core.get_node(ranpos).name
 
             if node ~= 'air' then return end
 
-            local l = minetest.get_node_light(ranpos)
+            local l = core.get_node_light(ranpos)
             if l < 6 then
 
                 local roll = ran()
@@ -257,7 +257,7 @@ local function update_sound(player)
 
                 end
 
-                minetest.add_particlespawner({
+                core.add_particlespawner({
                         amount = 24,
                         time = 12,
                         minpos = {x=ranpos.x-5, y=ranpos.y-3, z=ranpos.z-5},
@@ -286,7 +286,7 @@ end
 
 -- Update sound 'on joinplayer'
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         update_sound(player)
 end)
 
@@ -294,10 +294,10 @@ end)
 -- Cyclic sound update
 
 local function cyclic_update()
-    for _, player in pairs(minetest.get_connected_players()) do
+    for _, player in pairs(core.get_connected_players()) do
         update_sound(player)
     end
-    minetest.after(4, cyclic_update)
+    core.after(4, cyclic_update)
 end
 
-minetest.after(0, cyclic_update)
+core.after(0, cyclic_update)
