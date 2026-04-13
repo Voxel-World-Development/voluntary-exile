@@ -17,11 +17,11 @@ local create_mob = function(placer, itemstack, name, pos)
     local meta_table = meta:to_table()
     local memory
     if meta_table.fields.memory then
-        memory=minetest.deserialize(meta_table.fields.memory)
+        memory=core.deserialize(meta_table.fields.memory)
 
     end
-    local sdata = minetest.serialize(meta_table)
-    local mob = minetest.add_entity(pos, name, sdata)
+    local sdata = core.serialize(meta_table)
+    local mob = core.add_entity(pos, name, sdata)
 
     local ent = mob:get_luaentity()
     ent.hp = tonumber(meta:get_string("hp")) or ent.hp
@@ -47,7 +47,7 @@ local pos_to_spawn = function(name, pos)
     local x = pos.x
     local y = pos.y
     local z = pos.z
-    local def = type(name) == "table" and name or minetest.registered_entities[name]
+    local def = type(name) == "table" and name or core.registered_entities[name]
     local props = def.initial_properties
     if not def or not props then return end
     if props.visual_size.x then
@@ -379,7 +379,7 @@ animals.register_spawnegg = function(name, def, animal)
          "animals.register_spawnegg: provided spawnegg definition is not a table!")
   -- animal getting
   animal = type(animal) == "table" and animal or type(animal) == "string" and animal or name
-  animal = type(animal) == "table" and animal or type(animal) == "string" and minetest.registered_entities[animal]
+  animal = type(animal) == "table" and animal or type(animal) == "string" and core.registered_entities[animal]
   assert(animal,
     "animals.register_spawnegg: was given an improper 'animal' definition (3rd function paramter) for "..name..
     ". Was not given a definition table or could not find provided string in registered_entities.")
@@ -388,8 +388,8 @@ animals.register_spawnegg = function(name, def, animal)
          "animals.register_spawnegg: was not provided a string for name, got '"
          ..type(name).."'")
   -- fix name properly (we use it to find textures sometimes)
-  name = name:sub(1,1) == ":" and minetest.get_current_modname()..name or
-      not name:match(":") and minetest.get_current_modname()..":"..name or name
+  name = name:sub(1,1) == ":" and core.get_current_modname()..name or
+      not name:match(":") and core.get_current_modname()..":"..name or name
 
   -- custom definitions
   def.spawn_animal = animal
@@ -430,7 +430,7 @@ animals.register_spawnegg = function(name, def, animal)
       -- am I clicking on something with an existing on_rightclick function?
       local nodedef = EXILE.get_nodedef(pointed_thing.under)
       -- don't run rightclick function if sneaking
-      if (minetest.is_player(placer) and not placer:get_player_control().sneak) and
+      if (core.is_player(placer) and not placer:get_player_control().sneak) and
       (nodedef and nodedef.drawtype ~= "liquid" and -- ignore liquids
           pointed_thing.type ~= nil) then
           -- prevent running on_rightclick function upon custom item drop
@@ -449,8 +449,8 @@ animals.register_spawnegg = function(name, def, animal)
           spawn_pos = pointed_thing.under + vector.new(0,-1,0)
       end
       if spawn_pos
-          and not minetest.is_protected(spawn_pos,
-                                        placer:get_player_name()) then
+          and not core.is_protected(spawn_pos,
+                                    placer:get_player_name()) then
           spawn_pos = pos_to_spawn(s_animal, spawn_pos)
           local ent = create_mob(placer, itemstack, s_animal.name, spawn_pos)
           --set energy value
@@ -476,7 +476,7 @@ animals.register_spawnegg = function(name, def, animal)
   -- custom functions
   -- slaughtering mechanics
   def._on_use_item = def._on_use_item or function(player, wielded_item, pointed_thing)
-      if not minetest.is_player(player) then return end
+      if not core.is_player(player) then return end
       local itemdef = wielded_item:get_definition()
       if not itemdef then return end
       -- get and play slaughter sound
@@ -490,7 +490,7 @@ animals.register_spawnegg = function(name, def, animal)
               inv:add_item("main", item)
           -- no inventory or no room in inventory
           else
-              minetest.add_item(player:get_pos() + vector.new(0,1,0), item)
+              core.add_item(player:get_pos() + vector.new(0,1,0), item)
               if itemdef.sounds.slaughter_drop then
                   EXILE.sound_play(player:get_pos(), itemdef.sounds.slaughter_drop)
               end
@@ -500,8 +500,8 @@ animals.register_spawnegg = function(name, def, animal)
       return wielded_item
   end
   -- register spawnegg and return definition
-  minetest.register_craftitem(name, def)
-  return minetest.registered_items[name]
+  core.register_craftitem(name, def)
+  return core.registered_items[name]
 end
 
 
@@ -513,7 +513,7 @@ animals.capture = function(self, clicker)
         stack_meta:set_string("hp", self.hp)
     end
     if self.memory then
-        stack_meta:set_string("memory", minetest.serialize(self.memory))
+        stack_meta:set_string("memory", core.serialize(self.memory))
     end
 
     local inv = clicker:get_inventory()
@@ -521,7 +521,7 @@ animals.capture = function(self, clicker)
         inv:add_item("main", new_stack)
         -- fix for pegasun scared sound playing globally (delete object on delay)
         self.about_to_go = true  -- no duplicate capture during delay
-        minetest.after(0.05,function()
+        core.after(0.05,function()
             self.object:remove()
         end)
     else

@@ -60,7 +60,7 @@ local function brain(self)
 
 
             --feeding
-            local light = (minetest.get_node_light(pos) or 0)
+            local light = (core.get_node_light(pos) or 0)
 
             if light <= 12 then
                 --hungry eat stuff in the dark
@@ -241,7 +241,7 @@ self_data = {
             if not data then return false,true end -- break egg
             local egg_time = data.egg_time
             local temp = climate.get_point_temp(pos)
-            local light = (minetest.get_node_light(pos) or 0)
+            local light = (core.get_node_light(pos) or 0)
             local comflight = light <= 10 -- comfortable light
             -- comfortable temp ("day" more than 18C, more than 9C otherwise)
             local comftemp = comflight and temp > 9 or temp > 18

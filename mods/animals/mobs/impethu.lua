@@ -44,7 +44,7 @@ local function brain(self)
 
         end
 
-        local light = (minetest.get_node_light(pos) or 0)
+        local light = (core.get_node_light(pos) or 0)
         if (light > self.max_light) then
             --fatigued by light
 
@@ -81,11 +81,11 @@ local function brain(self)
                     else
                         animals.hq_roam_walkable_group(self, 'sediment', nil, 15)
                     end
-                    local u_node = minetest.get_node(pos+vector.new(0,-1,0))
+                    local u_node = core.get_node(pos+vector.new(0,-1,0))
                     -- why use several get_item_group calls?
                     u_node = EXILE.merge_tables(u_node,
-                                                  minetest.registered_nodes[
-                                                      u_node.name] or {})
+                                                core.registered_nodes[
+                                                            u_node.name] or {})
                     if u_node.groups then
                         if u_node.groups.stone
                             or u_node.groups.boulder then
@@ -243,7 +243,7 @@ self_data = {
             local egg_time = data.egg_time
             local temp = climate.get_point_temp(pos)
             -- light equal to or less than tolerable light
-            local comflight = (minetest.get_node_light(pos) or 0) <= self_data.max_light
+            local comflight = (core.get_node_light(pos) or 0) <= self_data.max_light
             -- darkness must have a warm temp of 14, otherwise a day temp can be 8
             local comftemp = comflight and temp > 14 or temp > 8
             -- 5% chance to hatch in bad light - if hatch fails, then increase egg_time length on random
