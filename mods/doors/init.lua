@@ -9,12 +9,12 @@ doors.registered_doors = {}
 doors.registered_trapdoors = {}
 
 -- Load support for MT game translation.
-local S = minetest.get_translator("doors")
+local S = core.get_translator("doors")
 
 
 -- returns an object to a door object or nil
 function doors.get(pos)
-    local node_name = minetest.get_node(pos).name
+    local node_name = core.get_node(pos).name
     if doors.registered_doors[node_name] then
         -- A normal upright door
         return {
@@ -35,7 +35,7 @@ function doors.get(pos)
                 return doors.door_toggle(self.pos, nil, player)
             end,
             state = function(self)
-                local state = minetest.get_meta(self.pos):get_int("state")
+                local state = core.get_meta(self.pos):get_int("state")
                 return state %2 == 1
             end
         }
@@ -59,7 +59,7 @@ function doors.get(pos)
                 return doors.trapdoor_toggle(self.pos, nil, player)
             end,
             state = function(self)
-                return minetest.get_node(self.pos).name:sub(-5) == "_open"
+                return core.get_node(self.pos).name:sub(-5) == "_open"
             end
         }
     else
@@ -69,7 +69,7 @@ end
 
 -- this hidden node is placed on top of the bottom, and prevents
 -- nodes from being placed in the top half of the door.
-minetest.register_node(
+core.register_node(
     "doors:hidden", {
         description = S("Hidden Door Segment"),
         -- can't use airlike otherwise falling nodes will turn to entities
@@ -130,9 +130,9 @@ local transform = {
 }
 
 function doors.door_toggle(pos, node, clicker, itemstack)
-    local meta = minetest.get_meta(pos)
-    node = node or minetest.get_node(pos)
-    local def = minetest.registered_nodes[node.name]
+    local meta = core.get_meta(pos)
+    node = node or core.get_node(pos)
+    local def = core.registered_nodes[node.name]
     local name = def.door.name
     local cname = clicker:get_player_name()
 
@@ -148,12 +148,12 @@ function doors.door_toggle(pos, node, clicker, itemstack)
         state = tonumber(state)
     end
 
-    if def.protected and minetest.is_protected(pos, cname) then
-        minetest.chat_send_player(cname,S("You can't open this door, "),cname)
+    if def.protected and core.is_protected(pos, cname) then
+        core.chat_send_player(cname,S("You can't open this door, "),cname)
         return itemstack
     end
 
-    local cdir = minetest.dir_to_facedir(clicker:get_look_dir())
+    local cdir = core.dir_to_facedir(clicker:get_look_dir())
     cdir = (cdir + 2) % 4 -- < reverse facing to match doors
     local barred = meta:get_int("barred")
 
@@ -166,24 +166,24 @@ function doors.door_toggle(pos, node, clicker, itemstack)
                                    itemstack:get_name() == "tech:stick" ) then
                     itemstack:add_item("tech:stick")
                 else
-                    minetest.item_drop(ItemStack("tech:stick"), clicker, pos)
+                    core.item_drop(ItemStack("tech:stick"), clicker, pos)
                 end
             end
 
-            minetest.chat_send_player(cname, "You unbar the door.")
+            core.chat_send_player(cname, "You unbar the door.")
             if not def.protected then -- unprotected only gets temporary owner
                 meta:set_string("owner", "")
             end
         else
-            minetest.chat_send_player(cname,
-                                      "This door is barred from the inside.")
+            core.chat_send_player(cname,
+                                  "This door is barred from the inside.")
         end
         return
     end
     if itemstack and itemstack:get_name() == "tech:stick" then
         if cdir == node.param2 and state == 0 then
             meta:set_int("barred", 1)
-            minetest.chat_send_player(cname, "You bar the door.")
+            core.chat_send_player(cname, "You bar the door.")
             if not (EXILE.player_in_creative(clicker)) then
                 itemstack:take_item()
             end
@@ -211,16 +211,16 @@ function doors.door_toggle(pos, node, clicker, itemstack)
     end
 
     if state % 2 == 0 then
-        minetest.sound_play(def.door.sounds[1],
-                            {pos = pos, gain = 0.3, max_hear_distance = 10})
+        core.sound_play(def.door.sounds[1],
+                        {pos = pos, gain = 0.3, max_hear_distance = 10})
     else
-        minetest.sound_play(def.door.sounds[2],
-                            {pos = pos, gain = 0.3, max_hear_distance = 10})
+        core.sound_play(def.door.sounds[2],
+                        {pos = pos, gain = 0.3, max_hear_distance = 10})
     end
 
-    minetest.swap_node(pos, {
-                           name = name .. transform[state + 1][dir+1].v,
-                           param2 = transform[state + 1][dir+1].param2
+    core.swap_node(pos, {
+                       name = name .. transform[state + 1][dir+1].v,
+                       param2 = transform[state + 1][dir+1].param2
     })
     meta:set_int("state", state)
 
@@ -231,7 +231,7 @@ end
 local function on_place_node(place_to, newnode,
                              placer, oldnode, itemstack, pointed_thing)
     -- Run script hook
-    for _, callback in ipairs(minetest.registered_on_placenodes) do
+    for _, callback in ipairs(core.registered_on_placenodes) do
         -- Deepcopy pos, node and pointed_thing because callback can modify them
         local place_to_copy =
             vector.new(place_to.x, place_to.y, place_to.z)
@@ -255,7 +255,7 @@ function doors.register(name, def)
         name = "doors:" .. name
     end
 
-    minetest.register_craftitem(
+    core.register_craftitem(
         ":" .. name, {
             description = def.description,
             inventory_image = def.inventory_image,
@@ -269,8 +269,8 @@ function doors.register(name, def)
                     return itemstack
                 end
 
-                local node = minetest.get_node(pointed_thing.under)
-                local pdef = minetest.registered_nodes[node.name]
+                local node = core.get_node(pointed_thing.under)
+                local pdef = core.registered_nodes[node.name]
                 if pdef and pdef.on_rightclick and
                     not (placer and placer:is_player() and
                          placer:get_player_control().sneak) then
@@ -282,30 +282,30 @@ function doors.register(name, def)
                     pos = pointed_thing.under
                 else
                     pos = pointed_thing.above
-                    node = minetest.get_node(pos)
-                    pdef = minetest.registered_nodes[node.name]
+                    node = core.get_node(pos)
+                    pdef = core.registered_nodes[node.name]
                     if not pdef or not pdef.buildable_to then
                         return itemstack
                     end
                 end
 
                 local above = vector.new(pos.x, pos.y + 1, pos.z)
-                local top_node = minetest.get_node_or_nil(above)
-                local topdef = top_node and minetest.registered_nodes[top_node.name]
+                local top_node = core.get_node_or_nil(above)
+                local topdef = top_node and core.registered_nodes[top_node.name]
 
                 if not topdef or not topdef.buildable_to then
                     return itemstack
                 end
 
                 local pn = placer and placer:get_player_name() or ""
-                if minetest.is_protected(pos, pn)
-                    or minetest.is_protected(above, pn) then
+                if core.is_protected(pos, pn)
+                    or core.is_protected(above, pn) then
 
                     return itemstack
                 end
 
                 local dir = placer
-                    and minetest.dir_to_facedir(placer:get_look_dir()) or 0
+                    and core.dir_to_facedir(placer:get_look_dir()) or 0
 
                 local ref = {
                     vector.new(-1,0,0),
@@ -319,19 +319,19 @@ function doors.register(name, def)
                     y = pos.y + ref[dir + 1].y,
                     z = pos.z + ref[dir + 1].z,
                 }
-                aside = minetest.get_node(aside)
+                aside = core.get_node(aside)
                 local other_aside = { -- check right
                     x = pos.x - ref[dir + 1].x,
                     y = pos.y - ref[dir + 1].y,
                     z = pos.z - ref[dir + 1].z,
                 }
-                other_aside = minetest.get_node(other_aside)
+                other_aside = core.get_node(other_aside)
 
                 local state = 0
-                if ( (minetest.get_item_group(aside.name, "door") == 1
+                if ( (core.get_item_group(aside.name, "door") == 1
                       and string.match(aside.name,"_b$") ~= "_b")
                     -- if door on left isn't a left-knob door (_b)
-                    or (minetest.get_item_group(other_aside.name,"door") == 1
+                    or (core.get_item_group(other_aside.name,"door") == 1
                         and string.match(other_aside.name,"_a$"))) then
                     -- if door on right is a right-knob door (_a)
 
@@ -339,15 +339,15 @@ function doors.register(name, def)
                     --  it should be at the very end, so that a door named like
                     --  "wooden_adoor" won't mess it up
                     state = state + 2
-                    minetest.set_node(pos, {name = name .. "_b", param2 = dir})
-                    minetest.set_node(above, {name = "doors:hidden",
+                    core.set_node(pos, {name = name .. "_b", param2 = dir})
+                    core.set_node(above, {name = "doors:hidden",
                                               param2 = (dir + 3) % 4})
                 else
-                    minetest.set_node(pos, {name = name .. "_a", param2 = dir})
-                    minetest.set_node(above, {name = "doors:hidden", param2 = dir})
+                    core.set_node(pos, {name = name .. "_a", param2 = dir})
+                    core.set_node(above, {name = "doors:hidden", param2 = dir})
                 end
 
-                local meta = minetest.get_meta(pos)
+                local meta = core.get_meta(pos)
                 meta:set_int("state", state)
 
                 if def.protected then
@@ -359,9 +359,9 @@ function doors.register(name, def)
                     itemstack:take_item()
                 end
 
-                minetest.sound_play(def.sounds.place, {pos = pos})
+                core.sound_play(def.sounds.place, {pos = pos})
 
-                on_place_node(pos, minetest.get_node(pos),
+                on_place_node(pos, core.get_node(pos),
                               placer, node, itemstack, pointed_thing)
 
                 return itemstack
@@ -371,7 +371,7 @@ function doors.register(name, def)
 
     --[[
         if def.recipe then
-        minetest.register_craft({
+        core.register_craft({
         output = name,
         recipe = def.recipe,
         })
@@ -404,8 +404,8 @@ function doors.register(name, def)
         end
     end
     def.after_dig_node = function(pos, _node, _meta, _digger)
-        minetest.remove_node(vector.new(pos.x, pos.y + 1, pos.z))
-        minetest.check_for_falling(vector.new(pos.x, pos.y + 1, pos.z))
+        core.remove_node(vector.new(pos.x, pos.y + 1, pos.z))
+        core.check_for_falling(vector.new(pos.x, pos.y + 1, pos.z))
     end
     def.on_rotate = function(_pos, _node, _user, _mode, _new_param2)
         return false
@@ -418,15 +418,15 @@ function doors.register(name, def)
             door:toggle(player)
         end
         def.on_skeleton_key_use = function(pos, player, newsecret)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local owner = meta:get_string("owner")
             local pname = player:get_player_name()
 
             -- verify placer is owner of lockable door
             if owner ~= pname then
-                minetest.record_protection_violation(pos, pname)
-                minetest.chat_send_player(pname,
-                                          S("You do not own this locked door."))
+                core.record_protection_violation(pos, pname)
+                core.chat_send_player(pname,
+                                      S("You do not own this locked door."))
                 return nil
             end
 
@@ -441,15 +441,15 @@ function doors.register(name, def)
         def.node_dig_prediction = ""
     else
         def.on_blast = function(pos, _intensity)
-            minetest.remove_node(pos)
+            core.remove_node(pos)
             -- hidden node doesn't get blasted away.
-            minetest.remove_node(vector.new(pos.x, pos.y + 1, pos.z))
+            core.remove_node(vector.new(pos.x, pos.y + 1, pos.z))
             return {name}
         end
     end
 
     def.on_destruct = function(pos)
-        minetest.remove_node(vector.new(pos.x, pos.y + 1, pos.z))
+        core.remove_node(vector.new(pos.x, pos.y + 1, pos.z))
     end
 
     def.drawtype = "mesh"
@@ -464,7 +464,7 @@ function doors.register(name, def)
     def.collision_box = {type = "fixed", fixed = {-1/2,-1/2,-1/2,1/2,3/2,-6/16}}
 
     def.mesh = "door_a.obj"
-    minetest.register_node(":" .. name .. "_a", def)
+    core.register_node(":" .. name .. "_a", def)
 
     local def_opened = table.copy(def)
 
@@ -473,7 +473,7 @@ function doors.register(name, def)
     def_opened.groups.temp_flow = 100
     def_opened.sunlight_propagates = true
 
-    minetest.register_node(":" .. name .. "_b", def_opened)
+    core.register_node(":" .. name .. "_b", def_opened)
 
     doors.registered_doors[name .. "_a"] = true
     doors.registered_doors[name .. "_b"] = true
@@ -483,7 +483,7 @@ end
 ----trapdoor----
 
 function doors.trapdoor_toggle(pos, node, clicker)
-    node = node or minetest.get_node(pos)
+    node = node or core.get_node(pos)
 
 
     --[[
@@ -491,36 +491,36 @@ function doors.trapdoor_toggle(pos, node, clicker)
         return false
         end
     ]]--
-    local def = minetest.registered_nodes[node.name]
+    local def = core.registered_nodes[node.name]
     local cname = clicker:get_player_name()
-    if def.protected and minetest.is_protected(pos, cname) then
-        minetest.chat_send_player(cname,"You can't open this door, ",cname)
+    if def.protected and core.is_protected(pos, cname) then
+        core.chat_send_player(cname,"You can't open this door, ",cname)
         return false
     end
 
     if string.sub(node.name, -5) == "_open" then
-        minetest.sound_play(def.sound_close,
-                            {pos = pos, gain = 0.3, max_hear_distance = 10})
-        minetest.swap_node(pos, {name = string.sub(node.name, 1,
+        core.sound_play(def.sound_close,
+                        {pos = pos, gain = 0.3, max_hear_distance = 10})
+        core.swap_node(pos, {name = string.sub(node.name, 1,
                                                    string.len(node.name) - 5),
                                  param1 = node.param1, param2 = node.param2})
     else
-        minetest.sound_play(def.sound_open,
-                            {pos = pos, gain = 0.3, max_hear_distance = 10})
-        minetest.swap_node(pos, {name = node.name .. "_open",
-                                 param1 = node.param1, param2 = node.param2})
+        core.sound_play(def.sound_open,
+                        {pos = pos, gain = 0.3, max_hear_distance = 10})
+        core.swap_node(pos, {name = node.name .. "_open",
+                             param1 = node.param1, param2 = node.param2})
     end
 end
 
 local function Seek(pos, node, clicker, change, func, skip)
     local npos = pos
     if skip == true then npos = vector.add(pos, change) end
-    local newnode = minetest.get_node(npos)
+    local newnode = core.get_node(npos)
     while ( newnode.param2 == node.param2 and
             newnode.name == node.name ) do
         func(npos, newnode, clicker)
         npos = vector.add(npos, change)
-        newnode = minetest.get_node(npos)
+        newnode = core.get_node(npos)
     end
 end
 
@@ -534,8 +534,8 @@ function doors.register_trapdoor(name, def)
 
     def.on_rightclick = function(pos, node, clicker, itemstack, _pointed_thing)
         local cname = clicker:get_player_name()
-        if def.protected and minetest.is_protected(pos, cname) then
-            minetest.chat_send_player(cname,"You can't open this door, ",cname)
+        if def.protected and core.is_protected(pos, cname) then
+            core.chat_send_player(cname,"You can't open this door, ",cname)
             return itemstack
         end
 
@@ -564,7 +564,7 @@ function doors.register_trapdoor(name, def)
     if def.protected then
         def.after_place_node = function(pos, placer, _itemstack, _pointed_thing)
             local pn = placer:get_player_name()
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             meta:set_string("owner", pn)
             EXILE.infotext_set_new(pos,meta)
 
@@ -577,14 +577,14 @@ function doors.register_trapdoor(name, def)
             door:toggle(player)
         end
         def.on_skeleton_key_use = function(pos, player, newsecret)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local owner = meta:get_string("owner")
             local pname = player:get_player_name()
 
             -- verify placer is owner of lockable door
             if owner ~= pname then
-                minetest.record_protection_violation(pos, pname)
-                minetest.chat_send_player(pname, S("You do not own this trapdoor."))
+                core.record_protection_violation(pos, pname)
+                core.chat_send_player(pname, S("You do not own this trapdoor."))
                 return nil
             end
 
@@ -599,7 +599,7 @@ function doors.register_trapdoor(name, def)
         def.node_dig_prediction = ""
     else
         def.on_blast = function(pos, _intensity)
-            minetest.remove_node(pos)
+            core.remove_node(pos)
             return {name}
         end
     end
@@ -660,8 +660,8 @@ function doors.register_trapdoor(name, def)
     def_opened.groups.temp_flow = 100
     def_opened.sunlight_propagates = true
 
-    minetest.register_node(name_opened, def_opened)
-    minetest.register_node(name_closed, def_closed)
+    core.register_node(name_opened, def_opened)
+    core.register_node(name_closed, def_closed)
 
     doors.registered_trapdoors[name_opened] = true
     doors.registered_trapdoors[name_closed] = true
@@ -674,7 +674,7 @@ end
     ----fence gate----
 
 
-    local fence_collision_extra = minetest.settings:get_bool("enable_fence_tall") and 3/8 or 0
+    local fence_collision_extra = core.settings:get_bool("enable_fence_tall") and 3/8 or 0
 
     function doors.register_fencegate(name, def)
     local fence = {
@@ -690,9 +690,9 @@ end
     groups = def.groups,
     sounds = def.sounds,
     on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-    local node_def = minetest.registered_nodes[node.name]
-    minetest.swap_node(pos, {name = node_def.gate, param2 = node.param2})
-    minetest.sound_play(node_def.sound, {pos = pos, gain = 0.3,
+    local node_def = core.registered_nodes[node.name]
+    core.swap_node(pos, {name = node_def.gate, param2 = node.param2})
+    core.sound_play(node_def.sound, {pos = pos, gain = 0.3,
     max_hear_distance = 8})
     return itemstack
     end,
@@ -738,10 +738,10 @@ end
     {-1/2, -3/8, -1/2, -3/8, 3/8,                         0  }}
     }
 
-    minetest.register_node(":" .. name .. "_closed", fence_closed)
-    minetest.register_node(":" .. name .. "_open", fence_open)
+    core.register_node(":" .. name .. "_closed", fence_closed)
+    core.register_node(":" .. name .. "_open", fence_open)
 
-    minetest.register_craft({
+    core.register_craft({
     output = name .. "_closed",
     recipe = {
     {"group:stick", def.material, "group:stick"},
