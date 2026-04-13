@@ -136,17 +136,17 @@ end
 
 function nn.get_seasonal_soil_names(include_slopes, include_roots)
     local soil_names = {}
-    for name, _ in pairs(minetest.registered_nodes) do
-        if minetest.get_item_group(name, "spreading") > 0 then
-            local slope = minetest.get_item_group(name, "natural_slope")
+    for name, def in pairs(minetest.registered_nodes) do
+        if def.groups and def.groups.spreading then
+            local slope = def.groups.natural_slope or 0
             if slope == 0 then
                 table.insert(soil_names, name)
             end
             if include_slopes and slope > 0 then
                 table.insert(soil_names, name)
             end
-        elseif minetest.get_item_group(name, "roots") > 0 and
-            minetest.get_item_group(name, "winter_soil") == 0 and
+        elseif def.groups and def.groups.roots and
+            not (def.groups.winter_soil) and
             include_roots then
             table.insert(soil_names, name)
         end
@@ -163,7 +163,7 @@ local function spring_to_winter_pairs(include_slopes, include_roots)
             minetest.log("error", name)
         end
         local winter_name = nodedef._winter_name
-        local slope = minetest.get_item_group(name, "natural_slope")
+        local slope = nodedef.groups and nodedef.groups.natural_slope or 0
         if slope > 0 then
             winter_name = nsl.get_all_slopes(winter_name)[slope]
         end
@@ -242,8 +242,8 @@ end
 
 function nn.get_seasonal_plant_names()
     local plant_names = {}
-    for name, _ in pairs(minetest.registered_nodes) do
-        if minetest.get_item_group(name, "seasonal") > 0 then
+    for name, nodedef in pairs(minetest.registered_nodes) do
+        if nodedef.groups and nodedef.groups.seasonal then
             table.insert(plant_names, name)
         end
     end
@@ -253,7 +253,7 @@ end
 local function get_plant_season_pairs(season_param)
     local plant_pairs = {}
     for name, nodedef in pairs(minetest.registered_nodes) do
-        if minetest.get_item_group(name, "seasonal") > 0 then
+        if nodedef.groups and nodedef.groups.seasonal then
             local replacement = nodedef["_"..season_param]
             if replacement then
                 plant_pairs[name] = replacement

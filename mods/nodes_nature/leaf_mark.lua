@@ -25,7 +25,7 @@ nn.mark_to_leaves = {}
 nn.tree_neighbors = {}
 
 for name, def in pairs(minetest.registered_nodes) do
-    if minetest.get_item_group(name, "drops_leaves") > 0 then
+    if def.groups and def.groups.drops_leaves then
         local b = string.find(name, ":")
         local without_modname = string.sub(name, b + 1, #name)
         register_leaf_marker(without_modname)
@@ -34,7 +34,7 @@ for name, def in pairs(minetest.registered_nodes) do
         nn.mark_to_leaves[mark_name] = name
         table.insert(nn.tree_neighbors, name)
     end
-    if minetest.get_item_group(name, "tree") > 0 then
+    if def.groups and def.groups.tree then
         table.insert(nn.tree_neighbors, name)
     end
 end

@@ -134,7 +134,7 @@ minetest.register_abm({
 local function get_dry_wet_pairs()
     local soil_pairs = {}
     for name, nodedef in pairs(minetest.registered_nodes) do
-        if minetest.get_item_group(name, "dry_sediment") > 0 then
+        if nodedef.groups and nodedef.groups.dry_sediment then
             local replacement = tgcr.find_replacement(name, rt.REPLACEMENT_WET)
             if name ~= replacement then
                 soil_pairs[name] = replacement
@@ -147,7 +147,7 @@ end
 local function get_wet_dry_pairs()
     local soil_pairs = {}
     for name, nodedef in pairs(minetest.registered_nodes) do
-        if minetest.get_item_group(name, "wet_sediment") == 1 then
+        if nodedef.groups and nodedef.groups.wet_sediment == 1 then
             local replacement = tgcr.find_replacement(name, rt.REPLACEMENT_DRY)
             if name ~= replacement then
                 soil_pairs[name] = replacement
@@ -264,9 +264,9 @@ local function get_nodes_for_snow()
         local walk = nodedef.walkable
         --not on stairs, meshes etc
         local draw = nodedef.drawtype
-        if (minetest.get_item_group(name, "crumbly") > 0 or
-            minetest.get_item_group(name, "cracky") > 0 or
-            minetest.get_item_group(name, "snappy") > 0) and
+        if (nodedef.groups.crumbly or
+            nodedef.groups.cracky or
+            nodedef.groups.snappy) and
             walk and draw == "normal"
         then
             table.insert(good, name)
@@ -563,7 +563,7 @@ local function moisture_spread(pos)
 
     --dry version
     local nodedef = minetest.registered_nodes[nodename]
-    local water_type = minetest.get_item_group(nodename, "wet_sediment")
+    local water_type = nodedef.groups and nodedef.groups.wet_sediment or 0
     --1= fresh or 2 = salty
 
     if not nodedef or water_type == 0 then
