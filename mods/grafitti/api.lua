@@ -173,7 +173,7 @@ function g.palette_build(formspec_name)
     _palette.items = {}
     g._palettes[formspec_name] = formspec
 
-    minetest.register_on_player_receive_fields(
+    core.register_on_player_receive_fields(
         function(painter, formname, fields)
             if formname ~= formspec_name then return end
 
@@ -195,8 +195,8 @@ function g.palette_build(formspec_name)
 end
 
 function g.show_palette(painter, formspec_name)
-    minetest.show_formspec(painter:get_player_name(), formspec_name,
-                           g._palettes[formspec_name])
+    core.show_formspec(painter:get_player_name(), formspec_name,
+                       g._palettes[formspec_name])
 end
 
 function g.paint(itemstack, user, pointed_thing, palette)
@@ -207,35 +207,35 @@ function g.paint(itemstack, user, pointed_thing, palette)
         return nil
     end
 
-    if minetest.is_protected(pointed_thing.above, player_name)
-        or minetest.is_protected(pointed_thing.under, player_name)
+    if core.is_protected(pointed_thing.above, player_name)
+        or core.is_protected(pointed_thing.under, player_name)
     then
         return nil
     end
 
-    local node_under = minetest.get_node(pointed_thing.under)
+    local node_under = core.get_node(pointed_thing.under)
     local node_under_def = core.registered_items[node_under.name]
     if node_under_def and node_under_def.buildable_to then
         if node_under_def.groups.grafitti then
-            minetest.add_node(pointed_thing.under, {name = "air"})
-            minetest.sound_play("grafitti_scrape",
-                                {pos = pointed_thing.above,
-                                 max_hear_distance = 4, gain = 1})
+            core.add_node(pointed_thing.under, {name = "air"})
+            core.sound_play("grafitti_scrape",
+                            {pos = pointed_thing.above,
+                             max_hear_distance = 4, gain = 1})
         end
         return nil
     end
 
-    local node_above = minetest.get_node(pointed_thing.above)
+    local node_above = core.get_node(pointed_thing.above)
     local node_above_def = core.registered_items[node_above.name]
     if node_above_def and not node_above_def.buildable_to then
         return nil
     end
 
     if node_above_def.groups.grafitti then
-        minetest.add_node(pointed_thing.above, {name = "air"})
-        minetest.sound_play("grafitti_scrape",
-                            {pos = pointed_thing.above,
-                             max_hear_distance = 4, gain = 1})
+        core.add_node(pointed_thing.above, {name = "air"})
+        core.sound_play("grafitti_scrape",
+                        {pos = pointed_thing.above,
+                         max_hear_distance = 4, gain = 1})
         return nil
     end
 
@@ -245,15 +245,15 @@ function g.paint(itemstack, user, pointed_thing, palette)
         return nil
     end
 
-    minetest.add_node(pointed_thing.above,
-                      {
-                        name = meta:get_string("grafitti") .. "_facedir",
-                        param2 = get_facedir(pointed_thing, user)
-                      })
+    core.add_node(pointed_thing.above,
+                  {
+                      name = meta:get_string("grafitti") .. "_facedir",
+                      param2 = get_facedir(pointed_thing, user)
+                  })
 
-    minetest.sound_play("grafitti_paint",
-                        {pos = pointed_thing.above,
-                         max_hear_distance = 4, gain = 1})
+    core.sound_play("grafitti_paint",
+                    {pos = pointed_thing.above,
+                     max_hear_distance = 4, gain = 1})
 
     if not (EXILE.player_in_creative(user)) then
         itemstack:add_wear(65535/(2000-1))
@@ -263,7 +263,7 @@ function g.paint(itemstack, user, pointed_thing, palette)
 end
 
 function g.register_brush(brush_name, def)
-    minetest.register_tool(
+    core.register_tool(
         brush_name, {
             description = def.description,
             inventory_image = def.inventory_image,
