@@ -24,7 +24,7 @@
 -- Internationalization
 local S = HEALTH.S
 
-dofile(minetest.get_modpath('health')..'/data_food.lua')
+dofile(core.get_modpath('health')..'/data_food.lua')
 
 -- Declare globals
 local food_harm_table = HEALTH.harm_table
@@ -120,10 +120,10 @@ end
 function HEALTH.eatdrink_playermade(itemstack, user, _pointed_thing)
     local imeta = itemstack:get_meta()
     local pname = user:get_player_name()
-    local t = minetest.deserialize(imeta:get_string("eat_value"))
-    if t == nil then minetest.log("warning", pname..
-                                  " ate an invalid food of type "..
-                                  itemstack:get_name())
+    local t = core.deserialize(imeta:get_string("eat_value"))
+    if t == nil then core.log("warning", pname..
+                              " ate an invalid food of type "..
+                              itemstack:get_name())
         return
     end
     -- compatibility with old soup system
@@ -180,12 +180,12 @@ function HEALTH.eatdrink(itemstack, user, _pointed_thing)
     local name = type(itemstack) == "string" and itemstack
         or itemstack:get_name()
 
-    if minetest.registered_aliases[name] then
-        name = minetest.registered_aliases[name]
+    if core.registered_aliases[name] then
+        name = core.registered_aliases[name]
     end
     if not food_table[name] then
-        minetest.chat_send_player(user:get_player_name(),
-                                  S("This is inedible."))
+        core.chat_send_player(user:get_player_name(),
+                              S("This is inedible."))
         return
     end
     do_food_harm(user, name)
@@ -195,16 +195,16 @@ function HEALTH.eatdrink(itemstack, user, _pointed_thing)
 end
 
 local function bake_error(pos, selfname)
-    local posstr = minetest.pos_to_string(pos)
-    minetest.log("error", "Warning, attempting to use a bake timer at "..
-                 "pos: "..posstr..", set on a non-bakeable node:"..selfname)
+    local posstr = core.pos_to_string(pos)
+    core.log("error", "Warning, attempting to use a bake timer at "..
+             "pos: "..posstr..", set on a non-bakeable node:"..selfname)
 end
 
 -- Add baking properties to the raw and cooked variants
 -- overrides on_construct and on_timer
 local function setup_bakeable(name,bake_info)
-    local raw = minetest.registered_nodes[name]
-    local cooked = minetest.registered_nodes[bake_info.cooked]
+    local raw = core.registered_nodes[name]
+    local cooked = core.registered_nodes[bake_info.cooked]
     if not (raw and cooked) then
         -- causes issues with sea_lettuce if not commented out
         --error(name..": missing nodes for baking (raw or cooked variant not found)")
@@ -228,12 +228,12 @@ local function setup_bakeable(name,bake_info)
     end
     -- permit usage of regular node on_construct/on_timer
     -- raw can cook
-    minetest.override_item(name,{
+    core.override_item(name,{
         on_construct = raw.on_construct or on_construct,
         on_timer = raw.on_timer or on_timer
     })
     -- cooked can burn
-    minetest.override_item(cooked.name,{
+    core.override_item(cooked.name,{
         on_construct = cooked.on_construct or on_construct,
         on_timer = cooked.on_timer or on_timer
     })
@@ -252,7 +252,7 @@ function HEALTH.add_bake(name,data)
         error(debug.traceback(name..": bake data is not a table, got '"..
                               type(data).."'",2))
     end
-    if not minetest.registered_nodes[name] then
+    if not core.registered_nodes[name] then
         error(
             debug.traceback(
                 name..": does not exist as a node, cannot add bake data!",2))
@@ -276,7 +276,7 @@ function HEALTH.add_bake(name,data)
         or name.."_burned"
     setup_bakeable(name,bake_info)
     bake_table[name] = bake_info
-    minetest.log("info","Bake data successfully added for "..name)
+    core.log("info","Bake data successfully added for "..name)
     return bake_table[name]
 end
 
@@ -352,12 +352,12 @@ function HEALTH.add_harm(name,data)
                     debug.traceback(
                         efferr.." does not have a health effect tag to apply with",2))
             elseif not (g_ch or ch) then
-                minetest.log(
+                core.log(
                     "warning",efferr..
                     " does not have a chance value assigned, default to 0.001")
                 data.ch = 0.001
             elseif not (g_sv or sv) then
-                minetest.log(
+                core.log(
                     "warning",efferr..
                     " does not have a severity value assigned, default to 1")
                 data.sv = 1
@@ -366,7 +366,7 @@ function HEALTH.add_harm(name,data)
         end
     end
     food_harm_table[name] = data
-    minetest.log("info","Food harm data successfully added for "..name)
+    core.log("info","Food harm data successfully added for "..name)
     return data
 end
 
@@ -411,12 +411,12 @@ function HEALTH.add_cure(name,data)
                           efferr..
                           " does not have a health effect tag to apply with",2))
             elseif not (g_ch or ch) then
-                minetest.log(
+                core.log(
                     "warning", efferr..
                     " does not have a chance value assigned, default to 0.001")
                 data.ch = 0.001
             elseif not (g_sv or sv) then
-                minetest.log(
+                core.log(
                     "warning",efferr..
                     " does not have a severity value assigned, default to 1")
                 data.sv = 1
@@ -425,7 +425,7 @@ function HEALTH.add_cure(name,data)
         end
     end
     food_cure_table[name] = data
-    minetest.log("info","Food cure data successfully added for "..name)
+    core.log("info","Food cure data successfully added for "..name)
     return data
 end
 
@@ -488,12 +488,12 @@ function HEALTH.add_food_table(name,data)
     if data_length > 0 then
         -- sufficient data made
         food_table[name] = food_stats
-        minetest.log("info","Successfully added food stats for "..
-                     name.."; "..stat_string)
+        core.log("info","Successfully added food stats for "..
+                 name.."; "..stat_string)
         return food_stats
     end
-    minetest.log("warning","Insufficient data given for "..
-                 name.."'s edible table! Not registering food stats")
+    core.log("warning","Insufficient data given for "..
+             name.."'s edible table! Not registering food stats")
 end
 
 function HEALTH.add_food_hooks(name,info)
@@ -504,7 +504,7 @@ function HEALTH.add_food_hooks(name,info)
             return
         end
     end
-    local def = minetest.registered_items[name]
+    local def = core.registered_items[name]
     if not def then
         return -- only def related code ahead, return if no def found
     end
@@ -513,25 +513,25 @@ function HEALTH.add_food_hooks(name,info)
         --[[ Switched off for now
         if name:split(":")[1] ~= "nodes_nature" then -- cuz plant api is awful
 
-            minetest.log("warning",
-                         "No edible group set for "..name..", patching")
+            core.log("warning",
+                     "No edible group set for "..name..", patching")
             end
         ]]--
         groups.edible = 1
-        minetest.override_item(name, {
-                                   _use_tip = S("Eat"),
-                                   groups = groups
+        core.override_item(name, {
+                               _use_tip = S("Eat"),
+                               groups = groups
         })
     end
     if groups.edible then
         -- add consumption _use_tip
         if groups.edible and not def._use_tip then
-            minetest.override_item(name,{
-                                       _use_tip = S("Eat")
+            core.override_item(name,{
+                                   _use_tip = S("Eat")
             })
         end
         if not def._on_use_item then
-            minetest.override_item(
+            core.override_item(
                 name,{
                     _on_use_item = function(player, itemstack, pointed_thing)
                         return itemstack:get_definition()._on_consume(player,
@@ -543,7 +543,7 @@ function HEALTH.add_food_hooks(name,info)
         if type(def._on_consume) ~= "function" then
             local preferred_eat = groups.edible == 1 and HEALTH.eatdrink
                 or groups.edible == 2 and HEALTH.eatdrink_playermade
-            minetest.override_item(
+            core.override_item(
                 name,{
                     _on_consume = function(player, itemstack, pointed_thing)
                         return preferred_eat(itemstack, player, pointed_thing)
@@ -551,7 +551,7 @@ function HEALTH.add_food_hooks(name,info)
             })
         end
     end
-    if minetest.registered_nodes[name] then
+    if core.registered_nodes[name] then
         local bake_info = bake_table[name]
         if bake_info then
             -- ensure "cooked" and "burned" variants
@@ -567,8 +567,8 @@ function HEALTH.add_food_hooks(name,info)
 end
 
 -- Add food hooks to all items in edible group or in food tables
-minetest.register_on_mods_loaded(function()
-        for name,def in pairs(minetest.registered_items) do
+core.register_on_mods_loaded(function()
+        for name,def in pairs(core.registered_items) do
             if (def.groups and def.groups.edible)
                 or food_table[name]
                 or bake_table[name]
@@ -579,28 +579,28 @@ minetest.register_on_mods_loaded(function()
             end
         end
         -- Finalized table list
-        -- Outputs a compiled list of all added foods to the minetest log, info level
+        -- Outputs a compiled list of all added foods to the core log, info level
         -- Run 1 second after mods registered + food hooks added
-        minetest.after(
+        core.after(
             1, function()
-                minetest.log("info", "Finalized list of food_table entries:")
+                core.log("info", "Finalized list of food_table entries:")
                 for name,_ in pairs(food_table) do
-                    minetest.log("info",name)
+                    core.log("info",name)
                 end
-                minetest.log("info","-------")
-                minetest.log("info", "Finalized list of bake_table entries:")
+                core.log("info","-------")
+                core.log("info", "Finalized list of bake_table entries:")
                 for name,_ in pairs(bake_table) do
-                    if not minetest.registered_nodes[name] then
-                        minetest.log("info",
-                                     "Bake table contains an undefined node: "..name)
-                    elseif minetest.registered_nodes[name.."_cooked"] then
-                        minetest.log("info",name.."_cooked")
+                    if not core.registered_nodes[name] then
+                        core.log("info",
+                                 "Bake table contains an undefined node: "..name)
+                    elseif core.registered_nodes[name.."_cooked"] then
+                        core.log("info",name.."_cooked")
                     else
-                        minetest.log("info",
-                                     "undefined node (cooking pot only entry): "..
-                                     name.."_cooked")
+                        core.log("info",
+                                 "undefined node (cooking pot only entry): "..
+                                 name.."_cooked")
                     end
-                    minetest.log("info","-------")
+                    core.log("info","-------")
                 end
         end)
 end)

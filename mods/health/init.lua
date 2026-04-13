@@ -14,9 +14,9 @@
 HEALTH = {}
 
 -- Internationalization
-HEALTH.S = minetest.get_translator("health")
+HEALTH.S = core.get_translator("health")
 HEALTH.FS = function(...)
-    return minetest.formspec_escape(HEALTH.S(...))
+    return core.formspec_escape(HEALTH.S(...))
 end
 
 
@@ -37,7 +37,7 @@ local player_sounds = {}
 
 -- does not remove sounds after they played
 function HEALTH.append_sound(player,handle)
-    if not minetest.is_player(player) or not ( type(handle) == "number" ) then
+    if not core.is_player(player) or not ( type(handle) == "number" ) then
         -- be certain that proper values are sent
         return
     end
@@ -51,13 +51,13 @@ function HEALTH.append_sound(player,handle)
 end
 
 function HEALTH.stop_sounds(player)
-    if not minetest.is_player(player) or not player_sounds[player] then
+    if not core.is_player(player) or not player_sounds[player] then
         -- no index (or not player), return
         return
     end
     for _,handle in pairs(player_sounds[player]) do
         -- stop all sounds
-        minetest.sound_stop(handle)
+        core.sound_stop(handle)
     end
     player_sounds[player] = nil
 end
@@ -233,7 +233,7 @@ end
 -- allows any code that depends on HEALTH to use modify_hp
 --   to reliably modify player health
 function HEALTH.modify_hp(player,value)
-    assert(minetest.is_player(player) == true,
+    assert(core.is_player(player) == true,
            "health.modify_hp: 'player' is not a player")
     if (type(value) ~= "number") then
         value = 0
@@ -604,7 +604,7 @@ end
 local function do_effects_list(player, meta, stats)
 
     local effects_list = meta:get_string("effects_list")
-    effects_list = minetest.deserialize(effects_list) or {}
+    effects_list = core.deserialize(effects_list) or {}
 
     if #effects_list > 0 then
         for key, effect in ipairs(effects_list) do
@@ -688,7 +688,7 @@ local function do_effects_list(player, meta, stats)
 
     -- update effects_list
     meta:set_string("effects_list",
-                    minetest.serialize(effects_list))
+                    core.serialize(effects_list))
     HEALTH.set_int(player, meta, "effects_num", #effects_list)
 
     return stats
@@ -737,18 +737,18 @@ function HEALTH.malus_bonus(player,meta)
 end
 
 -- load each lua file after most function definitions
-dofile(minetest.get_modpath('health')..'/health_states.lua')
-dofile(minetest.get_modpath('health')..'/health_effects.lua')
-dofile(minetest.get_modpath('health')..'/on_actions.lua')
-dofile(minetest.get_modpath('health')..'/hud.lua')
-dofile(minetest.get_modpath('health')..'/food.lua')
+dofile(core.get_modpath('health')..'/health_states.lua')
+dofile(core.get_modpath('health')..'/health_effects.lua')
+dofile(core.get_modpath('health')..'/on_actions.lua')
+dofile(core.get_modpath('health')..'/hud.lua')
+dofile(core.get_modpath('health')..'/food.lua')
 -----------------------------
 
 
 -----------------------------
 --Main
 --
-minetest.register_on_newplayer(function(player)
+core.register_on_newplayer(function(player)
         HEALTH.set_default_attributes(player)
 end)
 
@@ -757,7 +757,7 @@ function HEALTH.update_player_physics(player)
     HEALTH.malus_bonus(player,meta)
 end
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         --set physics etc
         HEALTH.update_player_physics(player)
         local meta = player:get_meta()
@@ -773,7 +773,7 @@ minetest.register_on_joinplayer(function(player)
 
         local velo = meta:get_string("player_velocity")
         if velo ~= nil then
-            local velo_vec = minetest.string_to_pos(velo)
+            local velo_vec = core.string_to_pos(velo)
             if velo_vec ~= nil then
                 player:add_velocity(velo_vec)
             end
@@ -784,7 +784,7 @@ minetest.register_on_joinplayer(function(player)
         player_api.refresh_formspec_states(player)
 end)
 
-minetest.register_on_dieplayer(function(player)
+core.register_on_dieplayer(function(player)
         --redo physics (to clear what killed them)
         player_monoids.speed:del_change(player, "health:physics")
         player_monoids.jump:del_change(player, "health:physics")
@@ -801,30 +801,30 @@ minetest.register_on_dieplayer(function(player)
         HEALTH.stop_sounds(player)
 end)
 
-minetest.register_on_respawnplayer(function(player)
+core.register_on_respawnplayer(function(player)
         HEALTH.set_default_attributes(player)
         player_api.reset_equipment_effects(player)
 end)
 
-minetest.register_on_leaveplayer(function(player, _timed_out)
+core.register_on_leaveplayer(function(player, _timed_out)
         --TODO: Find a way to save this on singleplayer or for 1st hosted player
         local meta = player:get_meta()
         local velo = player:get_velocity() or player:get_player_velocity()
-        meta:set_string("player_velocity", minetest.pos_to_string(velo))
+        meta:set_string("player_velocity", core.pos_to_string(velo))
 end)
 
-if minetest.settings:get_bool("enable_damage") == false then return end
+if core.settings:get_bool("enable_damage") == false then return end
 
 --Main update values
 local timer = 0
 
 
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
         timer = timer + dtime
 
         --run
         if timer > interval then
-            for _,player in pairs(minetest.get_connected_players()) do
+            for _,player in pairs(core.get_connected_players()) do
                 local meta = player:get_meta()
                 local name = player:get_player_name()
                 local health = player:get_hp()

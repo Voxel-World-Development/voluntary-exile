@@ -1,4 +1,4 @@
-local S = minetest.get_translator("health")
+local S = core.get_translator("health")
 
 HEALTH.internal_temp_table = {
     [0] = { h_adj = 0, r_adj = 0, mov_adj = 0 },
