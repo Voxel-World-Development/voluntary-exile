@@ -65,7 +65,7 @@ local is_underwater = function(player)
         x = ppos.x + offset.x,
         y = ppos.y + offset.y + 1.5,
         z = ppos.z + offset.z}
-    local node_level = minetest.get_node_level(player_eye_pos)
+    local node_level = core.get_node_level(player_eye_pos)
     if node_level == 8 or node_level == 7 then
         return true
     end
@@ -108,7 +108,7 @@ climate.add_particle = function(vel, acc, ext, size, tex, player)
     --check if under cover
     if is_outdoor(random_pos) then
 
-        minetest.add_particle({
+        core.add_particle({
                 pos = {x=random_pos.x, y=random_pos.y, z=random_pos.z},
                 velocity = {x=0, y= vel, z=0},
                 acceleration = {x=0, y=acc, z=0},
@@ -135,7 +135,7 @@ climate.add_particle = function(vel, acc, ext, size, tex, player)
     --check if under cover
     if is_outdoor(random_pos) then
 
-        minetest.add_particle({
+        core.add_particle({
                 pos = {x=random_pos.x, y=random_pos.y, z=random_pos.z},
                 velocity = {x=0, y= vel, z=0},
                 acceleration = {x=0, y=acc, z=0},
@@ -173,7 +173,7 @@ climate.add_blizzard_particle = function(velxz, vely, accxz, accy, ext,
     --check if under cover
     if is_outdoor(random_pos) then
 
-        minetest.add_particle({
+        core.add_particle({
                 pos = {x=random_pos.x, y=random_pos.y, z=random_pos.z},
                 velocity = {x=velxz, y= vely, z=velxz},
                 acceleration = {x=accxz, y=accy, z=accxz},
@@ -200,7 +200,7 @@ climate.add_blizzard_particle = function(velxz, vely, accxz, accy, ext,
     --check if under cover
     if is_outdoor(random_pos) then
 
-        minetest.add_particle({
+        core.add_particle({
                 pos = {x=random_pos.x, y=random_pos.y, z=random_pos.z},
                 velocity = {x=velxz, y= vely, z=velxz},
                 acceleration = {x=accxz, y=accy, z=accxz},
@@ -216,7 +216,7 @@ climate.add_blizzard_particle = function(velxz, vely, accxz, accy, ext,
 end
 
 function climate.add_player_particle(p_name, w_name, w_def)
-    local p_obj = minetest.get_player_by_name(p_name)
+    local p_obj = core.get_player_by_name(p_name)
     -- check player object: in case they disconnected, don't add them
     if not p_obj then return end
     -- no particles needed for some weathers
@@ -261,14 +261,14 @@ function climate.clear_player_particle(p_name, w_name)
 end
 
 local aw_timer = 0 -- timer for active weather, others are in particle_table
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
         -- do base weather
         local aw = climate.active_weather
         if aw.particle_interval then
             aw_timer = aw_timer + dtime
             if aw_timer > aw.particle_interval then
                 --do active weather particles
-                for _, player in pairs(minetest.get_connected_players()) do
+                for _, player in pairs(core.get_connected_players()) do
                     local nm = player:get_player_name()
                     if not climate.weather_override[nm] then
                         aw.particle_function(player)
@@ -285,7 +285,7 @@ minetest.register_globalstep(function(dtime)
                 wtable.timer = wtable.timer + dtime
                 if wtable.timer > wtable.duration then
                     for name, pobj in pairs(wtable.plist) do
-                        if pobj and minetest.get_player_by_name(name) then
+                        if pobj and core.get_player_by_name(name) then
                             particle_table[cw_nm].w_func(pobj)
                         else
                             wtable.plist[name] = nil

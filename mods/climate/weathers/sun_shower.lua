@@ -60,7 +60,7 @@ sun_shower.star_data = {
     visible = true,
     count = 2000,
     color = "#80FCFEFF",
-    star_seed = minetest.get_mapgen_setting("seed")
+    star_seed = core.get_mapgen_setting("seed")
 }
 
 
