@@ -308,10 +308,10 @@ function doors.register(name, def)
                     and minetest.dir_to_facedir(placer:get_look_dir()) or 0
 
                 local ref = {
-                    {x = -1, y = 0, z = 0},
-                    {x = 0, y = 0, z = 1},
-                    {x = 1, y = 0, z = 0},
-                    {x = 0, y = 0, z = -1},
+                    vector.new(-1,0,0),
+                    vector.new(0,0,1),
+                    vector.new(1,0,0),
+                    vector.new(0,0,-1),
                 }
 
                 local aside = { -- check left
@@ -512,14 +512,14 @@ function doors.trapdoor_toggle(pos, node, clicker)
     end
 end
 
-local function Seek(pos, node, clicker, _transform, func, skip)
+local function Seek(pos, node, clicker, change, func, skip)
     local npos = pos
-    if skip == true then npos = vector.add(pos, transform) end
+    if skip == true then npos = vector.add(pos, change) end
     local newnode = minetest.get_node(npos)
     while ( newnode.param2 == node.param2 and
             newnode.name == node.name ) do
         func(npos, newnode, clicker)
-        npos = vector.add(npos, transform)
+        npos = vector.add(npos, change)
         newnode = minetest.get_node(npos)
     end
 end
@@ -541,14 +541,14 @@ function doors.register_trapdoor(name, def)
 
         --0,2,6, 8 = X;  1,3,15,17 Z
         if node.param2 % 2 == 1 then -- Z
-            Seek(pos, node, clicker, { x = 0, y = 0, z =  1 },
+            Seek(pos, node, clicker, vector.new(0,0,1),
                  doors.trapdoor_toggle, true)
-            Seek(pos, node, clicker, { x = 0, y = 0, z = -1 },
+            Seek(pos, node, clicker, vector.new(0,0,-1),
                  doors.trapdoor_toggle)
         else
-            Seek(pos, node, clicker, { x =  1, y = 0, z = 0 },
+            Seek(pos, node, clicker, vector.new(1,0,0),
                  doors.trapdoor_toggle, true)
-            Seek(pos, node, clicker, { x = -1, y = 0, z = 0 },
+            Seek(pos, node, clicker, vector.new(-1,0,0),
                  doors.trapdoor_toggle)
         end
         return itemstack
