@@ -12,7 +12,7 @@ nodes_nature.replacement_types = {
 }
 
 local c = nodes_nature.replacement_types
--- use minetest.swap_node:
+-- use core.swap_node:
 tgcr.configure_replacement(c.REPLACEMENT_WET, "keep_meta", true)
 tgcr.configure_replacement(c.REPLACEMENT_DRY, "keep_meta", true)
 tgcr.configure_replacement(c.REPLACEMENT_SALTY, "keep_meta", true)

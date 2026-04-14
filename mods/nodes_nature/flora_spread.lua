@@ -34,7 +34,7 @@ local function flora_spread(pos, node)
     local pos1 = vector.add(pos, 4)
     -- Testing shows that a threshold of 3 results in an appropriate maximum
     -- density of approximately 7 flora per 9x9 area.
-    if #minetest.find_nodes_in_area(pos0, pos1, "group:flora") > 3 then
+    if #core.find_nodes_in_area(pos0, pos1, "group:flora") > 3 then
         return
     end
     local plantdef = core.registered_nodes[node.name]
@@ -45,16 +45,16 @@ local function flora_spread(pos, node)
     -- #TODO: run nn.plant.soil_response() on soil to figure out whether or not we should spread to the soil
     -- when we do, store the data so we aren't calling it on the same type of soil for each available node
     -- possibly check comfortable light (at day time) and temp too
-    local soils = minetest.find_nodes_in_area_under_air(
+    local soils = core.find_nodes_in_area_under_air(
         pos0, pos1, "group:sediment")
     local num_soils = #soils
     if num_soils == 0 then return end
     for _ = 1, math.random(1, num_soils) do
         local soil = soils[math.random(num_soils)]
-        local soil_name = minetest.get_node(soil).name
+        local soil_name = core.get_node(soil).name
         local above_soil = EXILE.get_pos_above(soil)
         if soil_name == under_name then
-            minetest.set_node(above_soil, {name = seed_name})
+            core.set_node(above_soil, {name = seed_name})
             ms.labels_to_position(above_soil,
                                   {"seasonal_plants"})
         end
@@ -62,40 +62,40 @@ local function flora_spread(pos, node)
 end
 
 local function undersea_flora_spread(pos, node)
-    local nodedef = minetest.registered_nodes[node.name]
+    local nodedef = core.registered_nodes[node.name]
     local substrate = nodedef.node_dig_prediction
     local pos0 = vector.subtract(pos, 4)
     local pos1 = vector.add(pos, 4)
     -- Testing shows that a threshold of 3 results in an appropriate maximum
     -- density of approximately 7 flora per 9x9 area.
-    if #minetest.find_nodes_in_area(pos0, pos1, "group:flora") > 3 then
+    if #core.find_nodes_in_area(pos0, pos1, "group:flora") > 3 then
         return
     end
     pos0 = vector.subtract(pos, {x=4,y=2,z=4})
     pos1 = vector.add(pos, {x=4,y=2,z=4})
     --find a random saltwater node
-    local tgts = minetest.find_nodes_in_area(pos0, pos1,
-                                             "nodes_nature:salt_water_source")
+    local tgts = core.find_nodes_in_area(pos0, pos1,
+                                         "nodes_nature:salt_water_source")
     if #tgts == 0 then return end
     local tgt = tgts[math.random(1,#tgts)]
     -- seek down until we hit the seabed
     local down = vector.new(0, -1, 0)
     local under = vector.add(tgt, down)
-    local uname = minetest.get_node(under).name
+    local uname = core.get_node(under).name
     while uname == "nodes_nature:salt_water_source" do
         tgt = under
         under = vector.add(tgt, down)
-        uname = minetest.get_node(under).name
+        uname = core.get_node(under).name
     end
     if uname ~= substrate then -- it's not the right soil for this plant
         return
     end
-    minetest.place_node(tgt, { name = node.name })
+    core.place_node(tgt, { name = node.name })
 end
 
 ---------------
 
-minetest.register_abm({
+core.register_abm({
         label = "Flora spread",
         nodenames = {"group:mature_flora", "group:fruiting_plant"},
         interval = 260,
@@ -108,7 +108,7 @@ minetest.register_abm({
         end,
 })
 
-minetest.register_abm({
+core.register_abm({
         label = "Sea flora spread",
         nodenames = {"group:flora_sea"},
         interval = 260,
@@ -161,7 +161,7 @@ local function grow_cane(pos, node)
             return kill()
         end
         current_pos.y = current_pos.y - 1
-        current_node = core.registered_nodes[minetest.get_node(current_pos).name]
+        current_node = core.registered_nodes[core.get_node(current_pos).name]
         cgroups = current_node and current_node.groups or {}
     end
 
@@ -190,16 +190,16 @@ local function grow_cane(pos, node)
     while node.name == pdef.name and height < 6 do
         height = height + 1
         pos.y = pos.y + 1
-        node = minetest.get_node(pos)
+        node = core.get_node(pos)
     end
     -- sufficiently grown, return
     if height > 5 then return end
     -- add to meta that we checked, return if first time checking
-    local meta = minetest.get_meta(bottom_cane_pos)
+    local meta = core.get_meta(bottom_cane_pos)
     local last_time = meta:get_int("last_time")
     -- no catchup here, set and return
     if not last_time or last_time == 0 then
-        last_time = minetest.get_gametime()
+        last_time = core.get_gametime()
         meta:set_int("last_time", last_time)
         return
     end
@@ -228,7 +228,7 @@ local function grow_cane(pos, node)
         return
     end
 
-    local elapsed = minetest.get_gametime() - last_time
+    local elapsed = core.get_gametime() - last_time
 
     -- 1.05 margin because ABMs have a small delay
     local nr_to_grow = math.floor((elapsed / (cane_interval * 1.05)) + 0.5)
@@ -238,10 +238,10 @@ local function grow_cane(pos, node)
     for _ = 1, nr_to_grow do
         if height < 6 and node.name == "air" then
             -- reuse bottom's param2
-            minetest.set_node(pos, {name = pdef.name,
+            core.set_node(pos, {name = pdef.name,
                                     param2 = bottom.param2})
             pos.y = pos.y + 1
-            node = minetest.get_node(pos)
+            node = core.get_node(pos)
             height = height + 1
         else
             break
@@ -255,13 +255,13 @@ local function grow_cane(pos, node)
         end
         meta:from_table(data)
     else
-        meta:set_int("last_time", minetest.get_gametime())
+        meta:set_int("last_time", core.get_gametime())
     end
     return true
 end
 
 
-minetest.register_abm({
+core.register_abm({
         label = "Grow cane",
         nodenames = {"group:cane_plant"},
         neighbors = {"group:sediment"},
@@ -279,7 +279,7 @@ minetest.register_abm({
 -- Spreading Surfaces
 --
 
-minetest.register_abm({
+core.register_abm({
         label = "Surface spread",
         nodenames = {"group:bare_sediment"},
         neighbors = {"group:spreading"},
@@ -290,32 +290,32 @@ minetest.register_abm({
         max_y = 500,
         action = function(pos, node)
             local pos_above = vector.new(pos.x, pos.y + 1, pos.z)
-            local above_name = minetest.get_node(pos_above).name
+            local above_name = core.get_node(pos_above).name
             if above_name ~= "air"
                 and not EXILE.pos_group(pos_above, "flora") then
 
                 return
             end
             -- Don't spread at night
-            local tod = minetest.get_timeofday()
+            local tod = core.get_timeofday()
             if tod < 0.2 or tod > 0.8 then return end
-            local positions = minetest.find_nodes_in_area_under_air(
+            local positions = core.find_nodes_in_area_under_air(
                 {x = pos.x - 1, y = pos.y - 2, z = pos.z - 1},
                 {x = pos.x + 1, y = pos.y + 2, z = pos.z + 1},
                 {"group:spreading"})
             if #positions == 0 then
                 return
             end
-            local sed_nodedef = minetest.registered_nodes[node.name]
+            local sed_nodedef = core.registered_nodes[node.name]
             local light_above = EXILE.get_daylight(pos_above, 0.5)
             for i = 1, #positions do
                 local soil_pos = positions[i]
-                local soil_name = minetest.get_node(soil_pos).name
-                local soil_nodedef = minetest.registered_nodes[soil_name]
+                local soil_name = core.get_node(soil_pos).name
+                local soil_nodedef = core.registered_nodes[soil_name]
                 if light_above and light_above >= 13 then
                     local replace_with
-                    if minetest.get_item_group(node.name,
-                                               "wet_sediment") == 1 then
+                    if core.get_item_group(node.name,
+                                           "wet_sediment") == 1 then
                         replace_with = soil_nodedef._wet_name
                     else
                         replace_with = soil_nodedef._dry_name
@@ -327,8 +327,8 @@ minetest.register_abm({
                     if id then -- We're a slope, preserve that
                         replace_with = nsl.get_all_slopes(replace_with)[id]
                     end
-                    minetest.set_node(pos, {name = replace_with,
-                                            param2 = node.param2})
+                    core.set_node(pos, {name = replace_with,
+                                        param2 = node.param2})
                     ms.labels_to_position(pos,
                                           {"spring_soil"},
                                           {"no_spring_soil", "no_soil",
@@ -339,7 +339,7 @@ minetest.register_abm({
         end
 })
 
-minetest.register_abm({
+core.register_abm({
         label = "Remove buried and covered grass",
         nodenames = {"group:spreading"},
         interval = 211,
@@ -349,15 +349,15 @@ minetest.register_abm({
         max_y = 500,
         action = function(pos, node)
             local pos_above = {x = pos.x, y = pos.y + 1, z = pos.z}
-            local soil_nodedef = minetest.registered_nodes[node.name]
+            local soil_nodedef = core.registered_nodes[node.name]
             local light_above = EXILE.get_daylight(pos_above, 0.5)
             if not light_above or light_above < 10 then
-                minetest.set_node(pos, {name = soil_nodedef.drop})
+                core.set_node(pos, {name = soil_nodedef.drop})
             end
         end
 })
 
-minetest.register_abm({
+core.register_abm({
         label = "Ziarnoplon mutation",
         nodenames = {"nodes_nature:ziarnoplon_flowering",
                      "nodes_nature:srebroplon_flowering"},
@@ -381,7 +381,7 @@ minetest.register_abm({
         end
 })
 
-minetest.register_abm({
+core.register_abm({
         label = "Root regrowth",
         nodenames = {"group:roots"},
         interval = 1600,
@@ -393,7 +393,7 @@ minetest.register_abm({
             local above = core.get_node(above_pos)
             -- something above, ahhh!! check before ever checking meta
             if above.name ~= "air" then return end
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local name = meta:get_string("root_name")
             if name == "" then return end -- no name
             local pdef = core.registered_nodes[name:gsub("_root","")] -- plant def

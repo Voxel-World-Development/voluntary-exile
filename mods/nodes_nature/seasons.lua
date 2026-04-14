@@ -34,17 +34,17 @@ local set_day_pending = false
 local current_season = ""
 
 -- life is a tragedy but sometimes also a comedy
--- there's no /set_date command in minetest so we wrote one
+-- there's no /set_date command in core so we wrote one
 local function move_time_forward(days)
-    local old_time = minetest.get_timeofday()
+    local old_time = core.get_timeofday()
     local function loop()
         if days > 0 then
             days = days - 1
-            minetest.set_timeofday(1)
-            minetest.after(0.05, loop)
+            core.set_timeofday(1)
+            core.after(0.05, loop)
         else
-            minetest.after(0.05, function () minetest.set_timeofday(old_time) end)
-            minetest.after(0.5, climate.refresh)
+            core.after(0.05, function () core.set_timeofday(old_time) end)
+            core.after(0.5, climate.refresh)
             set_day_pending = false
         end
     end
@@ -56,7 +56,7 @@ local function request_set_day(days)
     set_day_please = true
 end
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "set_day", {
         params = S("<day>"),
         description = S("Sets date."),
@@ -69,7 +69,7 @@ minetest.register_chatcommand(
                 return false, S("Wrong argument, needs a number!")
             end
             local day = math.floor(param)
-            local current_day = minetest.get_day_count() % 80 + 1
+            local current_day = core.get_day_count() % 80 + 1
             if day > current_day then
                 days_to_skip = day - current_day
             elseif day < current_day then
@@ -85,7 +85,7 @@ minetest.register_chatcommand(
 -- Don't use this in the seasonal loop
 function seasons.get_season_and_day()
     -- days into the current year
-    local days = minetest.get_day_count() % 80
+    local days = core.get_day_count() % 80
     local season_days = days % 20 + 1
     -- season_nr: Birth - 1, Thirst - 2, Retreat - 3, Hunger - 4
     local season_nr = math.floor(days/20) + 1
@@ -136,7 +136,7 @@ end
 
 function nn.get_seasonal_soil_names(include_slopes, include_roots)
     local soil_names = {}
-    for name, def in pairs(minetest.registered_nodes) do
+    for name, def in pairs(core.registered_nodes) do
         if def.groups and def.groups.spreading then
             local slope = def.groups.natural_slope or 0
             if slope == 0 then
@@ -158,9 +158,9 @@ local function spring_to_winter_pairs(include_slopes, include_roots)
     local soil_pairs = {}
     local spring_soils = nn.get_seasonal_soil_names(include_slopes, include_roots)
     for _, name in pairs(spring_soils) do
-        local nodedef = minetest.registered_nodes[name]
+        local nodedef = core.registered_nodes[name]
         if not nodedef then
-            minetest.log("error", name)
+            core.log("error", name)
         end
         local winter_name = nodedef._winter_name
         local slope = nodedef.groups and nodedef.groups.natural_slope or 0
@@ -242,7 +242,7 @@ end
 
 function nn.get_seasonal_plant_names()
     local plant_names = {}
-    for name, nodedef in pairs(minetest.registered_nodes) do
+    for name, nodedef in pairs(core.registered_nodes) do
         if nodedef.groups and nodedef.groups.seasonal then
             table.insert(plant_names, name)
         end
@@ -252,7 +252,7 @@ end
 
 local function get_plant_season_pairs(season_param)
     local plant_pairs = {}
-    for name, nodedef in pairs(minetest.registered_nodes) do
+    for name, nodedef in pairs(core.registered_nodes) do
         if nodedef.groups and nodedef.groups.seasonal then
             local replacement = nodedef["_"..season_param]
             if replacement then
@@ -406,15 +406,15 @@ local function season_loop()
         swap_soils(season_name)
         swap_leaves(season_name)
     end
-    minetest.after(season_loop_interval, season_loop)
+    core.after(season_loop_interval, season_loop)
 end
 
 -- starts the loop after 2 seconds after everything (hopefully) finishes loading
--- starting this right away caused a crash because minetest.get_day_count()
+-- starting this right away caused a crash because core.get_day_count()
 -- returned nil
 
-minetest.register_on_mods_loaded(function ()
-        minetest.after(2, season_loop)
+core.register_on_mods_loaded(function ()
+        core.after(2, season_loop)
 end)
 
 -- Turning this off because now we have mapgen scanners in the shepherd
@@ -436,7 +436,7 @@ local function ensure_chunk_labels(hash, labels)
     label_store:save_to_disk()
 end
 
-minetest.register_lbm({
+core.register_lbm({
         name = "nodes_nature:spring_chunk_lbm",
         label = "Spring soil finder for mapchunk shepherd",
         nodenames = spring_soils,
@@ -452,7 +452,7 @@ local winter_labels = {
     "seasonal_plants",
 }
 
-minetest.register_lbm({
+core.register_lbm({
         name = "nodes_nature:winter_chunk_lbm",
         label = "Winter soil finder for mapchunk shepherd",
         nodenames = winter_soils,

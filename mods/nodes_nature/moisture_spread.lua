@@ -16,12 +16,12 @@ local seasons = nn.seasons
 local function water_erode(pos, node)
     --take the sediment under it and move it to the side
     local pos_under = {x = pos.x, y = pos.y - 1, z = pos.z}
-    local under_name = minetest.get_node(pos_under).name
+    local under_name = core.get_node(pos_under).name
     if core.get_item_group(under_name, "sediment") > 0 and
         core.get_item_group(under_name, "falling_node") > 0 then
 
         --move it to another part of water, so long as it is grounded
-        local pos_flow = minetest.find_nodes_in_area(
+        local pos_flow = core.find_nodes_in_area(
             {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
             {x = pos.x + 1, y = pos.y - 1, z = pos.z + 1},
             {"nodes_nature:freshwater_flowing",
@@ -32,9 +32,9 @@ local function water_erode(pos, node)
             local pos2 = pos_flow[math.random(#pos_flow)]
             --check under
             local pos_uf = {x = pos2.x, y = pos2.y - 1, z = pos2.z}
-            local uf_name = minetest.get_node(pos_uf).name
+            local uf_name = core.get_node(pos_uf).name
 
-            local nodedefu = minetest.registered_nodes[uf_name]
+            local nodedefu = core.registered_nodes[uf_name]
             if not nodedefu then
                 return
             end
@@ -42,10 +42,10 @@ local function water_erode(pos, node)
             if nodedefu.walkable then
 
                 --shift the sediment and put the water in its place
-                minetest.remove_node(pos)
-                minetest.set_node(pos_under, {name = node.name})
+                core.remove_node(pos)
+                core.set_node(pos_under, {name = node.name})
                 --set dropped
-                local nodedef = minetest.registered_nodes[under_name]
+                local nodedef = core.registered_nodes[under_name]
                 if not nodedef then
                     return
                 end
@@ -59,11 +59,11 @@ local function water_erode(pos, node)
 
                     drop = drop.items[1].items[1]
                 end
-                minetest.set_node(pos2, {name = drop})
+                core.set_node(pos2, {name = drop})
             end
         end
 
-    elseif minetest.get_item_group(under_name, "water") > 0
+    elseif core.get_item_group(under_name, "water") > 0
         or under_name == "air" then
 
         --it is a water fall
@@ -71,12 +71,12 @@ local function water_erode(pos, node)
         --move it to another part of water, so long as it is grounded
         local xpos1 = { x = pos.x - 1, y = pos.y, z = pos.z }
         local xpos2 = { x = pos.x + 1, y = pos.y, z = pos.z}
-        local xfind =  minetest.find_nodes_in_area(xpos1, xpos2,
-                                                   {"group:sediment"})
+        local xfind =  core.find_nodes_in_area(xpos1, xpos2,
+                                               {"group:sediment"})
         local zpos1 = { x = pos.x , y = pos.y, z = pos.z - 1}
         local zpos2 = { x = pos.x , y = pos.y, z = pos.z + 1}
-        local zfind =  minetest.find_nodes_in_area(zpos1, zpos2,
-                                                   {"group:sediment"})
+        local zfind =  core.find_nodes_in_area(zpos1, zpos2,
+                                               {"group:sediment"})
         local pos_flow = EXILE.concat_tables(xfind, zfind)
 
         if #pos_flow > 0 then
@@ -86,9 +86,9 @@ local function water_erode(pos, node)
             --check under is solid
             local pos_uf = {x = pos_under.x, y = pos_under.y - 1,
                             z = pos_under.z}
-            local uf_name = minetest.get_node(pos_uf).name
+            local uf_name = core.get_node(pos_uf).name
 
-            local nodedefu = minetest.registered_nodes[uf_name]
+            local nodedefu = core.registered_nodes[uf_name]
             if not nodedefu then
                 return
             end
@@ -96,17 +96,17 @@ local function water_erode(pos, node)
             if nodedefu.walkable then
                 --take it and drop it underneath
                 --set dropped
-                local side_name = minetest.get_node(pos2).name
-                local nodedef = minetest.registered_nodes[side_name]
+                local side_name = core.get_node(pos2).name
+                local nodedef = core.registered_nodes[side_name]
                 if not nodedef then
                     return
                 end
-                minetest.remove_node(pos2)
+                core.remove_node(pos2)
                 local drop = nodedef.drop
                 if type(drop) == "table" then
                     drop = drop.items[1].items[1]
                 end
-                minetest.set_node(pos_under, {name = drop})
+                core.set_node(pos_under, {name = drop})
             end
         end
 
@@ -116,7 +116,7 @@ end
 
 --
 --
-minetest.register_abm({
+core.register_abm({
         label = "Water Erode",
         nodenames = {"nodes_nature:freshwater_flowing",
                      "nodes_nature:salt_water_flowing"},
@@ -133,7 +133,7 @@ minetest.register_abm({
 
 local function get_dry_wet_pairs()
     local soil_pairs = {}
-    for name, nodedef in pairs(minetest.registered_nodes) do
+    for name, nodedef in pairs(core.registered_nodes) do
         if nodedef.groups and nodedef.groups.dry_sediment then
             local replacement = tgcr.find_replacement(name, rt.REPLACEMENT_WET)
             if name ~= replacement then
@@ -146,7 +146,7 @@ end
 
 local function get_wet_dry_pairs()
     local soil_pairs = {}
-    for name, nodedef in pairs(minetest.registered_nodes) do
+    for name, nodedef in pairs(core.registered_nodes) do
         if nodedef.groups and nodedef.groups.wet_sediment == 1 then
             local replacement = tgcr.find_replacement(name, rt.REPLACEMENT_DRY)
             if name ~= replacement then
@@ -259,7 +259,7 @@ end
 
 local function get_nodes_for_snow()
     local good = {}
-    for name, nodedef in pairs(minetest.registered_nodes) do
+    for name, nodedef in pairs(core.registered_nodes) do
         --walkable under i.e. not on water etc
         local walk = nodedef.walkable
         --not on stairs, meshes etc
@@ -342,7 +342,7 @@ local function initialize_soaker()
         worker:register()
     end
     -- delay before it gets starts soaking
-    minetest.after(25, register)
+    core.after(25, register)
     soaker_changed = false
 end
 
@@ -365,7 +365,7 @@ local function initialize_snower()
         worker:register()
     end
     -- delay before it gets starts snowing
-    minetest.after(25, register)
+    core.after(25, register)
     snower_changed = false
 end
 
@@ -531,7 +531,7 @@ end
 local function get_buildable_to()
     local good = {}
     table.insert(good, "air")
-    for name, nodedef in pairs(minetest.registered_nodes) do
+    for name, nodedef in pairs(core.registered_nodes) do
         --local floodable = nodedef.floodable
         -- if floodable and string.find(name, "nodes_nature") then
         --     table.insert(good, name)
@@ -558,11 +558,11 @@ local function temperature_cofactor()
 end
 
 local function moisture_spread(pos)
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     local nodename = node.name
 
     --dry version
-    local nodedef = minetest.registered_nodes[nodename]
+    local nodedef = core.registered_nodes[nodename]
     local water_type = nodedef.groups and nodedef.groups.wet_sediment or 0
     --1= fresh or 2 = salty
 
@@ -585,22 +585,22 @@ local function moisture_spread(pos)
     end
 
     --move through the soil, with a bias downwards
-    local dry_table = minetest.find_nodes_in_area(
+    local dry_table = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
         {x = pos.x + 1, y = pos.y, z = pos.z + 1},
         {"group:dry_sediment"})
 
     if #dry_table > 0 then
         local dry_pos = dry_table[math.random(1, #dry_table)]
-        local dry_name = minetest.get_node(dry_pos).name
-        if minetest.get_item_group(dry_name, "wet_sediment") == 0 then
+        local dry_name = core.get_node(dry_pos).name
+        if core.get_item_group(dry_name, "wet_sediment") == 0 then
             tgcr.make_replacement(pos, rt.REPLACEMENT_DRY)
             tgcr.make_replacement(dry_pos, rt.REPLACEMENT_WET)
         end
         return
     end
 
-    local wet_table = minetest.find_nodes_in_area(
+    local wet_table = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y, z = pos.z - 1},
         {x = pos.x + 1, y = pos.y + 1, z = pos.z + 1},
         {"group:wet_sediment"})
@@ -610,7 +610,7 @@ local function moisture_spread(pos)
         return
     end
 
-    local air_table = minetest.find_nodes_in_area(
+    local air_table = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
         {x = pos.x + 1, y = pos.y - 1, z = pos.z + 1},
         {"air"})
@@ -621,12 +621,12 @@ local function moisture_spread(pos)
         --lose it's own water, and move it
         local pos_above = vector.new(pos_air)
         pos_above.y = pos_above.y + 1
-        local node_above = minetest.get_node(pos_above)
+        local node_above = core.get_node(pos_above)
         if node_above.name == "air" then
             -- only leach out if there are 2 nodes of air
             tgcr.make_replacement(pos, rt.REPLACEMENT_DRY)
-            minetest.set_node(pos_air,
-                              {name = "nodes_nature:freshwater_source"})
+            core.set_node(pos_air,
+                          {name = "nodes_nature:freshwater_source"})
         end
     end
 end
@@ -635,12 +635,12 @@ end
 local buildable_to = {}
 
 local function water_source_down(pos)
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
 
-    minetest.check_for_falling(pos)
-    local nodenow = minetest.get_node(pos)
+    core.check_for_falling(pos)
+    local nodenow = core.get_node(pos)
 
-    if minetest.get_item_group(nodenow.name, "water") == 0 then
+    if core.get_item_group(nodenow.name, "water") == 0 then
         -- not water
         return
     end
@@ -654,12 +654,12 @@ local function water_source_down(pos)
             (moisture_spread_interval / evap_interval) *
             (light / 15) * 1/15 * temperature_cofactor()
         then
-            minetest.remove_node(pos)
+            core.remove_node(pos)
             return
         end
     end
 
-    local dry_table = minetest.find_nodes_in_area(
+    local dry_table = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
         {x = pos.x + 1, y = pos.y, z = pos.z + 1},
         {"group:dry_sediment"})
@@ -667,20 +667,20 @@ local function water_source_down(pos)
     if #dry_table > 0 then
         -- soak into dry sediment
         local dry_pos = dry_table[math.random(1, #dry_table)]
-        local dry_name = minetest.get_node(dry_pos).name
-        if minetest.get_item_group(dry_name, "wet_sediment") == 0 then
-            minetest.remove_node(pos)
+        local dry_name = core.get_node(dry_pos).name
+        if core.get_item_group(dry_name, "wet_sediment") == 0 then
+            core.remove_node(pos)
             tgcr.make_replacement(dry_pos, rt.REPLACEMENT_WET)
             return
         end
     end
 
-    local air_table1 = minetest.find_nodes_in_area(
+    local air_table1 = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y - 1, z = pos.z},
         {x = pos.x + 1, y = pos.y - 1, z = pos.z},
         buildable_to)
 
-    local air_table2 = minetest.find_nodes_in_area(
+    local air_table2 = core.find_nodes_in_area(
         {x = pos.x, y = pos.y - 1, z = pos.z - 1},
         {x = pos.x, y = pos.y - 1, z = pos.z + 1},
         buildable_to)
@@ -690,20 +690,20 @@ local function water_source_down(pos)
     if #air_table > 0 then
         --select a random one
         local air_pos = air_table[math.random(#air_table)]
-        minetest.remove_node(pos)
-        minetest.set_node(air_pos, {name = node.name})
-        minetest.check_for_falling(air_pos)
+        core.remove_node(pos)
+        core.set_node(air_pos, {name = node.name})
+        core.check_for_falling(air_pos)
         return
     end
 
     local pos_under = vector.new(pos)
     pos_under.y = pos_under.y - 1
-    local node_under = minetest.get_node(pos_under)
+    local node_under = core.get_node(pos_under)
 
     --Fresh water should not float on top of the ocean
     if node_under.name == "nodes_nature:salt_water_source" and
         node.name == "nodes_nature:freshwater_source" then
-        minetest.remove_node(pos)
+        core.remove_node(pos)
         return
     end
 end
@@ -810,12 +810,12 @@ local function weather_loop()
         disable_icer()
     end
 
-    minetest.after(weather_loop_interval, weather_loop)
+    core.after(weather_loop_interval, weather_loop)
 end
 
 -- Start the weather loop
-minetest.register_on_mods_loaded(function ()
-        minetest.after(2, weather_loop)
+core.register_on_mods_loaded(function ()
+        core.after(2, weather_loop)
         buildable_to = get_buildable_to()
         start_moisture_spread()
 end)

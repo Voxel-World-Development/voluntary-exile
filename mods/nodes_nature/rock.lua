@@ -18,7 +18,7 @@ function cobble_on_place(itemstack, placer, pointed_thing, name)
     local param2 = math.random(0,3)
     local place_item = ItemStack("nodes_nature:"..name.."_cobble"..cobble_nr)
     local _, position =
-        minetest.item_place_node(place_item, placer, pointed_thing, param2)
+        core.item_place_node(place_item, placer, pointed_thing, param2)
     if position and not (EXILE.player_in_creative(placer)) then
         itemstack:take_item(1)
     end
@@ -63,38 +63,38 @@ for i in ipairs(stone_list) do
         {footstep = {name = "nodes_nature_hard_footstep", gain = 0.25},})
 
     --register raw
-    minetest.register_node(raw[1], {
-                               description = desc,
-                               tiles = {raw[2]},
-                               stack_max = EXILE.stack_max_bulky,
-                               groups = g,
-                               drop = dropped,
-                               sounds = s,
+    core.register_node(raw[1], {
+                           description = desc,
+                           tiles = {raw[2]},
+                           stack_max = EXILE.stack_max_bulky,
+                           groups = g,
+                           drop = dropped,
+                           sounds = s,
     })
 
     --blocks and bricks
     --drystone construction. (see tech for the mortared version)
     --Bricks are more portable.
-    minetest.register_node(brick[1], {
-                               description = S("@1 Brick", desc),
-                               tiles = {brick[2]},
-                               paramtype2 = "facedir",
-                               stack_max = EXILE.stack_max_bulky *3,
-                               groups = {cracky = hardness, falling_node = 1,
-                                         oddly_breakable_by_hand = 1,
-                                         masonry = 1, craft_ground = 1},
-                               sounds = nodes_nature.node_sound_stone_defaults(),
+    core.register_node(brick[1], {
+                           description = S("@1 Brick", desc),
+                           tiles = {brick[2]},
+                           paramtype2 = "facedir",
+                           stack_max = EXILE.stack_max_bulky *3,
+                           groups = {cracky = hardness, falling_node = 1,
+                                     oddly_breakable_by_hand = 1,
+                                     masonry = 1, craft_ground = 1},
+                           sounds = nodes_nature.node_sound_stone_defaults(),
     })
 
     --block is cut from stone with a chisel, can be masonry'd to brick
-    minetest.register_node(block[1], {
-                               description = S("@1 Block", desc),
-                               tiles = {block[2]},
-                               stack_max = EXILE.stack_max_bulky *2,
-                               groups = {cracky = hardness, falling_node = 1,
-                                         oddly_breakable_by_hand = 1,
-                                         masonry = 1, craft_ground = 1},
-                               sounds = nodes_nature.node_sound_stone_defaults(),
+    core.register_node(block[1], {
+                           description = S("@1 Block", desc),
+                           tiles = {block[2]},
+                           stack_max = EXILE.stack_max_bulky *2,
+                           groups = {cracky = hardness, falling_node = 1,
+                                     oddly_breakable_by_hand = 1,
+                                     masonry = 1, craft_ground = 1},
+                           sounds = nodes_nature.node_sound_stone_defaults(),
     })
 
     --brick
@@ -150,84 +150,84 @@ for i in ipairs(rock_list) do
     block = {block, raw[2].."^"..blockpattern}
 
     --register raw
-    minetest.register_node(raw[1], {
-                               description = desc,
-                               tiles = {raw[2]},
-                               stack_max = EXILE.stack_max_bulky,
-                               groups = g,
-                               drop = boulder,
-                               sounds = s,
+    core.register_node(raw[1], {
+                           description = desc,
+                           tiles = {raw[2]},
+                           stack_max = EXILE.stack_max_bulky,
+                           groups = g,
+                           drop = boulder,
+                           sounds = s,
     })
 
     --boulder
-    minetest.register_node(boulder,{
-                               description = S("@1 Boulder", desc),
-                               exile_crafting = {
-                                   material = name,
-                               },
-                               drawtype = "mesh",
-                               mesh = "nodes_nature_boulder.obj",
-                               tiles = {raw[2]},
-                               stack_max = EXILE.stack_max_bulky,
-                               paramtype = "light",
-                               paramtype2 = "facedir",
-                               groups = {cracky = hardness, falling_node = 1,
-                                         oddly_breakable_by_hand = 3,
-                                         boulder = 1},
-                               selection_box = {
-                                   type = "fixed",
-                                   fixed =
-                                       {-7/16, -8/16, -7/16, 7/16, 7/16, 7/16},
-                               },
-                               collision_box = {
-                                   type = "fixed",
-                                   fixed =
-                                       {-7/16, -8/16, -7/16, 7/16, 7/16, 7/16},
-                               },
-                               sounds = nodes_nature.node_sound_stone_defaults(),
+    core.register_node(boulder,{
+                           description = S("@1 Boulder", desc),
+                           exile_crafting = {
+                               material = name,
+                           },
+                           drawtype = "mesh",
+                           mesh = "nodes_nature_boulder.obj",
+                           tiles = {raw[2]},
+                           stack_max = EXILE.stack_max_bulky,
+                           paramtype = "light",
+                           paramtype2 = "facedir",
+                           groups = {cracky = hardness, falling_node = 1,
+                                     oddly_breakable_by_hand = 3,
+                                     boulder = 1},
+                           selection_box = {
+                               type = "fixed",
+                               fixed =
+                                   {-7/16, -8/16, -7/16, 7/16, 7/16, 7/16},
+                           },
+                           collision_box = {
+                               type = "fixed",
+                               fixed =
+                                   {-7/16, -8/16, -7/16, 7/16, 7/16, 7/16},
+                           },
+                           sounds = nodes_nature.node_sound_stone_defaults(),
     })
 
 
     --blocks and bricks
     --drystone construction. (see tech for the mortared version)
     --Bricks are more portable.
-    minetest.register_node(brick[1], {
-                               description = S("@1 Brick", desc),
-                               tiles = {brick[2]},
-                               paramtype2 = "facedir",
-                               stack_max = EXILE.stack_max_bulky *3,
-                               groups = {cracky = hardness, falling_node = 1,
-                                         oddly_breakable_by_hand = 1,
-                                         masonry = 1, craft_ground = 1},
-                               sounds = nodes_nature.node_sound_stone_defaults(),
+    core.register_node(brick[1], {
+                           description = S("@1 Brick", desc),
+                           tiles = {brick[2]},
+                           paramtype2 = "facedir",
+                           stack_max = EXILE.stack_max_bulky *3,
+                           groups = {cracky = hardness, falling_node = 1,
+                                     oddly_breakable_by_hand = 1,
+                                     masonry = 1, craft_ground = 1},
+                           sounds = nodes_nature.node_sound_stone_defaults(),
     })
 
     --block is a shaped boulder, so has similar properties
-    minetest.register_node(block[1], {
-                               description = S("@1 Block", desc),
-                               tiles = {block[2]},
-                               --drawtype = "nodebox",
-                               --paramtype = "light",
-                               --[[...fancy block
-                                   node_box = {
-                                   type = "fixed",
-                                   fixed = {
-                                   {-0.375, -0.5, -0.375, 0.375, 0.5, 0.375},
-                                   {-0.375, -0.5, 0.375, 0.375, 0.5, 0.5},
-                                   {-0.375, -0.5, -0.5, 0.375, 0.5, -0.375},
-                                   {0.375, -0.5, -0.375, 0.5, 0.5, 0.375},
-                                   {-0.5, -0.5, -0.375, -0.375, 0.5, 0.375},
-                                   {-0.5, -0.375, -0.5, -0.375, 0.375, -0.375},
-                                   {0.375, -0.375, -0.5, 0.5, 0.375, -0.375},
-                                   {0.375, -0.375, 0.375, 0.5, 0.375, 0.5},
-                                   {-0.5, -0.375, 0.375, -0.375, 0.375, 0.5},
-                                   }
-                                   },]]
-                               stack_max = EXILE.stack_max_bulky *2,
-                               groups = {cracky = hardness, falling_node = 1,
-                                         oddly_breakable_by_hand = 1,
-                                         masonry = 1, craft_ground = 1},
-                               sounds = nodes_nature.node_sound_stone_defaults(),
+    core.register_node(block[1], {
+                           description = S("@1 Block", desc),
+                           tiles = {block[2]},
+                           --drawtype = "nodebox",
+                           --paramtype = "light",
+                           --[[...fancy block
+                               node_box = {
+                               type = "fixed",
+                               fixed = {
+                               {-0.375, -0.5, -0.375, 0.375, 0.5, 0.375},
+                               {-0.375, -0.5, 0.375, 0.375, 0.5, 0.5},
+                               {-0.375, -0.5, -0.5, 0.375, 0.5, -0.375},
+                               {0.375, -0.5, -0.375, 0.5, 0.5, 0.375},
+                               {-0.5, -0.5, -0.375, -0.375, 0.5, 0.375},
+                               {-0.5, -0.375, -0.5, -0.375, 0.375, -0.375},
+                               {0.375, -0.375, -0.5, 0.5, 0.375, -0.375},
+                               {0.375, -0.375, 0.375, 0.5, 0.375, 0.5},
+                               {-0.5, -0.375, 0.375, -0.375, 0.375, 0.5},
+                               }
+                               },]]
+                           stack_max = EXILE.stack_max_bulky *2,
+                           groups = {cracky = hardness, falling_node = 1,
+                                     oddly_breakable_by_hand = 1,
+                                     masonry = 1, craft_ground = 1},
+                           sounds = nodes_nature.node_sound_stone_defaults(),
     })
 
     --hammer out blocks etc from boulder
@@ -315,7 +315,7 @@ for i in ipairs(rock_list) do
 
     -- cobbles
     for cobble_nr = 1, 3 do
-        minetest.register_node(
+        core.register_node(
             cobble..cobble_nr,{
                 description = S("@1 Cobble", desc),
                 exile_crafting = {

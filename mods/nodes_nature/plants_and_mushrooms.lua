@@ -474,7 +474,7 @@ HEALTH.add_food_hooks("nodes_nature:rzepicha_fruitless")
 HEALTH.add_food_hooks("nodes_nature:rzepicha_dead")
 
 -- modify fruitless and dead jepiha to show their uprooted variants, plus functionality of prior craftitem variant
-minetest.override_item(
+core.override_item(
     "nodes_nature:rzepicha_fruitless",
     {
         description = S("@1 Root",S("Jepiha")),
@@ -486,7 +486,7 @@ minetest.override_item(
     }
 )
 
-minetest.override_item(
+core.override_item(
     "nodes_nature:rzepicha_dead",
     {
         description = S("@1 Root",S("Jepiha")),
@@ -498,7 +498,7 @@ minetest.override_item(
                 return on_prohibited or itemstack
             end
             -- not prohibited -> place seedling5
-            minetest.set_node(pointed_thing.above, { name = "nodes_nature:rzepicha_seedling5"})
+            core.set_node(pointed_thing.above, { name = "nodes_nature:rzepicha_seedling5"})
             plant.set_to_domesticated(pointed_thing.above)
             if not EXILE.player_in_creative(placer) then
                 itemstack:take_item()
@@ -508,12 +508,12 @@ minetest.override_item(
     }
 )
 
-minetest.override_item(
+core.override_item(
     "nodes_nature:rzepicha_fruiting",
     {drop = "nodes_nature:rzepicha_fruitless"}
 )
 
-minetest.override_item(
+core.override_item(
     "nodes_nature:rzepicha_flowering",
     {drop = "nodes_nature:rzepicha_fruitless"}
 )
@@ -521,12 +521,12 @@ minetest.override_item(
 -- on consume overrides
 
 --marbhan has a Neurotoxin
-minetest.override_item(
+core.override_item(
     "nodes_nature:marbhan",{
         _on_consume = function(user, itemstack, pointed_thing)
             --Similar to hemlock, which tastes musty or like mouse urine
-            minetest.chat_send_player(user:get_player_name(),
-                                      S("This plant has a foul musty flavor."))
+            core.chat_send_player(user:get_player_name(),
+                                  S("This plant has a foul musty flavor."))
 
             return HEALTH.eatdrink(itemstack, user, pointed_thing)
         end,
@@ -534,12 +534,12 @@ minetest.override_item(
 
 
 --nebiyi has a Hepatotoxin
-minetest.override_item(
+core.override_item(
     "nodes_nature:nebiyi",{
         _on_consume = function(user, itemstack, pointed_thing)
             --Flowers look a bit like oleander; it causes intense stomach pain
-            minetest.chat_send_player(user:get_player_name(),
-                                      S("Your stomach hurts terribly."))
+            core.chat_send_player(user:get_player_name(),
+                                  S("Your stomach hurts terribly."))
 
             return HEALTH.eatdrink(itemstack, user, pointed_thing)
         end,
@@ -550,8 +550,8 @@ minetest.override_item(
 do -- local scope to prevent global access
     for _,rhuya in pairs({"","_wintery"}) do
         local seed_name = "nodes_nature:rhuya"..rhuya.."_seed"
-        local seed_after_place = minetest.registered_nodes[seed_name].after_place_node
-        minetest.override_item(
+        local seed_after_place = core.registered_nodes[seed_name].after_place_node
+        core.override_item(
             seed_name,  {
                 node_box = {
                     type = "fixed",
@@ -566,17 +566,17 @@ do -- local scope to prevent global access
                     local itemdef = itemstack:get_definition()
                     itemstack = seed_after_place(pos, placer, itemstack, pointed_thing)
                     -- a player didn't place this! return!
-                    if not minetest.is_player(placer) then return itemstack end
+                    if not core.is_player(placer) then return itemstack end
                     -- winter variant (3% chance to return to normal)
                     if #itemdef.name == 31 then
                         if math.random() > 0.03 then return end
                         -- convert to normal after 4 seconds
-                        minetest.after(4, function()
-                            local node = minetest.get_node(pos)
+                        core.after(4, function()
+                            local node = core.get_node(pos)
                             if node.name ~= itemdef.name then return end
                             node.name = node.name:gsub("_wintery","")
                             -- only if node still exists
-                            minetest.swap_node(pos, node)
+                            core.swap_node(pos, node)
                         end)
                     -- non-winter variant (95% chance to check if should be wintery)
                     elseif math.random() < 0.95 then
@@ -590,11 +590,11 @@ do -- local scope to prevent global access
                           convert = temp < -9 and 0.99 or convert
                           if math.random() < convert then
                               -- convert after 4 seconds
-                              minetest.after(4, function()
-                                  local node = minetest.get_node(pos)
+                              core.after(4, function()
+                                  local node = core.get_node(pos)
                                   if node.name ~= itemdef.name then return end
                                   node.name = node.name:gsub("rhuya","rhuya_wintery")
-                                  minetest.swap_node(pos, node)
+                                  core.swap_node(pos, node)
                               end)
                           end
                         end
@@ -603,7 +603,7 @@ do -- local scope to prevent global access
                 end,
         })
         -- override fruit stack size
-        minetest.override_item(
+        core.override_item(
             "nodes_nature:rhuya"..rhuya.."_fruit",  {
                 stack_max = EXILE.stack_max_medium/2
         })
@@ -612,8 +612,8 @@ do -- local scope to prevent global access
     -- override on_timer for seedling1 and 2, for regular rhuya (convert to wintery)
     for i = 1, 2 do
         local name = "nodes_nature:rhuya_seedling"..i
-        local old_on_timer = minetest.registered_nodes[name].on_timer
-        minetest.override_item(name,  {
+        local old_on_timer = core.registered_nodes[name].on_timer
+        core.override_item(name,  {
             on_timer = function(pos, ...)
                 -- have a chance of becoming wintery
                 -- 1: 20% chance, 2: 10% chance to check
@@ -626,10 +626,10 @@ do -- local scope to prevent global access
                         convert = temp < -1 and 0.99 or convert
                         if math.random() < convert then
                             -- convert to wintery
-                            local node = minetest.get_node(pos)
+                            local node = core.get_node(pos)
                             if node.name ~= name then return end
                             node.name = node.name:gsub("rhuya","rhuya_wintery")
-                            minetest.swap_node(pos, node)
+                            core.swap_node(pos, node)
                             return true
                         end
                     end
@@ -640,7 +640,7 @@ do -- local scope to prevent global access
         })
     end
 
-    minetest.override_item(
+    core.override_item(
         "nodes_nature:rhuya_wintery_dead", {
             inventory_image = "nodes_nature_rhuya_dead.png",
             wield_image = "nodes_nature_rhuya_dead.png",
@@ -648,6 +648,6 @@ do -- local scope to prevent global access
     })
 
     -- groups not protected by metatable (even on 5.10!), we can lazily and directly override
-    local rhuya_fruit_groups = minetest.registered_items["nodes_nature:rhuya_fruit"].groups
+    local rhuya_fruit_groups = core.registered_items["nodes_nature:rhuya_fruit"].groups
     rhuya_fruit_groups.no_soup = 1
 end

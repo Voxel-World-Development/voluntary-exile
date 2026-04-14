@@ -26,7 +26,7 @@ local list = {
 }
 
 local function try_mixing_into(pos, name, state)
-    local water_table = minetest.find_nodes_in_area(
+    local water_table = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
         {x = pos.x + 1, y = pos.y, z = pos.z + 1},
         {"nodes_nature:"..name.."_source"})
@@ -37,7 +37,7 @@ end
 
 local function get_after_destruct(name, renewable)
     return function (pos, oldnode)
-        local node = minetest.get_node(pos)
+        local node = core.get_node(pos)
         if node.name == "air" or
             node.name == "nodes_nature:"..name.."_flowing" then
             return
@@ -46,14 +46,14 @@ local function get_after_destruct(name, renewable)
         local function try_overflowing(level)
             if state.replaced then return end
             local lev = level or 0
-            local air_table = minetest.find_nodes_in_area(
+            local air_table = core.find_nodes_in_area(
                 {x = pos.x - 1, y = pos.y + lev, z = pos.z - 1},
                 {x = pos.x + 1, y = pos.y + lev, z = pos.z + 1},
                 {"air", "nodes_nature:"..name.."_flowing"})
             if #air_table > 0 then
                 local air_pos = air_table[math.random(1, #air_table)]
                 state.replaced = true
-                minetest.set_node(air_pos, {name = oldnode.name})
+                core.set_node(air_pos, {name = oldnode.name})
             end
         end
         local function to_the_surface()
@@ -61,11 +61,11 @@ local function get_after_destruct(name, renewable)
             local new_pos = vector.new(pos)
             for _ = 1, 100 do
                 new_pos.y = new_pos.y + 1
-                local newnode = minetest.get_node(new_pos)
+                local newnode = core.get_node(new_pos)
                 if newnode.name == "air" or
                     newnode.name == "nodes_nature:"..name.."_flowing" then
                     state.replaced = true
-                    minetest.set_node(new_pos, {name = oldnode.name})
+                    core.set_node(new_pos, {name = oldnode.name})
                     break
                 elseif newnode.name ~= "nodes_nature:"..name.."_source" then
                     -- we hit a ceiling
@@ -91,7 +91,7 @@ for _, water in pairs(list) do
     local post_alpha = water.post_alpha
     local renew = water.renew
 
-    minetest.register_node(
+    core.register_node(
         "nodes_nature:"..name.."_source", {
             description = S("@1 Source", desc),
             drawtype = "liquid",
@@ -138,11 +138,11 @@ for _, water in pairs(list) do
             sounds = nodes_nature.node_sound_water_defaults(),
             after_destruct = get_after_destruct(name, renew),
             on_construct = function (pos)
-                minetest.check_single_for_falling(pos)
+                core.check_single_for_falling(pos)
             end,
     })
 
-    minetest.register_node(
+    core.register_node(
         "nodes_nature:"..name.."_flowing", {
             description = S("@1 Flowing", desc),
             drawtype = "flowingliquid",
@@ -207,11 +207,11 @@ local fwgroups = table.copy(
     core.registered_nodes["nodes_nature:freshwater_source"].groups)
 fwgroups["sievable"] = 1
 
-minetest.override_item(
+core.override_item(
     "nodes_nature:freshwater_source", {
         groups = fwgroups,
         on_rightclick = function(pos, _node, clicker, _itemstack, _pt)
-            if not minetest.is_player(clicker) then
+            if not core.is_player(clicker) then
                 return
             end
             local meta = clicker:get_meta()
@@ -227,10 +227,10 @@ minetest.override_item(
 
                 meta:set_int("thirst", thirst)
                 --remove so don't get infinity water supply
-                minetest.set_node(pos, {name = "air"})
-                minetest.sound_play("nodes_nature_slurp",
-                                    {pos = pos, max_hear_distance = 3,
-                                     gain = 0.25})
+                core.set_node(pos, {name = "air"})
+                core.sound_play("nodes_nature_slurp",
+                                {pos = pos, max_hear_distance = 3,
+                                 gain = 0.25})
 
                 --food poisoning
                 local c = 0.005
@@ -238,7 +238,7 @@ minetest.override_item(
                 local c2 = 0.005
 
                 --disease chance worse if water in a bad place (e.g. a muddy hole)
-                local bad = minetest.find_node_near(pos, 1, {"group:sediment"})
+                local bad = core.find_node_near(pos, 1, {"group:sediment"})
                 if bad then
                     c = 0.15
                     c2 = 0.15
@@ -257,19 +257,19 @@ minetest.override_item(
         end
 })
 
-minetest.override_item(
+core.override_item(
     "nodes_nature:salt_water_source", {
         color = "#90ff95",
         on_rightclick = function(_pos, _node, clicker, _itemstack, _pt)
-            if not minetest.is_player(clicker) then
+            if not core.is_player(clicker) then
                 return
             end
-            minetest.chat_send_player(clicker:get_player_name(),
-                                      S("Salt water is not safe to drink."))
+            core.chat_send_player(clicker:get_player_name(),
+                                  S("Salt water is not safe to drink."))
         end
 })
 
-minetest.override_item(
+core.override_item(
     "nodes_nature:salt_water_flowing",{
         color = "#99ff95",
 })
@@ -279,7 +279,7 @@ minetest.override_item(
 
 --Snow
 
-minetest.register_node(
+core.register_node(
     "nodes_nature:snow", {
         description = S("Snow"),
         tiles = {"nodes_nature_snow.png"},
@@ -301,7 +301,7 @@ minetest.register_node(
         _combines_by_hand = "nodes_nature:snow_block",
         _on_use_item = function(player, wielded_item, pointed_thing)
             if pointed_thing and pointed_thing.type == "node"
-                and minetest.get_node(pointed_thing.under).name ==
+                and core.get_node(pointed_thing.under).name ==
                 "nodes_nature:snow_block" then
                 -- do not accidentally eat snow when combining slabs
                 return
@@ -314,7 +314,7 @@ minetest.register_node(
         end,
 })
 
-minetest.register_node(
+core.register_node(
     "nodes_nature:snow_block", {
         description = S("Snow Block"),
         tiles = {"nodes_nature_snow.png"},
@@ -367,7 +367,7 @@ crafting.register_recipe({
 })
 
 --ice
-minetest.register_node(
+core.register_node(
     "nodes_nature:ice", {
         description = S("Ice"),
         tiles = {"nodes_nature_ice.png"},
@@ -385,7 +385,7 @@ minetest.register_node(
 
 --sea ice
 --for thawing, so it turns back into salt water
-minetest.register_node(
+core.register_node(
     "nodes_nature:sea_ice", {
         description = S("Sea Ice"),
         tiles = {"nodes_nature_ice.png"},
@@ -502,9 +502,9 @@ local lava_flowing = {
               temp_effect = 1, temp_pass = 1},
 }
 
-minetest.register_node("nodes_nature:lava_flowing", lava_flowing)
+core.register_node("nodes_nature:lava_flowing", lava_flowing)
 
-minetest.register_node("nodes_nature:lava_source", lava_source)
+core.register_node("nodes_nature:lava_source", lava_source)
 
 
 
@@ -514,7 +514,7 @@ minetest.register_node("nodes_nature:lava_source", lava_source)
 local function eject_drops(dropitem, pos, speed)
     local drop_pos = vector.new(pos)
 
-    local obj = minetest.add_item(drop_pos, dropitem)
+    local obj = core.add_item(drop_pos, dropitem)
     if obj then
         obj:get_luaentity().collect = true
         obj:set_acceleration({x = 0, y = -10, z = 0})
@@ -525,8 +525,8 @@ local function eject_drops(dropitem, pos, speed)
         })
 
         --placeholder to tidy up
-        minetest.after(6, function()
-                           obj:remove()
+        core.after(6, function()
+                       obj:remove()
         end)
 
 
@@ -557,7 +557,7 @@ local function lava_particle(pos)
         node = {name = "nodes_nature:lava_source", param2 = 0},
     }
 
-    minetest.add_particlespawner(particle)
+    core.add_particlespawner(particle)
 
 end
 
@@ -568,12 +568,12 @@ end
 local erupt = function(pos, aname, h)
 
     local height = 0
-    local scpos = minetest.find_nodes_in_area(
+    local scpos = core.find_nodes_in_area(
           {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
           {x = pos.x + 1, y = pos.y + 1, z = pos.z + 1},
           {"nodes_nature:scoria"})
     if scpos then
-          minetest.set_node(scpos, {name = "nodes_nature:lava_flowing"})
+          core.set_node(scpos, {name = "nodes_nature:lava_flowing"})
     end
     --erupt
     while (aname == "air" or aname == "climate:air_temp"
@@ -581,19 +581,19 @@ local erupt = function(pos, aname, h)
         if ran()<0.8 then
             height = height + 1
             pos.y = pos.y + 1
-            minetest.set_node(pos, {name = "nodes_nature:lava_flowing"})
+            core.set_node(pos, {name = "nodes_nature:lava_flowing"})
             local posa =   {x = pos.x, y = pos.y+1, z = pos.z}
             lava_particle(posa)
-            aname = minetest.get_node(posa).name
+            aname = core.get_node(posa).name
         else
             break
         end
     end
     if math.random() < 0.01 then
         -- We don't want to play this too often otherwise the sound is glitchy
-        minetest.sound_play("nodes_nature_erupt_lava", {pos = pos,
-                                                        max_hear_distance = 50,
-                                                        gain = 5})
+        core.sound_play("nodes_nature_erupt_lava", {pos = pos,
+                                                    max_hear_distance = 50,
+                                                    gain = 5})
     end
 end
 
@@ -604,7 +604,7 @@ local lava_actions = function(pos, node)
     --do cooling
     --TODO: this needs to happen instantly and explosively.
     -- Currently its a slow unreliable wait.
-    local coolpos = minetest.find_nodes_in_area(
+    local coolpos = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
         {x = pos.x + 1, y = pos.y, z = pos.z + 1},
         {"group:cools_lava"}
@@ -614,12 +614,12 @@ local lava_actions = function(pos, node)
         --or climate.get_rain(pos) then
         --these cool things in caves, possibly due to lava being a light source
         lava_particle(pos)
-        minetest.set_node(pos, {name = "nodes_nature:volcanic_ash"})
+        core.set_node(pos, {name = "nodes_nature:volcanic_ash"})
         -- PLACEHOLDER! Ash is not technically correct, should be black sand
-        minetest.sound_play("nodes_nature_cool_lava", {pos = pos,
-                                                       max_hear_distance = 16,
-                                                       gain = 0.25})
-        minetest.check_for_falling(pos)
+        core.sound_play("nodes_nature_cool_lava", {pos = pos,
+                                                   max_hear_distance = 16,
+                                                   gain = 0.25})
+        core.check_for_falling(pos)
         --TODO: steam explosion effects
         return
     end
@@ -631,16 +631,16 @@ local lava_actions = function(pos, node)
 
     --what's above?
     local posa =         {x = pos.x, y = pos.y+1, z = pos.z}
-    local aname = minetest.get_node(posa).name
+    local aname = core.get_node(posa).name
 
     --exposed to air?
-    local pos_air = minetest.find_node_near(pos, 1, {"air", "climate:air_temp"})
+    local pos_air = core.find_node_near(pos, 1, {"air", "climate:air_temp"})
 
     --differences between flowing and source
     local nodename = node.name
 
     --get force
-    local gpos = minetest.find_nodes_in_area(
+    local gpos = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
         {x = pos.x + 1, y = pos.y, z = pos.z + 1},
         {"nodes_nature:lava_source"}
@@ -656,16 +656,16 @@ local lava_actions = function(pos, node)
         'nodes_nature:basalt_cobble1', 'nodes_nature:basalt_cobble2', 'nodes_nature:basalt_cobble3',
         'nodes_nature:basalt_boulder',
         }
-        local pos_melt = minetest.find_node_near(pos, 1, melt_list)
+        local pos_melt = core.find_node_near(pos, 1, melt_list)
         if gpos > 12 and pos_melt then --needs to be high or lava flows melt every surface boulder
-        minetest.set_node(pos_melt, {name = "nodes_nature:lava_source"})
-        minetest.sound_play("nodes_nature_cool_lava",     {pos = pos, max_hear_distance = 16, gain = 0.25})
+        core.set_node(pos_melt, {name = "nodes_nature:lava_source"})
+        core.sound_play("nodes_nature_cool_lava",     {pos = pos, max_hear_distance = 16, gain = 0.25})
         end
     ]]
 
 
-    if (minetest.get_item_group(aname, "cracky") > 0
-       or minetest.get_item_group(aname, "crumbly") > 0)
+    if (core.get_item_group(aname, "cracky") > 0
+       or core.get_item_group(aname, "crumbly") > 0)
        and nodename == "nodes_nature:lava_source" then
 
        --check it has "force" nearby
@@ -673,13 +673,13 @@ local lava_actions = function(pos, node)
          --melt above
             lava_particle(posa)
             if aname == "nodes_nature:scoria" then
-              minetest.set_node(posa, {name = "nodes_nature:lava_flowing"})
+              core.set_node(posa, {name = "nodes_nature:lava_flowing"})
             else
-              minetest.set_node(posa, {name = "nodes_nature:lava_source"})
+              core.set_node(posa, {name = "nodes_nature:lava_source"})
             end
-            minetest.sound_play("nodes_nature_cool_lava",
-                                        {pos = pos, max_hear_distance = 16,
-                                         gain = 0.25})
+            core.sound_play("nodes_nature_cool_lava",
+                            {pos = pos, max_hear_distance = 16,
+                             gain = 0.25})
          end
     end
 
@@ -689,15 +689,15 @@ local lava_actions = function(pos, node)
         if gpos > 8 and ran() > 0.63 then
             erupt(pos, aname, 2 + gpos)
             --spread instability
-            local spos = minetest.find_node_near(pos, 1, {'nodes_nature:lava_source'})
+            local spos = core.find_node_near(pos, 1, {'nodes_nature:lava_source'})
             if spos then
                 local pa =  {x = pos.x, y = pos.y+1, z = pos.z}
-                local an = minetest.get_node(pa).name
+                local an = core.get_node(pa).name
                 if an == 'air' or an == 'climate:air_temp'
                     or an == "nodes_nature:lava_flowing" then
 
-                    minetest.after(ran(0.5,1), function()
-                                       erupt(spos, an, 1)
+                    core.after(ran(0.5,1), function()
+                                   erupt(spos, an, 1)
                     end)
                 end
             end
@@ -705,8 +705,8 @@ local lava_actions = function(pos, node)
 
         local flying = false
         local pos_under = {x = pos.x, y = pos.y-1, z = pos.z}
-        local under_name = minetest.get_node(pos_under).name
-        local nodedef = minetest.registered_nodes[under_name]
+        local under_name = core.get_node(pos_under).name
+        local nodedef = core.registered_nodes[under_name]
         local walkable = nodedef.walkable
         if not nodedef or not walkable then
             if under_name ~= "nodes_nature:lava_source" then
@@ -719,10 +719,10 @@ local lava_actions = function(pos, node)
 
             if flying == false and ran()>0.15 then
 
-                minetest.set_node(pos, {name = "nodes_nature:basalt"})
-                minetest.sound_play("nodes_nature_cool_lava",
-                                    {pos = pos, max_hear_distance = 16,
-                                     gain = 0.25})
+                core.set_node(pos, {name = "nodes_nature:basalt"})
+                core.sound_play("nodes_nature_cool_lava",
+                                {pos = pos, max_hear_distance = 16,
+                                 gain = 0.25})
             end
 
             --flowing will solidy the air node and leave tunnels
@@ -731,16 +731,16 @@ local lava_actions = function(pos, node)
             --place stone
             if flying == false then
                 if ran()<0.75 then
-                   minetest.set_node(pos, {name = "nodes_nature:scoria"})
+                   core.set_node(pos, {name = "nodes_nature:scoria"})
                 end
             elseif ran()>0.95 then
-                --minetest.set_node(pos, {name = "nodes_nature:scoria_boulder"})
-                --minetest.check_for_falling(pos)
+                --core.set_node(pos, {name = "nodes_nature:scoria_boulder"})
+                --core.check_for_falling(pos)
                 eject_drops("nodes_nature:scoria_boulder", pos, gpos)
             end
 
-            minetest.sound_play("nodes_nature_cool_lava",
-                                {pos = pos, max_hear_distance = 16, gain = 0.25})
+            core.sound_play("nodes_nature_cool_lava",
+                            {pos = pos, max_hear_distance = 16, gain = 0.25})
             return
         end
 
@@ -751,7 +751,7 @@ end
 
 
 
-minetest.register_abm({
+core.register_abm({
         label = "Lava actions",
         nodenames = {"nodes_nature:lava_source", "nodes_nature:lava_flowing"},
         --neighbors = {"group:cracky", "group:crumbly", 'air', 'climate:air_temp'},

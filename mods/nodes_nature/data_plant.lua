@@ -202,26 +202,26 @@ for treename,treedef in pairs(tree_list) do
     trees.register_tree(treename, treedef)
 end
 -- force update of old node names
-minetest.register_alias_force("nodes_nature:maraka_nut",
-                              "nodes_nature:maraka_fruit")
-minetest.register_alias_force("nodes_nature:sasaran_cone",
-                              "nodes_nature:sasaran_fruit")
-minetest.register_alias_force("nodes_nature:jalowiec_cone",
-                              "nodes_nature:jalowiec_fruit")
-minetest.register_alias_force("nodes_nature:kagum_pod",
-                              "nodes_nature:kagum_fruit")
-minetest.register_alias_force("nodes_nature:amma_nut",
-                              "nodes_nature:amma_fruit")
-minetest.register_alias_force("nodes_nature:daoja_berry",
-                              "nodes_nature:daoja_fruit")
+core.register_alias_force("nodes_nature:maraka_nut",
+                          "nodes_nature:maraka_fruit")
+core.register_alias_force("nodes_nature:sasaran_cone",
+                          "nodes_nature:sasaran_fruit")
+core.register_alias_force("nodes_nature:jalowiec_cone",
+                          "nodes_nature:jalowiec_fruit")
+core.register_alias_force("nodes_nature:kagum_pod",
+                          "nodes_nature:kagum_fruit")
+core.register_alias_force("nodes_nature:amma_nut",
+                          "nodes_nature:amma_fruit")
+core.register_alias_force("nodes_nature:daoja_berry",
+                          "nodes_nature:daoja_fruit")
 
 -- prior to another fix (I don't know how I didn't notice in testing!!! - TPH)
 -- forgot to define drops_leaves as 0 and the evergreens became seasonal!
-minetest.register_alias_force("nodes_nature:sasaran_fruit_marker",
-                              "nodes_nature:sasaran_fruit")
-minetest.register_alias_force("nodes_nature:jalowiec_fruit_marker",
-                              "nodes_nature:jalowiec_fruit")
-minetest.register_alias_force("nodes_nature:sasaran_leaves_marker",
-                              "nodes_nature:sasaran_leaves")
-minetest.register_alias_force("nodes_nature:jalowiec_leaves_marker",
-                              "nodes_nature:jalowiec_leaves")
+core.register_alias_force("nodes_nature:sasaran_fruit_marker",
+                          "nodes_nature:sasaran_fruit")
+core.register_alias_force("nodes_nature:jalowiec_fruit_marker",
+                          "nodes_nature:jalowiec_fruit")
+core.register_alias_force("nodes_nature:sasaran_leaves_marker",
+                          "nodes_nature:sasaran_leaves")
+core.register_alias_force("nodes_nature:jalowiec_leaves_marker",
+                          "nodes_nature:jalowiec_leaves")
