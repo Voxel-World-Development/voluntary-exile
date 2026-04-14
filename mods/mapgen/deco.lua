@@ -17,19 +17,19 @@ local bones = dofile(deco.path.."/bones.lua")
 
 function register_from_list(name, decor_list)
     if not decor_list then
-        minetest.log("error", "Mapgen: Deco: "..name.." is nil!")
+        core.log("error", "Mapgen: Deco: "..name.." is nil!")
         return
     end
     for i = 1, #decor_list do
         local d = decor_list[i]
         if d.deco_type == "simple" then
             local deconame = d.decoration or ""
-            if not minetest.registered_nodes[deconame] then
-                minetest.log("error", "Mapgen: "..d.name..
-                             " deco: "..deconame.." does not exist!")
+            if not core.registered_nodes[deconame] then
+                core.log("error", "Mapgen: "..d.name..
+                         " deco: "..deconame.." does not exist!")
             end
         end
-        minetest.register_decoration(decor_list[i])
+        core.register_decoration(decor_list[i])
     end
 end
 
@@ -55,11 +55,11 @@ register_from_list("Bones", bones.bones)
 -- fun is a function with arguments:
 -- pos, minp, maxp, blockseed, extra_args (an object)
 local function do_after_generation(deco_name, fun, extra_args)
-    local id = minetest.get_decoration_id(deco_name)
-    minetest.set_gen_notify({decoration = true}, {id})
-    minetest.register_on_generated(
+    local id = core.get_decoration_id(deco_name)
+    core.set_gen_notify({decoration = true}, {id})
+    core.register_on_generated(
         function(minp, maxp, blockseed)
-            local gennotify = minetest.get_mapgen_object("gennotify")
+            local gennotify = core.get_mapgen_object("gennotify")
             local pos_list = gennotify["decoration#"..id] or {}
             for _, bpos in ipairs(pos_list) do
                 local pos = EXILE.get_pos_above(bpos)
@@ -70,7 +70,7 @@ local function do_after_generation(deco_name, fun, extra_args)
 end
 
 local function start_egg_timers(pos, _minp, _maxp, _blockseed, _extra_args)
-    minetest.get_node_timer(pos):start(1)
+    core.get_node_timer(pos):start(1)
 end
 
 local function remove_floating_canes(pos)
@@ -79,9 +79,9 @@ local function remove_floating_canes(pos)
     end
     local pos_top = {x = pos.x, y = pos.y + 8, z = pos.z}
     local floating_canes =
-        minetest.find_nodes_in_area(pos, pos_top, {"group:cane_plant"})
+        core.find_nodes_in_area(pos, pos_top, {"group:cane_plant"})
     for i = 1, #floating_canes do
-        minetest.remove_node(floating_canes[i])
+        core.remove_node(floating_canes[i])
     end
 end
 
@@ -93,13 +93,13 @@ local function add_roots(pos)
         return
     end
     local pos_under = EXILE.get_pos_under(pos)
-    local name_under = minetest.get_node(pos_under).name
-    if minetest.get_item_group(name_under, "sediment") == 0 then
+    local name_under = core.get_node(pos_under).name
+    if core.get_item_group(name_under, "sediment") == 0 then
         return
-    elseif minetest.get_item_group(name_under, "roots") == 0 then
-        minetest.set_node(pos_under, {name = name_under.."_roots"})
+    elseif core.get_item_group(name_under, "roots") == 0 then
+        core.set_node(pos_under, {name = name_under.."_roots"})
     end
-    local meta = minetest.get_meta(pos_under)
+    local meta = core.get_meta(pos_under)
     meta:set_string("root_name", plant_nodedef._root_name)
     local max_root_nr = plant_nodedef.groups.plant_with_roots
     meta:set_int("root_nr", math.ceil(math.random(0, max_root_nr)))

@@ -87,10 +87,10 @@ local granite          = "nodes_nature:granite"
 local gneiss           = "nodes_nature:gneiss"
 
 ---Alternate settings for Carpathian mapgen
-if minetest.get_mapgen_setting("mg_name") == "carpathian" then
+if core.get_mapgen_setting("mg_name") == "carpathian" then
     coastal_min = 3
     tidal_max   = 2
-    minetest.log("info", "using alternate biome settings for carpathan mapgen")
+    core.log("info", "using alternate biome settings for carpathan mapgen")
 end
 
 --[[ Biomes ]]--[[
@@ -822,11 +822,11 @@ local biome_list = {
 
 --[[Loop to Iterate for Registrations]]--
 for i in pairs(biome_list) do
-    minetest.register_biome(biome_list[i])
+    core.register_biome(biome_list[i])
 end
 
 local function export_amidst_file()
-    local wpath = minetest.get_worldpath()
+    local wpath = core.get_worldpath()
     local wname = wpath:match( "([^/\\]+)$" )
 
     local filespec = wpath..'/amidst_biomes.mt'
