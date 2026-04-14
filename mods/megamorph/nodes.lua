@@ -1,6 +1,6 @@
 -- nodes for megamorph
 
-minetest.register_node(
+core.register_node(
     "megamorph:vent_open", {
         drawtype = "airlike",
         is_ground_content = false,
@@ -11,12 +11,12 @@ minetest.register_node(
         buildable_to = true,
         paramtype = "light",
         on_flood = function(pos, oldnode, newnode)
-            minetest.set_node(pos, {name = "megamorph:vent_closed"})
+            core.set_node(pos, {name = "megamorph:vent_closed"})
             return true
         end,
 })
 
-minetest.register_node(
+core.register_node(
     "megamorph:vent_closed", {
         drawtype = "nodebox",
         node_box =
@@ -34,17 +34,17 @@ minetest.register_node(
         floodable = false,
         groups = {crumbly = 2},
         on_dig = function(pos, node, digger)
-            minetest.remove_node(pos)
-            minetest.sound_play("xpanes_steel_bar_door_open",
-                                { pos = pos })
+            core.remove_node(pos)
+            core.sound_play("xpanes_steel_bar_door_open",
+                            { pos = pos })
             return false
         end,
         on_punch = function(pos, node, puncher, pointed_thing)
-            local above = minetest.get_node(vector.add(pos, vector.new(0,1,0)))
+            local above = core.get_node(vector.add(pos, vector.new(0,1,0)))
             if above.name == "air" then
-                minetest.set_node(pos, {name = "megamorph:vent_open"})
-                minetest.sound_play("xpanes_steel_bar_door_open",
-                                    { pos = pos })
+                core.set_node(pos, {name = "megamorph:vent_open"})
+                core.sound_play("xpanes_steel_bar_door_open",
+                                { pos = pos })
             end
         end,
 })

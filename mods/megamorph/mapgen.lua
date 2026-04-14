@@ -18,7 +18,7 @@ function mod.save_map(params)
 
         local n_stone = node['default:stone']
         local n_placeholder_lining
-        if minetest.registered_nodes[mod_name .. ':placeholder_lining'] then
+        if core.registered_nodes[mod_name .. ':placeholder_lining'] then
         n_placeholder_lining = node[mod_name .. ':placeholder_lining']
 
         local screwed_up
@@ -29,7 +29,7 @@ function mod.save_map(params)
         end
         end
         if screwed_up then
-        print(mod_name .. ': Correcting for minetest voxelmanip bug at around (' .. screwed_up.x .. ',' .. screwed_up.y .. ',' .. screwed_up.z .. '). Biome data has been replaced with default nodes.')
+        print(mod_name .. ': Correcting for core voxelmanip bug at around (' .. screwed_up.x .. ',' .. screwed_up.y .. ',' .. screwed_up.z .. '). Biome data has been replaced with default nodes.')
         end
         end
     ]]
@@ -50,7 +50,7 @@ function mod.save_map(params)
     -- Save all meta data for chests, cabinets, etc.
 
     for _, t in ipairs(params.metadata) do
-        local meta = minetest.get_meta({x=t.x, y=t.y, z=t.z})
+        local meta = core.get_meta({x=t.x, y=t.y, z=t.z})
         meta:from_table()
         meta:from_table(t.meta)
     end
@@ -62,13 +62,13 @@ function mod.save_map(params)
     do
         --local ps = PcgRandom(os.time())
         for _, v in ipairs(params.share.treasure_chests or {}) do
-            local n = minetest.get_node_or_nil(v)
+            local n = core.get_node_or_nil(v)
             if n then
 
-                minetest.registered_nodes[
+                core.registered_nodes[
                     'artifacts:antiquorium_chest'].on_construct(v)
 
-                local meta = minetest.get_meta(v)
+                local meta = core.get_meta(v)
                 local inv = meta:get_inventory()
                 local listsz = inv:get_size("main")
                 if listsz > 0 then
@@ -127,7 +127,7 @@ local function generate(p_minp, p_maxp, seed)
     local csize = vector.add(vector.subtract(maxp, minp), 1)
     local chunk = vector.floor(vector.divide(vector.add(minp, 32), 80))
 
-    local vm, emin, emax = minetest.get_mapgen_object("voxelmanip")
+    local vm, emin, emax = core.get_mapgen_object("voxelmanip")
     if not (vm and emin and emax) then
         return
     end
@@ -137,7 +137,7 @@ local function generate(p_minp, p_maxp, seed)
     local area = VoxelArea:new({MinEdge = emin, MaxEdge = emax})
 
 
-    local heightmap = minetest.get_mapgen_object("heightmap")
+    local heightmap = core.get_mapgen_object("heightmap")
     local surface = {}
 
     if heightmap == nil then return end
@@ -224,7 +224,7 @@ local function pgenerate(...)
 end
 
 
---minetest.register_on_generated(pgenerate)
+--core.register_on_generated(pgenerate)
 
 --debug
-minetest.register_on_generated(generate)
+core.register_on_generated(generate)

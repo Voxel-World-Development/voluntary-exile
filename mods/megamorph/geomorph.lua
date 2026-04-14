@@ -153,13 +153,13 @@ function Geomorph:create_shape(t)
             if type(v) == 'string' then
                 if v:find('^group:') then
                     local g = v:gsub('^group:', '')
-                    for nm, n in pairs(minetest.registered_nodes) do
+                    for nm, n in pairs(core.registered_nodes) do
                         if n.groups and n.groups[g] then
-                            t2[minetest.get_content_id(nm)] = true
+                            t2[core.get_content_id(nm)] = true
                         end
                     end
                 else
-                    t2[minetest.get_content_id(v)] = true
+                    t2[core.get_content_id(v)] = true
                     con = true
                 end
             end
@@ -170,17 +170,17 @@ function Geomorph:create_shape(t)
     end
 
     if not action then
-        minetest.log(mod_name .. ': missing action')
+        core.log(mod_name .. ': missing action')
         return
     end
 
     if action_names[action] then
         if not (location and t.size and (action == 'puzzle' or t.node)) then
-            minetest.log(mod_name .. ': missing location/size')
+            core.log(mod_name .. ': missing location/size')
             return
         end
     else
-        minetest.log(mod_name .. ': can\'t create a ' .. action)
+        core.log(mod_name .. ': can\'t create a ' .. action)
         return
     end
 
@@ -226,7 +226,7 @@ end
 
 function Geomorph:write_to_map(rot, replace, loc)
     if not self.gpr then
-        minetest.log(mod_name .. ': missing gpr')
+        core.log(mod_name .. ': missing gpr')
         return
     end
 
@@ -235,7 +235,7 @@ function Geomorph:write_to_map(rot, replace, loc)
     end
 
     if replace and type(replace) ~= 'table' then
-        minetest.log(mod_name .. ': bad replace')
+        core.log(mod_name .. ': bad replace')
         return
     end
 
@@ -288,7 +288,7 @@ end
 
 function Geomorph:write_shape(shape, rot, loc)
     if not rot or type(rot) ~= 'number' then
-        minetest.log(mod_name .. ': can\'t write without rotation.')
+        core.log(mod_name .. ': can\'t write without rotation.')
     end
 
     if shape.action == 'cube' then
@@ -304,7 +304,7 @@ function Geomorph:write_shape(shape, rot, loc)
     elseif shape.action == 'puzzle' then
         self:write_puzzle(shape, rot, loc)
     else
-        minetest.log(mod_name .. ': can\'t create a ' .. shape.action)
+        core.log(mod_name .. ': can\'t create a ' .. shape.action)
     end
 end
 
@@ -321,12 +321,12 @@ function mod.get_p2(shape, rot)
     end
 
     if wallmounted[shape.node] then
-        local yaw = minetest.dir_to_yaw(minetest.wallmounted_to_dir(p2))
+        local yaw = core.dir_to_yaw(core.wallmounted_to_dir(p2))
         yaw = yaw + math.pi
         for _ = 1, rot do
             yaw = yaw + math.pi / 2
         end
-        p2 = minetest.dir_to_wallmounted(minetest.yaw_to_dir(yaw))
+        p2 = core.dir_to_wallmounted(core.yaw_to_dir(yaw))
     else
         local rp2 = p2 % 4
         local extra = math.floor(p2 / 4)
@@ -368,7 +368,7 @@ end
 function Geomorph:write_cube(shape, rot, loc)
     local min, max = rotate_coords(shape, rot, self.csize)
     if not min then
-        minetest.log(mod_name .. ': missing min')
+        core.log(mod_name .. ': missing min')
         return
     end
 
@@ -575,7 +575,7 @@ end
 
 function Geomorph:write_cylinder(shape, rot, loc)
     if not shape.axis then
-        minetest.log(mod_name .. ': can\'t create a cylinder without an axis')
+        core.log(mod_name .. ': can\'t create a cylinder without an axis')
         return
     end
 
@@ -700,7 +700,7 @@ end
 
 function Geomorph:write_stair(shape, rot, loc)
     if not shape.param2 then
-        minetest.log(mod_name .. ': can\'t make a stair with no p2')
+        core.log(mod_name .. ': can\'t make a stair with no p2')
         return
     end
 
@@ -901,7 +901,7 @@ end
 mod.registered_geomorphs = {}
 function mod.register_geomorph(def)
     if not def.name then
-        minetest.log(mod_name .. ': cannot register a nameless geomorph')
+        core.log(mod_name .. ': cannot register a nameless geomorph')
         return
     end
 
