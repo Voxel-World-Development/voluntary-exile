@@ -24,7 +24,7 @@ end
 -- may remove this in the future if different liquids exist
 local function wet_soil(player, pos, suffix)
     if not vector.check(pos) then return end
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     -- set suffix as empty or lowercase if provided
     suffix = type(suffix) ~= "string" and "" or suffix:lower()
     -- we define _wet later on, clear it - otherwise continue as normal
@@ -51,7 +51,7 @@ local function wet_soil(player, pos, suffix)
         -- we didn't erase "_wet" from the name
     end
     -- if still no match, check roots variant
-    if not minetest.registered_nodes[wet_node_name]
+    if not core.registered_nodes[wet_node_name]
         and node.name:match("roots") then
 
         -- IF the provided node is "roots", look for its proper roots
@@ -61,7 +61,7 @@ local function wet_soil(player, pos, suffix)
         -- we didn't erase "_wet" from the name
     end
     -- if still no wet version, display a message
-    if not minetest.registered_nodes[wet_node_name] then
+    if not core.registered_nodes[wet_node_name] then
         local message
         if suffix == "_wet_salty" then -- #TODO dirty
             -- #TODO translate
@@ -74,7 +74,7 @@ local function wet_soil(player, pos, suffix)
     else
         -- replace with watered version
         -- keeping the node orientation
-        minetest.set_node(pos, {name = wet_node_name, param2 = node.param2})
+        core.set_node(pos, {name = wet_node_name, param2 = node.param2})
         return true
     end
 
@@ -139,7 +139,7 @@ function ncrafting.fertilize(pos, puncher, itemstack, wet)
            "ncrafting.fertilize: provided position is not a position!")
     local inv
     local replace_with = ""
-    if minetest.is_player(puncher) then
+    if core.is_player(puncher) then
         inv = puncher:get_inventory()
         itemstack = itemstack or puncher:get_wielded_item()
     end
@@ -163,7 +163,7 @@ function ncrafting.fertilize(pos, puncher, itemstack, wet)
     else
         local slab = itemdef.name:gsub(ndef.mod_origin..":","")
         slab = "stairs:slab_"..slab
-        if minetest.registered_nodes[slab] then
+        if core.registered_nodes[slab] then
             replace_with = slab
         end
     end
@@ -193,7 +193,7 @@ function ncrafting.fertilize(pos, puncher, itemstack, wet)
                 inv:add_item("main",replace_with)
             else
                 EXILE.warn_inv_full(puncher)
-                minetest.item_drop(replace_with, puncher, pos)
+                core.item_drop(replace_with, puncher, pos)
             end
         else
             -- no inventory found
@@ -201,7 +201,7 @@ function ncrafting.fertilize(pos, puncher, itemstack, wet)
                 itemstack:take_item()
             end
             -- no inventory to place into
-            minetest.item_drop(itemstack, puncher, pos)
+            core.item_drop(itemstack, puncher, pos)
         end
         return itemstack, replace_with, true
         -- give a third parameter telling the function that it went well
@@ -214,12 +214,12 @@ function ncrafting.fertilize(pos, puncher, itemstack, wet)
         return itemstack
     end
     if itemdef.groups.compost and type(node_name) == "string" then
-        if not minetest.registered_nodes[node_name] then
-            minetest.log("error","ncrafting.fertilize: "..node_name..
-                         " is not a valid item/node!")
+        if not core.registered_nodes[node_name] then
+            core.log("error","ncrafting.fertilize: "..node_name..
+                     " is not a valid item/node!")
             return itemstack
         end
-        minetest.swap_node(pos, {name = node_name})
+        core.swap_node(pos, {name = node_name})
         return complete(node_name)
     end
 
@@ -230,12 +230,12 @@ function ncrafting.fertilize(pos, puncher, itemstack, wet)
         return itemstack
     end
     if itemdef.groups.fertilizer and type(node_name) == "string" then
-        if not minetest.registered_nodes[node_name] then
-            minetest.log("error","ncrafting.fertilize: '"..node_name..
-                         "' is not a valid item/node!")
+        if not core.registered_nodes[node_name] then
+            core.log("error","ncrafting.fertilize: '"..node_name..
+                     "' is not a valid item/node!")
             return itemstack
         end
-        minetest.swap_node(pos, {name = node_name})
+        core.swap_node(pos, {name = node_name})
         return complete(node_name)
     end
 

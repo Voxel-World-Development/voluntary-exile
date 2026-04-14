@@ -16,12 +16,12 @@ function ncrafting.get_ferment_data(name)
         name = name:get_name()
     elseif type(name) == "table" then
         if name.x and name.y and name.z then
-            name = minetest.get_node(name)
+            name = core.get_node(name)
         end
         name = name.name
     end
     if type(name) ~= "string" then return end
-    local def = minetest.registered_nodes[name]
+    local def = core.registered_nodes[name]
     if not def then return end
     local ferment_data = {
         to = def._ferment_to,
@@ -78,10 +78,10 @@ end
 
 function ncrafting.ferment_on_construct(pos)
     --duration of ferment
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     meta:set_int("ferment", ncrafting.get_or_create_ferment(pos))
     --ferment
-    minetest.get_node_timer(pos):start(ncrafting.ferment_interval)
+    core.get_node_timer(pos):start(ncrafting.ferment_interval)
 end
 
 -- custom function that preserves metadata from a replaced node to an itemstack
@@ -131,16 +131,16 @@ function ncrafting.ferment_on_timer(pos, elapsed)
         end
     end
     -- only access meta if can ferment
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local ferment = meta:get_int("ferment")
     -- catchup included
     ferment = ferment -
         (elapsed >= (ncrafting.ferment_interval*2)
          and math.floor(elapsed/ncrafting.ferment_interval) or 1)
     if ferment <= 1 then -- prevent possibility of refreshed fermenting at 0
-        local swap_def = minetest.registered_nodes[ferment_data.to]
-        minetest.swap_node(pos, {name = ferment_data.to})
-        minetest.get_meta(pos):set_int("ferment",0) -- end fermentation
+        local swap_def = core.registered_nodes[ferment_data.to]
+        core.swap_node(pos, {name = ferment_data.to})
+        core.get_meta(pos):set_int("ferment",0) -- end fermentation
         if type(swap_def.on_construct) == "function" then
             -- run on_construct function if available
             swap_def.on_construct(pos)
@@ -215,7 +215,7 @@ function ncrafting.dough_get_on_timer(chance)
         -- let's try fermenting
         elseif math.random() <= chance then
             -- check for temp_range first before trying to ferment
-            local nodedef = minetest.registered_nodes[node.name]
+            local nodedef = core.registered_nodes[node.name]
             local temp_range = nodedef._ferment_temp_range
             if temp_range then
                 temp = temp or climate.get_point_temp(pos)
@@ -269,7 +269,7 @@ function ncrafting.dough_fermented_preserve_metadata(pos, oldnode, _, drops)
     -- can't get yeast from this, not a fresh batch
     if not oldnode then return end
     if oldnode.param2 ~= 1 then return end
-    local nodedef = minetest.registered_nodes[oldnode.name]
+    local nodedef = core.registered_nodes[oldnode.name]
     local get_microbes = nodedef.breads_get_microbes or
       function()
           return math.random(1,3)

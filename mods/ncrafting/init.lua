@@ -1,5 +1,5 @@
 --
-local modpath = minetest.get_modpath('nodecrafting')
+local modpath = core.get_modpath('nodecrafting')
 
 
 ncrafting = {
@@ -9,7 +9,7 @@ ncrafting = {
 }
 
 -- Internationalization
-ncrafting.S = minetest.get_translator("nodecrafting")
+ncrafting.S = core.get_translator("nodecrafting")
 
 dofile(modpath..'/dyes.lua')
 dofile(modpath..'/nature.lua')
@@ -20,21 +20,21 @@ dofile(modpath..'/microbial.lua')
 dofile(modpath..'/place_physics.lua')
 dofile(modpath..'/item_and_node.lua')
 
-local store = minetest.get_mod_storage()
+local store = core.get_mod_storage()
 
 function ncrafting.loadstore(name)
-    return minetest.deserialize(store:get_string(name))
+    return core.deserialize(store:get_string(name))
 end
 function ncrafting.savestore(name, table)
-    store:set_string(name, minetest.serialize(table))
+    store:set_string(name, core.serialize(table))
 end
 function ncrafting.loadstore64(name)
-    local decodeme = minetest.decode_base64(store:get_string(name))
-    return minetest.deserialize(decodeme)
+    local decodeme = core.decode_base64(store:get_string(name))
+    return core.deserialize(decodeme)
 end
 function ncrafting.savestore64(name, table)
-    local encodeme = minetest.serialize(table)
-    store:set_string(name, minetest.encode_base64(encodeme))
+    local encodeme = core.serialize(table)
+    store:set_string(name, core.encode_base64(encodeme))
 end
 
 -----------------------------------------------
@@ -67,21 +67,21 @@ end
 
 function ncrafting.set_roast(pos, length, interval)
     -- and firing count
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     meta:set_int("roast", length)
     --check heat interval
-    minetest.get_node_timer(pos):start(interval)
+    core.get_node_timer(pos):start(interval)
 end
 
 function ncrafting.roast(pos, selfname, name, _length, heat, wet_result)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local roast = meta:get_int("roast")
 
     --check if wet stop
-    if climate.get_rain(pos) or minetest.find_node_near(pos, 1,
-                                                        {"group:water"}) then
+    if climate.get_rain(pos) or core.find_node_near(pos, 1,
+                                                    {"group:water"}) then
         if wet_result then
-            minetest.set_node(pos, {name = wet_result})
+            core.set_node(pos, {name = wet_result})
             return true
         else -- nothing happens, just no progress this round
             return false
@@ -97,8 +97,8 @@ function ncrafting.roast(pos, selfname, name, _length, heat, wet_result)
 
     if roast <= 0 then
         --finished firing
-        minetest.set_node(pos, {name = name})
-        minetest.check_for_falling(pos)
+        core.set_node(pos, {name = name})
+        core.check_for_falling(pos)
         return false
     elseif temp < fire_temp then
         --not lit yet
@@ -118,34 +118,34 @@ end
 
 function ncrafting.set_firing(pos, length, interval)
     -- and firing count
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     meta:set_int("firing", length)
     --check heat interval
-    minetest.get_node_timer(pos):start(interval)
+    core.get_node_timer(pos):start(interval)
 end
 
 function ncrafting.on_dig_pottery(pos, node, digger, length)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local firing = meta:get_int("firing")
     if firing < length and firing > 0 then
         node.name = "tech:broken_pottery"
         digger:punch(digger, 1, {full_punch_interval = 1,  -- OOH, BURN!
                                  damage_groups = { fleshy = 1 }, nil })
-        minetest.set_node(pos, node)
+        core.set_node(pos, node)
     else
         core.node_dig(pos, node, digger)
     end
 end
 
 function ncrafting.fire_pottery(pos, selfname, name, length, firing_temp)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local firing = meta:get_int("firing")
 
     --check if wet, falls to bits and thats it for your pot
     if climate.get_rain(pos)
-        or minetest.find_node_near(pos, 1, {"group:water"}) then
+        or core.find_node_near(pos, 1, {"group:water"}) then
 
-        minetest.set_node(pos, {name = 'nodes_nature:clay_wet'})
+        core.set_node(pos, {name = 'nodes_nature:clay_wet'})
         return false
     end
 
@@ -164,7 +164,7 @@ function ncrafting.fire_pottery(pos, selfname, name, length, firing_temp)
         if firing < length and temp < fire_temp/2 then
             --firing began but is now interupted
             --causes firing to fail
-            minetest.set_node(pos, {name = "tech:ruined_pottery_slab"})
+            core.set_node(pos, {name = "tech:ruined_pottery_slab"})
             return false
         else
             --no fire lit yet
@@ -183,23 +183,23 @@ end
 -- Baking functions
 
 function ncrafting.start_bake(pos, result)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     meta:set_int("baking", result)
-    minetest.get_node_timer(pos):start(ncrafting.cook_rate)
+    core.get_node_timer(pos):start(ncrafting.cook_rate)
 end
 
 function ncrafting.do_bake(pos, _elapsed, heat, length, cookname, burnname)
-    local selfname = minetest.get_node(pos).name
+    local selfname = core.get_node(pos).name
     selfname = selfname:gsub("_cooked","") -- ensure we have the base name
     local name_cooked = cookname or selfname.."_cooked"
     local name_burned = burnname or selfname.."_burned"
     local burntime = math.floor( length * .40 + 10 ) * -1
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local baking = meta:get_int("baking")
 
     --check if wet, wait until dry
-    if climate.get_rain(pos) or minetest.find_node_near(pos, 1,
-                                                        {"group:water"}) then
+    if climate.get_rain(pos) or core.find_node_near(pos, 1,
+                                                    {"group:water"}) then
         return true
     end
 
@@ -215,8 +215,8 @@ function ncrafting.do_bake(pos, _elapsed, heat, length, cookname, burnname)
         --finished firing
         EXILE.switch_node(pos, name_cooked)
         ncrafting.set_treatment(meta, "cook")
-        minetest.check_for_falling(pos)
-        local cook_def = minetest.registered_nodes[name_cooked]
+        core.check_for_falling(pos)
+        local cook_def = core.registered_nodes[name_cooked]
         if HEALTH.bake_table[name_cooked] and cook_def
             and cook_def.on_construct then
 
@@ -224,23 +224,23 @@ function ncrafting.do_bake(pos, _elapsed, heat, length, cookname, burnname)
             return false
         end
         meta:set_int("baking", -1) -- prepare to burn it
-        minetest.get_node_timer(pos):start(ncrafting.cook_rate)
+        core.get_node_timer(pos):start(ncrafting.cook_rate)
         return true
     elseif temp < fire_temp then
         --not lit yet
         return true
     elseif temp > fire_temp * 2  or baking < burntime then
-        if minetest.registered_nodes[name_burned] then
+        if core.registered_nodes[name_burned] then
             --too hot or too long on the fire, burn
-            minetest.swap_node(pos, {name = name_burned})
+            core.swap_node(pos, {name = name_burned})
             ncrafting.set_treatment(meta, "burn")
         else
-            minetest.set_node(pos, {name = "air"})
+            core.set_node(pos, {name = "air"})
         end
         --Smoke
-        minetest.sound_play("tech_fire_small",{pos=pos, max_hear_distance = 10,
-                                               loop=false, gain=0.1})
-        minetest.add_particlespawner(ncrafting.particle_smokesmall(pos))
+        core.sound_play("tech_fire_small",{pos=pos, max_hear_distance = 10,
+                                           loop=false, gain=0.1})
+        core.add_particlespawner(ncrafting.particle_smokesmall(pos))
         return false
     elseif temp >= fire_temp then -- do baking
         meta:set_int("baking", baking - 1)
@@ -253,9 +253,9 @@ end
 -- Soaking/Retting functions
 
 function ncrafting.start_soak(pos, length, interval)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     meta:set_int("soaking", length)
-    minetest.get_node_timer(pos):start(interval)
+    core.get_node_timer(pos):start(interval)
 end
 
 function ncrafting.do_soak(pos, name, interval, catchup, detectfunc)
@@ -267,12 +267,12 @@ function ncrafting.do_soak(pos, name, interval, catchup, detectfunc)
         can_soak = detectfunc(can_soak)
     else
         -- usual water on top
-        can_soak = minetest.registered_nodes[minetest.get_node(can_soak).name]
+        can_soak = core.registered_nodes[core.get_node(can_soak).name]
         -- check for water group 1 (freshwater)
         can_soak = can_soak and can_soak.groups and can_soak.groups.water == 1
     end
     if can_soak then
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         local soaking = meta:get_int("soaking")
         -- option to calculate soaking via nodetimer elapsed
         --   and nodetimer interval
@@ -292,16 +292,16 @@ function ncrafting.do_soak(pos, name, interval, catchup, detectfunc)
     return true
 end
 
-minetest.register_abm({
+core.register_abm({
         label = "node timer restart",
         nodenames = "group:timer",
         interval = 23,
         chance = 10,
         action = function(pos, node, _active_object_count,
                           _active_object_count_wider)
-            local timer = minetest.get_node_timer(pos)
+            local timer = core.get_node_timer(pos)
             if not timer:is_started() then
-                timer:start(minetest.registered_nodes[node.name].groups.timer)
+                timer:start(core.registered_nodes[node.name].groups.timer)
             end
         end,
 })
