@@ -72,8 +72,6 @@ function EXILE.apply_gui_theme(player, meta, name)
     if not themes[name] then
         name = "default"
     end
-    print("Setting theme to ",name)
-    print(dump(themes[name]))
     player:set_formspec_prepend(themes[name])
 end
 
