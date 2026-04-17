@@ -1,4 +1,4 @@
-local modpath=minetest.get_modpath('exile_game').."/interface"
+local modpath=core.get_modpath('exile_game').."/interface"
 
 -- color of tooltips in description and display in HUD
 EXILE.TOOLTIP_COLOR = "#ccccff"
@@ -147,9 +147,9 @@ function EXILE.send_message(player_name, message, duration)
     message.hud = hud
 
     -- reset after a certain amount of time
-    minetest.after(duration, function()
+    core.after(duration, function()
         -- player still online
-        if minetest.is_player(player) then
+        if core.is_player(player) then
             player:hud_remove(hud)
         -- player left
         else
@@ -174,6 +174,6 @@ end
 function EXILE.warn_message(player_name, ...)
     -- only play sound on success
     if EXILE.send_message(player_name, ...) then
-        minetest.sound_play("failure", {to_player = player_name})
+        core.sound_play("failure", {to_player = player_name})
     end
 end

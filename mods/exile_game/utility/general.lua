@@ -9,10 +9,10 @@ function EXILE.invlists2string(lists)
             cleantable[listname][i] = list[i]:to_string()
         end
     end
-    return minetest.serialize(cleantable)
+    return core.serialize(cleantable)
 end
 function EXILE.string2invlists(string)
-    local table = minetest.deserialize(string)
+    local table = core.deserialize(string)
     if not table then return end
     local newlist = {}
     for listname, list in pairs(table) do
@@ -57,10 +57,10 @@ function EXILE.get_pointed_thing(player,rn, obj, liq)
 
     -- get the player by name if string
     if (type(player) == "string") then
-        player = minetest.get_player_by_name(player)
+        player = core.get_player_by_name(player)
     end
     local range = 5 -- out to 5 nodes
-    if not minetest.is_player(player) then
+    if not core.is_player(player) then
         error("exile_game.get_pointed_thing: Invalid player specified (or "..
               "improper name), got type "..type(player))
     elseif type(rn) == "number" then
@@ -80,7 +80,7 @@ function EXILE.get_pointed_thing(player,rn, obj, liq)
     ppos.y = ppos.y + eye_height
     local lookdir = vector.multiply(player:get_look_dir(), range)
     local pointpos = vector.add(ppos, lookdir)
-    local ray = minetest.raycast(ppos, pointpos, obj or false, liq or false)
+    local ray = core.raycast(ppos, pointpos, obj or false, liq or false)
     local point
     repeat
         point = ray:next()
@@ -317,7 +317,7 @@ end
 
 -- filepath_exists
 -- used to determine if a specified filepath exists
--- must be a proper raw path (see minetest.get_modpath)
+-- must be a proper raw path (see core.get_modpath)
 function EXILE.filepath_exists(path)
     assert(type(path) == "string",
         "exile.filepath_exists: got invalid path (non-string) to check, got "..type(path))
@@ -327,10 +327,10 @@ function EXILE.filepath_exists(path)
     end)
     -- error, provide an informative message and permit runtime
     if not sucs then
-        minetest.log("error",
+        core.log("error",
             "EXILE.filepath_exists: got an error with io.open, did you forget to specify a "..
-            "proper path with minetest.get_modpath()? See error here below: ")
-        minetest.log("error",errmsg)
+            "proper path with core.get_modpath()? See error here below: ")
+        core.log("error",errmsg)
     end
     -- check if file object exists
     if f then
@@ -351,9 +351,9 @@ function EXILE.image_exists(name, subpath, modname)
       "exile.image_exists: got invalid name (non-string) to check for, got "..type(name))
   assert(name:match("%."),
       "exile.image_exists: got no image extension (no delimiter (no dot)), cannot try to find image")
-  modname = type(modname) == "string" and modname or minetest.get_current_modname() -- confirm or get mod name
+  modname = type(modname) == "string" and modname or core.get_current_modname() -- confirm or get mod name
   if not modname then return false end -- couldn't get modname
-  local path = minetest.get_modpath(modname)
+  local path = core.get_modpath(modname)
   if not path then return false end -- couldn't get modpath
   -- purify custom subpath
   subpath = type(subpath) == "string" and subpath or nil
@@ -385,8 +385,8 @@ function EXILE.yes_or_no(playername, question,
     if not playername then
         return
     end
-    minetest.after( 0.1, function()
-                        minetest.show_formspec(
+    core.after( 0.1, function()
+                        core.show_formspec(
                             playername, "EXILE:yesno_form",
                             "formspec_version[3]"..
                             "size[7,4.5]"..
@@ -400,16 +400,16 @@ function EXILE.yes_or_no(playername, question,
                                data = attached_data_table }
 end
 
-minetest.register_on_player_receive_fields(function(player,
-                                                    formname,fields)
+core.register_on_player_receive_fields(function(player,
+                                                formname,fields)
         if formname ~= "EXILE:yesno_form" then
             return
         end
         local playername = player:get_player_name()
         local stored = open_yesno[playername]
         if not stored then
-            minetest.log("error", "Couldn't find an open yesno dialog"..
-                         " for "..playername)
+            core.log("error", "Couldn't find an open yesno dialog"..
+                     " for "..playername)
             return
         end
         if fields.Yes then

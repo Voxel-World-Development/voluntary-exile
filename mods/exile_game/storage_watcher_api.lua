@@ -14,7 +14,7 @@ local storage_watched = {} -- table for determining watchers at a position
 function EXILE.get_watchers(pos, create)
     -- pos can be a convertable position or any string of your liking
     pos = type(pos) == "string" and pos
-        or type(pos) == "table" and minetest.pos_to_string(pos)
+        or type(pos) == "table" and core.pos_to_string(pos)
     -- create a new watcher table if it doesn't exist
     if create then
         storage_watched[pos] = storage_watched[pos] or {}
@@ -84,7 +84,7 @@ function EXILE.sound_play_watcher(pos, nodedef, open)
     -- playing open sound is default
     if type(open) ~= "boolean" then open = true end
     nodedef = type(nodedef) == "table"
-        and minetest.registered_nodes[nodedef.name]
+        and core.registered_nodes[nodedef.name]
         or EXILE.get_nodedef(pos)
     -- no nodedef or sounds, can't play
     if not nodedef or not nodedef.sounds then return end

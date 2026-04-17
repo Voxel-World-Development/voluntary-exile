@@ -1,4 +1,4 @@
-local modpath=minetest.get_modpath('exile_game')
+local modpath=core.get_modpath('exile_game')
 local S = EXILE.S
 
 local f = io.open(modpath.."/currentrevision.txt")

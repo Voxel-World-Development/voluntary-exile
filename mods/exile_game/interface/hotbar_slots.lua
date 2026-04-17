@@ -66,22 +66,22 @@ EXILE.update_hotbar_slotnums = function(player, hotbar_itemcount)
     local func_name = "EXILE.update_hotbar_slotnums"
     -- check args
     -- {
-    if not minetest.is_player(player) then
+    if not core.is_player(player) then
         local val_enclosure = type(player) == "string" and "\"" or ""
-        minetest.log("error", func_name .. "():"
-                     .. " arg1 (`player`) must be a valid player object!"
-                     .. " Instead is type " .. type(player) .. " of value: "
-                     .. val_enclosure .. tostring(player) .. val_enclosure
+        core.log("error", func_name .. "():"
+                 .. " arg1 (`player`) must be a valid player object!"
+                 .. " Instead is type " .. type(player) .. " of value: "
+                 .. val_enclosure .. tostring(player) .. val_enclosure
         )
         return
     end
 
     if type(hotbar_itemcount) ~= "number" then
         local val_enclosure = type(hotbar_itemcount) == "string" and "\"" or ""
-        minetest.log("error", func_name .. "():"
-                     .. " arg2 (`hotbar_itemcount`) must be a number!"
-                     .. " Instead is type " .. type(hotbar_itemcount) .. " of value: "
-                     .. val_enclosure .. tostring(hotbar_itemcount) .. val_enclosure
+        core.log("error", func_name .. "():"
+                 .. " arg2 (`hotbar_itemcount`) must be a number!"
+                 .. " Instead is type " .. type(hotbar_itemcount) .. " of value: "
+                 .. val_enclosure .. tostring(hotbar_itemcount) .. val_enclosure
         )
         return
     end
@@ -89,7 +89,7 @@ EXILE.update_hotbar_slotnums = function(player, hotbar_itemcount)
     -- "round half up" (round up from <integer_part>.5)
     local hotbar_itemcount_int = math.floor(hotbar_itemcount + .5)
     if hotbar_itemcount ~= hotbar_itemcount_int then
-        minetest.log(
+        core.log(
             "warning", func_name .. "():"
             .. " arg2 (`hotbar_itemcount`, orig.val.: " .. tostring(hotbar_itemcount)
             .. ") rounded to the nearest integer: " .. tostring(hotbar_itemcount_int)
@@ -99,7 +99,7 @@ EXILE.update_hotbar_slotnums = function(player, hotbar_itemcount)
 
     local hotbar_itemcount_clamped = EXILE.math_clamp(hotbar_itemcount, 1, 32)
     if hotbar_itemcount ~= hotbar_itemcount_clamped then
-        minetest.log(
+        core.log(
             "warning", func_name .. "():"
             .. " arg2 (`hotbar_itemcount`, prev.val.: " .. tostring(hotbar_itemcount)
             .. ") clamped to the interval valid for hotbar itemcount (1..32): "

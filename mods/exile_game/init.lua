@@ -17,11 +17,11 @@ EXILE = {
 
 }
 minimal = EXILE -- Compatibility for existing mods
-EXILE.S = minetest.get_translator("exile_game")
+EXILE.S = core.get_translator("exile_game")
 EXILE.FS = function(...)
     return core.formspec_escape(EXILE.S(...))
 end
-local modpath=minetest.get_modpath('exile_game')
+local modpath=core.get_modpath('exile_game')
 dofile(modpath..'/debug.lua')
 dofile(modpath..'/compat.lua')
 dofile(modpath..'/settingswarn.lua')
@@ -64,10 +64,10 @@ core.register_on_mods_loaded( function ()
     sfinv.set_tabs(tab_list)
 end)
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         local p_name = player:get_player_name()
         --Custom small inventory
-        minetest.get_inventory({type="player", name=p_name}):set_size("main", 16)
+        core.get_inventory({type="player", name=p_name}):set_size("main", 16)
         if player.set_lighting then
             player:set_lighting({
                     shadows = { intensity = 0.33 }

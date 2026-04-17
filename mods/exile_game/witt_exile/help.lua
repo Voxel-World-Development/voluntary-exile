@@ -14,7 +14,7 @@ local function clean_meta(meta)
     meta:set_string('wit:item_type_in_pointer', "")
 end
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
 
         local meta = player:get_meta()
         if meta:get("wit:image") then clean_meta(meta) end
@@ -70,7 +70,7 @@ minetest.register_on_joinplayer(function(player)
         witt_huds[pname] = w
 end)
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
         local pname = player:get_player_name()
         witt_huds[pname] = nil
 end)
@@ -78,7 +78,7 @@ end)
 local what_is_this_uwu = {
 }
 
-local font_size = minetest.settings:get('font_size') or 16
+local font_size = core.settings:get('font_size') or 16
 local default_char_width = math.floor(font_size * 0.65) or 10
 local char_width = {
     ja = font_size,
@@ -118,7 +118,7 @@ function what_is_this_uwu.split_item_name(item_name)
 end
 
 function what_is_this_uwu.get_node_tiles(node_name)
-    local node = minetest.registered_nodes[node_name]
+    local node = core.registered_nodes[node_name]
     -- retain for its use of description if a different node is sought for its tiles/inventory_image
     local return_node = node
     -- checks for nodes that are variations of other cubic ones
@@ -133,7 +133,7 @@ function what_is_this_uwu.get_node_tiles(node_name)
                 node_name = node.name:sub(1,-9)
             end
         end
-        node = type(node_name) == "string" and minetest.registered_nodes[node_name] or node
+        node = type(node_name) == "string" and core.registered_nodes[node_name] or node
     end
     if not node or (not node.tiles and not node.inventory_image) then
         return "ignore", "node", false
@@ -142,8 +142,8 @@ function what_is_this_uwu.get_node_tiles(node_name)
     if node.groups["not_in_creative_inventory"] then
         local drop = node.drop
         if drop and type(drop) == "string" and drop ~= "" then
-            node = minetest.registered_nodes[drop]
-                or minetest.registered_craftitems[drop]
+            node = core.registered_nodes[drop]
+                or core.registered_craftitems[drop]
         end
     end
 
@@ -241,13 +241,13 @@ function what_is_this_uwu.show(player, form_view, descs, node_name,
     end
 
     if item_type ~= "entity" then
-        if minetest.registered_items[node_name]
-            and minetest.registered_items[node_name]._orig_desc then
-            descs[1] = minetest.registered_items[node_name]._orig_desc
+        if core.registered_items[node_name]
+            and core.registered_items[node_name]._orig_desc then
+            descs[1] = core.registered_items[node_name]._orig_desc
         end
     end
     w.hidden = false
-    local info = minetest.get_player_information(player:get_player_name())
+    local info = core.get_player_information(player:get_player_name())
 
     update_size(player, w, form_view, descs, node_name,
                 item_type, info.lang_code)

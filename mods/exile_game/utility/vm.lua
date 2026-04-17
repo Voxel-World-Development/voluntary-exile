@@ -37,21 +37,21 @@ end
 
 local vmanip_subregion = EXILE.vmanip_subregion
 local zone_instance = zone.instance
-local worldpath=minetest.get_worldpath()
+local worldpath=core.get_worldpath()
 
 function EXILE.save_region(opos1, opos2, name)
     -- Stores the specified area as an .ex_schm file in the world folder
 
     local cids = { } -- like: { -1 = "unknown", 0 = "ignore", 1 = "air", etc. }
     local dat = {}
-    local VoxelManip = minetest.get_voxel_manip()
+    local VoxelManip = core.get_voxel_manip()
 
     local pos1, pos2 = vector.sort(opos1, opos2)
     local p1, p2 = VoxelManip:read_from_map(pos1, pos2)
     local VoxAr = VoxelArea:new({MinEdge=p1, MaxEdge=p2})
     local nodes = VoxelManip:get_data()
     local param2 = VoxelManip:get_param2_data()
-    local tmplist = minetest.find_nodes_with_meta(pos1, pos2)
+    local tmplist = core.find_nodes_with_meta(pos1, pos2)
     local mlist = {}
     for i = 1, #tmplist do -- convert pos values to index values
         mlist[VoxAr:indexp(tmplist[i])] = tmplist[i]
@@ -66,11 +66,11 @@ function EXILE.save_region(opos1, opos2, name)
                 local index = x+y+z+1
                 local this = nodes[index]
                 if not cids[this] then
-                    cids[this] = minetest.get_name_from_content_id(this)
+                    cids[this] = core.get_name_from_content_id(this)
                 end
                 local met
                 if mlist[index] then
-                    local meta = minetest.get_meta(mlist[index])
+                    local meta = core.get_meta(mlist[index])
                     met = meta:to_table()
                     if met.inventory then
                         met.inventory = EXILE.invlists2string(met.inventory)
@@ -90,7 +90,7 @@ function EXILE.save_region(opos1, opos2, name)
                   dat
     }
     local f = io.open(worldpath.."/"..name..".ex_schm","wb")
-    f:write(minetest.compress(minetest.serialize(out), "deflate"))
+    f:write(core.compress(core.serialize(out), "deflate"))
     f:close()
     return "Saved successfully"
 end
@@ -102,16 +102,16 @@ local function open_region_file(f)
     --   local f = io.open(fname,"rb")
     if not f then
         local err = "EX_SCHM ERROR: File not found"
-        minetest.log("action", err)
+        core.log("action", err)
         return nil, err
     end
     local read = f:read("*all")
-    local inp = minetest.decompress(read, "deflate")
+    local inp = core.decompress(read, "deflate")
     f:close()
-    local input = minetest.deserialize(inp)
+    local input = core.deserialize(inp)
     if not input then
         local err =  "EX_SCHM ERROR: Read failed"
-        minetest.log("action", err)
+        core.log("action", err)
         return nil, err
     end
     return input
@@ -144,18 +144,18 @@ local exit_pad
 function EXILE.load_region(base_raw, file)
     -- Loads a stored region and builds it on the map
 
-    --local benchmark = minetest.get_us_time()
+    --local benchmark = core.get_us_time()
     local input, err = open_region_file(file)
     if not input then return nil, err end
     local version, range, cids, dat = unpack(input)
-    --minetest.log("action", ("Found ex_schm version "..
+    --core.log("action", ("Found ex_schm version "..
       --                      version:gsub("ex_schm_","").." and loaded"))
-    --local partway = minetest.get_us_time() - benchmark
-    --minetest.log("action", "File read time: "..tostring(partway).." us")
+    --local partway = core.get_us_time() - benchmark
+    --core.log("action", "File read time: "..tostring(partway).." us")
 
     local timers = {}
 
-    --benchmark = minetest.get_us_time()
+    --benchmark = core.get_us_time()
 
     local translated_ids = translate_cids(cids)
     exit_pad = exit_pad
@@ -165,7 +165,7 @@ function EXILE.load_region(base_raw, file)
     local xlate = vector.subtract(base, range.pos1) -- for translating pos values
     local pos1 = base
     local pos2 = vector.add(range.pos2, xlate)
-    local VoxelManip = minetest.get_voxel_manip()
+    local VoxelManip = core.get_voxel_manip()
     local p1, p2 = VoxelManip:read_from_map(pos1, pos2)
     local VoxAr = VoxelArea:new({MinEdge=p1, MaxEdge=p2})
     local r = vmanip_subregion(pos1, pos2, p1, p2)
@@ -212,11 +212,11 @@ function EXILE.load_region(base_raw, file)
     --VoxelManip:calc_lighting()
     VoxelManip:write_to_map()
     zone_instance("close") -- close the instancer and fire up all loaded zones
-    --benchmark = minetest.get_us_time() - benchmark
+    --benchmark = core.get_us_time() - benchmark
     for i = 1, #timers do
         core.get_node_timer(timers[i][1]):start(timers[i][2])
     end
-    --minetest.log("action", "Setup time: "..tostring(benchmark).." us")
+    --core.log("action", "Setup time: "..tostring(benchmark).." us")
 end
 
 function EXILE.get_region_size(name)

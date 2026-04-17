@@ -2,20 +2,20 @@
 -- Stores and sets all player-facing settings through a formspec
 
 local S = EXILE.S
-local mtshowstats = minetest.settings:get_bool("exile_hud_show_stats") or true
-local mtwidehud = minetest.settings:get_bool("exile_hud_wide_hotbar") or false
-local mtnobreak = minetest.settings:get_bool('exile_nobreaktaker') or false
-local mttempscale = minetest.settings:get('exile_temp_scale') or "Celsius"
+local mtshowstats = core.settings:get_bool("exile_hud_show_stats") or true
+local mtwidehud = core.settings:get_bool("exile_hud_wide_hotbar") or false
+local mtnobreak = core.settings:get_bool('exile_nobreaktaker') or false
+local mttempscale = core.settings:get('exile_temp_scale') or "Celsius"
 local temp_tonum = { ["Celsius"] = "1", ["Fahrenheit"] = "2", ["Kelvin"] = "3" }
 local temp_fromnum = { "Celsius", "Fahrenheit", "Kelvin" }
-local mtcraftmode = minetest.settings:get("exile_craft_mode") or "Use this"
+local mtcraftmode = core.settings:get("exile_craft_mode") or "Use this"
 local craft_mode_tonum = { ["Save this"] = 1, ["Use this"] = 2 }
 local craft_mode_fromnum = { "Save this", "Use this" }
-local mthintbtn = minetest.settings:get_bool("exile_hint_button") or false
-local mthudopacity = tonumber(minetest.settings:get(
+local mthintbtn = core.settings:get_bool("exile_hint_button") or false
+local mthudopacity = tonumber(core.settings:get(
                                   "exile_hud_icon_transparency")) or 127
-local mtinvburst = minetest.settings:get_bool("exile_drop_on_full_inv") or false
-local mtnomusic = minetest.settings:get_bool("exile_disable_music") or false
+local mtinvburst = core.settings:get_bool("exile_drop_on_full_inv") or false
+local mtnomusic = core.settings:get_bool("exile_disable_music") or false
 
 local theme_fromnum = EXILE.get_gui_theme_list() -- numeric table of theme names
 local theme_tonum = {} -- A reverse lookup, enter theme name, get index number
@@ -123,7 +123,7 @@ end
 -- Displays the formspec
 -- see (*) comment below on why I separated get_form function
 function EXILE.show_player_settings(playername, meta)
-    minetest.show_formspec(playername, "player_settings",  get_form(playername, meta))
+    core.show_formspec(playername, "player_settings",  get_form(playername, meta))
 end
 
 -- permit check for settings by other mods
@@ -150,7 +150,7 @@ EXILE.register_on_player_setting_change = function(func)
 end
 
 -- to deal with clicking on the button in sfinv
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
     -- check if we are in sfinv form
 	if formname ~= "" or not sfinv.enabled then
 		return false
@@ -202,7 +202,7 @@ local function process_receive_fields(player, formname, fields)
 
     -- setting HUD Opacity
     if fields.HudOpac then
-        local ev = minetest.explode_scrollbar_event(fields.HudOpac)
+        local ev = core.explode_scrollbar_event(fields.HudOpac)
         if ev.type == "CHG" then
             meta:set_string("hud_opacity", ev.value)
             setting_changed(player, "hud_opacity", tonumber(ev.value), meta)
@@ -239,8 +239,8 @@ local function process_receive_fields(player, formname, fields)
             setting_changed(player, "crafting:mode", mode, meta)
             -- update formspec
             local playername = player:get_player_name()
-            minetest.show_formspec(playername, "player_settings",
-                                   get_form(playername, meta))
+            core.show_formspec(playername, "player_settings",
+                               get_form(playername, meta))
         end
     end
     if fields.hint_button then
@@ -261,7 +261,7 @@ local function process_receive_fields(player, formname, fields)
 end
 
 -- see (*) comment below on why I separated process_receive_fields
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
 	if formname ~= "player_settings" then
 		return false
 	else
@@ -281,18 +281,18 @@ end)
 
     2) I didn't find a good way to close/reopen inv formspec to update the theme (refresh) when changing them,
     without leaving and coming back with inv key.
-    Manually reopening with minetest.show_formspec(player_name, "", "")
+    Manually reopening with core.show_formspec(player_name, "", "")
     reopens it but... then the update are not redisplayed, unless we use the inv key to close and reopen again.
     We would need a way to simulate that key.
     I don't know how to do it, or if it is possible, so this is pending for now.
 
     I leave following code and functions changes in case someone wants to try it again, with more knowledge,
-    or if minetest's code evolves to give us those needed functionnality on closing/reopening inv formspec in code.
+    or if Luanti's code evolves to give us those needed functionnality on closing/reopening inv formspec in code.
     ]]
 
 -- Register player_setting formspec as inv tab
 --[[do
-    if minetest.global_exists("sfinv") then
+    if core.global_exists("sfinv") then
         sfinv.register_page(
         "minimal:player_settings", {
             title = ("Settings"),

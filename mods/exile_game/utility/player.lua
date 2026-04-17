@@ -1,15 +1,15 @@
 local hud_type = EXILE.hud_type
 
 -- check if a provided player is in creative mode
-local creative_mode_cache = minetest.settings:get_bool("creative_mode")
+local creative_mode_cache = core.settings:get_bool("creative_mode")
 function EXILE.player_in_creative(plyr)
     -- get the player by name if string
     if (type(plyr) == "string") then
-        plyr = minetest.get_player_by_name(plyr)
+        plyr = core.get_player_by_name(plyr)
     end
     -- if player is a player...
-    if (minetest.is_player(plyr)) then
-        if (minetest.check_player_privs(plyr,"creative")
+    if (core.is_player(plyr)) then
+        if (core.check_player_privs(plyr,"creative")
             or creative_mode_cache == true) then
             return true
         end
@@ -19,11 +19,11 @@ end
 
 -- ping functionality scope ----------------------------------------------
 do
-    local clear_ping_delay = tonumber(minetest.settings:get(
-                                          "exile_clear_ping_delay")) or 20
+    local clear_ping_delay = tonumber(core.settings:get(
+                                      "exile_clear_ping_delay")) or 20
     local waypoints = {}
 
-    if minetest.settings:get_bool("unlimited_player_transfer_distance",
+    if core.settings:get_bool("unlimited_player_transfer_distance",
                                   true) then
         return -- don't need a ping command if everyone can be seen anyway
     end
@@ -45,7 +45,7 @@ do
     local function clear_waypoint(name)
         if not waypoints[name] then return end
         for _, data in pairs(waypoints[name]) do
-            if minetest.is_player(data.obj) and data.handle then
+            if core.is_player(data.obj) and data.handle then
                 data.obj:hud_remove(data.handle)
             end
         end
@@ -57,30 +57,30 @@ do
     local ping_cmd = {
         privs = "shout",
         func = function(myname,param)
-            local nowtime = minetest.get_gametime()
+            local nowtime = core.get_gametime()
             if timestamp[myname] and ( timestamp[myname] +20 ) > nowtime then
                 return false, "You can't use this command "..
                     " more than once per 20 seconds."
             end
-            local pos = minetest.get_player_by_name(myname):get_pos()
+            local pos = core.get_player_by_name(myname):get_pos()
             local targets
-            local isplayer = minetest.get_player_by_name(param)
+            local isplayer = core.get_player_by_name(param)
             if param and param ~= "" and not isplayer then
                 return false, "Player "..param.." not found!"
             end
             if isplayer then -- single target
-                targets = { [param] = minetest.get_player_by_name(param) }
+                targets = { [param] = core.get_player_by_name(param) }
             end
             for _, player in pairs(targets or
-                                   minetest.get_connected_players()) do
+                                   core.get_connected_players()) do
                 local theirname = player:get_player_name()
                 if myname ~= theirname then
                     add_waypoint(myname, theirname, player, pos)
                     timestamp[myname] = nowtime
-                    minetest.after(clear_ping_delay, clear_waypoint, myname)
+                    core.after(clear_ping_delay, clear_waypoint, myname)
                 end
             end
         end
     }
-    minetest.register_chatcommand("ping", ping_cmd)
+    core.register_chatcommand("ping", ping_cmd)
 end

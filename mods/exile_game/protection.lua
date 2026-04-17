@@ -21,7 +21,7 @@ local __open_access_list={}
 function EXILE.protection_key_click(itemstack, clicker, pos, meta)
     if not pos then return end
     if not core.is_player(clicker) then return end -- not a player
-    meta = meta or minetest.get_meta(pos)
+    meta = meta or core.get_meta(pos)
     local player_name = clicker:get_player_name()
     local owner = meta:get_string('owner')
     -- cannot modify for though we're not the rightful owner
@@ -32,7 +32,7 @@ function EXILE.protection_key_click(itemstack, clicker, pos, meta)
     local fs_list ="";
     local list_json = meta:get_string("access_list")
     if list_json and list_json ~= '' then
-        local access_list = minetest.parse_json(list_json)
+        local access_list = core.parse_json(list_json)
         if access_list and #access_list > 0 then
             fs_list = table.concat(access_list, ",")
         end
@@ -47,9 +47,9 @@ function EXILE.protection_key_click(itemstack, clicker, pos, meta)
             ,fs_list,";1;false]button_exit[6.6,1.3;3,0.8;Delete;",
             S("Delete"),"]button_exit[3.7,2.8;3,0.8;Close;",
             S("Close"),"]"})
-        minetest.show_formspec(player_name, "protection:access_list", formspec)
+        core.show_formspec(player_name, "protection:access_list", formspec)
     else
-        minetest.chat_send_player(player_name, S("Access list empty."))
+        core.chat_send_player(player_name, S("Access list empty."))
     end
 
 end
@@ -59,7 +59,7 @@ local function remove_access_list_view(pname)
     return true
 end
 
-minetest.register_on_player_receive_fields(
+core.register_on_player_receive_fields(
     function(player,formname,fields)
         if formname ~= "protection:access_list" then
             return
@@ -88,7 +88,7 @@ minetest.register_on_player_receive_fields(
         -- write out json
         if #access_list > 0 then
             meta:set_string("access_list",
-              minetest.write_json(access_list))
+              core.write_json(access_list))
         -- clear out json, no more in access list!
         else
             meta:set_string("access_list", '')
@@ -105,7 +105,7 @@ function EXILE.protection_key_use( itemstack, user, pos, meta )
     local owner = meta:get_string('owner')
     -- no owner here or we don't own this
     if owner == "" or pname ~= owner then
-        minetest.chat_send_player(pname,
+        core.chat_send_player(pname,
           S("Can't grant access to items you don't own"))
         return
     end
@@ -118,7 +118,7 @@ function EXILE.protection_key_use( itemstack, user, pos, meta )
     for _,name in ipairs(list) do
         -- ah! we're already here, return!
         if name == key then
-            minetest.chat_send_player(pname,
+            core.chat_send_player(pname,
               S("@1 already has access",
                 key))
             return
@@ -127,8 +127,8 @@ function EXILE.protection_key_use( itemstack, user, pos, meta )
     -- let's add the key owner to list
     table.insert(list, key)
     meta:set_string("access_list",
-      minetest.write_json(list))
-    minetest.chat_send_player(pname,
+                    core.write_json(list))
+    core.chat_send_player(pname,
       S("@1 has been granted access",
       key))
 end
@@ -169,19 +169,19 @@ end
 function EXILE.protection_on_dig(pos,oldnode,digger,meta)
     if not core.is_player(digger) then return end -- not a player
     -- undefined node, or not allowed to dig (like a full backpack)
-    local def = minetest.registered_nodes[oldnode.name]
+    local def = core.registered_nodes[oldnode.name]
     if not def or (def.can_dig and not def.can_dig(pos, digger) ) then
         return
     end
     -- Handles removal of nails from nodes protected by them
-    meta = meta or minetest.get_meta(pos)
+    meta = meta or core.get_meta(pos)
     local mdata = meta:to_table()
     local fields = mdata and mdata.fields
     if not fields then return end -- oops, all funkiness! (couldn't to_table() )
     if not fields.nailed then return end -- wasn't nailed
     if not fields.owner or fields.owner == "" then
-        minetest.log("error", "Blank owner for nailed item "..def.name..
-                     " at "..minetest.pos_to_string(pos))
+        core.log("error", "Blank owner for nailed item "..def.name..
+                 " at "..core.pos_to_string(pos))
     end
     if fields.owner ~= digger:get_player_name() then return end -- you are NOT the owner!
     --give digger back the nails (if they're not in creative)
@@ -191,7 +191,7 @@ function EXILE.protection_on_dig(pos,oldnode,digger,meta)
             inv:add_item("main",'tech:nails')
         else
             EXILE.warn_inv_full(digger)
-            minetest.add_item(pos, 'tech:nails')
+            core.add_item(pos, 'tech:nails')
         end
     end
     -- remove owner and nailed from meta properly
