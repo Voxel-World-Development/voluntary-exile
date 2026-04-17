@@ -20,7 +20,7 @@
     SOFTWARE.
 --]]
 
-local modpath = minetest.get_modpath(minetest.get_current_modname())
+local modpath = core.get_modpath(core.get_current_modname())
 
 dofile(modpath.."/nodes.lua")
 
@@ -28,4 +28,4 @@ if deco.map_version ~= "v3" then -- Mt Meru can generate partially on old maps
     dofile(modpath .. "/meru.lua")
 end
 
-minetest.register_mapgen_script(modpath.."/mapgen.lua")
+core.register_mapgen_script(modpath.."/mapgen.lua")

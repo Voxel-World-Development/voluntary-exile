@@ -78,14 +78,14 @@ local nobj_biome = nil
 
 
 -- On generated function
-minetest.register_on_generated(function(minp, maxp, _seed)
+core.register_on_generated(function(minp, maxp, _seed)
     if maxp.x < XMIN or minp.x > XMAX
     or maxp.z < ZMIN or minp.z > ZMAX then
         return
     end
 
     --noise does random location, we want it at map center
-    --local locnoise = minetest.get_perlin(5839090, 2, 0.5, 3)
+    --local locnoise = core.get_perlin(5839090, 2, 0.5, 3)
     --local noisex = locnoise:get2d({x = 31, y = 23})
     --local noisez = locnoise:get2d({x = 17, y = 11})
     --local cx = cxav-+ math.floor(noisex * xnom) -- chunk co ordinates
@@ -112,22 +112,22 @@ minetest.register_on_generated(function(minp, maxp, _seed)
     local y1 = maxp.y
     local z1 = maxp.z
 
-    local vm, emin, emax = minetest.get_mapgen_object("voxelmanip")
+    local vm, emin, emax = core.get_mapgen_object("voxelmanip")
     local genarea = VoxelArea:new{MinEdge = emin, MaxEdge = emax}
     local data = vm:get_data()
 
-    local c_stone = minetest.get_content_id("rings:antiquorium")
-    local c_destone = minetest.get_content_id("rings:moon_glass")
-    local c_air = minetest.get_content_id("artifacts:void_space")--minetest.get_content_id("air")
+    local c_stone = core.get_content_id("rings:antiquorium")
+    local c_destone = core.get_content_id("rings:moon_glass")
+    local c_air = core.get_content_id("artifacts:void_space")--core.get_content_id("air")
 
     local sidelen = x1 - x0 + 1
     local chulens3d = {x = sidelen, y = sidelen, z = sidelen}
     --local chulens2d = {x = sidelen, y = sidelen, z = 1}
     local minpos3d = {x = x0, y = y0, z = z0}
 
-    nobj_structure = nobj_structure or minetest.get_perlin_map(np_structure, chulens3d)
-    nobj_fissure = nobj_fissure or minetest.get_perlin_map(np_fissure, chulens3d)
-    nobj_biome = nobj_biome or minetest.get_perlin_map(np_biome, chulens3d)
+    nobj_structure = nobj_structure or core.get_perlin_map(np_structure, chulens3d)
+    nobj_fissure = nobj_fissure or core.get_perlin_map(np_fissure, chulens3d)
+    nobj_biome = nobj_biome or core.get_perlin_map(np_biome, chulens3d)
 
     local nvals_structure = nobj_structure:get_3d_map_flat(minpos3d)
     local nvals_fissure = nobj_fissure:get_3d_map_flat(minpos3d)
