@@ -62,7 +62,7 @@ local hotbar_slotnum_font_mono = false
 -- }
 
 
-EXILE.update_hotbar_slotnums = function(player, hotbar_itemcount)
+EXILE.update_hotbar_slotnums = function(player, hotbar_itemcount, on_join)
     local func_name = "EXILE.update_hotbar_slotnums"
     -- check args
     -- {
@@ -122,7 +122,8 @@ EXILE.update_hotbar_slotnums = function(player, hotbar_itemcount)
             player:get_player_name()] = player_hotbar_slotnums
     end
     -- slotnums.count & slotnum_last_idx correspond, because slots are numbered from 1
-    if player_hotbar_slotnums.count == hotbar_slotnum_last_idx then
+    if not on_join
+        and (player_hotbar_slotnums.count == hotbar_slotnum_last_idx) then
         -- don't refresh the hud if the same number of hotbar_slotsnums is wanted
         return
     end

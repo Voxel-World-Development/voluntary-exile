@@ -1,15 +1,15 @@
 -- GUI related stuff
 
-function EXILE.set_hotbar(player,pref)
+function EXILE.set_hotbar(player, pref, on_join)
     if pref == "true" then
         -- use wide hotbar
         player:hud_set_hotbar_image("gui_hotbar16.png")
         player:hud_set_hotbar_itemcount(16)
-        EXILE.update_hotbar_slotnums(player,16)
+        EXILE.update_hotbar_slotnums(player, 16, on_join)
     else
         player:hud_set_hotbar_image("gui_hotbar.png")
         player:hud_set_hotbar_itemcount(8)
-        EXILE.update_hotbar_slotnums(player,8)
+        EXILE.update_hotbar_slotnums(player, 8, on_join)
     end
 end
 
@@ -59,7 +59,7 @@ core.register_on_joinplayer(function(player)
         local hud = meta:get_string("hud16")
             or core.settings:get('exile_hud_wide_hotbar')
             or 'false'
-        EXILE.set_hotbar(player,hud)
+        EXILE.set_hotbar(player, hud, true)
         player:hud_set_hotbar_selected_image("gui_hotbar_selected.png")
 end)
 
