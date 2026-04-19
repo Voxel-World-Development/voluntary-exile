@@ -1,5 +1,8 @@
 # Changelog:
 
+## [2026-04-19][2026-04-19__0.3.18i]
+   - Assorted fixes 
+
 ## [2025-03-12][2025-03-12__0.3.18h]
    - More graffiti on the stone etcher
    - Bug fixes
