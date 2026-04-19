@@ -13,9 +13,6 @@
 
 ]]
 
-local dolighting = minetest.settings:get_bool("exile_weather_lighting", false)
-
-
 climate = {
     active_weather = {},
     active_temp = {},
@@ -274,10 +271,10 @@ local function set_sky_clouds(player,...)
     player:set_sun(wth.sun_data)
     player:set_stars(active_weather.star_data)
 
-    if dolighting and wth.lighting then
-        print("Lighting!")
-        player:set_lighting(wth.lighting)
-    end
+    player:set_lighting(wth.lighting or {
+                            shadows = { intensity = 0.6 },
+                            volumetric = { strength = 1 },
+    })
 end
 
 -- update sky for moon phases (accessible to climate depends)

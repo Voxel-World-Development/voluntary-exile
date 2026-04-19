@@ -62,7 +62,6 @@ clear.star_data = {
 }
 
 clear.lighting = {
-    saturation = 1.0,
     shadows = { intensity = 0.6 },
     volumetric = { strength = 1 },
 }

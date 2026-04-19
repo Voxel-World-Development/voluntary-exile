@@ -66,7 +66,6 @@ overcast.star_data = {
 
 
 overcast.lighting = {
-    saturation = 0.5,
     shadows = { intensity = 0.5 },
     volumetric = { strength = 0.8 },
 }
