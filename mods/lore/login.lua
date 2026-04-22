@@ -29,6 +29,7 @@ local function loginspec(player)
     if not playerinfo then
         core.log("warning", "Player "..name.." did not provide a correct player_information table. Suspicious client")
         core.kick_player(name, "Client sent invalid data")
+        return
     end
 
     local lang_code = playerinfo.lang_code
