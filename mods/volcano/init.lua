@@ -2,6 +2,10 @@ volcano = {}
 
 local modpath = minetest.get_modpath(minetest.get_current_modname())
 
-dofile(modpath.."/voxelarea_iterator.lua")
+local ms = mapchunk_shepherd
+ms.tag.register("volcano")
+
 dofile(modpath.."/magma_veins.lua")
-dofile(modpath.."/volcanoes.lua")
+dofile(modpath.."/volcano_utils.lua")
+minetest.register_mapgen_script(modpath.."/voxelarea_iterator.lua")
+minetest.register_mapgen_script(modpath.."/volcanoes.lua")

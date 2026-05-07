@@ -197,21 +197,6 @@ local winter_soils = get_winter_soil_names()
 local spring_to_winter = spring_to_winter_pairs(true, true)
 local winter_to_spring = winter_to_spring_pairs(true, true)
 
---local spring_soil_finder =
-    ms.create_simple_finder(
-        {to_find = spring_soils,
-         add_labels = {"spring_soil"},
-         not_found_labels = {"no_spring_soil"},
-        }
-    )
-
---local winter_soil_finder =
-    ms.create_simple_finder(
-        {to_find = winter_soils,
-         add_labels = {"winter_soil"},
-        }
-    )
-
 local spring_soil_replacer =
     ms.create_simple_replacer(
         {find_replace_pairs = spring_to_winter,
@@ -238,17 +223,21 @@ local function swap_soils(season_name)
     local winter = seasons.is_winter(season_name)
     if winter and current_soil_replacer ~= "winter" then
         ms.remove_worker("winter_soil_replacer")
-        ms.register_worker({name = "spring_soil_replacer",
-                            fun = spring_soil_replacer,
-                            needed_labels = {"spring_soil"}})
+        local worker = ms.worker.new(
+            {name = "spring_soil_replacer",
+             fun = spring_soil_replacer,
+             needed_labels = {"spring_soil"}})
+        worker:register()
         current_soil_replacer = "winter"
     end
 
     if not winter and current_soil_replacer ~= "spring" then
         ms.remove_worker("spring_soil_replacer")
-        ms.register_worker({name = "winter_soil_replacer",
-                            fun = winter_soil_replacer,
-                            needed_labels = {"winter_soil"}})
+        local worker = ms.worker.new(
+            {name = "winter_soil_replacer",
+             fun = winter_soil_replacer,
+             needed_labels = {"winter_soil"}})
+        worker:register()
         current_soil_replacer = "spring"
     end
 end
@@ -286,23 +275,6 @@ local function get_plant_labels_but_this(season_name)
     return table.copy(labels)
 end
 
-local seasonal_plants = false
-local plant_finder = false
-
-local function initialize_plant_scanner()
-    if not seasonal_plants then
-        seasonal_plants = get_seasonal_plant_names()
-    end
-    if not plant_finder then
-        plant_finder = ms.create_simple_finder(
-            {to_find = seasonal_plants,
-             add_labels = {"seasonal_plants"},
-        })
-        ms.register_scanner({name = "seasonal_plant_finder",
-                             fun = plant_finder})
-    end
-end
-
 local pairs_by_season = {}
 local plant_replacer = false
 local current_plant_replacer = ""
@@ -320,9 +292,11 @@ local function initialize_plant_replacer(season_name)
             }
         )
     ms.remove_worker("seasonal_plant_worker")
-    ms.register_worker({name = "seasonal_plant_worker",
-                        fun = plant_replacer,
-                        has_one_of = labels})
+    local worker = ms.worker.new(
+        {name = "seasonal_plant_worker",
+         fun = plant_replacer,
+         has_one_of = labels})
+    worker:register()
     current_plant_replacer = season_name
 end
 
@@ -372,29 +346,35 @@ local current_leaf_worker = ""
 
 local function start_total_leaf_dropper(season_name)
     ms.remove_worker("seasonal_leaf_worker")
-    ms.register_worker({name = "seasonal_leaf_worker",
-                        fun = total_leaf_dropper(),
-                        has_one_of = {"seasonal_trees",
-                                      "leaves"}})
+    local worker = ms.worker.new(
+        {name = "seasonal_leaf_worker",
+         fun = total_leaf_dropper(),
+         has_one_of = {"seasonal_trees",
+                       "leaves"}})
+    worker:register()
     current_leaf_worker = season_name
 end
 
 local function start_total_leaf_grower(season_name)
     ms.remove_worker("seasonal_leaf_worker")
-    ms.register_worker({name = "seasonal_leaf_worker",
-                        fun = total_leaf_grower(),
-                        needed_labels = {"leaves_dropped"}})
+    local worker = ms.worker.new(
+        {name = "seasonal_leaf_worker",
+         fun = total_leaf_grower(),
+         needed_labels = {"leaves_dropped"}})
+    worker:register()
     current_leaf_worker = season_name
 end
 
 local function start_spring_leaf_grower(season_name)
     ms.remove_worker("seasonal_leaf_worker")
-    ms.register_worker({name = "seasonal_leaf_worker",
-                        fun = spring_leaf_grower(),
-                        work_every = 200,
-                        chance = 1/30,
-                        rework_labels = {"leaves"},
-                        needed_labels = {"leaves_dropped"}})
+    local worker = ms.worker.new(
+        {name = "seasonal_leaf_worker",
+         fun = spring_leaf_grower(),
+         work_every = 200,
+         chance = 1/30,
+         rework_labels = {"leaves"},
+         needed_labels = {"leaves_dropped"}})
+    worker:register()
     current_leaf_worker = season_name
 end
 
@@ -448,6 +428,15 @@ local spring_labels = {
     "seasonal_plants",
 }
 
+local function ensure_chunk_labels(hash, labels)
+    local label_store = ms.label_store.new(hash)
+    if label_store:contains_labels(labels) then
+        return
+    end
+    label_store:add_labels(labels)
+    label_store:save_to_disk()
+end
+
 minetest.register_lbm({
         name = "nodes_nature:spring_chunk_lbm",
         label = "Spring soil finder for mapchunk shepherd",
@@ -455,11 +444,7 @@ minetest.register_lbm({
         run_at_every_load = false,
         action = function(pos, _node)
             local hash = ms.mapchunk_hash(pos)
-            if not ms.contains_labels(hash, spring_labels) then
-                ms.save_mapchunk(hash, true)
-                ms.handle_labels(hash, spring_labels)
-                ms.add_labels(hash, {"scanned"})
-            end
+            ensure_chunk_labels(hash, spring_labels)
         end,
 })
 
@@ -475,10 +460,6 @@ minetest.register_lbm({
         run_at_every_load = false,
         action = function(pos, _node)
             local hash = ms.mapchunk_hash(pos)
-            if not ms.contains_labels(hash, winter_labels) then
-                ms.save_mapchunk(hash, true)
-                ms.handle_labels(hash, winter_labels)
-                ms.add_labels(hash, {"scanned"})
-            end
+            ensure_chunk_labels(hash, winter_labels)
         end,
 })
