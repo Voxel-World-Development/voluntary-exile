@@ -117,14 +117,14 @@ end
 
 minetest.register_lbm({
         label = "exiled bones loot",
-        name="mapgen:exile_bones",
+        name=":mapgen:exile_bones",
         nodenames = {"mapgen:exile_bones"},
         run_at_every_load = true,
         action = replace
 })
 
 -- Placeholder node, replaced at runtime with bones:bones, filled with loot
-minetest.register_node("mapgen:exile_bones", {
+minetest.register_node(":mapgen:exile_bones", {
                            description = S("Bones of a long-dead exile"),
                            inventory_image = "bones_inv.png",
                            wield_image = "bones_inv.png",
@@ -151,8 +151,7 @@ if _EXILE_DEBUG then
 end
 
 -- Import
-local path = minetest.get_modpath("mapgen")
-local sna = dofile(path.."/soils_and_altitudes.lua")
+local sna = dofile(deco.path.."/soils_and_altitudes.lua")
 
 local on = EXILE.concat_tables({ sna.all_soils_on,
                                  sna.cave_mushrooms_on,

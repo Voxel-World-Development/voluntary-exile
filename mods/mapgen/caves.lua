@@ -4,8 +4,7 @@
 deco = deco or {}
 
 -- Import
-local path = minetest.get_modpath("mapgen")
-local sna = dofile(path.."/soils_and_altitudes.lua")
+local sna = dofile(deco.path.."/soils_and_altitudes.lua")
 
 local cave_life = {
     {--[[Mushrooms:lambakap(foodandwater)]]

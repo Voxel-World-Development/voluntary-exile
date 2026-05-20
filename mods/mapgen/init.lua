@@ -1,8 +1,9 @@
 -- Load files
-local path = minetest.get_modpath("mapgen")
+local path = core.get_modpath("exile_mapgen")
 
 -- Globals
 deco = {}
+deco.path = path
 
 deco.map_version = dofile(path.."/map_version.lua")
 

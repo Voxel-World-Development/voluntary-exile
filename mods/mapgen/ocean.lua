@@ -1,8 +1,5 @@
 -- Ocean stuff for deco.lua
 
--- Globals
-deco = deco or {}
-
 local sea_weeds = {
     {--[[Oceans:kelp]]
         name = "nodes_nature:kelp",

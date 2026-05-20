@@ -1,16 +1,12 @@
 -- Eggs for deco.lua
 
--- Globals
-deco = deco or {}
-
 -- Import
-local path = minetest.get_modpath("mapgen")
-local sna = dofile(path.."/soils_and_altitudes.lua")
+local sna = dofile(deco.path.."/soils_and_altitudes.lua")
 
 -- MAPGEN SPECIFIC EGG BUNCHES
 -- pegasun
 animals.register_egg({
-  name = "mapgen:pegasun_bunch",
+  name = ":mapgen:pegasun_bunch",
   egg_hatching = {
     ["animals:pegasun"] = 0.8,
     "animals:pegasun_male"
@@ -23,7 +19,7 @@ animals.register_egg({
 
 -- chichasa
 animals.register_egg({
-    name = "mapgen:chichasa_bunch",
+    name = ":mapgen:chichasa_bunch",
     egg_hatching = {
       ["animals:chichasa"] = 0.8,
       "animals:chichasa_male"

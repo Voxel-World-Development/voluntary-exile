@@ -1,11 +1,7 @@
 -- Fibrous and woody plants for deco.lua
 
--- Globals
-deco = deco or {}
-
 -- Import
-local path = minetest.get_modpath("mapgen")
-local sna = dofile(path.."/soils_and_altitudes.lua")
+local sna = dofile(deco.path.."/soils_and_altitudes.lua")
 
 local fibrous_plants = {
     {--[[wetland:tanai]]

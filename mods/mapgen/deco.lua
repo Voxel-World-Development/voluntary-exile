@@ -3,16 +3,15 @@ deco = deco or {}
 local ms = mapchunk_shepherd
 
 -- Import
-local path = minetest.get_modpath("mapgen")
-local rns = dofile(path.."/rocks_and_soils.lua")
-local trees = dofile(path.."/trees.lua")
-local canes = dofile(path.."/canes.lua")
-local fnw = dofile(path.."/fibrous_and_woody.lua")
-local ent = dofile(path.."/edible_and_toxic.lua")
-local caves = dofile(path.."/caves.lua")
-local eggs = dofile(path.."/eggs.lua")
-local ocean = dofile(path.."/ocean.lua")
-local bones = dofile(path.."/bones.lua")
+local rns = dofile(deco.path.."/rocks_and_soils.lua")
+local trees = dofile(deco.path.."/trees.lua")
+local canes = dofile(deco.path.."/canes.lua")
+local fnw = dofile(deco.path.."/fibrous_and_woody.lua")
+local ent = dofile(deco.path.."/edible_and_toxic.lua")
+local caves = dofile(deco.path.."/caves.lua")
+local eggs = dofile(deco.path.."/eggs.lua")
+local ocean = dofile(deco.path.."/ocean.lua")
+local bones = dofile(deco.path.."/bones.lua")
 
 ----Register----
 
