@@ -1,6 +1,7 @@
 -- Load files
 local path = core.get_modpath("exile_mapgen")
 
+
 -- Globals
 deco = {}
 deco.path = path
@@ -35,6 +36,10 @@ end
 dofile(path.."/biomes.lua")
 dofile(path.."/ores.lua")
 dofile(path.."/deco.lua")
+
+-- Mapchunk shepherd scan, for v3/v4beta map migration
+local insecenv = core.request_insecure_environment()
+loadfile(path.."/scanmap/init.lua")(insecenv)
 
 ---------------------------------------------
 

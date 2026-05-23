@@ -134,9 +134,9 @@ function seasons.is_winter(season_name)
     return false
 end
 
-local function get_seasonal_soil_names(include_slopes, include_roots)
+function nn.get_seasonal_soil_names(include_slopes, include_roots)
     local soil_names = {}
-    for name, nodedef in pairs(minetest.registered_nodes) do
+    for name, _ in pairs(minetest.registered_nodes) do
         if minetest.get_item_group(name, "spreading") > 0 then
             local slope = minetest.get_item_group(name, "natural_slope")
             if slope == 0 then
@@ -156,7 +156,7 @@ end
 
 local function spring_to_winter_pairs(include_slopes, include_roots)
     local soil_pairs = {}
-    local spring_soils = get_seasonal_soil_names(include_slopes, include_roots)
+    local spring_soils = nn.get_seasonal_soil_names(include_slopes, include_roots)
     for _, name in pairs(spring_soils) do
         local nodedef = minetest.registered_nodes[name]
         if not nodedef then
@@ -172,7 +172,7 @@ local function spring_to_winter_pairs(include_slopes, include_roots)
     return soil_pairs
 end
 
-local function get_winter_soil_names(include_slopes, include_roots)
+function nn.get_winter_soil_names(include_slopes, include_roots)
     local spring_to_winter = spring_to_winter_pairs(include_slopes,
                                                     include_roots)
     local names = {}
@@ -192,8 +192,6 @@ local function winter_to_spring_pairs(include_slopes, include_roots)
     return soil_pairs
 end
 
-local spring_soils = get_seasonal_soil_names()
-local winter_soils = get_winter_soil_names()
 local spring_to_winter = spring_to_winter_pairs(true, true)
 local winter_to_spring = winter_to_spring_pairs(true, true)
 
@@ -242,9 +240,9 @@ local function swap_soils(season_name)
     end
 end
 
-local function get_seasonal_plant_names()
+function nn.get_seasonal_plant_names()
     local plant_names = {}
-    for name, nodedef in pairs(minetest.registered_nodes) do
+    for name, _ in pairs(minetest.registered_nodes) do
         if minetest.get_item_group(name, "seasonal") > 0 then
             table.insert(plant_names, name)
         end
@@ -422,6 +420,7 @@ end)
 -- Turning this off because now we have mapgen scanners in the shepherd
 -- ms.register_scanner({name = "spring_soil_finder",
 --                      fun = spring_soil_finder})
+--[[
 
 local spring_labels = {
     "spring_soil",
@@ -463,3 +462,4 @@ minetest.register_lbm({
             ensure_chunk_labels(hash, winter_labels)
         end,
 })
+]]--

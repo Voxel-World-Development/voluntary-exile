@@ -253,6 +253,7 @@ local function queue_push(player, func_to_run, qname)
     local count = #player_queue[name]
     player_queue[name][count+1] = { name = qname, func = func_to_run }
 end
+lore.queue_push = queue_push
 local function queue_pop(name) -- Run the first queued action, remove from list
     local qitem = player_queue[name][1]
     table.remove(player_queue[name], 1)
@@ -294,6 +295,14 @@ local function queue_start(player)
             return
         end
     end
+end
+
+-- Requests the queue be restarted from outside
+function lore.queue_start(player)
+    local name = player:get_player_name()
+    if waiting[name] then return end -- Don't interrupt if queue's doing stuff
+
+    queue_start(player)
 end
 
 ------------------------------------------------------------------------------
