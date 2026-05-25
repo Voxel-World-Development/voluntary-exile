@@ -16,6 +16,7 @@ local function set_force(dir, adjust)
     local function fixed(axis)
         local force = 6
         -- set it in the selected direction
+        if axis == 0 then axis = 1 end -- all three axes are zero, let z be 1
         return abs(axis) / axis * force * adjust
     end
 
