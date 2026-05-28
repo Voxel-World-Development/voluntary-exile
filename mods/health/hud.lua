@@ -203,7 +203,11 @@ local setup_hud = function(player)
     }
 end
 
-minetest.register_on_joinplayer(function(player) setup_hud(player) end)
+core.register_on_joinplayer(function(player) setup_hud(player) end)
+core.register_on_leaveplayer(function(player)
+        local pname = player:get_player_name()
+        hud[pname] = nil
+end)
 
 -- makes icons "blink"
 -- player's hud_data, hudtype (so name of hud according to stat_funcs)
