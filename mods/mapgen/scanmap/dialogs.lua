@@ -134,10 +134,10 @@ end
 
 local function finished()
     return "formspec_version[5]size[6,4]"..
-        "hypertext[0.5,0.5;4.75.5,3;mapscan_done;Map was scanned in "..
+        "hypertext[0.5,0.5;8,5;mapscan_done;Map was scanned in "..
         mapscan.total_time.. " seconds\n"..
         "You may disable the insecure mod setting for exile_mapgen now.]"..
-        "button_exit[0.5,3.2;5,0.5;mapscan_done_close;OK]"
+        "button_exit[0.5,7.2;8,0.5;mapscan_done_close;OK]"
 end
 
 --------------------------------------------------------------------------
