@@ -16,9 +16,6 @@ if not mapscan.storage:contains("exile_do_mapscan") then
     core.log("warning",
              "  Log in as a user with privileges of 'server' or 'privs' for how to to resolve the problem.")
     core.log("warning", border)
-else
-    print("MAPSCAN: EXILE_DO_MAPSCAN IS SET TO : ",
-          mapscan.storage:get("exile_do_mapscan") )
 end
 
 --------------------------------------------------------------------------
@@ -199,7 +196,6 @@ end
 
 local function mapscan_on_join(player)
     if not mapscan.readied_formspec then return end
-    print("READIED FORMSPEC: ",dump(mapscan.readied_formspec))
     local name = player:get_player_name()
     if core.check_player_privs(name, "server") == false and
         core.check_player_privs(name, "privs") == false then return end
