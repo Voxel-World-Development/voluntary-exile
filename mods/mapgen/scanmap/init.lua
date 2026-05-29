@@ -29,13 +29,14 @@ if not mapscan.iterator then
     core.log("action", "Map scan: Unable to find an sql database reader")
 end
 
+-- Setup formspecs and notifications, with a friendly user interface to ask the
+--  server operator what to do about old maps:
+loadfile(mapscan.path.."/dialogs.lua")(mapscan)
+
 -- then we need the interface to the shepherd
 loadfile(mapscan.path.."/labels.lua")(mapscan) -- This is where the scans happen
 loadfile(mapscan.path.."/commands.lua")(mapscan) -- And debug mode commands here
 
--- Setup formspecs and notifications, with a friendly user interface to ask the
---  server operator what to do about old maps:
-loadfile(mapscan.path.."/dialogs.lua")(mapscan)
 
 -- Are we set to do the scan right now?
 if backend then -- Not "completed," so it's our chosen backend, engage it
