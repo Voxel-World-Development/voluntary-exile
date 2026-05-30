@@ -50,7 +50,7 @@ bed_rest.register_bed(
         on_punch = function(pos, _node, player)
             local name = player:get_player_name()
             if bed_rest.player[name] == nil then
-                minetest.remove_node(pos)
+                core.remove_node(pos)
             end
         end
 

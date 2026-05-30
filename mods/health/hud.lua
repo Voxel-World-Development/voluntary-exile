@@ -3,16 +3,16 @@
 ----------------------------------------------------------------------
 
 local hud = {}
-local hudupdateseconds = tonumber(minetest.settings:get("exile_hud_update"))
+local hudupdateseconds = tonumber(core.settings:get("exile_hud_update"))
 -- global setting for whether to show stats
-local mtshowstats = minetest.settings:get_bool("exile_hud_show_stats") or true
-local mthudopacity = minetest.settings:get("exile_hud_icon_transparency") or 127
+local mtshowstats = core.settings:get_bool("exile_hud_show_stats") or true
+local mthudopacity = core.settings:get("exile_hud_icon_transparency") or 127
 
 local hud_type = EXILE.hud_type
 
 -- These are color values for the various status levels. They have to be modified
 -- per-function below because textures expect one color format and text another.
--- This is a minetest caveat.
+-- This is a Luanti caveat.
 
 -- In texture coloring we simply concat a #.
 --              "#"..stat_color
@@ -671,10 +671,10 @@ end)
 
 local timer = 0
 
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
         timer = timer + dtime
         if timer > hudupdateseconds then
-            for _, player in ipairs(minetest.get_connected_players()) do
+            for _, player in ipairs(core.get_connected_players()) do
 
                 local name = player:get_player_name()
                 local hud_data = hud[name]

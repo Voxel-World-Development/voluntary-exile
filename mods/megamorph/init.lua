@@ -4,20 +4,20 @@
 
 megamorph = {}
 local mod = megamorph
-local mod_name = minetest.get_current_modname()
+local mod_name = core.get_current_modname()
 
 --local mod_name = 'megamorph'
 
-minetest.set_mapgen_setting('mg_flags', "nodungeons", true)
+core.set_mapgen_setting('mg_flags', "nodungeons", true)
 
-mod.path = minetest.get_modpath(minetest.get_current_modname())
-mod.world = minetest.get_worldpath()
+mod.path = core.get_modpath(core.get_current_modname())
+mod.world = core.get_worldpath()
 mod.max_height = 31000
 mod.morph_depth = -1
 mod.registered_loot = {}
 
 mod.time_overhead = 0
-minetest.register_on_shutdown(function()
+core.register_on_shutdown(function()
         print('Megamorph time overhead: '..mod.time_overhead)
 end)
 
@@ -30,7 +30,7 @@ mod.node = setmetatable({}, {
                 return
             end
 
-            t[k] = minetest.get_content_id(k)
+            t[k] = core.get_content_id(k)
             return t[k]
         end
 })
@@ -403,9 +403,9 @@ function mod.generate_map_seed()
     -- By wrong, I mean that it doesn't match the seed used in the
     --  C code (the one displayed when you hit F5).
 
-    local map_seed = minetest.get_mapgen_setting('fixed_map_seed')
+    local map_seed = core.get_mapgen_setting('fixed_map_seed')
     if map_seed == '' then
-        return minetest.get_mapgen_setting('seed')
+        return core.get_mapgen_setting('seed')
     else
         -- Just convert each letter into a byte of data.
         local bytes = {map_seed:byte(1, math.min(8, map_seed:len()))}
@@ -491,12 +491,12 @@ function mod.do_on_constructs(params)
     for i, n in ipairs(data) do
         if mod.construct_nodes[n] then
             local pos = area:position(i)
-            local node_name = minetest.get_name_from_content_id(n)
-            if ( minetest.registered_nodes[node_name]
-                 and minetest.registered_nodes[node_name].on_construct ) then
-                minetest.registered_nodes[node_name].on_construct(pos)
+            local node_name = core.get_name_from_content_id(n)
+            if ( core.registered_nodes[node_name]
+                 and core.registered_nodes[node_name].on_construct ) then
+                core.registered_nodes[node_name].on_construct(pos)
             else
-                local timer = minetest.get_node_timer(pos)
+                local timer = core.get_node_timer(pos)
                 if timer then
                     timer:start(math.random(100))
                 end
@@ -518,7 +518,7 @@ function mod.fill_chest(pos)
     end
     local loot = mod.get_loot(value)
 
-    local inv = minetest.get_inventory({ type = 'node', pos = pos })
+    local inv = core.get_inventory({ type = 'node', pos = pos })
     if inv then
         for _, it in pairs(loot) do
             if inv:room_for_item('main', it) then
@@ -563,7 +563,7 @@ function mod.get_loot(avg_value)
             local it = its[math.random(#its)]
             local it_str = it.name
             local num = it.number.min
-            local tool = minetest.registered_tools[it.name] ~= nil
+            local tool = core.registered_tools[it.name] ~= nil
             if tool or it.number.max > num then
                 num = math.random(num, it.number.max)
                 it_str = it_str .. ' ' .. num
@@ -584,7 +584,7 @@ end
 
 function mod.register_loot(def, force)
     if not def.name or not def.rarity
-        or not minetest.registered_items[def.name]
+        or not core.registered_items[def.name]
         or (not force and mod.registered_loot[def.name]) then
         print(mod_name .. ': not (re)registering ' .. (def.name or 'nil'))
         --print(dump(def))
@@ -610,7 +610,7 @@ end
 
 
 
-minetest.after(
+core.after(
     0, function()
         local options = {}
         --level, rarity, max stack (nil for unstackables)
@@ -766,7 +766,7 @@ minetest.after(
 
 
         for name, d in pairs(options) do
-            if minetest.registered_items[name] then
+            if core.registered_items[name] then
                 local def = {
                     level = d[1],
                     rarity = d[2],
@@ -780,7 +780,7 @@ minetest.after(
             end
         end
 
-        for name, desc in pairs(minetest.registered_items) do
+        for name, desc in pairs(core.registered_items) do
             if name:find('^wool:') then
                 local def = {
                     level = 1,

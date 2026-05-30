@@ -17,12 +17,12 @@ local dry_speed = 600
 local wet_speed = 800
 
 local function start_decomposing(pos)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local decomposition = meta:get_int("decomposition")
     if decomposition < 1 then
         meta:set_int("decomposition", compost_decomposing_time)
     end
-    minetest.get_node_timer(pos):start(decomposition_interval)
+    core.get_node_timer(pos):start(decomposition_interval)
 end
 
 local function catch_up_timer(elapsed, last_updated, decomposition, speed)
@@ -34,20 +34,20 @@ end
 
 local function save_to_inventory(pos, node, digger)
     if not digger then return false end
-    if minetest.is_protected(pos, digger:get_player_name()) then
+    if core.is_protected(pos, digger:get_player_name()) then
         return false
     end
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local decomposition = meta:get_int("decomposition")
     local new_stack = ItemStack(node.name)
     local stack_meta = new_stack:get_meta()
     stack_meta:set_int("decomposition", decomposition)
-    minetest.remove_node(pos)
+    core.remove_node(pos)
     local player_inv = digger:get_inventory()
     if player_inv:room_for_item("main", new_stack) then
         player_inv:add_item("main", new_stack)
     else
-        minetest.add_item(pos, new_stack)
+        core.add_item(pos, new_stack)
     end
 end
 
@@ -70,7 +70,7 @@ local function decompose_compost(pos, elapsed, dc_name)
     local speed = compdef.groups.undecomposed_compost == 2 and wet_speed
       or dry_speed
     if not core.registered_nodes[decomposed_name] then return false end -- could not find decomposed node
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local decomposition = meta:get_int("decomposition")
     local last_updated = meta:get_int("last_updated")
     if last_updated == 0 then
@@ -83,7 +83,7 @@ local function decompose_compost(pos, elapsed, dc_name)
     -- avoid issue of grabbing a undecomposed with a decomposition of 0
     --  and accidentally resetting count
     if decomposition < 1 then
-        minetest.set_node(pos, {name = decomposed_name})
+        core.set_node(pos, {name = decomposed_name})
         return false
     else
         meta:set_int("decomposition", decomposition)
@@ -181,7 +181,7 @@ for i = 1, 4 do
 
     reg_compost.name = "nodes_nature:"..name
     if i <= 2 then
-        minetest.register_node(reg_compost.name,reg_compost)
+        core.register_node(reg_compost.name,reg_compost)
     else
         reg_compost._fertilize_replace_with = ""
         stairs.register_slab({
@@ -197,9 +197,9 @@ for i = 1, 4 do
             EXILE.stack_max_bulky * 2,
             reg_compost.sounds
         })
-        minetest.override_item("stairs:slab_"..name,{
-                                   _dig_tip = reg_compost._dig_tip,
-                                   on_use = reg_compost.on_use,
+        core.override_item("stairs:slab_"..name,{
+                               _dig_tip = reg_compost._dig_tip,
+                               on_use = reg_compost.on_use,
         })
     end
 end
@@ -221,7 +221,7 @@ for i = 1, 4 do
 
     reg_compost.name = "nodes_nature:"..name
     if i <= 2 then
-        minetest.register_node(reg_compost.name, reg_compost)
+        core.register_node(reg_compost.name, reg_compost)
     else
         stairs.register_slab({
             name,
@@ -236,7 +236,7 @@ for i = 1, 4 do
             EXILE.stack_max_bulky * 2,
             reg_compost.sounds
         })
-        minetest.override_item(
+        core.override_item(
             "stairs:slab_"..name,{
                 _place_tip = reg_compost._place_tip,
                 on_timer = reg_compost.on_timer,
@@ -262,7 +262,7 @@ end
 
 -- check roots
 -- replace legacy compost
-minetest.register_lbm({
+core.register_lbm({
         label = "Update decomposed dry compost",
         name = "nodes_nature:legacy_compost_replace",
         nodenames = {
@@ -272,10 +272,10 @@ minetest.register_lbm({
             "nodes_nature:slope_pike_compost",
             "nodes_nature:compost_roots"},
         action = function(pos, _node, _dtime_s)
-            minetest.set_node(pos,{name = "nodes_nature:compost"})
+            core.set_node(pos,{name = "nodes_nature:compost"})
         end
 })
-minetest.register_lbm({
+core.register_lbm({
         label = "Update decomposed wet compost",
         name = "nodes_nature:legacy_compost_replace_2",
         nodenames = {
@@ -290,11 +290,11 @@ minetest.register_lbm({
             "nodes_nature:slope_outer_compost_wet_salty",
             "nodes_nature:slope_pike_compost_wet_salty"},
         action = function(pos, _node, _dtime_s)
-            minetest.set_node(pos,{name = "nodes_nature:compost_wet"})
+            core.set_node(pos,{name = "nodes_nature:compost_wet"})
         end
 })
 -- replace legacy undecomposed compost
-minetest.register_lbm({
+core.register_lbm({
         label = "Update undecomposed dry compost",
         name = "nodes_nature:legacy_compost_replace_3",
         nodenames = {
@@ -304,10 +304,10 @@ minetest.register_lbm({
             "nodes_nature:slope_pike_compost_undecomposed",
             "nodes_nature:compost_undecomposed_roots"},
         action = function(pos, _node, _dtime_s)
-            minetest.set_node(pos,{name = "nodes_nature:compost_undecomposed"})
+            core.set_node(pos,{name = "nodes_nature:compost_undecomposed"})
         end
 })
-minetest.register_lbm({
+core.register_lbm({
         label = "Update undecomposed wet compost",
         name = "nodes_nature:legacy_compost_replace_4",
         nodenames = {
@@ -322,7 +322,7 @@ minetest.register_lbm({
             "nodes_nature:slope_outer_compost_undecomposed_wet_salty",
             "nodes_nature:slope_pike_compost_undecomposed_wet_salty"},
         action = function(pos, _node, _dtime_s)
-            minetest.set_node(pos,
+            core.set_node(pos,
                               {name = "nodes_nature:compost_undecomposed_wet"})
         end
 })

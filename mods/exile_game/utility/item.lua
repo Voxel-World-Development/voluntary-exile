@@ -27,7 +27,7 @@ end
 
 
 function EXILE.item_pickup(clicker, pointed_thing)
-    if (minetest.is_player(clicker) and type(pointed_thing) == "table") then
+    if (core.is_player(clicker) and type(pointed_thing) == "table") then
         if pointed_thing.type == "object" then
             local pt_ref = pointed_thing.ref
             local ent
@@ -86,7 +86,7 @@ local function create_inventory_object(items, lengthoverride)
         if items == "" then
             items = {}
         else
-            items = minetest.deserialize(items)
+            items = core.deserialize(items)
         end
     end
     if type(items) ~= "table" then
@@ -135,7 +135,7 @@ local function create_inventory_object(items, lengthoverride)
                 items[index] = ""
             end
         end
-        return minetest.serialize(items)
+        return core.serialize(items)
     end
     -- alias
     function inv:convert()
@@ -496,7 +496,7 @@ function EXILE.convert_node_inventory(inventory, inv_name)
             and type(inventory.y) == "number"
             and type(inventory.z) == "number" then
 
-            inventory = minetest.get_meta(inventory)
+            inventory = core.get_meta(inventory)
         end
     end
     -- get inventory from node metadata

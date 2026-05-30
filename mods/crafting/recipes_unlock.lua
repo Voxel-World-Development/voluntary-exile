@@ -6,9 +6,9 @@
 local unlocked_cache = {}
 
 function crafting.get_unlocked(name)
-    local player = minetest.get_player_by_name(name)
+    local player = core.get_player_by_name(name)
     if not player then
-        minetest.log(
+        core.log(
             "warning",
             "Crafting doesn't support getting unlocks for offline players")
         return {}
@@ -16,7 +16,7 @@ function crafting.get_unlocked(name)
 
     local retval = unlocked_cache[name]
     if not retval then
-        retval = minetest.parse_json(
+        retval = core.parse_json(
             player:get_meta():get("crafting:unlocked") or "{}")
         unlocked_cache[name] = retval
     end
@@ -29,7 +29,7 @@ end
 -- lock and unlock recipes
 local function write_json_dictionary(value)
     if next(value) then
-        return minetest.write_json(value)
+        return core.write_json(value)
     else
         return "{}"
     end
@@ -37,9 +37,9 @@ end
 
 -- locks all player name's recipes and updates player's meta with that info
 function crafting.lock_all(name)
-    local player = minetest.get_player_by_name(name)
+    local player = core.get_player_by_name(name)
     if not player then
-        minetest.log(
+        core.log(
             "warning",
             "Crafting doesn't support setting unlocks for offline players")
         return {}
@@ -59,9 +59,9 @@ end
 
 -- locks "output" recipe and updates player's meta with that info
 function crafting.unlock(name, output)
-    local player = minetest.get_player_by_name(name)
+    local player = core.get_player_by_name(name)
     if not player then
-        minetest.log(
+        core.log(
             "warning",
             "Crafting doesn't support setting unlocks for offline players")
         return {}
@@ -72,11 +72,11 @@ function crafting.unlock(name, output)
     if type(output) == "table" then
         for i=1, #output do
             unlocked[output[i]] = true
-            minetest.chat_send_player(name, "You've unlocked " .. output[i])
+            core.chat_send_player(name, "You've unlocked " .. output[i])
         end
     else
         unlocked[output] = true
-        minetest.chat_send_player(name, "You've unlocked " .. output)
+        core.chat_send_player(name, "You've unlocked " .. output)
     end
 
     unlocked_cache[name] = unlocked

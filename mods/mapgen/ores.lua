@@ -21,7 +21,7 @@
 --LIME -20
 
 --1
-minetest.register_ore({
+core.register_ore({
         ore_type        = "stratum",
         ore             = "nodes_nature:conglomerate",
         wherein         = {"nodes_nature:limestone"},
@@ -39,7 +39,7 @@ minetest.register_ore({
 })
 
 --2
-minetest.register_ore({
+core.register_ore({
         ore_type        = "stratum",
         ore             = "nodes_nature:claystone",
         wherein         = {"nodes_nature:limestone"},
@@ -57,7 +57,7 @@ minetest.register_ore({
 })
 
 --3
-minetest.register_ore({
+core.register_ore({
         ore_type        = "stratum",
         ore             = "nodes_nature:siltstone",
         wherein         = {"nodes_nature:limestone"},
@@ -75,7 +75,7 @@ minetest.register_ore({
 })
 
 --4
-minetest.register_ore({
+core.register_ore({
         ore_type        = "stratum",
         ore             = "nodes_nature:sandstone",
         wherein         = {"nodes_nature:limestone", "nodes_nature:coquina"},
@@ -93,7 +93,7 @@ minetest.register_ore({
 })
 
 --5
-minetest.register_ore({
+core.register_ore({
         ore_type        = "stratum",
         ore             = "nodes_nature:claystone",
         wherein         = {"nodes_nature:limestone", "nodes_nature:coquina"},
@@ -112,7 +112,7 @@ minetest.register_ore({
 
 
 --6
-minetest.register_ore({
+core.register_ore({
         ore_type        = "stratum",
         ore             = "nodes_nature:conglomerate",
         wherein         = {"nodes_nature:coquina"},
@@ -130,7 +130,7 @@ minetest.register_ore({
 })
 
 --7
-minetest.register_ore({
+core.register_ore({
         ore_type        = "stratum",
         ore             = "nodes_nature:siltstone",
         wherein         = {"nodes_nature:coquina"},
@@ -148,7 +148,7 @@ minetest.register_ore({
 })
 
 --8
-minetest.register_ore({
+core.register_ore({
         ore_type        = "stratum",
         ore             = "nodes_nature:sandstone",
         wherein         = {"nodes_nature:coquina"},
@@ -166,7 +166,7 @@ minetest.register_ore({
 })
 
 --9
-minetest.register_ore({
+core.register_ore({
     ore_type        = "stratum",
     ore             = "nodes_nature:conglomerate",
     wherein         = {"nodes_nature:coquina"},
@@ -190,7 +190,7 @@ minetest.register_ore({
 
 --ironstone
 --iron rich sedimentary rock
-minetest.register_ore({
+core.register_ore({
         ore_type = "sheet",
         ore = "nodes_nature:ironstone",
         wherein = {"nodes_nature:claystone", "nodes_nature:siltstone",
@@ -211,7 +211,7 @@ minetest.register_ore({
 
 --Gneiss
 --intrusions into granite, to blur the deep boudanry
-minetest.register_ore({
+core.register_ore({
         ore_type = "sheet",
         ore = "nodes_nature:gneiss",
         wherein = {"nodes_nature:granite"},
@@ -231,7 +231,7 @@ minetest.register_ore({
 
 --Jade
 --intrusions into gneiss
-minetest.register_ore({
+core.register_ore({
         ore_type = "sheet",
         ore = "nodes_nature:jade",
         wherein = {"nodes_nature:gneiss"},
@@ -324,7 +324,7 @@ local soil_list = {
 }
 
 for i in ipairs(soil_list) do
-    minetest.register_ore({
+    core.register_ore({
             ore_type = "sheet",
             ore = soil_list[i][01],
             wherein = soil_list[i][02],

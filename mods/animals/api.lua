@@ -21,7 +21,7 @@ local mo_check_radius = 40 -- maxobject check radius
 
 local S = animals.S
 
-local use_vh1 = minetest.get_modpath("visual_harm_1ndicators")
+local use_vh1 = core.get_modpath("visual_harm_1ndicators")
 if use_vh1 then
     VH1 = VH1
 end
@@ -69,7 +69,7 @@ end
 --  returns it subtracted by got time
 
 function animals.get_time(since)
-    local c_time = minetest.get_gametime() -- current_time (full seconds)
+    local c_time = core.get_gametime() -- current_time (full seconds)
     return (type(since) == "number" and c_time - since or c_time)
 end
 -- local alias
@@ -171,7 +171,7 @@ function animals.make_sound(self,...)
     spec.pitch = in_range(spec.pitch)
     spec.max_hear_distance = in_range(spec.max_hear_distance)
     -- play and return sound ID
-    return minetest.sound_play(spec.name, spec)
+    return core.sound_play(spec.name, spec)
 end
 
 -- animals.animate
@@ -229,7 +229,7 @@ function animals.animate(self, ...)
     }
     -- this animation isn't meant to loop (and there isn't exclusion), we can erase it from _anim after its time
     if animinfo.time > 0 and not (animinfo.looped or aparams.no_erase) then
-        minetest.after(animinfo.time-0.05, function()
+        core.after(animinfo.time-0.05, function()
             -- clear or leave be if doesn't equal id
             self._anim = self._anim == id and nil or self._anim
         end)
@@ -240,9 +240,9 @@ end
 -- return the luaentity + object of a provided userdata if possible into a table
 function animals.get_structure(obj)
     local obj_t = {} -- obj_table
-    if minetest.is_player(obj) then
+    if core.is_player(obj) then
         return {
-            ent = {max_hp = minetest.PLAYER_MAX_HP_DEFAULT,
+            ent = {max_hp = core.PLAYER_MAX_HP_DEFAULT,
                    hp = obj:get_hp(),
                    memory = {},
                    object = obj
@@ -322,7 +322,7 @@ function animals.sizeify(self, perc, base)
     if not perc then return end
     -- get init_props from registered_entity if calculating from base
     -- allows for resetting or modifying upon base collisionbox and visual_size instead of accumulative
-    local init_props = base and minetest.registered_entities[self.name] or nil
+    local init_props = base and core.registered_entities[self.name] or nil
     init_props = init_props and init_props.initial_properties
     init_props = init_props and table.copy(init_props) or nil -- copy gotten props as to not modify overall table
     -- we're in runtime, prefer modifying the object instead of overall self table
@@ -369,11 +369,11 @@ local function node_drawtype(pos)
     end
     -- if pos is a pos, get node, otherwise assume pos is a node table
     local node = (pos.x and pos.y and pos.z
-                  and minetest.get_node_or_nil(pos)) or pos
+                  and core.get_node_or_nil(pos)) or pos
     -- purify invalid node table by turning it into an empty table
     node = type(node) ~= "table" or type(node.name) ~= "string" and {} or node
     -- get node information from registered_nodes or use purified node table
-    node = node.name and minetest.registered_nodes[node.name] or node
+    node = node.name and core.registered_nodes[node.name] or node
     return node.drawtype, node
 end
 -- global usage
@@ -486,7 +486,7 @@ function animals.get_entities_in_distance(self)
         -- must be alive
         if mobkit.is_alive(obj) then
             local obj_structure = animals.get_structure(obj)
-            if minetest.is_player(obj) then
+            if core.is_player(obj) then
                 table.insert(players,obj)
             elseif obj_structure then
                 -- not a player, find out what we can do with it
@@ -518,7 +518,7 @@ end
 -- day and night tracking, timeofday
 function animals.timeofday(tod)
     local result = {}
-    tod = type(tod) == "number" and tod or minetest.get_timeofday()
+    tod = type(tod) == "number" and tod or core.get_timeofday()
     -- calculations were eyeballed and thusly prone to change
     if tod <= 0.23 or tod >= 0.77 then
         result[1] = "night"
@@ -600,15 +600,15 @@ function animals.handle_drops(self,despawn_time)
                 if (self.burnt == true) then
                     -- look for possible "burn" versions of the item to be dropped
                     local possitem = item.."_burned"
-                    if (minetest.registered_items[possitem]) then
+                    if (core.registered_items[possitem]) then
                         item = ItemStack(possitem):get_name()
                     end
                     possitem = item.."_burnt"
-                    if (minetest.registered_items[possitem]) then
+                    if (core.registered_items[possitem]) then
                         item = ItemStack(possitem):get_name()
                     end
                 end
-                minetest.add_item(dsp_pos, item.." "..tostring(amount))
+                core.add_item(dsp_pos, item.." "..tostring(amount))
             end
         end
     end
@@ -627,8 +627,8 @@ function animals.handle_drops(self,despawn_time)
         end
     end
     -- do drops after specified despawn time
-    minetest.after(dsp_time,function()
-                       drops()
+    core.after(dsp_time,function()
+                   drops()
     end)
     mobkit.queue_high(self,update_pos,200)
 end
@@ -703,8 +703,8 @@ function animals.hq_die(self)
     else
         animals.lq_fallover(self)
     end
-    minetest.after(despawn_time,function()
-                       self.object:remove()
+    core.after(despawn_time,function()
+                   self.object:remove()
     end)
 end
 
@@ -747,7 +747,7 @@ function animals.core_hp(self)
             if (drawtype == "airlike") then
                 multiplier = 0
                 -- lazily reuse multiplier to check if it's hitting entity or air
-                local obj = minetest.get_objects_inside_radius(pos,1)
+                local obj = core.get_objects_inside_radius(pos,1)
                 -- look for an object nearby
                 if obj and #obj > 0 then
                     obj = obj[random(1,#obj or 1)] -- lazily get one of em
@@ -973,7 +973,7 @@ function animals.place_egg(self, pos, medium, e_ov)
     pos = pos or mobkit.get_stand_pos(self)
     local p = mobkit.get_node_pos(pos)
     -- check if what we're about to lay an egg in is even a valid node
-    local c_node = minetest.registered_nodes[minetest.get_node(p).name] -- current_node
+    local c_node = core.registered_nodes[core.get_node(p).name] -- current_node
     if not c_node then return end -- not a valid node, return
     -- work around to slabs and cobble not permitting egg lay
     if c_node.walkable then
@@ -985,7 +985,7 @@ function animals.place_egg(self, pos, medium, e_ov)
         if type(box.fixed[1]) ~= "table" then
           -- check pos above
           p = p + vector.new(0,1,0)
-          c_node = minetest.registered_nodes[minetest.get_node(p).name]
+          c_node = core.registered_nodes[core.get_node(p).name]
           if not c_node then return end
         end
       end
@@ -1035,12 +1035,12 @@ function animals.place_egg(self, pos, medium, e_ov)
         local n = mobkit.nodeatpos(posu)
 
         if n and n.walkable and n.name ~= "nodes_nature:tree_mark" then
-            minetest.set_node(p, {name = self.egg_name})
+            core.set_node(p, {name = self.egg_name})
             e_ov = e_ov or self.energy < e_egg and self.energy -- can't lay eggs lower than energy_egg properly
             if type(e_ov) == "number" and e_ov >= 15 then
                 -- energy override noted, jot it down
 
-                local meta = minetest.get_meta(pos)
+                local meta = core.get_meta(pos)
                 meta:set_float("energy_egg",e_ov)
                 e_egg = e_ov
                 -- set custom energy_egg
@@ -1115,7 +1115,7 @@ function animals.hatch_egg(pos, egg_data, medium, replace, spawn)
     egg_data = egg_data or EXILE.get_nodedef(pos)
     -- destroy node if we can't get egg_data
     if type(egg_data) ~= "table" then
-        minetest.set_node(pos, {name = "air"})
+        core.set_node(pos, {name = "air"})
         return false
     end
     -- fix medium, replace
@@ -1124,7 +1124,7 @@ function animals.hatch_egg(pos, egg_data, medium, replace, spawn)
     -- purify medium table
     for tagi,tag in pairs(medium) do -- tag index, tag
       -- not a node, nuh-uh-uh!
-      if not minetest.registered_nodes[tag] then
+      if not core.registered_nodes[tag] then
         -- don't delete if we were secretly a group check
         if tag:sub(1,6) ~= "group:" then
           medium[tagi] = nil
@@ -1136,15 +1136,15 @@ function animals.hatch_egg(pos, egg_data, medium, replace, spawn)
       medium[1] = "air"
     end
     replace = replace or egg_data.egg_replace
-    replace = minetest.registered_nodes[replace] or {name="air"}
+    replace = core.registered_nodes[replace] or {name="air"}
     replace = replace.name
 
     -- removes egg
     local function destroy_egg()
-      minetest.set_node(pos, {name = replace})
+      core.set_node(pos, {name = replace})
     end
 
-    local suitable = minetest.find_nodes_in_area(
+    local suitable = core.find_nodes_in_area(
         {x=pos.x-1, y=pos.y-1, z=pos.z-1},
         {x=pos.x+1, y=pos.y+1, z=pos.z+1}, medium)
     --if can't find the stuff this mob moves through then it dies
@@ -1247,7 +1247,7 @@ function animals.hatch_egg(pos, egg_data, medium, replace, spawn)
     end
     -- energy egg - how much energy is given to each spawned young
     local energy_egg = egg_data.energy_egg
-    local meta = minetest.get_meta(pos):get_float("energy_egg")
+    local meta = core.get_meta(pos):get_float("energy_egg")
     if (meta > young_per_egg) then
         energy_egg = meta
     end
@@ -1258,7 +1258,7 @@ function animals.hatch_egg(pos, egg_data, medium, replace, spawn)
     local objcounts = {} -- used to determine the counts of each defined creature
     local could_hatch = false
     for _,name in pairs(spawn) do
-        local entity_data = minetest.registered_entities[name]
+        local entity_data = core.registered_entities[name]
         assert(entity_data,"animals.hatch_egg: got '"..tostring(name)..
             "' to hatch, but it does not exist!")
         -- prioritize max_pop defined in egg_data
@@ -1279,12 +1279,12 @@ function animals.hatch_egg(pos, egg_data, medium, replace, spawn)
             local ran_pos = suitable[random(#suitable)]
             ran_pos.y = ran_pos.y - (entity_data.initial_properties.collisionbox[2]
                                      + entity_data.initial_properties.collisionbox[5])
-            local ent = minetest.add_entity(ran_pos, name)
+            local ent = core.add_entity(ran_pos, name)
             local sounds = egg_data.sounds
             if sounds and sounds.egg_hatch then
                 local sound = table.copy(sounds.egg_hatch)
                 sound.pos = pos
-                minetest.sound_play(sound.name, sound)
+                core.sound_play(sound.name, sound)
             end
             -- spawn entity, apply starting energy
             ent = ent:get_luaentity()
@@ -1446,8 +1446,8 @@ function animals.hq_roam_dark(self,prty)
             if not tpos then
                 return false
             end
-            local light = minetest.get_node_light(pos, 0.5) or 0
-            local lightn = minetest.get_node_light(tpos, 0.5) or 0
+            local light = core.get_node_light(pos, 0.5) or 0
+            local lightn = core.get_node_light(tpos, 0.5) or 0
 
             if (lightn <= light) then
                 return true
@@ -1651,9 +1651,9 @@ function animals.hq_roam_surface_group(self, group, prty)
                 --is it the correct group?
                 local s_pos = tpos
                 s_pos.y = s_pos.y - 1
-                local under = minetest.get_node(s_pos)
+                local under = core.get_node(s_pos)
 
-                if under and minetest.get_item_group(under.name, group) > 0 then
+                if under and core.get_item_group(under.name, group) > 0 then
                     mobkit.dumbstep(self, height, tpos, 0.3)
                 else
                     return true
@@ -1705,12 +1705,12 @@ function animals.hq_roam_walkable_group(self, groups, iggroups, prty)
 
             if height and not liquidflag then
                 --is it the correct?
-                local n_node = minetest.get_node(tpos).name
+                local n_node = core.get_node(tpos).name
 
                 local nodeapp = true
                 -- node appropriate -- if node should be walked to
                 for _,group in pairs(iggroups) do
-                    if (minetest.get_item_group(n_node,group) > 0) then
+                    if (core.get_item_group(n_node,group) > 0) then
                         -- if node is in a group that is to be ignored...
                         nodeapp = false
                         break
@@ -1721,7 +1721,7 @@ function animals.hq_roam_walkable_group(self, groups, iggroups, prty)
                     return true
                 end
                 for _,group in pairs(groups) do
-                    if (minetest.get_item_group(n_node,group) > 0) then
+                    if (core.get_item_group(n_node,group) > 0) then
                         -- if node is in a specified group then...
                         -- let's go it :D
                         break
@@ -2046,7 +2046,7 @@ function animals.hq_runfrom(self,prty,tgtobj,scared)
     local run_timer = scared and (self.runfrom_timer or 20)
         or self.runfrom_break_timer or (self.runfrom_timer and self.runfrom_timer/2) or 10
     local exclaim_timer = 4
-    local range = minetest.is_player(tgtobj) and self.player_warn_distance
+    local range = core.is_player(tgtobj) and self.player_warn_distance
         or animals.is_interactor(
             self,'predators',tgtobj) and self.predator_warn_distance
         or animals.is_interactor(
@@ -2115,7 +2115,7 @@ function animals.fight_or_flight(self, threat, prty, chance)
         end
     end
     if type(chance) ~= "number" then
-        if minetest.is_player(threat) then
+        if core.is_player(threat) then
             chance = self.player_interaction
         else
             -- get stable values
@@ -2152,7 +2152,7 @@ function animals.fight_or_flight(self, threat, prty, chance)
     --  that are attached, maybe fixed?)
     -- run away from players in creative or attached to something
     if random()<chance and
-        not (minetest.is_player(threat) and threat:get_attach()
+        not (core.is_player(threat) and threat:get_attach()
              or EXILE.player_in_creative(threat)) then
         -- fight!
         if self.class == 2 then
@@ -2167,11 +2167,11 @@ function animals.fight_or_flight(self, threat, prty, chance)
         animals.animate(self,'fast')
         self.threat = threat.object or threat
         if self.class == 2 then
-            animals.hq_swimfrom(self, 55, minetest.is_player(threat) and threat
+            animals.hq_swimfrom(self, 55, core.is_player(threat) and threat
                                 or threat.object, self.max_speed)
             flee_sound(self)
         else
-            animals.hq_runfrom(self,prty, minetest.is_player(threat) and threat
+            animals.hq_runfrom(self,prty, core.is_player(threat) and threat
                                or threat.object)
         end
         --mobkit.animate(self,'fast')
@@ -2186,7 +2186,7 @@ function animals.predator_avoid(self, prty, chance)
         animals.get_interactors(self.name,"predators")
     if not pred_table then
         -- end lookout due to no possible predators to find
-        minetest.log("error",self.name..
+        core.log("error",self.name..
                      ": has no predators defined but tried to escape from one")
         return
     end
@@ -2270,8 +2270,8 @@ function animals.prey_hunt(self, prty)
     local prey_table = self.prey or animals.get_interactors(self.name,"prey")
     if not prey_table then
         -- end search due to no possible prey to find
-        minetest.log("error",self.name..
-                     ": has no prey defined but tried to hunt prey")
+        core.log("error",self.name..
+                                ": has no prey defined but tried to hunt prey")
         return true
     end
     prey_table = animals.get_entities_in_distance(self).prey
@@ -2303,11 +2303,11 @@ local function eat_sediment(pos,nodedef,grassy)
     -- scratching up surface layers
     nodedef = type(nodedef) == "string" and nodedef
         or type(nodedef) == "table" and nodedef.name
-    nodedef = minetest.registered_nodes[nodedef]
+    nodedef = core.registered_nodes[nodedef]
     if not nodedef then return end
 
     -- we're only modifying the sediment if it's grassy
-    if (minetest.get_item_group(nodedef.name,"spreading") > 0
+    if (core.get_item_group(nodedef.name,"spreading") > 0
         and grassy == true) then
         -- it's a grass, let's eat it and modify it
         -- (and if eating grass was desired)
@@ -2317,10 +2317,10 @@ local function eat_sediment(pos,nodedef,grassy)
         local dugdef -- for sediment being converted back into regular soil
         if sediment_name then
             sediment_name = sediment_name:gsub("_wet_salty","") -- get raw soil name
-            dugdef = minetest.registered_nodes[sediment_name]
+            dugdef = core.registered_nodes[sediment_name]
         end
         if dugdef and nodedef.name:match("_wet") then -- check if original is wet
-            dugdef = minetest.registered_nodes[dugdef._wet_name]
+            dugdef = core.registered_nodes[dugdef._wet_name]
         end
         if dugdef then
             -- check slope
@@ -2336,18 +2336,18 @@ local function eat_sediment(pos,nodedef,grassy)
                 sediment_name = dugdef.mod_origin..":"..slope
                     ..dugdef.name:gsub(dugdef.mod_origin..":","")
             end
-            slope = minetest.registered_nodes[sediment_name]
+            slope = core.registered_nodes[sediment_name]
             dugdef = slope or dugdef
             -- don't error on an improper slope, default to old dugdef if
             --  there's issues
         end
         if dugdef then -- if we got a node, set it
             -- set the non-spreading version of the node
-            minetest.set_node(pos, {name = dugdef.name})
+            core.set_node(pos, {name = dugdef.name})
         end
     end
 
-    minetest.check_for_falling(pos)
+    core.check_for_falling(pos)
     -- allow custom consumption sound for sediments
     local eating_sound = nodedef.sounds and nodedef.sounds.consumed
     -- no point to copying a table we already created if the sound doesn't exist
@@ -2355,16 +2355,16 @@ local function eat_sediment(pos,nodedef,grassy)
         name="nodes_nature_dig_crumbly",gain=0.2,max_hear_distance=10
                                                                 }
     eating_sound.pos = pos
-    minetest.sound_play(eating_sound.name,eating_sound)
+    core.sound_play(eating_sound.name,eating_sound)
 end
 
 --for things that eat sediment (i.e. dig in the mud)
 function animals.eat_sediment_under(pos, chance)
     local p = mobkit.get_node_pos(pos)
     local posu = {x = p.x, y = p.y - 1, z = p.z}
-    local under = minetest.get_node(posu).name
+    local under = core.get_node(posu).name
 
-    if minetest.get_item_group(under, "sediment") > 0 then
+    if core.get_item_group(under, "sediment") > 0 then
         -- CONSUME
         if random()< chance then
             -- scratch up that sediment!
@@ -2383,9 +2383,9 @@ function animals.eat_grassy_sediment_under(pos, chance)
     -- only eat grassy lol
     local p = mobkit.get_node_pos(pos)
     local posu = {x = p.x, y = p.y - 1, z = p.z}
-    local under = minetest.get_node(posu).name
+    local under = core.get_node(posu).name
 
-    if (minetest.get_item_group(under, "sediment") > 0 and minetest.get_item_group(under,"spreading") > 0 ) then
+    if (core.get_item_group(under, "sediment") > 0 and core.get_item_group(under,"spreading") > 0 ) then
         -- CONSUME
         if random()< chance then
             -- MODIFY
@@ -2404,16 +2404,16 @@ end
 
 function animals.eat_flora(pos, chance)
     local p = mobkit.get_node_pos(pos)
-    local node = minetest.get_node(p).name
+    local node = core.get_node(p).name
 
-    if minetest.get_item_group(node, "flora") > 0
-        and minetest.get_item_group(node, "cane_plant") == 0
+    if core.get_item_group(node, "flora") > 0
+        and core.get_item_group(node, "cane_plant") == 0
     then
         --gain energy
         if random()< chance then
             --destroy the plant
-            minetest.set_node(p, {name = 'air'})
-            minetest.sound_play("nodes_nature_dig_snappy", {gain = 0.2, pos = pos, max_hear_distance = 10})
+            core.set_node(p, {name = 'air'})
+            core.sound_play("nodes_nature_dig_snappy", {gain = 0.2, pos = pos, max_hear_distance = 10})
         end
 
         return true
@@ -2557,7 +2557,7 @@ function animals.hq_aqua_attack_eat(self,prty,tgtobj,speed,eat)
     end
 
     if type(eat) ~= "boolean" then
-        eat = minetest.is_player(tgtobj) and self.consume_players == true
+        eat = core.is_player(tgtobj) and self.consume_players == true
 
             or self.consume_players ~= false and self.predators
             and self.predators[tgt.name] and self.consume_predators == true
@@ -2610,7 +2610,7 @@ function animals.hq_aqua_attack_eat(self,prty,tgtobj,speed,eat)
         end
 
         local tpos = tgtobj:get_pos()
-        tyaw=minetest.dir_to_yaw(vector.direction(pos,tpos))
+        tyaw=core.dir_to_yaw(vector.direction(pos,tpos))
         mobkit.turn2yaw(self,tyaw,3)
         yaw = self.object:get_yaw()
         if mobkit.timer(self,1) then
@@ -2794,7 +2794,7 @@ function animals.hq_attack_eat(self,prty,tgt,eat)
     tgt = tgt.ent
 
     if type(eat) ~= "boolean" then
-        eat = minetest.is_player(tgtobj) and self.consume_players == true
+        eat = core.is_player(tgtobj) and self.consume_players == true
 
             or self.consume_players ~= false and self.predators
             and self.predators[tgt.name] and self.consume_predators == true
@@ -3196,11 +3196,11 @@ function animals.get_entities_inside_radius(creature,pos,radius,match_string)
     end
     if (type(pos.x) ~= "number" or type(pos.y) ~= "number"
         or type(pos.z) ~= "number") then
-        minetest.log("warning","animals.get_entities_inside_radius: provided position is invalid")
+        core.log("warning","animals.get_entities_inside_radius: provided position is invalid")
         return
     end
 
-    local objs = minetest.get_objects_inside_radius(pos,radius)
+    local objs = core.get_objects_inside_radius(pos,radius)
     local aobjs = {}
 
     for _,v in pairs(objs) do
@@ -3231,7 +3231,7 @@ animals.interactors = {}
 function animals.add_interactors(creature, itype, ...)
     -- creature to be set with properties, interactiontype, list of creatures
 
-    -- adds the minetest luaentity names of creatures to a
+    -- adds the Luanti luaentity names of creatures to a
     --  certain interaction type provided by a specified creature
 
     -- for example, animals.add_interactors("animals:pegasun","rivals", "animals:sneachan")
@@ -3260,7 +3260,7 @@ function animals.add_interactors(creature, itype, ...)
         .."'. Got '"..tostring(itype).."' type "..type(itype))
     itype = itype:lower()
 
-    local entity = minetest.registered_entities[creature]
+    local entity = core.registered_entities[creature]
     -- utilized for searching and override
 
     local interactable = animals.interactors[creature]
@@ -3383,7 +3383,7 @@ function animals.get_interactors(creature,itype)
     if type(interactable) ~= "table" then
         -- add an option to get a creature table and if it gets a creature,
         --  set it for interactions
-        interactable = minetest.registered_entities[creature]
+        interactable = core.registered_entities[creature]
         if not interactable then
             return
         else
@@ -3395,7 +3395,7 @@ function animals.get_interactors(creature,itype)
     local itable = interactable[itype]
     if not itable then
         -- get the interaction table directly from the entity if defined properly
-        local entity = minetest.registered_entities[creature]
+        local entity = core.registered_entities[creature]
         if entity then
             itable = entity[itype]
             -- if it got an interaction table, add it to the creature
@@ -3461,7 +3461,7 @@ function animals.size_dif_mechanics(self)
     local dif = self.size_dif
     if not dif then return end
     if not self.object then return end -- we don't even have a physical body!!!
-    local data = minetest.registered_entities[self.name]
+    local data = core.registered_entities[self.name]
     if not data then return end
     self.max_speed = data.max_speed * dif
     self.jump_range = data.jump_range*dif
@@ -3709,7 +3709,7 @@ function animals.hq_liquid_recovery(self,prty)
     local func = function()
         if not self.isinliquid then return true end
         local pos=self.object:get_pos()
-        local vec = minetest.yaw_to_dir(yaw)
+        local vec = core.yaw_to_dir(yaw)
         local pos2 = mobkit.pos_shift(pos,vector.multiply(vec,radius))
         local height, liquidflag = mobkit.get_terrain_height(pos2)
         if height and not liquidflag then
@@ -3893,7 +3893,7 @@ function animals.register_egg(def, animal)
         local egg_time = data and data.egg_time
         assert(egg_time,"animal egg couldn't get egg_time: "..(data and data.name
                                                                or "unknown egg"))
-        minetest.get_node_timer(pos):start(math.random(egg_time,egg_time*2))
+        core.get_node_timer(pos):start(math.random(egg_time,egg_time*2))
     end
 
     -- WARNING, since Luanti 5.14, node table was added as parameter
@@ -3902,7 +3902,7 @@ function animals.register_egg(def, animal)
         -- data is nodes's definition
         local data = node and core.registered_nodes[node.name] or EXILE.get_nodedef(pos)
         assert(data,"animal egg couldn't get data of self at "..
-               minetest.pos_to_string(pos))
+               core.pos_to_string(pos))
         local egg_time = data.egg_time
         assert(egg_time,"animal egg couldn't get egg_time: "..(data.name))
         -- if custom egg_conditions_correct function then prioritize that
@@ -3926,12 +3926,12 @@ function animals.register_egg(def, animal)
         -- get a "time" to hatch by
         elseif type(new_time) == "number" then
             -- start new timer with given new_time
-            minetest.get_node_timer(pos):start(new_time)
+            core.get_node_timer(pos):start(new_time)
             return false
         end
         -- continue to try to hatch, at another time
         new_time = data.egg_time or 100
-        minetest.get_node_timer(pos):start(random(new_time,new_time*2))
+        core.get_node_timer(pos):start(random(new_time,new_time*2))
         return false
     end
 
@@ -3950,7 +3950,7 @@ function animals.register_egg(def, animal)
 
     -- register egg
     def.name = name
-    minetest.register_node(name,def)
+    core.register_node(name,def)
     return name
 end
 
@@ -3981,8 +3981,8 @@ function animals.register_animal(name,def)
     -- fix name properly
     -- colon at first part of string, indicative of no modname
     -- no colon, no mod name or colon associated, add one
-    name = name:sub(1,1) == ":" and minetest.get_current_modname()..name or
-        not name:match(":") and minetest.get_current_modname()..":"..name or name
+    name = name:sub(1,1) == ":" and core.get_current_modname()..name or
+        not name:match(":") and core.get_current_modname()..":"..name or name
     def.name = name
 
     -- basic mob booleans for identification
@@ -4289,12 +4289,12 @@ function animals.register_animal(name,def)
                 end
                 -- error, did not get table or number
             else
-                minetest.log("error",
-                             "animals.register_animal: capture_interactions: "..
-                             "animal capture group index '"..
-                             tostring(capname)..
-                             "' got invalid value for capture percentage, got '"
-                             ..type(capvalue).."'. Clearing.")
+                core.log("error",
+                         "animals.register_animal: capture_interactions: "..
+                         "animal capture group index '"..
+                         tostring(capname)..
+                         "' got invalid value for capture percentage, got '"
+                         ..type(capvalue).."'. Clearing.")
                 def.capture_interactions[capname] = nil
             end
         end
@@ -4455,7 +4455,7 @@ function animals.register_animal(name,def)
         def.age_mechanics ~= false and animals.age_mechanics or nil
 
     -- creature
-    minetest.register_entity(name,def)
+    core.register_entity(name,def)
     -- add to registered animals table
-    animals.registered_animals[name] = minetest.registered_entities[name]
+    animals.registered_animals[name] = core.registered_entities[name]
 end

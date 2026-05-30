@@ -1,4 +1,4 @@
-local S = minetest.get_translator("tutorial_exile")
+local S = core.get_translator("tutorial_exile")
 
 -- Dyer's Table
 --
@@ -13,10 +13,10 @@ local table_formspec_tutorial = "formspec_version[5]" ..
     "size[11,5.5]" ..
     "label[3.55,0.5;"..S("Disabled in the tutorial").."]"
 
-local oldafter = minetest.registered_nodes[tablenode].after_place_node
-local oldonrec = minetest.registered_nodes[tablenode].on_receive_fields
+local oldafter = core.registered_nodes[tablenode].after_place_node
+local oldonrec = core.registered_nodes[tablenode].on_receive_fields
 
-minetest.override_item(
+core.override_item(
     tablenode,
     {
         after_place_node = function(pos, placer, itemstack, pointed_thing, nmeta, _imeta)

@@ -1,12 +1,12 @@
 nodes_nature = {}
 
 -- Internationalization
-nodes_nature.S = minetest.get_translator("nodes_nature")
+nodes_nature.S = core.get_translator("nodes_nature")
 
 local S = nodes_nature.S
 
 -- Load files
-local path = minetest.get_modpath("nodes_nature")
+local path = core.get_modpath("nodes_nature")
 
 
 --crafting spots
@@ -54,4 +54,4 @@ dofile(path.."/flora_spread.lua")
 dofile(path.."/dripping_water.lua")
 dofile(path.."/complex_workers.lua")
 dofile(path.."/moisture_spread.lua")
-minetest.register_mapgen_script(path.."/shepherd_mapgen_env.lua")
+core.register_mapgen_script(path.."/shepherd_mapgen_env.lua")

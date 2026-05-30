@@ -1,4 +1,4 @@
-local S = minetest.get_translator("crafting")
+local S = core.get_translator("crafting")
 
 -- initiate groups_table -------------------------------------------------------
 
@@ -13,9 +13,9 @@ function crafting.get_group_items(g_name)
 end
 
 -- generate list of items by groups
--- to be called in minetest.register_on_mods_loaded
+-- to be called in core.register_on_mods_loaded
 local function sort_by_group()
-    for name, itemdef in pairs(minetest.registered_items) do
+    for name, itemdef in pairs(core.registered_items) do
         for group_name, value in pairs(itemdef.groups) do
             if value >= 1 then
                 if not groups_table[group_name] then
@@ -70,7 +70,7 @@ end
 
 -- have to wait for all modules load before generating
 -- station lists
-minetest.register_on_mods_loaded( function ()
+core.register_on_mods_loaded( function ()
         sort_by_group()
 end)
 
@@ -242,7 +242,7 @@ groups_func.does_match = function(self, item_name, groups)
         return
     elseif not groups then
         -- get the def and groups of item_name
-        local def = minetest.registered_items[item_name]
+        local def = core.registered_items[item_name]
         if not def then
             core.log("invalid item name in groups_func.does_match. Returning false")
             return nil

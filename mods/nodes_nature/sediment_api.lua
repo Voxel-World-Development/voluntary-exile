@@ -22,8 +22,8 @@ local soil = nn.soil
 
 local do_slopes_for_node_name
 do
-    local doslopes = minetest.settings:get_bool('exile_enableslopes')
-    local slopechance = minetest.settings:get('exile_slopechance') or 20
+    local doslopes = core.settings:get_bool('exile_enableslopes')
+    local slopechance = core.settings:get('exile_slopechance') or 20
     if doslopes then
         do_slopes_for_node_name = function(node_name)
             naturalslopeslib.register_slope(node_name, {}, slopechance)
@@ -90,13 +90,13 @@ local function erode_deplete_ag_soil(pos)
     end
     if math.random() <= erosion_probability then
         --erode if exposed, and near water or raining
-        local positions = minetest.find_nodes_in_area(
+        local positions = core.find_nodes_in_area(
             {x = pos.x - 1, y = pos.y, z = pos.z - 1},
             {x = pos.x + 1, y = pos.y, z = pos.z + 1},
             {"group:water", "air"})
 
         if #positions >= 1 then
-            local name = minetest.get_node(pos).name
+            local name = core.get_node(pos).name
             local new = name:gsub("%_depleted","")
             new = new:gsub("%_agricultural_soil","")
             if math.random() <= 0.60 then
@@ -106,22 +106,22 @@ local function erode_deplete_ag_soil(pos)
             end
             --would prefer stairs:slab, but sand/etc lacks wet
             new = new:gsub("%nature:","%nature:slope_pike_")
-            if minetest.registered_nodes[new] then
-                minetest.swap_node(pos, {name = new})
+            if core.registered_nodes[new] then
+                core.swap_node(pos, {name = new})
             end
             return false
         end
     end
-    local node_name = minetest.get_node(pos).name
-    local nodedef = minetest.registered_nodes[node_name]
-    if minetest.get_item_group(node_name, "fertile_soil") then
+    local node_name = core.get_node(pos).name
+    local nodedef = core.registered_nodes[node_name]
+    if core.get_item_group(node_name, "fertile_soil") then
         depletion_probability = depletion_probability / 3
     end
     if math.random() <= depletion_probability then
-        if minetest.get_node({x=pos.x, y=(pos.y+1), z=pos.z}).name == 'air' then
+        if core.get_node({x=pos.x, y=(pos.y+1), z=pos.z}).name == 'air' then
             -- ^ don't deplete a planted node; already handled in life.lua
             -- and a 1-2% chance to be depleted via neglect
-            minetest.set_node(pos, {name = nodedef._depleted_name})
+            core.set_node(pos, {name = nodedef._depleted_name})
             return false
         end
     end
@@ -131,7 +131,7 @@ end
 -- Sediments
 -----------------------------------
 function sediment.get_dry_name(basename)
-    local mod_name = minetest.get_current_modname()
+    local mod_name = core.get_current_modname()
     return mod_name..":"..basename
 end
 
@@ -144,7 +144,7 @@ function sediment.get_wet_salty_name(basename)
 end
 
 function sediment.get_dry_texture_name(basename)
-    local mod_name = minetest.get_current_modname()
+    local mod_name = core.get_current_modname()
     return mod_name.."_"..basename..".png"
 end
 
@@ -173,7 +173,7 @@ function sediment.new(args)
     if args.groups ~= nil then
         groups = merge_tables(groups, args.groups)
     end
-    local mod_name = minetest.get_current_modname()
+    local mod_name = core.get_current_modname()
     -- allows making artificial soils
     local sed = {
         name = args.name,
@@ -241,7 +241,7 @@ function sediment.register_dry(sed)
     props = table.copy(props)
     props.groups.bare_sediment = 1
     local dry_name = sediment.get_dry_name(sed.name)
-    minetest.register_node(dry_name, props)
+    core.register_node(dry_name, props)
     sediment.do_slopes(dry_name)
     tgcr.delayed_register_replacement(dry_name,
                                     sediment.get_wet_name(sed.name),
@@ -268,7 +268,7 @@ function sediment.register_wet(sed)
     props = table.copy(props)
     props.groups.bare_sediment = 1
     local wet_name = sediment.get_wet_name(sed.name)
-    minetest.register_node(wet_name, props)
+    core.register_node(wet_name, props)
     sediment.do_slopes(wet_name)
     tgcr.delayed_register_replacement(wet_name,
                                     sediment.get_dry_name(sed.name),
@@ -291,7 +291,7 @@ end
 function sediment.register_wet_salty(sed)
     local props = sediment.get_wet_salty_node_props(sed)
     local wet_salty_name = sediment.get_wet_salty_name(sed.name)
-    minetest.register_node(wet_salty_name, props)
+    core.register_node(wet_salty_name, props)
     sediment.do_slopes(wet_salty_name)
     tgcr.delayed_register_replacement(wet_salty_name,
                                     sediment.get_dry_name(sed.name),
@@ -392,15 +392,15 @@ function soil.till(_itemstack, _puncher, pointed_thing)
     if pointed_thing.type ~= "node" then
         return
     end
-    local under = minetest.get_node(pointed_thing.under)
+    local under = core.get_node(pointed_thing.under)
     local node_name = under.name
-    local nodedef = minetest.registered_nodes[node_name]
+    local nodedef = core.registered_nodes[node_name]
     if not nodedef then
         return
     end
     --living surface level sediment
-    if minetest.get_item_group(node_name, "spreading") == 1 or
-        minetest.get_item_group(node_name, "fertile_soil") >= 1 then
+    if core.get_item_group(node_name, "spreading") == 1 or
+        core.get_item_group(node_name, "fertile_soil") >= 1 then
         --figure out what soil it is from dropped
         local ag_soil = nodedef._ag_soil
         EXILE.switch_node(pointed_thing.under, ag_soil)
@@ -436,7 +436,7 @@ end
 
 function soil.register_dry(soil_desc)
     local dry_name = soil.get_dry_name(soil_desc.name)
-    minetest.register_node(dry_name, soil.get_dry_node_props(soil_desc))
+    core.register_node(dry_name, soil.get_dry_node_props(soil_desc))
     soil.do_slopes(dry_name)
     tgcr.delayed_register_replacement(dry_name,
                                     soil.get_wet_name(soil_desc.name),
@@ -467,7 +467,7 @@ end
 
 function soil.register_wet(soil_desc)
     local wet_name = soil.get_wet_name(soil_desc.name)
-    minetest.register_node(wet_name, soil.get_wet_node_props(soil_desc))
+    core.register_node(wet_name, soil.get_wet_node_props(soil_desc))
     soil.do_slopes(wet_name)
     tgcr.delayed_register_replacement(wet_name,
                                     soil.get_dry_name(soil_desc.name),
@@ -504,7 +504,7 @@ function soil.register_winter(soil_desc)
     local winter_name = soil.get_winter_name(soil_desc.name)
     local props = soil.get_winter_props(soil_desc)
     props.sounds = nodes_nature.node_sound_grassysnow_defaults()
-    minetest.register_node(winter_name, props)
+    core.register_node(winter_name, props)
     soil.do_slopes(winter_name)
     local winter_wet_name = soil.get_winter_wet_name(soil_desc.name)
     tgcr.delayed_register_replacement(winter_name,
@@ -532,7 +532,7 @@ function soil.register_winter_wet(soil_desc)
     props.sounds = nodes_nature.node_sound_grassysnow_defaults()--sed.sound_wet
     props.drop = sediment.get_wet_name(sed.name)
     props._non_winter_name = soil.get_wet_name(soil_desc.name)
-    minetest.register_node(winter_wet_name, props)
+    core.register_node(winter_wet_name, props)
     soil.do_slopes(winter_wet_name)
     tgcr.delayed_register_replacement(winter_wet_name,
                                     soil.get_winter_name(soil_desc.name),
@@ -609,7 +609,7 @@ end
 
 function fertile_soil.register_dry(soil_desc)
     local dry_name = fertile_soil.get_dry_name(soil_desc.sediment.name)
-    minetest.register_node(dry_name, fertile_soil.get_dry_node_props(soil_desc))
+    core.register_node(dry_name, fertile_soil.get_dry_node_props(soil_desc))
     fertile_soil.do_slopes(dry_name)
     tgcr.delayed_register_replacement(dry_name,
                                     fertile_soil.get_wet_name(
@@ -642,7 +642,7 @@ end
 
 function fertile_soil.register_wet(soil_desc)
     local wet_name = fertile_soil.get_wet_name(soil_desc.sediment.name)
-    minetest.register_node(wet_name, fertile_soil.get_wet_node_props(soil_desc))
+    core.register_node(wet_name, fertile_soil.get_wet_node_props(soil_desc))
     fertile_soil.do_slopes(wet_name)
     tgcr.delayed_register_replacement(wet_name,
                                     fertile_soil.get_dry_name(
@@ -773,7 +773,7 @@ function agricultural_soil.get_base_props(ag_soil)
         _wet_salty_name = sediment.get_wet_salty_name(ag_soil.sediment.name),
         on_construct = function(pos)
             --speed of erosion, degrade to depleted
-            minetest.get_node_timer(pos):start(math.random(90, 300))
+            core.get_node_timer(pos):start(math.random(90, 300))
         end,
     }
     return props
@@ -804,8 +804,8 @@ end
 function agricultural_soil.register_dry(ag_soil)
     local name = ag_soil.name
     local dry_name = agricultural_soil.get_dry_name(name)
-    minetest.register_node(dry_name,
-                           agricultural_soil.get_dry_node_props(ag_soil))
+    core.register_node(dry_name,
+                       agricultural_soil.get_dry_node_props(ag_soil))
     tgcr.delayed_register_replacement(dry_name,
                                     agricultural_soil.get_wet_name(name),
                                     c.REPLACEMENT_WET)
@@ -841,8 +841,8 @@ end
 function agricultural_soil.register_wet(ag_soil)
     local name = ag_soil.name
     local wet_name = agricultural_soil.get_wet_name(name)
-    minetest.register_node(wet_name,
-                           agricultural_soil.get_wet_node_props(ag_soil))
+    core.register_node(wet_name,
+                       agricultural_soil.get_wet_node_props(ag_soil))
     tgcr.delayed_register_replacement(wet_name,
                                     agricultural_soil.get_dry_name(name),
                                     c.REPLACEMENT_DRY)
@@ -870,9 +870,9 @@ end
 function agricultural_soil.register_depleted(ag_soil)
     local name = ag_soil.name
     local depleted_name = agricultural_soil.get_dry_depleted_name(name)
-    minetest.register_node(depleted_name,
-                           agricultural_soil.get_dry_depleted_node_props(
-                               ag_soil))
+    core.register_node(depleted_name,
+                       agricultural_soil.get_dry_depleted_node_props(
+                           ag_soil))
     tgcr.delayed_register_replacement(depleted_name,
                                     agricultural_soil.get_wet_depleted_name(
                                         name),
@@ -905,9 +905,9 @@ end
 function agricultural_soil.register_wet_depleted(ag_soil)
     local name = ag_soil.name
     local wet_depleted_name = agricultural_soil.get_wet_depleted_name(name)
-    minetest.register_node(wet_depleted_name,
-                           agricultural_soil.get_wet_depleted_node_props(
-                               ag_soil))
+    core.register_node(wet_depleted_name,
+                       agricultural_soil.get_wet_depleted_node_props(
+                           ag_soil))
     tgcr.delayed_register_replacement(wet_depleted_name,
                                     agricultural_soil.get_dry_depleted_name(
                                         name),

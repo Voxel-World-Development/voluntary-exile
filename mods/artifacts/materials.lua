@@ -24,7 +24,7 @@ local moon_glass = {
     groups = {cracky = 1, craft_ground = 1},
     after_place_node = EXILE.protection_after_place_node,
 }
-minetest.register_node("artifacts:moon_glass", moon_glass)
+core.register_node("artifacts:moon_glass", moon_glass)
 
 ------------------------------------
 --SUN STONE
@@ -64,7 +64,7 @@ local sun_stone = {
     after_place_node = EXILE.protection_after_place_node,
 }
 
-minetest.register_node("artifacts:sun_stone", sun_stone)
+core.register_node("artifacts:sun_stone", sun_stone)
 
 ------------------------------------
 --MOON STONE
@@ -114,7 +114,7 @@ local moon_stone = {
               attached_node = 1, temp_effect = 1, temp_pass = 1},
     after_place_node = EXILE.protection_after_place_node,
 }
-minetest.register_node("artifacts:moon_stone", moon_stone)
+core.register_node("artifacts:moon_stone", moon_stone)
 
 ------------------------------------
 --STAR STONE
@@ -147,7 +147,7 @@ local star_stone = {
 
 }
 
-minetest.register_node("artifacts:star_stone", star_stone)
+core.register_node("artifacts:star_stone", star_stone)
 
 ------------------------------------
 --ANTIQUORIUM
@@ -161,7 +161,7 @@ local antiq = {
     groups = {cracky = 1, craft_ground = 1},
     after_place_node = EXILE.protection_after_place_node,
 }
-minetest.register_node("artifacts:antiquorium", antiq)
+core.register_node("artifacts:antiquorium", antiq)
 
 ------------------------------------
 --ANTIQUORIUM LADDER
@@ -197,22 +197,22 @@ local ladder = {
         local itemname = itemstack:get_name()
         if  itemname == 'artifacts:antiquorium_ladder' then
             local pos_under = {x = pos.x, y = pos.y - 1, z = pos.z}
-            local under = minetest.get_node(pos_under)
+            local under = core.get_node(pos_under)
             if under.name == "air" then
-                minetest.set_node(pos_under, {name = itemname,
-                                              param1 = node.param1,
-                                              param2 = node.param2
+                core.set_node(pos_under, {name = itemname,
+                                          param1 = node.param1,
+                                          param2 = node.param2
                 })
                 if not (EXILE.player_in_creative(clicker)) then
                     itemstack:take_item()
                 end
             else
                 local pos_over =  {x = pos.x, y = pos.y + 1, z = pos.z}
-                local over = minetest.get_node(pos_over)
+                local over = core.get_node(pos_over)
                 if over.name == 'air' then
-                    minetest.set_node(pos_over, {name = itemname,
-                                                 param1 = node.param1,
-                                                 param2 = node.param2
+                    core.set_node(pos_over, {name = itemname,
+                                             param1 = node.param1,
+                                             param2 = node.param2
                     })
                     if not (EXILE.player_in_creative(clicker)) then
                         itemstack:take_item()
@@ -221,13 +221,13 @@ local ladder = {
             end
         else
             if itemstack:get_definition().type == "node" then
-                return minetest.item_place_node(itemstack, clicker,
-                                                pointed_thing)
+                return core.item_place_node(itemstack, clicker,
+                                            pointed_thing)
             end
         end
     end
 }
-minetest.register_node("artifacts:antiquorium_ladder", ladder)
+core.register_node("artifacts:antiquorium_ladder", ladder)
 
 ------------------------------------
 --ANTIQUORIUM DOOR
@@ -282,7 +282,7 @@ local trampoline = {
         {footstep = {name="artifacts_bouncy", gain=0.8}}),
     after_place_node = EXILE.protection_after_place_node,
 }
-minetest.register_node('artifacts:trampoline', trampoline)
+core.register_node('artifacts:trampoline', trampoline)
 
 ------------------------------------
 --CONVEYOR
@@ -305,4 +305,4 @@ local conveyor = {
         {footstep = {name="artifacts_transport_fail", gain=0.5}}),
     after_place_node = EXILE.protection_after_place_node,
 }
-minetest.register_node('artifacts:conveyor', conveyor)
+core.register_node('artifacts:conveyor', conveyor)

@@ -1,12 +1,12 @@
 -- creative/init.lua
 
 -- Load support for MT game translation.
-local S = minetest.get_translator("creative")
+local S = core.get_translator("creative")
 
 creative = {}
 creative.get_translator = S
 
---local creative_mode_cache = minetest.settings:get_bool("creative_mode")
+--local creative_mode_cache = core.settings:get_bool("creative_mode")
 
 -- the strong hands you get from being in creative
 do
@@ -152,7 +152,7 @@ core.after(1, function()
     end)
 end)
 
-minetest.register_privilege(
+core.register_privilege(
     "creative", {
         description = S("Allow player to use creative inventory"),
         give_to_singleplayer = false,
@@ -161,17 +161,17 @@ minetest.register_privilege(
         on_revoke = update_creative_attributes,
 })
 
-dofile(minetest.get_modpath("creative") .. "/inventory.lua")
+dofile(core.get_modpath("creative") .. "/inventory.lua")
 
 -- Unlimited node placement
-minetest.register_on_placenode(function(_pos, _newnode, placer,
+core.register_on_placenode(function(_pos, _newnode, placer,
                                         _oldnode, _itemstack)
     if not core.is_player(placer) then return end
     return EXILE.player_in_creative(placer)
 end)
 
 -- Don't pick up if the item is already in the inventory
-local old_handle_node_drops = minetest.handle_node_drops
+local old_handle_node_drops = core.handle_node_drops
 core = core -- hack: quiet luacheck because we're writing to a read-only global
 function core.handle_node_drops(pos, drops, digger)
     -- not a player or not in creative

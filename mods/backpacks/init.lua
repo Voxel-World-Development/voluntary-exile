@@ -1,8 +1,8 @@
 backpacks = {}
 -- Internationalization
-local S = minetest.get_translator("backpacks")
+local S = core.get_translator("backpacks")
 
-local more_info = minetest.settings:get_bool('exile_backpacks_spreadsheet')
+local more_info = core.settings:get_bool('exile_backpacks_spreadsheet')
 
 local colours = {
     -- full = "#90c8fc", -- pastel blue
@@ -89,10 +89,10 @@ local function bagitem_set_description_and_inventory(item, imeta, item_inv, idef
             else
                 -- set up text colours that'll be used
                 local text_colours = {
-                    minetest.get_color_escape_sequence(colours["full"]), -- full
-                    minetest.get_color_escape_sequence(colours["partial"]), -- partial
-                    minetest.get_color_escape_sequence(colours["neutral"]), -- empty
-                    minetest.get_color_escape_sequence(colours["item_name"]) -- item_name
+                    core.get_color_escape_sequence(colours["full"]), -- full
+                    core.get_color_escape_sequence(colours["partial"]), -- partial
+                    core.get_color_escape_sequence(colours["neutral"]), -- empty
+                    core.get_color_escape_sequence(colours["item_name"]) -- item_name
                 }
                 -- get translated or regular stats
                 local slots = {
@@ -187,11 +187,11 @@ local function show_packdump_formspec(pos, playername, itemstack,
     end
 
     spec = table.concat(spec,"")
-    minetest.show_formspec( playername, "backpacks:packdump", spec)
+    core.show_formspec( playername, "backpacks:packdump", spec)
     packdump_forms[playername] = pos
 end
-minetest.register_on_player_receive_fields(function(player,
-                                                    formname,fields)
+core.register_on_player_receive_fields(function(player,
+                                                formname,fields)
         if formname ~= "backpacks:packdump" then return end
         if not (fields.Dump or fields.Pack) then return end
         -- don't go through the effort if they didn't press anything
@@ -210,7 +210,7 @@ minetest.register_on_player_receive_fields(function(player,
         -- or not, we don't even exist!
 
         -- get node meta + inventory
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
         if not inv then return clear() end
         -- get node inventory
@@ -269,7 +269,7 @@ minetest.register_on_player_receive_fields(function(player,
 end)
 
 local after_place_node = function(pos, placer, itemstack, pointed_thing, nmeta, imeta)
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     nmeta = nmeta or core.get_meta(pos)
     imeta = imeta or itemstack:get_meta()
 
@@ -277,28 +277,28 @@ local after_place_node = function(pos, placer, itemstack, pointed_thing, nmeta, 
     local inv_main = imeta:get_string('inv_main')
     local inv=nmeta:get_inventory()
     -- compatability for worlds created earlier then v0.3.9
-    -- minetest.get_metadata() deprecated but old maps used it
+    -- core.get_metadata() deprecated but old maps used it
     -- causes contents of backpacks stored in inventory to be forgotton
-    local stuff = minetest.deserialize(itemstack:get_metadata())
+    local stuff = core.deserialize(itemstack:get_metadata())
     if stuff then
         local deprecated_inventory = stuff.inventory.main
         -- inv_main will be empty if stuff exists so safe to overwrite
-        inv_main = minetest.serialize(deprecated_inventory)
+        inv_main = core.serialize(deprecated_inventory)
     end
     if inv_main then
-        inv:set_list('main',minetest.deserialize(inv_main))
+        inv:set_list('main',core.deserialize(inv_main))
     end
     -- set color
-    if minetest.is_player(placer) == true then
+    if core.is_player(placer) == true then
         local face = { x = 0, y = 0, z = 1}
         local axis = { x = 0, y = 1, z = 0}
         local ldir = placer:get_look_horizontal()
         ldir = vector.rotate_around_axis(face, axis, ldir)
-        local ndir = minetest.dir_to_wallmounted(ldir)
-        local color = minetest.strip_param2_color(node.param2,
-                                                  "colorwallmounted")
+        local ndir = core.dir_to_wallmounted(ldir)
+        local color = core.strip_param2_color(node.param2,
+                                              "colorwallmounted")
         node.param2 = color + ndir
-        minetest.swap_node(pos, node)
+        core.swap_node(pos, node)
     end
     if not EXILE.player_in_creative(placer) then
         itemstack:take_item()
@@ -313,15 +313,15 @@ local preserve_metadata = function(pos, oldnode, oldmeta, drops, imeta)
     imeta = imeta or item:get_meta()
 
     -- Set color
-    local color = minetest.strip_param2_color(oldnode.param2,
-                                              "colorwallmounted")
+    local color = core.strip_param2_color(oldnode.param2,
+                                          "colorwallmounted")
     imeta:set_int('palette_index', color)
     -- set description from inventory (colored status)
     -- get node's inventory "main" list to set item's inventory
     -- NOTE: we get meta from the pos instead of using oldmeta
     -- because oldmeta doesn't seem to contain the inventory meta field
     -- but only meta:to_table().fields...
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local inv = EXILE.convert_node_inventory(meta)
 
     -- local inv = EXILE.convert_node_inventory(oldmeta)
@@ -330,7 +330,7 @@ end
 
 local on_dig = function(pos, node, digger, width, height)
     if not core.is_player(digger) then return end
-    if minetest.is_protected(pos, digger:get_player_name()) then
+    if core.is_protected(pos, digger:get_player_name()) then
         return false
     end
     local player_inv = digger:get_inventory()
@@ -339,7 +339,7 @@ local on_dig = function(pos, node, digger, width, height)
     if player_inv:room_for_item("main", new) then
         --Call default node_dig() to remove node and make item
         --Causes preserve_metadata() to be called.
-        return minetest.node_dig(pos, node, digger)
+        return core.node_dig(pos, node, digger)
     end
     return false
 end
@@ -467,7 +467,7 @@ function backpacks.register_backpack(name, def)
         if not (ndef.groups.storage or ndef.name == "bones:bones") then return end
         if ndef.groups.no_packdump then return end
         local pname = player:get_player_name()
-        if minetest.is_protected(pos,pname) then return end
+        if core.is_protected(pos,pname) then return end
         show_packdump_formspec(pos, player, itemstack,
                                (def.can_dump
                                 and not ndef.groups.no_dump),

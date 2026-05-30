@@ -11,7 +11,7 @@ local function get_desc(stack)
     stack = type(stack) == "string" and stack
         or  (type(stack) == "table"
              and type(stack.name) == "string"
-             and minetest.registered_nodes[stack.name] )
+             and core.registered_nodes[stack.name] )
         or (type(stack) == "userdata" or type(stack) == "table") and stack
     -- if a string then create ItemStack with,
     --   if a table then create an ItemStack with the name
@@ -81,7 +81,7 @@ end
 -- clears infotext to a nil string
 function EXILE.infotext_clear(pos,meta)
     -- use provided metadata or get one
-    meta = type(meta) == "userdata" and meta or minetest.get_meta(pos)
+    meta = type(meta) == "userdata" and meta or core.get_meta(pos)
     meta:set_string("infotext","")
 end
 
@@ -123,7 +123,7 @@ end
 function EXILE.infotext_set_new(pos, meta, params, func, nodedef, stack)
     -- get meta if not given
     if type(meta) ~= "userdata" then
-        meta = minetest.get_meta(pos)
+        meta = core.get_meta(pos)
     end
     -- get params from meta table if not provided
     if type(params) ~= "table" then

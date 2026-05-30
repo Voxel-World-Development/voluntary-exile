@@ -199,7 +199,7 @@ local function is_on_sediment(pos)
 end
 
 local function is_mushroom(pos, mdef)
-    mdef = mdef or minetest.registered_nodes[minetest.get_node(pos).name]
+    mdef = mdef or core.registered_nodes[core.get_node(pos).name]
     return mdef.groups and mdef.groups.mushroom and mdef.groups.mushroom > 0
 end
 
@@ -208,7 +208,7 @@ end
 function nn.plant.get_light(pos, tod)
     local pos_above = EXILE.get_pos_above(pos)
     local natural = EXILE.get_daylight(pos_above, tod) or default_light
-    local artificial = minetest.get_node_light(pos_above) or default_light
+    local artificial = core.get_node_light(pos_above) or default_light
     -- first is priority (return either artificial light leve or natural whichever is greatest)
     -- return natural 2nd, artificial third
     return artificial > natural and artificial or natural, natural, artificial
@@ -296,9 +296,9 @@ local function set_roots(pos, meta, pdef, nr)
     if not sdef.groups.roots then
         -- a sloped sediment
         if sdef.groups.natural_slope then
-            minetest.set_node(pos, {name = sdef.drop.."_roots"})
+            core.set_node(pos, {name = sdef.drop.."_roots"})
         else
-            minetest.set_node(pos, {name = sdef.name.."_roots"})
+            core.set_node(pos, {name = sdef.name.."_roots"})
         end
     end
     -- now for meta changes
@@ -328,7 +328,7 @@ end
 local function deplete_soil(pos)
     local sdef = EXILE.get_nodedef(pos)
     if sdef and sdef._depleted_name then
-        minetest.swap_node(pos, {name = sdef._depleted_name})
+        core.swap_node(pos, {name = sdef._depleted_name})
     end
 end
 
@@ -345,12 +345,12 @@ local function clear_meta(meta, data)
 end
 
 function nn.plant.kill(pos, natural_death, pdef, meta)
-    local pnode = minetest.get_node(pos)
-    -- plant.kill() is also used with minetest.timer()!
+    local pnode = core.get_node(pos)
+    -- plant.kill() is also used with core.timer()!
     -- plant removed or replaced by different thing? -> return
     if pdef and pnode and (pdef.name ~= pnode.name) then return end
     pdef = pdef or core.registered_nodes[pnode.name]
-    meta = meta or minetest.get_meta(pos)
+    meta = meta or core.get_meta(pos)
     local groups = pdef and pdef.groups or {}
     -- wasn't a plant, return!
     if not groups.flora then
@@ -428,9 +428,9 @@ end
 local is_winter = seasons.is_winter
 
 local function step_through_life_stage(pos, growing_left, elapsed, pdef, meta)
-    local pnode = minetest.get_node(pos) -- plant node
+    local pnode = core.get_node(pos) -- plant node
     pdef = pdef or core.registered_nodes[pnode.name]
-    meta = meta or minetest.get_meta(pos)
+    meta = meta or core.get_meta(pos)
     local data = meta:to_table()
     if not (data and data.fields) then return end -- could not get data properly this time around
     local finished -- used to determine if we should erase metadata
@@ -558,7 +558,7 @@ local function add_to_param2(pos, nr, pdef)
         place_param2 = next_stage and next_stage.place_param2
     end
     local new_param2 = (pdef.place_param2 or 0) + nr
-    minetest.swap_node(pos, {name = pdef.name, param2 = new_param2})
+    core.swap_node(pos, {name = pdef.name, param2 = new_param2})
 end
 
 function nn.plant.set_to_wild(pos, pdef)
@@ -577,12 +577,12 @@ end
 
 function nn.plant.start_growing_seed(pos)
     local nodetime = math.ceil(nn.seed_growing_time * math.random(75,125)/100)
-    local timer = minetest.get_node_timer(pos)
+    local timer = core.get_node_timer(pos)
     timer:start(nodetime)
 end
 
 function nn.plant.grow_seed(pos, elapsed, pdef, meta)
-    local pnode = minetest.get_node(pos)
+    local pnode = core.get_node(pos)
     pdef = pdef or core.registered_nodes[pnode.name]
     if not (pdef and pdef.groups) then return end -- end timer, can't even seed!
     -- if seed, get next_life_stage (become seedling)
@@ -590,7 +590,7 @@ function nn.plant.grow_seed(pos, elapsed, pdef, meta)
         pdef = core.registered_nodes[pdef._next_life_stage]
         if not (pdef and pdef.groups) then return end -- no definition, end timer
     end
-    meta = meta or minetest.get_meta(pos)
+    meta = meta or core.get_meta(pos)
     local good_time = good_time_rain_time(elapsed, is_mushroom(pos, pdef))
     -- if conditions were good for germination we don't care about the present
     if elapsed > nn.seed_growing_time and good_time >= 60 then
@@ -615,9 +615,9 @@ function nn.plant.death_chance_on_replant(pos, pdef)
 
     -- random chance to kill the plant when replanting (1 in 4, 25% chance)
     if math.random() < .25 then
-        local timer = minetest.get_node_timer(pos)
+        local timer = core.get_node_timer(pos)
         timer:stop()
-        minetest.after(3, function () nn.plant.kill(pos, false, pdef) end)
+        core.after(3, function () nn.plant.kill(pos, false, pdef) end)
     end
 end
 
@@ -630,7 +630,7 @@ function nn.plant.start_growing_plant(pos, pdef, meta)
         meta = meta or core.get_meta(pos)
         meta:set_int("growth", growingtime)
     end
-    local timer = minetest.get_node_timer(pos)
+    local timer = core.get_node_timer(pos)
     timer:start(nodetime)
 end
 
@@ -640,7 +640,7 @@ function nn.plant.grow_plant(pos, elapsed_full)
     if not pdef then return end -- how was this run???
     local param2 = pnode.param2
     if param2 < 63 then return end -- No reason to run on wild plants
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     elapsed_full = elapsed_full/nn.plant_base_timer -- convert to cycle
     local elapsed = elapsed_full + seed_elapsed(meta)
     local elapsed_secs = elapsed*nn.plant_base_timer

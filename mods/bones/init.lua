@@ -4,15 +4,15 @@
 -- See README.txt for licensing and other information.
 
 -- Load support for MT game translation.
-local S = minetest.get_translator("bones")
+local S = core.get_translator("bones")
 
 bones = {}
 
 local function is_owner(pos, name)
-    local owner = minetest.get_meta(pos):get_string("owner")
+    local owner = core.get_meta(pos):get_string("owner")
     if ( owner == ""
          or owner == name
-         or minetest.check_player_privs(name, "protection_bypass") ) then
+         or core.check_player_privs(name, "protection_bypass") ) then
         return true
     end
     return false
@@ -30,10 +30,10 @@ local bones_formspec =
     "button_exit[0.2,5.05;0,0;exit_btn;]"
 --default.get_hotbar_bg(0,4.85)
 
-local share_bones_time = tonumber(minetest.settings:get("share_bones_time"))
+local share_bones_time = tonumber(core.settings:get("share_bones_time"))
     or 1200
 local share_bones_time_early =
-    tonumber(minetest.settings:get("share_bones_time_early"))
+    tonumber(core.settings:get("share_bones_time_early"))
     or share_bones_time / 4
 
 local bonedef = {
@@ -53,7 +53,7 @@ local bonedef = {
     sounds = nodes_nature.node_sound_gravel_defaults(),
 
     can_dig = function(pos, player)
-        local inv = minetest.get_meta(pos):get_inventory()
+        local inv = core.get_meta(pos):get_inventory()
         local name = ""
         if player then
             name = player:get_player_name()
@@ -102,15 +102,15 @@ local bonedef = {
     end,
 
     on_metadata_inventory_take = function(pos, _listname, _index, _stack, player)
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         if meta:get_inventory():is_empty("main") then
             local inv = player:get_inventory()
             if inv:room_for_item("main", {name = "bones:bones"}) then
                 inv:add_item("main", {name = "bones:bones"})
             else
-                minetest.add_item(pos, "bones:bones")
+                core.add_item(pos, "bones:bones")
             end
-            minetest.remove_node(pos)
+            core.remove_node(pos)
         end
     end,
 
@@ -119,11 +119,11 @@ local bonedef = {
             return
         end
 
-        if minetest.get_meta(pos):get_string("infotext") == "" then
+        if core.get_meta(pos):get_string("infotext") == "" then
             return
         end
 
-        local inv = minetest.get_meta(pos):get_inventory()
+        local inv = core.get_meta(pos):get_inventory()
         local player_inv = player:get_inventory()
         local has_space = true
 
@@ -140,12 +140,12 @@ local bonedef = {
 
         -- remove bones if player emptied them
         if has_space then
-            minetest.node_dig(pos,node,player)
+            core.node_dig(pos,node,player)
         end
     end,
 
     on_timer = function(pos, elapsed)
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         local time = meta:get_int("time") + elapsed
         if time >= share_bones_time then
             meta:set_int("time", time) -- used for infotext update
@@ -190,11 +190,11 @@ local bonedef = {
         end
     end
 }
-minetest.register_node("bones:bones", bonedef)
+core.register_node("bones:bones", bonedef)
 
 local function may_replace(pos, player, pname)
-    local node_name = minetest.get_node(pos).name
-    local node_def = minetest.registered_nodes[node_name]
+    local node_name = core.get_node(pos).name
+    local node_def = core.registered_nodes[node_name]
     -- if the node is unknown, we return false
     if not node_def then
         return false
@@ -215,12 +215,12 @@ local function may_replace(pos, player, pname)
     -- default to each nodes buildable_to; if a placed block would replace it, why shouldn't bones?
     -- flowers being squished by bones are more realistical than a squished stone, too
     -- exception are of course any protected buildable_to
-    return node_def.buildable_to and not minetest.is_protected(pos, pname)
+    return node_def.buildable_to and not core.is_protected(pos, pname)
 end
 
 local drop = function(pos, itemstack)
-    local obj = minetest.add_item(pos,
-                                  itemstack:take_item(itemstack:get_count()))
+    local obj = core.add_item(pos,
+                              itemstack:take_item(itemstack:get_count()))
     if obj then
         obj:set_velocity({
                 x = math.random(-10, 10) / 9,
@@ -249,37 +249,37 @@ local function is_all_empty(player_inv)
     return true
 end
 
-minetest.register_on_dieplayer(function(player)
+core.register_on_dieplayer(function(player)
 
-        local bones_mode = minetest.settings:get("bones_mode") or "bones"
+        local bones_mode = core.settings:get("bones_mode") or "bones"
         if bones_mode ~= "bones" and bones_mode ~= "drop" and bones_mode ~= "keep" then
             bones_mode = "bones"
         end
 
         local bones_position_message =
-            minetest.settings:get_bool("bones_position_message") == true
+            core.settings:get_bool("bones_position_message") == true
         local player_name = player:get_player_name()
         local pos = vector.round(player:get_pos())
-        local pos_string = minetest.pos_to_string(pos)
+        local pos_string = core.pos_to_string(pos)
 
         -- return if keep inventory set or in creative mode
         if bones_mode == "keep" or EXILE.player_in_creative(player) then
-            minetest.log("action", player_name .. " dies at " .. pos_string ..
-                         ". No bones placed")
+            core.log("action", player_name .. " dies at " .. pos_string ..
+                     ". No bones placed")
             if bones_position_message then
-                minetest.chat_send_player(player_name, S("@1 died at @2.",
-                                                         player_name, pos_string))
+                core.chat_send_player(player_name, S("@1 died at @2.",
+                                                     player_name, pos_string))
             end
             return
         end
 
         local player_inv = player:get_inventory()
         if is_all_empty(player_inv) then
-            minetest.log("action", player_name .. " dies at " .. pos_string ..
-                         ". No bones placed")
+            core.log("action", player_name .. " dies at " .. pos_string ..
+                     ". No bones placed")
             if bones_position_message then
-                minetest.chat_send_player(player_name, S("@1 died at @2.",
-                                                         player_name, pos_string))
+                core.chat_send_player(player_name, S("@1 died at @2.",
+                                                     player_name, pos_string))
             end
             return
         end
@@ -291,9 +291,9 @@ minetest.register_on_dieplayer(function(player)
             if may_replace(above, player, player_name) then
                 pos = above
             else
-                local air = minetest.find_node_near(pos, 1, {"air",
-                                                             "group:water"} )
-                if air and not minetest.is_protected(air, player_name) then
+                local air = core.find_node_near(pos, 1, {"air",
+                                                         "group:water"} )
+                if air and not core.is_protected(air, player_name) then
                     pos = air
                 else
                     bones_mode = "drop"
@@ -305,8 +305,8 @@ minetest.register_on_dieplayer(function(player)
             for _, list_name in ipairs(player_inventory_lists) do
                 for i = 1, player_inv:get_size(list_name) do
                     local stack = player_inv:get_stack(list_name, i)
-                    if minetest.get_item_group(stack:get_name(),
-                                               "nobones") < 1 then
+                    if core.get_item_group(stack:get_name(),
+                                           "nobones") < 1 then
                         drop(pos, stack)
                     end
                 end
@@ -315,44 +315,44 @@ minetest.register_on_dieplayer(function(player)
             player_api.update_player(player)
 
             drop(pos, ItemStack("bones:bones"))
-            minetest.log("action", player_name .. " dies at " .. pos_string ..
-                         ". Inventory dropped")
+            core.log("action", player_name .. " dies at " .. pos_string ..
+                     ". Inventory dropped")
             if bones_position_message then
-                minetest.chat_send_player(
+                core.chat_send_player(
                     player_name, S("@1 died at @2, and dropped their inventory.",
                                    player_name, pos_string))
             end
             return
         end
 
-        local param2 = minetest.dir_to_facedir(player:get_look_dir())
+        local param2 = core.dir_to_facedir(player:get_look_dir())
         repeat
             local pos2 = vector.add(pos, {x=0,y=-1,z=0})
-            if minetest.get_node(pos2).name == "air" then
+            if core.get_node(pos2).name == "air" then
                 pos = pos2
             else
                 pos2 = nil
             end
         until pos2 == nil
         player:set_pos(pos)
-        minetest.set_node(pos, {name = "bones:bones", param2 = param2})
-        minetest.log("action", player_name .. " dies at " .. pos_string ..
-                     ". Bones placed")
+        core.set_node(pos, {name = "bones:bones", param2 = param2})
+        core.log("action", player_name .. " dies at " .. pos_string ..
+                 ". Bones placed")
         if bones_position_message then
-            minetest.chat_send_player(player_name,
-                                      S("@1 died at @2, and bones were placed.",
-                                        player_name, pos_string))
+            core.chat_send_player(player_name,
+                                  S("@1 died at @2, and bones were placed.",
+                                    player_name, pos_string))
         end
 
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         local inv = meta:get_inventory()
         inv:set_size("main", 8 * 4)
 
         for _, list_name in ipairs(player_inventory_lists) do
             for i = 1, player_inv:get_size(list_name) do
                 local stack = player_inv:get_stack(list_name, i)
-                if minetest.get_item_group(stack:get_name(),
-                                           "nobones") == 0 then
+                if core.get_item_group(stack:get_name(),
+                                       "nobones") == 0 then
                     if inv:room_for_item("main", stack) then
                         inv:add_item("main", stack)
                     else -- no space left
@@ -376,14 +376,14 @@ minetest.register_on_dieplayer(function(player)
         end
         if share_bones_time ~= 0 then
             if share_bones_time_early == 0
-                or not minetest.is_protected(pos, player_name) then
+                or not core.is_protected(pos, player_name) then
 
                 meta:set_int("time", 0)
             else
                 meta:set_int("time", (share_bones_time - share_bones_time_early))
             end
 
-            minetest.get_node_timer(pos):start(10)
+            core.get_node_timer(pos):start(10)
         end
         EXILE.infotext_set_new(pos, meta)
 end)

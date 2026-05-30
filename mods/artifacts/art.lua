@@ -348,23 +348,23 @@ for i in ipairs(list) do
         tech.node_sound_metal_defaults()
     end
 
-    minetest.register_node("artifacts:sculpture_"..name, {
-                description = S("@1 Sculpture",S(material)),
-                tiles = {texture},
-                stack_max = EXILE.stack_max_bulky *2,
-                light_source = light,
-                drawtype = "nodebox",
-                paramtype = "light",
-                paramtype2 = "facedir",
-                node_box = {
-                        type = "fixed",
-                        fixed = box
-                },
-                use_texture_alpha = alpha,
-                sunlight_propagates = true,
-                sounds = sound,
-                groups = {oddly_breakable_by_hand = hardness, attached_node = 1, temp_pass = 1},
-                after_place_node = EXILE.protection_after_place_node,
+    core.register_node("artifacts:sculpture_"..name, {
+            description = S("@1 Sculpture",S(material)),
+            tiles = {texture},
+            stack_max = EXILE.stack_max_bulky *2,
+            light_source = light,
+            drawtype = "nodebox",
+            paramtype = "light",
+            paramtype2 = "facedir",
+            node_box = {
+                    type = "fixed",
+                    fixed = box
+            },
+            use_texture_alpha = alpha,
+            sunlight_propagates = true,
+            sounds = sound,
+            groups = {oddly_breakable_by_hand = hardness, attached_node = 1, temp_pass = 1},
+            after_place_node = EXILE.protection_after_place_node,
     })
 end
 
@@ -404,8 +404,8 @@ local gp_a_white = table.copy(gp_a_black)
 gp_a_white.tiles = {"nodes_nature_limestone.png"}
 gp_a_white.description = S("Gamepiece (white)")
 
-minetest.register_node("artifacts:gamepiece_a_black", gp_a_black)
-minetest.register_node("artifacts:gamepiece_a_white", gp_a_white)
+core.register_node("artifacts:gamepiece_a_black", gp_a_black)
+core.register_node("artifacts:gamepiece_a_white", gp_a_white)
 
 
 --castle like
@@ -440,8 +440,8 @@ local gp_b_white = table.copy(gp_b_black)
 gp_b_white.tiles = {"nodes_nature_limestone.png"}
 gp_b_white.description = S("Gamepiece (white)")
 
-minetest.register_node("artifacts:gamepiece_b_black", gp_b_black)
-minetest.register_node("artifacts:gamepiece_b_white", gp_b_white)
+core.register_node("artifacts:gamepiece_b_black", gp_b_black)
+core.register_node("artifacts:gamepiece_b_white", gp_b_white)
 
 --horse/wing like
 local gp_c_black = {
@@ -477,8 +477,8 @@ local gp_c_white = table.copy(gp_c_black)
 gp_c_white.tiles = {"nodes_nature_limestone.png"}
 gp_c_white.description = S("Gamepiece (white)")
 
-minetest.register_node("artifacts:gamepiece_c_black", gp_c_black)
-minetest.register_node("artifacts:gamepiece_c_white", gp_c_white)
+core.register_node("artifacts:gamepiece_c_black", gp_c_black)
+core.register_node("artifacts:gamepiece_c_white", gp_c_white)
 
 
 ------------------------------------
@@ -504,23 +504,23 @@ local singing_stone = {
 
     on_punch = function(pos, _node, _player)
         --hit to start "life"
-        local p2 = minetest.get_node(pos).param2
+        local p2 = core.get_node(pos).param2
         EXILE.switch_node(pos,
                             {name = "artifacts:singing_stone_b", param2 = p2})
     end,
 
     on_construct = function(pos)
-        minetest.get_node_timer(pos):start(1)
+        core.get_node_timer(pos):start(1)
     end,
 
     after_place_node = EXILE.protection_after_place_node,
     on_timer =function(pos, _elapsed)
         --look on node nearby, turn on if neighbor is on
-        local lnode = minetest.find_nodes_in_area(
+        local lnode = core.find_nodes_in_area(
             {x=pos.x-1, y=pos.y-1, z=pos.z-1},
             {x=pos.x+1, y=pos.y+1, z=pos.z+1}, {"artifacts:singing_stone_b"})
         if #lnode > 1 then
-            local p2 = minetest.get_node(pos).param2
+            local p2 = core.get_node(pos).param2
             EXILE.switch_node(pos, {name = "artifacts:singing_stone_b",
                                       param2 = p2})
         else
@@ -563,13 +563,13 @@ local singing_stone_b = {
 
     on_punch = function(pos, _node, _player)
         --turn off
-        local p2 = minetest.get_node(pos).param2
+        local p2 = core.get_node(pos).param2
         EXILE.switch_node(pos, {name = "artifacts:singing_stone", param2 = p2})
     end,
 
     on_construct = function(pos)
         --sing, and start timer to turn off
-        minetest.get_node_timer(pos):start(1)
+        core.get_node_timer(pos):start(1)
         EXILE.sound_play({name="artifacts_singing_stone",
                             pos = pos, gain = {0.1,0.3},
                             pitch = singing_pitches[
@@ -580,7 +580,7 @@ local singing_stone_b = {
     on_timer =function(pos, _elapsed)
 
         --go to resting state
-        local p2 = minetest.get_node(pos).param2
+        local p2 = core.get_node(pos).param2
         EXILE.switch_node(pos,{name = "artifacts:singing_stone_c", param2 = p2})
     end,
 }
@@ -607,24 +607,24 @@ local singing_stone_c = {
 
     on_construct = function(pos)
         --start timer to turn off
-        minetest.get_node_timer(pos):start(0.5)
+        core.get_node_timer(pos):start(0.5)
     end,
 
     on_timer =function(pos, _elapsed)
         --return to off
-        local p2 = minetest.get_node(pos).param2
+        local p2 = core.get_node(pos).param2
         EXILE.switch_node(pos,{name = "artifacts:singing_stone", param2 = p2})
     end,
 }
 
-minetest.register_node("artifacts:singing_stone", singing_stone)
-minetest.register_node("artifacts:singing_stone_b", singing_stone_b)
-minetest.register_node("artifacts:singing_stone_c", singing_stone_c)
+core.register_node("artifacts:singing_stone", singing_stone)
+core.register_node("artifacts:singing_stone_b", singing_stone_b)
+core.register_node("artifacts:singing_stone_c", singing_stone_c)
 
 ------------------------------------
 --DRUMMING STONE
 -- pulses and semi-synchronises
---can't do proper sync bc minetest auto syncs them on reload
+--can't do proper sync bc Luanti auto syncs them on reload
 --  defeating the purpose.
 ------------------------------------
 
@@ -646,9 +646,9 @@ local drumming_stone_a = {
     groups = {oddly_breakable_by_hand = 3, attached_node = 1, temp_pass = 1},
 
     on_construct = function(pos)
-        minetest.sound_play({name="artifacts_drumming_stone"},
+        core.sound_play({name="artifacts_drumming_stone"},
             {pos = pos, gain = 0.2, max_hear_distance = 60})
-        minetest.get_node_timer(pos):start(math.floor(math.random(1,2)))
+        core.get_node_timer(pos):start(math.floor(math.random(1,2)))
     end,
 
     after_place_node = EXILE.protection_after_place_node,
@@ -659,14 +659,14 @@ local drumming_stone_a = {
         local rpos = {x = pos.x + math.random(-r,r),
                       y = pos.y + math.random(-r,r),
                       z = pos.z + math.random(-r,r)}
-        local lnode = minetest.get_node(rpos)
+        local lnode = core.get_node(rpos)
 
         if lnode == "artifacts:drumming_stone" then
-            minetest.get_node_timer(pos):start(1)
+            core.get_node_timer(pos):start(1)
             return true
         end
 
-        local p2 = minetest.get_node(pos).param2
+        local p2 = core.get_node(pos).param2
         EXILE.switch_node(pos, {name = "artifacts:drumming_stone_b",
                                   param2 = p2})
 
@@ -692,9 +692,9 @@ local drumming_stone_b = {
               not_in_creative_inventory = 1},
 
     on_construct = function(pos)
-        --minetest.get_node_timer(pos):start(math.random(1.4,1.6))
-        minetest.get_node_timer(pos):start(0.5)
-        minetest.sound_play({name="artifacts_drumming_stone"},
+        --core.get_node_timer(pos):start(math.random(1.4,1.6))
+        core.get_node_timer(pos):start(0.5)
+        core.sound_play({name="artifacts_drumming_stone"},
             {pos = pos, gain = 0.4, max_hear_distance = 60})
     end,
 
@@ -705,18 +705,18 @@ local drumming_stone_b = {
         local rpos = {x = pos.x + math.random(-r,r),
                       y = pos.y + math.random(-r,r),
                       z = pos.z + math.random(-r,r)}
-        local lnode = minetest.get_node(rpos)
+        local lnode = core.get_node(rpos)
 
         if lnode == "artifacts:drumming_stone_b" then
-            minetest.get_node_timer(pos):start(1)
+            core.get_node_timer(pos):start(1)
             return true
         end
 
-        local p2 = minetest.get_node(pos).param2
+        local p2 = core.get_node(pos).param2
         EXILE.switch_node(pos, {name = "artifacts:drumming_stone",
                                   param2 = p2})
     end,
 }
 
-minetest.register_node("artifacts:drumming_stone", drumming_stone_a)
-minetest.register_node("artifacts:drumming_stone_b", drumming_stone_b)
+core.register_node("artifacts:drumming_stone", drumming_stone_a)
+core.register_node("artifacts:drumming_stone_b", drumming_stone_b)

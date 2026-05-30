@@ -27,7 +27,7 @@ local themes = {
         "listcolors[#000000FF;#AAAAAA;#DDDDDD;#12181A;#FFF]",
 }
 
-themes.default = themes[minetest.settings:get("exile_default_gui_theme")] or
+themes.default = themes[core.settings:get("exile_default_gui_theme")] or
     themes.Antiglass
 
 -- To allow translation

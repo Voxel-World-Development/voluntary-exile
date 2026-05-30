@@ -75,7 +75,7 @@ climate.can_evaporate = function(pos, l)
 
     --must have air to be taken up by
     local posa = {x=pos.x, y=pos.y + 1, z=pos.z}
-    if minetest.get_node(posa).name ~= "air" then
+    if core.get_node(posa).name ~= "air" then
         return false
     end
 
@@ -113,10 +113,10 @@ climate.can_freeze = function(pos)
     local t
 
     local posa = {x=pos.x, y=pos.y + 1, z=pos.z}
-    local node = minetest.get_node(posa).name
-    if minetest.get_item_group(node, "water") > 0 then
+    local node = core.get_node(posa).name
+    if core.get_item_group(node, "water") > 0 then
         return false
-    elseif minetest.get_item_group(node, "air") > 0 then
+    elseif core.get_item_group(node, "air") > 0 then
         --use air temp for air exposed ()
         t = climate.get_point_temp(posa)
     else
@@ -157,14 +157,14 @@ climate.can_thaw = function(pos)
 
     if c <6 then
         --above
-        node = minetest.get_node(posa).name
+        node = core.get_node(posa).name
     else
         --below
         posa.y = posa.y - 2
-        node = minetest.get_node(posa).name
+        node = core.get_node(posa).name
     end
 
-    if minetest.get_item_group(node, "water") > 0 then
+    if core.get_item_group(node, "water") > 0 then
         c = math.floor(c/3)
     end
 
@@ -279,9 +279,9 @@ end
 --heatable nodes carry extra heat or cooling gained from sources
 local adjust_for_heatable = function(pos, name, temp)
 
-    local heatable = minetest.get_item_group(name,"heatable")
+    local heatable = core.get_item_group(name,"heatable")
     if heatable then
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         local boost = meta:get_float("temp")
         temp = temp + boost
     end
@@ -313,13 +313,13 @@ end
 local adjust_active_temp = function(pos, temp)
 
     --average temp (make sure it matches climate)
-    local av_temp = minetest.settings:get("exile_av_temp")
+    local av_temp = core.settings:get("exile_av_temp")
     av_temp = av_temp and tonumber(av_temp) or 15
     --Depth calculated to reach av_temp
-    local av_temp_depth = minetest.settings:get("exile_av_temp_depth")
+    local av_temp_depth = core.settings:get("exile_av_temp_depth")
     av_temp_depth = av_temp_depth and tonumber(av_temp_depth) or -12
-    local name = minetest.get_node(pos).name
-    local water = minetest.get_item_group(name,"water")
+    local name = core.get_node(pos).name
+    local water = core.get_item_group(name,"water")
 
 
     --sea water for deep ocean
@@ -406,14 +406,14 @@ end
 
 
 local function swap_air(old_pos, new_pos, temp_m)
-    local oldname = minetest.get_node(old_pos).name
-    if minetest.get_node(new_pos).name == "air" then
+    local oldname = core.get_node(old_pos).name
+    if core.get_node(new_pos).name == "air" then
         local timer = 8
-        minetest.set_node(old_pos, {name = 'air'})
-        minetest.set_node(new_pos, {name = oldname})
-        local meta = minetest.get_meta(new_pos)
+        core.set_node(old_pos, {name = 'air'})
+        core.set_node(new_pos, {name = oldname})
+        local meta = core.get_meta(new_pos)
         meta:set_float("temp", temp_m)
-        minetest.get_node_timer(new_pos):start(math.random(timer, timer*2))
+        core.get_node_timer(new_pos):start(math.random(timer, timer*2))
         return true
     end
 end
@@ -435,14 +435,14 @@ local move_air_nodes = function(pos, _meta, temp_m)
     end
     --blocked above/below, so look for nearby air or temp_flow nodes
     local targets = {}
-    local pos_air = minetest.find_node_near(pos, 1, 'air')
+    local pos_air = core.find_node_near(pos, 1, 'air')
     if pos_air then
         table.insert(targets, pos_air)
     end
-    local pos_pass = minetest.find_node_near(pos, 1, 'group:temp_flow')
+    local pos_pass = core.find_node_near(pos, 1, 'group:temp_flow')
     if pos_pass then
-        local tf = minetest.get_item_group(minetest.get_node(pos_pass).name,
-                                           "temp_flow")
+        local tf = core.get_item_group(core.get_node(pos_pass).name,
+                                       "temp_flow")
         if tf > math.random(0, 100) then
             local vec = vector.direction(pos, pos_pass)
             pos_pass = vector.add(pos_pass, vec)
@@ -472,30 +472,30 @@ function climate.heat_transfer(pos, nodename, replace)
 
     --get current accumulated temperature
     --remember meta temp is a booster, not the positions actual temp
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local temp_m = meta:get_float("temp")
 
     --remove node when boost is too small (if set)
     if replace then
         if temp_m <= 1 and temp_m >= -1 then
-            minetest.set_node(pos, {name = replace})
+            core.set_node(pos, {name = replace})
             return false
         end
     end
 
     --heat transfers (exchange heat with other 'heatable')
 
-    local pos_neighs = minetest.find_nodes_in_area(
+    local pos_neighs = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
         {x = pos.x + 1, y = pos.y + 1, z = pos.z + 1},
         {"group:heatable"})
 
     if #pos_neighs > 0 then
-        --doing this instead of minetest.find_node_near due to directional bias
+        --doing this instead of core.find_node_near due to directional bias
         local neighbor = pos_neighs[math.random(#pos_neighs)]
 
         --heat flows down a gradient
-        local meta_new = minetest.get_meta(neighbor)
+        local meta_new = core.get_meta(neighbor)
         local temp_new = meta_new:get_float("temp")
         local t_diff = temp_m - temp_new
         local t_mo = math.abs(t_diff/4)
@@ -520,7 +520,7 @@ function climate.heat_transfer(pos, nodename, replace)
     --dissappation..lose heat to environment
     local pos_max = {x=pos.x +1, y=pos.y +1, z=pos.z +1}
     local pos_min = {x=pos.x -1, y=pos.y -1, z=pos.z -1}
-    local air, _ = minetest.find_nodes_in_area(
+    local air, _ = core.find_nodes_in_area(
         pos_min, pos_max,
         { 'group:air', 'group:water' })
     --including group:temp_pass causes problems for doing pottery etc in groups
@@ -535,7 +535,7 @@ function climate.heat_transfer(pos, nodename, replace)
     --factors:  base rate + ambient exposure X strength. * dis_speed = %reduction
     --dis_speed: 100 % means disspates fast. 0% means disspates slow
 
-    local dis_speed =  minetest.get_item_group(nodename, "heatable") /100
+    local dis_speed =  core.get_item_group(nodename, "heatable") /100
     local dis_rate = ( 0.02 + (amb*0.025) ) * dis_speed
 
     temp_m = temp_m *(1 - dis_rate)
@@ -578,7 +578,7 @@ local air_def = {
     color = {a=0, r=254, g = 254, b = 254},
     use_texture_alpha = c_alpha.blend
 }
-minetest.register_node("climate:air_temp", air_def)
+core.register_node("climate:air_temp", air_def)
 
 local visible_air_def = table.copy(air_def)
 visible_air_def.description = S("Temperature Effect Air (Visible)")
@@ -586,7 +586,7 @@ visible_air_def.drawtype = "allfaces"
 visible_air_def.on_timer = function(pos, _elapsed)
     return climate.heat_transfer(pos, "climate:air_temp_visible", 'air')
 end
-minetest.register_node("climate:air_temp_visible", visible_air_def)
+core.register_node("climate:air_temp_visible", visible_air_def)
 
 
 --Water
@@ -605,36 +605,36 @@ function climate.air_temp_source(pos, temp_effect, temp_max, chance, timer)
     --get all surrounding air positions, and heatables
     local pos_max = {x=pos.x +1, y=pos.y +1, z=pos.z +1}
     local pos_min = {x=pos.x -1, y=pos.y -1, z=pos.z -1}
-    local heatable = minetest.find_nodes_in_area(pos_min, pos_max,
-                                                 {'air', 'group:heatable'})
+    local heatable = core.find_nodes_in_area(pos_min, pos_max,
+                                             {'air', 'group:heatable'})
 
     --heat/cool or create air nodes
     for _, node in pairs(heatable) do
         --use chance to decide if that postion will be affected
         --chance is determined by the source (i.e. how powerful it is)
         if math.random() > chance then
-            local name = minetest.get_node(node).name
+            local name = core.get_node(node).name
 
             --create air_temp
             if name == 'air' then
                 --if it is air then create air_temp
-                minetest.set_node(node, {name = at_node })
+                core.set_node(node, {name = at_node })
                 --save temp_effect in meta. This can accumulate over time
                 --and will be added to temp adjust calculations
-                local node_meta = minetest.get_meta(node)
+                local node_meta = core.get_meta(node)
                 local temp = temp_effect
                 node_meta:set_float("temp", temp)
                 --set air_temp's timer for movement and dissappation
                 --(first timer step based on the source node e.g. fire's burn rate)
                 --so that it matches production
-                minetest.get_node_timer(node):start(math.random(timer, timer*2))
+                core.get_node_timer(node):start(math.random(timer, timer*2))
 
             else
                 --heatable group
                 --includes air_temp and anything else
                 --accumulate meta temp from temp_effect capped by temp_max
                 --add a diminishing % of effect the closer gets to cap
-                local node_meta = minetest.get_meta(node)
+                local node_meta = core.get_meta(node)
                 local temp = node_meta:get_float("temp")
 
                 local temp_apply = temp_effect*(1-(temp/temp_max))
@@ -692,8 +692,8 @@ local line_of_temp = function(node_pos, tgt_pos)
     local new_pos = vector.round(vector.add(node_pos, stepv))
 
     --checks
-    local new_name = minetest.get_node(new_pos).name
-    local pass = minetest.get_item_group(new_name,"temp_pass")
+    local new_name = core.get_node(new_pos).name
+    local pass = core.get_item_group(new_name,"temp_pass")
 
     --have reached target
     if vector.distance(new_pos, target_pos) <= step then
@@ -705,8 +705,8 @@ local line_of_temp = function(node_pos, tgt_pos)
         --check neighbor
         stepv = vector.direction(new_pos, target_pos)
         new_pos = vector.add(new_pos, stepv)
-        new_name = minetest.get_node(new_pos).name
-        pass = minetest.get_item_group(new_name,"temp_pass")
+        new_name = core.get_node(new_pos).name
+        pass = core.get_item_group(new_name,"temp_pass")
 
         --have reached target
         if vector.distance(new_pos, target_pos) <= step then
@@ -729,31 +729,31 @@ local get_los = function(node_pos, target_pos)
     local results = {}
 
     if target_pos.x > node_pos.x then
-        --local los, lpos = minetest.line_of_sight({x=node_pos.x+0.51, y=node_pos.y, z=node_pos.z}, target_pos)
+        --local los, lpos = core.line_of_sight({x=node_pos.x+0.51, y=node_pos.y, z=node_pos.z}, target_pos)
         local los, lpos = line_of_temp(node_pos, target_pos)
         table.insert(results, {los, lpos})
     else
-        --local los, lpos = minetest.line_of_sight({x=node_pos.x-0.51, y=node_pos.y, z=node_pos.z}, target_pos)
+        --local los, lpos = core.line_of_sight({x=node_pos.x-0.51, y=node_pos.y, z=node_pos.z}, target_pos)
         local los, lpos = line_of_temp(node_pos, target_pos)
         table.insert(results, {los, lpos})
     end
 
     if target_pos.y > node_pos.y then
-        --local los, lpos = minetest.line_of_sight({x=node_pos.x, y=node_pos.y + 0.51, z=node_pos.z}, target_pos)
+        --local los, lpos = core.line_of_sight({x=node_pos.x, y=node_pos.y + 0.51, z=node_pos.z}, target_pos)
         local los, lpos = line_of_temp(node_pos, target_pos)
         table.insert(results, {los, lpos})
     else
-        --local los, lpos = minetest.line_of_sight({x=node_pos.x, y=node_pos.y - 0.51, z=node_pos.z}, target_pos)
+        --local los, lpos = core.line_of_sight({x=node_pos.x, y=node_pos.y - 0.51, z=node_pos.z}, target_pos)
         local los, lpos = line_of_temp(node_pos, target_pos)
         table.insert(results, {los, lpos})
     end
 
     if target_pos.z > node_pos.z then
-        --local los, lpos = minetest.line_of_sight({x=node_pos.x, y=node_pos.y, z=node_pos.z +0.51}, target_pos)
+        --local los, lpos = core.line_of_sight({x=node_pos.x, y=node_pos.y, z=node_pos.z +0.51}, target_pos)
         local los, lpos = line_of_temp(node_pos, target_pos)
         table.insert(results, {los, lpos})
     else
-        --local los, lpos = minetest.line_of_sight({x=node_pos.x, y=node_pos.y, z=node_pos.z -0.51}, target_pos)
+        --local los, lpos = core.line_of_sight({x=node_pos.x, y=node_pos.y, z=node_pos.z -0.51}, target_pos)
         local los, lpos = line_of_temp(node_pos, target_pos)
         table.insert(results, {los, lpos})
     end
@@ -809,11 +809,11 @@ climate.get_point_temp = function(pos, full)
 
     --if it's a temp_effect node then thats how hot it is by definition
     -- but for players/animals we need to know more, so we set "full" to true
-    local nodename = minetest.get_node(pos).name
-    local t_effect = minetest.get_item_group(nodename,"temp_effect")
+    local nodename = core.get_node(pos).name
+    local t_effect = core.get_item_group(nodename,"temp_effect")
     local t_effect_max
     if t_effect ~= 0 then
-        t_effect_max = minetest.registered_nodes[nodename].temp_effect_max
+        t_effect_max = core.registered_nodes[nodename].temp_effect_max
         if full ~= true then
             return t_effect_max
         end
@@ -830,7 +830,7 @@ climate.get_point_temp = function(pos, full)
 
     --take into account heat and cooling sources nearby
     local r = 4
-    local a = minetest.find_nodes_in_area(
+    local a = core.find_nodes_in_area(
         {x=pos.x-r, y=pos.y-r, z=pos.z-r},
         {x=pos.x+r, y=pos.y+r, z=pos.z+r},
         {"group:temp_effect"})
@@ -840,13 +840,13 @@ climate.get_point_temp = function(pos, full)
     end
 
     for _, no in pairs(a) do
-        local name = minetest.get_node(no).name
-        local effect = minetest.registered_nodes[name].temp_effect
+        local name = core.get_node(no).name
+        local effect = core.registered_nodes[name].temp_effect
         --adjust by distance
         effect = radiate_temp(pos, no, effect)
 
         --check caps. If temp has already gone too far it cannot contribute more
-        local temp_effect_max = minetest.registered_nodes[name].temp_effect_max
+        local temp_effect_max = core.registered_nodes[name].temp_effect_max
         local temp_new =  temp + effect
         --heaters
         if effect > 0 then
@@ -876,7 +876,7 @@ end
 
 --function for getting a temperature string set to the user's chosen scale
 climate.get_temp_string = function(v, meta)
-    local scale = minetest.settings:get('exile_temp_scale')
+    local scale = core.settings:get('exile_temp_scale')
     if meta then
         local tempscalepref = meta:get_string("tempscale")
         if tempscalepref ~= "" then -- override the sitewide temp scale

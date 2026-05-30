@@ -2,8 +2,8 @@ local random = math.random
 
 local S = artifacts.S
 
-local store = minetest.get_mod_storage()
-local saved_airboats = minetest.deserialize(store:get_string("savedab"), true)
+local store = core.get_mod_storage()
+local saved_airboats = core.deserialize(store:get_string("savedab"), true)
     or {}
 
 -- Functions
@@ -54,15 +54,15 @@ function airboat.attach (self, player, pname)
     player:set_attach(self.object, "",
                       {x = 0, y = -9, z = -2}, {x = 0, y = 0, z = 0})
     player_api.player_attached[pname] = true
-    minetest.after(0.2, function()
-                       player_api.set_animation(player, "sit" , 30)
-                       player:set_eye_offset(
-                           {x = 0, y = -12, z = 0},
-                           {x = 0, y = 0, z = 0})
+    core.after(0.2, function()
+                   player_api.set_animation(player, "sit" , 30)
+                   player:set_eye_offset(
+                       {x = 0, y = -12, z = 0},
+                       {x = 0, y = 0, z = 0})
     end)
-    minetest.sound_play("artifacts_airboat_gear",
-                        {pos = self.object:get_pos(), gain = 1,
-                         max_hear_distance = 6})
+    core.sound_play("artifacts_airboat_gear",
+                    {pos = self.object:get_pos(), gain = 1,
+                     max_hear_distance = 6})
     player:set_look_horizontal(self.object:get_yaw())
 end
 
@@ -77,12 +77,12 @@ function airboat.on_rightclick(self, clicker)
         repeat
             tgt = vector.add(tgt, vector.new(0, -1, 0))
             height = height + 1
-            node = minetest.get_node(tgt)
-        until minetest.registered_nodes[node.name].walkable == true
+            node = core.get_node(tgt)
+        until core.registered_nodes[node.name].walkable == true
             or height > 5
         if height > 5 then
-            minetest.sound_play("artifacts_airboat_doorlocked",
-                                {pos = pos, gain = 1, max_hear_distance = 6})
+            core.sound_play("artifacts_airboat_doorlocked",
+                            {pos = pos, gain = 1, max_hear_distance = 6})
             return
         end
         -- Detach
@@ -90,16 +90,16 @@ function airboat.on_rightclick(self, clicker)
         self.auto = false
         clicker:set_detach()
         player_api.player_attached[name] = false
-        minetest.after(0.2, function()
-                           if not minetest.is_player(clicker) then return end
-                           player_api.set_animation(clicker, "stand" , 30)
-                           clicker:set_eye_offset({x = 0, y = 0, z = 0},
-                               {x = 0, y = 0, z = 0})
+        core.after(0.2, function()
+                       if not core.is_player(clicker) then return end
+                       player_api.set_animation(clicker, "stand" , 30)
+                       clicker:set_eye_offset({x = 0, y = 0, z = 0},
+                                              {x = 0, y = 0, z = 0})
         end)
-        minetest.sound_play("artifacts_airboat_gear",
-                            {pos = pos, gain = 1, max_hear_distance = 6})
-        minetest.after(0.1, function()
-                           clicker:set_pos(pos)
+        core.sound_play("artifacts_airboat_gear",
+                        {pos = pos, gain = 1, max_hear_distance = 6})
+        core.after(0.1, function()
+                       clicker:set_pos(pos)
         end)
     elseif not self.driver then
         self:attach(clicker, name)
@@ -120,22 +120,22 @@ function airboat.on_punch(self, puncher)
             or not inv:contains_item("main", "artifacts:airboat") then
             local leftover = inv:add_item("main", "artifacts:airboat")
             if not leftover:is_empty() then
-                minetest.add_item(self.object:get_pos(), leftover)
+                core.add_item(self.object:get_pos(), leftover)
             end
         end
-        minetest.after(0.1, function()
-                           self.object:remove()
-                           minetest.sound_play("artifacts_airboat_gear",
-                                               {pos = pos, gain = 1,
-                                                max_hear_distance = 6})
+        core.after(0.1, function()
+                       self.object:remove()
+                       core.sound_play("artifacts_airboat_gear",
+                                       {pos = pos, gain = 1,
+                                        max_hear_distance = 6})
         end)
     end
 end
 
 local function clonk(pos)
     if random()>0.98 then
-        minetest.sound_play("artifacts_airboat_gear", {pos = pos, gain = 0.25,
-                                                       max_hear_distance = 6})
+        core.sound_play("artifacts_airboat_gear", {pos = pos, gain = 0.25,
+                                                   max_hear_distance = 6})
     end
 end
 
@@ -154,7 +154,7 @@ end
 local steplimit = 0
 function airboat.on_step(self, dtime)
     steplimit = steplimit + dtime
-    if not minetest.is_singleplayer and steplimit < 0.4 then
+    if not core.is_singleplayer and steplimit < 0.4 then
         return
     end
     steplimit = 0
@@ -181,15 +181,15 @@ function airboat.on_step(self, dtime)
     -- Controls
     if self.driver then
 
-        local driver_objref = minetest.get_player_by_name(self.driver)
+        local driver_objref = core.get_player_by_name(self.driver)
         if driver_objref then
             local ctrl = driver_objref:get_player_control()
             if (ctrl.up and ctrl.down) or (ctrl.left and ctrl.right) then
                 if not self.auto then
                     self.auto = true
-                    minetest.sound_play("artifacts_airboat_gear",
-                                        {pos = pos, gain = 1,
-                                         max_hear_distance = 6})
+                    core.sound_play("artifacts_airboat_gear",
+                                    {pos = pos, gain = 1,
+                                     max_hear_distance = 6})
                     EXILE.send_message(self.driver,
                                        S("[airboat] Cruise on"), 3)
                 end
@@ -197,9 +197,9 @@ function airboat.on_step(self, dtime)
                 self.v = self.v - 0.1
                 if self.auto then
                     self.auto = false
-                    minetest.sound_play("artifacts_airboat_gear",
-                                        {pos = pos, gain = 1,
-                                         max_hear_distance = 6})
+                    core.sound_play("artifacts_airboat_gear",
+                                    {pos = pos, gain = 1,
+                                     max_hear_distance = 6})
                     EXILE.send_message(self.driver,
                                        S("[airboat] Cruise off"), 3)
                 end
@@ -229,9 +229,9 @@ function airboat.on_step(self, dtime)
                 clonk(pos)
             end
         else -- has a driver but no driver object, driver has been lost
-            minetest.log("action","An airboat at "..pos.x.."/"..pos.y.."/"..
-                         pos.z.." has lost its driver due to crash or "..
-                         "disconnect, removing it.")
+            core.log("action","An airboat at "..pos.x.."/"..pos.y.."/"..
+                     pos.z.." has lost its driver due to crash or "..
+                     "disconnect, removing it.")
             self:on_detach_child()
         end
     end
@@ -252,7 +252,7 @@ function airboat.on_step(self, dtime)
     -- Bouyancy in liquids
     local p = self.object:get_pos()
     p.y = p.y - 1.5
-    local def = minetest.registered_nodes[minetest.get_node(p).name]
+    local def = core.registered_nodes[core.get_node(p).name]
     if def and (def.liquidtype == "source" or def.liquidtype == "flowing") then
         accel = vector.add(accel, {x = 0, y = 5, z = 0})
     end
@@ -266,7 +266,7 @@ function airboat.on_step(self, dtime)
 end
 
 
-minetest.register_entity("artifacts:airboat", airboat)
+core.register_entity("artifacts:airboat", airboat)
 
 
 -- Craftitem
@@ -285,7 +285,7 @@ local airboat_def = {
         if pointed_thing.type ~= "node" then
             return itemstack
         end
-        if not minetest.is_player(placer) then
+        if not core.is_player(placer) then
             return itemstack
         end
         local under = pointed_thing.under
@@ -301,11 +301,11 @@ local airboat_def = {
         end
 
         under = under + vector.new(0,2,0)
-        local air_boat = minetest.add_entity(under,
-                                             "artifacts:airboat")
-        minetest.sound_play("artifacts_airboat_gear",
-                            {pos = under,
-                             gain = 1, max_hear_distance = 6})
+        local air_boat = core.add_entity(under,
+                                         "artifacts:airboat")
+        core.sound_play("artifacts_airboat_gear",
+                        {pos = under,
+                         gain = 1, max_hear_distance = 6})
         if air_boat then
 
             air_boat:set_yaw(placer:get_look_horizontal())
@@ -318,7 +318,7 @@ local airboat_def = {
     end,
 }
 
-minetest.register_craftitem("artifacts:airboat", airboat_def)
+core.register_craftitem("artifacts:airboat", airboat_def)
 
 function airboat.on_activate(self, _staticdata, _dtime_s)
     local mypos = self.object:get_pos()
@@ -343,7 +343,7 @@ function airboat.on_detach_child(self, child)
         saved_airboats[self.driver] = { self.object:get_pos(),
                                         self.object:get_yaw() }
         self.object:remove()
-        store:set_string("savedab",minetest.serialize(saved_airboats))
+        store:set_string("savedab",core.serialize(saved_airboats))
     else
         self.driver = nil
         self.auto = false
@@ -356,7 +356,7 @@ function airboat.on_deactivate(self) -- server shutting down??
     end
     saved_airboats[self.driver] = { self.object:get_pos(),
                                     self.object:get_yaw() }
-    store:set_string("savedab",minetest.serialize(saved_airboats))
+    store:set_string("savedab",core.serialize(saved_airboats))
 end
 
 
@@ -390,25 +390,25 @@ local airboat_nodebox ={
     groups = {not_in_creative_inventory = 1},
 }
 
-minetest.register_node("artifacts:airboat_nodebox", airboat_nodebox)
+core.register_node("artifacts:airboat_nodebox", airboat_nodebox)
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         local plname = player:get_player_name()
         if saved_airboats and saved_airboats[plname] then
             local pos = saved_airboats[plname][1]
             local yaw = saved_airboats[plname][2]
-            local air_boat = minetest.add_entity(pos,
-                                                 "artifacts:airboat")
+            local air_boat = core.add_entity(pos,
+                                             "artifacts:airboat")
             if air_boat then
                 air_boat:set_yaw(yaw)
                 local ab = air_boat:get_luaentity()
                 ab:attach(player, plname)
             end
-            minetest.after(5, function()
-                               saved_airboats[plname] = nil
-                               store:set_string(
-                                   "savedab",
-                                   minetest.serialize(saved_airboats))
+            core.after(5, function()
+                           saved_airboats[plname] = nil
+                           store:set_string(
+                               "savedab",
+                               core.serialize(saved_airboats))
             end)
         end
 end)

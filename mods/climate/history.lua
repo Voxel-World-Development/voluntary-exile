@@ -13,9 +13,9 @@
 
 --Also assumes sunlight between 0.3 and 0.7 timeofday; plants should check
 -- whether they can have sun before calling crop_rewind
---  ^ minetest.get_natural_light(pos, [timeofday=]0.5)
+--  ^ core.get_natural_light(pos, [timeofday=]0.5)
 
-local S = minetest.get_translator("climate")
+local S = core.get_translator("climate")
 
 local floor = math.floor
 climate_history = ""
@@ -33,7 +33,7 @@ end
 --record a chunk of climate history
 function climate.record_history(climate)
     local ch = 0
-    local dtime = minetest.get_timeofday()
+    local dtime = core.get_timeofday()
     if dtime >= 0.25 and dtime <= 0.75 then
         ch = ch + 1 -- sunlight: 0001
     end
@@ -150,7 +150,7 @@ local last_rained -- caches the gametime value of the last rain
 
 function climate.time_since_rain(max_seek)
     if last_rained then
-        local timesincelast = minetest.get_gametime() - last_rained
+        local timesincelast = core.get_gametime() - last_rained
         if timesincelast < max_seek then
             return timesincelast
         end
@@ -164,7 +164,7 @@ function climate.time_since_rain(max_seek)
         local conditions = history(i)
         if conditions.rain == true
         then
-            last_rained = minetest.get_gametime() - i*60
+            last_rained = core.get_gametime() - i*60
             return i*60
         end
     end
@@ -172,8 +172,8 @@ function climate.time_since_rain(max_seek)
 end
 
 function climate.datestring()
-    local days = minetest.get_day_count()
-    local time = minetest.get_timeofday()
+    local days = core.get_day_count()
+    local time = core.get_timeofday()
     local year = floor((days)/80)+1
     local cdays = (days)%80 -- days into the current year
     local seasonnumber = floor((cdays)/20)+1
@@ -203,7 +203,7 @@ local datecmd = {
     description = "Shows the current date and year of exile.",
     privs = {},
     func = function(name, _param)
-        minetest.chat_send_player(name, climate.datestring())
+        core.chat_send_player(name, climate.datestring())
     end,
 }
-minetest.register_chatcommand("date", datecmd)
+core.register_chatcommand("date", datecmd)

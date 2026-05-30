@@ -40,7 +40,7 @@ local health
 local l_climate
 local l_player_api
 -- needed for quick_physics until a full player state api is written
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
     health = HEALTH
     l_climate = climate
     l_player_api = player_api
@@ -98,8 +98,8 @@ end
 local function teleport(player, pname, pos, nmeta, metastring)
     local vec = vector.from_string(metastring)
     if not vec then
-        minetest.chat_send_player(pname, S("Invalid teleport vector, "..
-                                           "must be '(x,y,z)'"))
+        core.chat_send_player(pname, S("Invalid teleport vector, "..
+                                       "must be '(x,y,z)'"))
         return
     end
     player:set_pos(vec)
@@ -108,8 +108,8 @@ end
 local function relaport(player, pname, pos, nmeta, metastring)
     local vec = vector.from_string(metastring)
     if not vec then
-        minetest.chat_send_player(pname, S("Invalid teleport vector, "..
-                                           "must be '(x,y,z)'"))
+        core.chat_send_player(pname, S("Invalid teleport vector, "..
+                                       "must be '(x,y,z)'"))
         return
     end
     player:set_pos(vector.add(pos, vec))
@@ -149,7 +149,7 @@ local function giveitem(player, pname, pos, nmeta, metastring)
     if inv:room_for_item("main", stack) then
         inv:add_item("main", stack)
     else -- no room for items? happy birthday to the ground!
-        minetest.item_drop(stack, player, pos)
+        core.item_drop(stack, player, pos)
     end
 end
 
@@ -208,7 +208,7 @@ function triggers.hud_splash(player, icon_name, text_line, pname)
         })
     end
     splash[pname] = item
-    splash[pname].job = minetest.after(2.5, function()
+    splash[pname].job = core.after(2.5, function()
                                            clear_splash()
     end)
 end
@@ -296,15 +296,15 @@ function triggers.register(name, trfunction, inputfield, infotable)
     end
 end
 function triggers.activate(pos, player, nodemeta)
-    if not player or not minetest.is_player(player) then
-        minetest.log("error", "Attempted to run a trigger at "..pos.x..
-                     "/"..pos.y.."/"..pos.z..
-                     "with no valid player!")
+    if not player or not core.is_player(player) then
+        core.log("error", "Attempted to run a trigger at "..pos.x..
+                 "/"..pos.y.."/"..pos.z..
+                 "with no valid player!")
         return
     end
     pos = vector.round(pos)
     local posstr = vector.to_string(pos)
-    local time = minetest.get_gametime()
+    local time = core.get_gametime()
     local pname = player:get_player_name()
     -- check if the player has already triggered this recently
     if triggers.player[pname] and triggers.player[pname][posstr] then
@@ -315,7 +315,7 @@ function triggers.activate(pos, player, nodemeta)
         end
     end
     if not nodemeta then
-        nodemeta = minetest.get_meta(pos)
+        nodemeta = core.get_meta(pos)
     end
     local updphys = false
     for nm, func in pairs(triggers.defs) do
@@ -337,7 +337,7 @@ local index = {}
 local rindex = {}
 local idx = 1
 local comma = ""
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
         local list = {} local count = 0
         for nm, _ in pairs(info) do
             count = count + 1
@@ -382,7 +382,7 @@ local function triggerpage(sel, value)
 end
 
 local function setformspec(pos)
-    local nodemeta = minetest.get_meta(pos)
+    local nodemeta = core.get_meta(pos)
     local sel = nodemeta:get_string("tr_selected")
     local label = nodemeta:get_string("tr_label")
     if sel == "" then sel = "tr_reset" end
@@ -394,10 +394,10 @@ local function setformspec(pos)
 end
 
 function recfields(pos, formname, fields, sender)
-    local node = minetest.get_node(pos)
-    local trtype = minetest.get_item_group(node.name, "trigger")
+    local node = core.get_node(pos)
+    local trtype = core.get_item_group(node.name, "trigger")
     if trtype == nil or trtype == 0 then return end
-    local nmeta = minetest.get_meta(pos)
+    local nmeta = core.get_meta(pos)
     local sel
     if fields.Trigger then
         sel = rindex[tonumber(fields.Trigger)]
@@ -418,7 +418,7 @@ end
 
 -- Nodes -----------------------------------------------------------------
 
-minetest.register_node(
+core.register_node(
     "exile_game:trigger", {
         description = S("Exile trigger node"),
         tiles = {"climate_air.png"},
@@ -436,8 +436,8 @@ minetest.register_node(
         use_texture_alpha = "blend",
 })
 
-if minetest.is_creative_enabled() then
-    minetest.override_item(
+if core.is_creative_enabled() then
+    core.override_item(
         'exile_game:trigger', {
             drawtype = "glasslike",
             pointable = true,
@@ -490,7 +490,7 @@ if minetest.is_creative_enabled() then
                         pmcomma = ", "
                     end
                 end
-                local oinv = minetest.get_meta(pos):get_inventory()
+                local oinv = core.get_meta(pos):get_inventory()
                 local list = oinv:get_lists()
                 imeta:set_string("inventory",
                                       EXILE.invlists2string(list))

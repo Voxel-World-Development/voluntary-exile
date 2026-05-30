@@ -46,21 +46,21 @@ local c_alpha = EXILE.compat_alpha
 -- Pre-roast  functions
 local function set_roast(pos, length, interval)
     -- and firing count
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     meta:set_int("roast", length)
     --check heat interval
-    minetest.get_node_timer(pos):start(interval)
+    core.get_node_timer(pos):start(interval)
 end
 
 
 
 local function roast(pos, selfname, name, heat)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local roasting = meta:get_int("roast")
 
     --check if wet stop
     if climate.get_rain(pos) or
-        minetest.find_node_near(pos, 1, {"group:water"}) then
+        core.find_node_near(pos, 1, {"group:water"}) then
         return true
     end
 
@@ -74,10 +74,10 @@ local function roast(pos, selfname, name, heat)
     if roasting <= 0 then
         --finished firing
         EXILE.switch_node(pos, name)
-        if minetest.get_item_group(name,"heatable") > 0 then
+        if core.get_item_group(name,"heatable") > 0 then
             meta:set_float("temp", temp)
         end
-        minetest.check_for_falling(pos)
+        core.check_for_falling(pos)
         return false
     elseif temp < fire_temp then
         --not lit yet
@@ -94,21 +94,21 @@ end
 local function pane_cast_check(pos)
 
     local pbelow = {x = pos.x, y = pos.y - 1, z = pos.z}
-    if minetest.get_node(pbelow).name == "tech:pane_tray" and
+    if core.get_node(pbelow).name == "tech:pane_tray" and
         climate.get_point_temp(pos) >= 1800 then
         -- Melting temperature of glass is approx 1800 C
-        local name = minetest.get_node(pos).name
+        local name = core.get_node(pos).name
         if name == "tech:green_glass_ingot" then
-            minetest.set_node(pos, {name = "air"})
-            minetest.swap_node(pbelow, {name = "tech:pane_tray_green"})
-            minetest.sound_play("tech_boil", {pos = pos, max_hear_distance = 8,
+            core.set_node(pos, {name = "air"})
+            core.swap_node(pbelow, {name = "tech:pane_tray_green"})
+            core.sound_play("tech_boil", {pos = pos, max_hear_distance = 8,
                                               gain = 1})
             return true
         elseif name == "tech:clear_glass_ingot" then
-            minetest.set_node(pos, {name = "air"})
-            minetest.swap_node(pbelow, {name = "tech:pane_tray_clear"})
-            minetest.sound_play("tech_boil", {pos = pos,
-                                              max_hear_distance = 8, gain = 1})
+            core.set_node(pos, {name = "air"})
+            core.swap_node(pbelow, {name = "tech:pane_tray_clear"})
+            core.sound_play("tech_boil", {pos = pos,
+                                          max_hear_distance = 8, gain = 1})
             return true
         end
     end
@@ -119,7 +119,7 @@ end
 -- Green glass
 
 -- Mix - sand and ash 50/50
-minetest.register_node(
+core.register_node(
     "tech:green_glass_mix",
     {
         description = S("Green Glass Sand Mix"),
@@ -141,7 +141,7 @@ minetest.register_node(
 
 -- Finished Products
 -- Glass ingot - 1/4 block
-minetest.register_node(
+core.register_node(
     "tech:green_glass_ingot", {
         description = S("Green Glass Ingot"),
         tiles = {"tech_green_glass.png"},
@@ -160,7 +160,7 @@ minetest.register_node(
         sunlight_propagates = true,
         on_construct = function(pos)
             climate.heat_transfer(pos, "tech:green_glass_ingot")
-            minetest.get_node_timer(pos):start(20)
+            core.get_node_timer(pos):start(20)
         end,
         on_timer = function(pos)
             if pane_cast_check(pos) then
@@ -185,7 +185,7 @@ crafting.register_recipe({
 
 -- Potash
 
-minetest.register_node(
+core.register_node(
     "tech:potash_block", {
         description = S("Potash Block"),
         tiles = {"tech_potash.png"},
@@ -195,7 +195,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     "tech:potash", {
         description = S("Potash"),
         tiles = {"tech_potash.png"},
@@ -212,7 +212,7 @@ minetest.register_node(
 local post_alpha = 140
 
 -- Potash solution (More like lye in this case)
-minetest.register_node(
+core.register_node(
     "tech:potash_source", {
         description = S("Potash Solution Source"),
         drawtype = "liquid",
@@ -239,7 +239,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     "tech:potash_flowing", {
         description = S("Flowing Potash Solution"),
         drawtype = "flowingliquid",
@@ -309,25 +309,25 @@ end
 -- Soak Ash
 local function potash_soak_check(pos, _node)
 
-    local p_water = minetest.find_node_near(pos, 1,
-                                            {"nodes_nature:freshwater_source"})
+    local p_water = core.find_node_near(pos, 1,
+                                        {"nodes_nature:freshwater_source"})
     if p_water then
-        local p_name = minetest.get_node(p_water).name
+        local p_name = core.get_node(p_water).name
         --check water type. Salt wouldn't work probably
-        local water_type = minetest.get_item_group(p_name, "water")
+        local water_type = core.get_item_group(p_name, "water")
         if water_type == 1 then
-            minetest.set_node(pos, {name = "tech:potash_source"})
-            minetest.set_node(p_water, {name = "air"})
-            minetest.sound_play("tech_boil",
-                                {pos = pos,
-                                 max_hear_distance = 8, gain = 1})
+            core.set_node(pos, {name = "tech:potash_source"})
+            core.set_node(p_water, {name = "air"})
+            core.sound_play("tech_boil",
+                            {pos = pos,
+                             max_hear_distance = 8, gain = 1})
         elseif water_type == 2 then
             return false
         end
     end
 end
 
-minetest.register_abm(
+core.register_abm(
     {
         label = "Ash Dissolve",
         nodenames = {"tech:wood_ash_block"},
@@ -341,7 +341,7 @@ minetest.register_abm(
 
 -- Evaporation result; water is gone, just potash left
 
-minetest.register_node(
+core.register_node(
     "tech:dry_potash_pot", {
         description = S("Clay Water Pot With Potash"),
         tiles = {
@@ -379,15 +379,15 @@ minetest.register_node(
 
 
 -- Potash evaporation
-minetest.override_item(
+core.override_item(
     "tech:clay_water_pot_potash",
     {
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(math.random(10,20))
+            core.get_node_timer(pos):start(math.random(10,20))
         end,
         on_timer = function(pos, _elapsed)
             if climate.get_point_temp(pos) > 100 then
-                minetest.swap_node(pos, {name = "tech:dry_potash_pot"})
+                core.swap_node(pos, {name = "tech:dry_potash_pot"})
                 return false
             end
 
@@ -412,7 +412,7 @@ local function burn_wooden_potash_pot(pos)
     meta:set_string("infotext", S("Burnt Wood with Potash"))
 end
 
-minetest.override_item("tech:wooden_water_pot_potash",
+core.override_item("tech:wooden_water_pot_potash",
 {
     on_construct = function(pos)
         core.get_node_timer(pos):start(math.random(10, 20))
@@ -434,7 +434,7 @@ minetest.override_item("tech:wooden_water_pot_potash",
 -- The actual glassmaking... finally
 
 -- Mix - sand, potash and lime
-minetest.register_node(
+core.register_node(
     "tech:clear_glass_mix",
     {
         description = S("Clear Glass Sand Mix"),
@@ -456,7 +456,7 @@ minetest.register_node(
 
 -- Finished Products
 -- Glass ingot - 1/4 block
-minetest.register_node(
+core.register_node(
     "tech:clear_glass_ingot", {
         description = S("Clear Glass Ingot"),
         tiles = {"tech_clear_glass.png"},
@@ -474,7 +474,7 @@ minetest.register_node(
         use_texture_alpha = c_alpha.blend,
         sunlight_propagates = true,
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(20)
+            core.get_node_timer(pos):start(20)
         end,
         on_timer = function(pos)
             climate.heat_transfer(pos, "tech:clear_glass_ingot")
@@ -497,7 +497,7 @@ crafting.register_recipe({
 })
 
 -- Pane casting tray - heat up a glass ingot above it to cast a pane
-minetest.register_node(
+core.register_node(
     "tech:pane_tray",
     {
         description = S("Pane Casting Tray"),
@@ -524,7 +524,7 @@ minetest.register_node(
 })
 
 -- Trays with glass panes
-minetest.register_node(
+core.register_node(
     "tech:pane_tray_green",
     {
         description = S("Pane Casting Tray With Green Glass Pane"),
@@ -550,24 +550,24 @@ minetest.register_node(
         groups = {dig_immediate = 3, falling_node = 1},
         sunlight_propagates = true,
         on_dig = function(pos, _node, digger)
-            minetest.sound_play("tech_glass_dug",{
-                                    pos = pos,
-                                    gain = 1,
-                                    max_hear_distance = 10
+            core.sound_play("tech_glass_dug",{
+                                pos = pos,
+                                gain = 1,
+                                max_hear_distance = 10
             })
             local inv = digger:get_inventory()
             if inv:room_for_item("main", "tech:pane_green") then
                 inv:add_item("main", "tech:pane_green")
-                minetest.swap_node(pos, {name = "tech:pane_tray"})
+                core.swap_node(pos, {name = "tech:pane_tray"})
             elseif not EXILE.stop_on_inv_full(digger) then
-                minetest.add_item(pos, "tech:pane_green")
-                minetest.swap_node(pos, {name = "tech:pane_tray"})
+                core.add_item(pos, "tech:pane_green")
+                core.swap_node(pos, {name = "tech:pane_tray"})
             end
         end,
 
 })
 
-minetest.register_node(
+core.register_node(
     "tech:pane_tray_clear",
     {
         description = S("Pane Casting Tray With Clear Glass Pane"),
@@ -593,18 +593,18 @@ minetest.register_node(
         groups = {dig_immediate = 3, falling_node = 1},
         sunlight_propagates = true,
         on_dig = function(pos, _node, digger)
-            minetest.sound_play("tech_glass_dug",{
-                                    pos = pos,
-                                    gain = 1,
-                                    max_hear_distance = 10
+            core.sound_play("tech_glass_dug",{
+                                pos = pos,
+                                gain = 1,
+                                max_hear_distance = 10
             })
             local inv = digger:get_inventory()
             if inv:room_for_item("main", "tech:pane_clear") then
                 inv:add_item("main", "tech:pane_clear")
-                minetest.swap_node(pos, {name = "tech:pane_tray"})
+                core.swap_node(pos, {name = "tech:pane_tray"})
             elseif not EXILE.stop_on_inv_full(digger) then
-                minetest.add_item(pos, "tech:pane_clear")
-                minetest.swap_node(pos, {name = "tech:pane_tray"})
+                core.add_item(pos, "tech:pane_clear")
+                core.swap_node(pos, {name = "tech:pane_tray"})
             end
         end,
 
@@ -622,7 +622,7 @@ crafting.register_recipe({
 -- Stuff made from glass
 
 -- Panes - raw, cast from glass with no framing
-minetest.register_node(
+core.register_node(
     "tech:pane_green",
     {
         description = S("Green Glass Pane"),
@@ -644,7 +644,7 @@ minetest.register_node(
         after_place_node = EXILE.protection_after_place_node,
 })
 
-minetest.register_node(
+core.register_node(
     "tech:pane_clear",
     {
         description = S("Clear Glass Pane"),
@@ -668,7 +668,7 @@ minetest.register_node(
 
 -- Windows - glass panes with framing
 
-minetest.register_node(
+core.register_node(
     "tech:window_green",
     {
         description = S("Green Glass Window"),
@@ -691,13 +691,13 @@ minetest.register_node(
         sounds = tech.node_sound_glass_defaults(),
         after_place_node = EXILE.protection_after_place_node,
         on_burn = function(pos)
-            minetest.add_item(pos, ItemStack("tech:pane_green"))
-            minetest.set_node(pos, {name = 'air'})
-            minetest.check_for_falling(pos)
+            core.add_item(pos, ItemStack("tech:pane_green"))
+            core.set_node(pos, {name = 'air'})
+            core.check_for_falling(pos)
         end,
 })
 
-minetest.register_node(
+core.register_node(
     "tech:window_clear",
     {
         description = S("Clear Glass Window"),
@@ -720,9 +720,9 @@ minetest.register_node(
         sounds = tech.node_sound_glass_defaults(),
         after_place_node = EXILE.protection_after_place_node,
         on_burn = function(pos)
-            minetest.add_item(pos, ItemStack("tech:pane_clear"))
-            minetest.set_node(pos, {name = 'air'})
-            minetest.check_for_falling(pos)
+            core.add_item(pos, ItemStack("tech:pane_clear"))
+            core.set_node(pos, {name = 'air'})
+            core.check_for_falling(pos)
         end,
 })
 

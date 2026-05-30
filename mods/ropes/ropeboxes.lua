@@ -1,6 +1,6 @@
 local c_alpha = EXILE.compat_alpha
 
-local S = minetest.get_translator("ropes")
+local S = core.get_translator("ropes")
 
 local function rope_box_tiles(count, tint)
     return {
@@ -153,16 +153,16 @@ local function register_rope_block(multiple, max_multiple, name_prefix,
             local pos_below = {x=pos.x, y=pos.y-1, z=pos.z}
             local placer_name = placer:get_player_name()
 
-            if minetest.is_protected(pos_below, placer_name)
-                and not minetest.check_player_privs(placer,
-                                                    "protection_bypass") then
+            if core.is_protected(pos_below, placer_name)
+                and not core.check_player_privs(placer,
+                                                "protection_bypass") then
                 return
             end
 
-            local node_below = minetest.get_node(pos_below)
+            local node_below = core.get_node(pos_below)
             if node_below.name == "air" then
-                minetest.add_node(pos_below, {name="ropes:rope_bottom"})
-                local meta = minetest.get_meta(pos_below)
+                core.add_node(pos_below, {name="ropes:rope_bottom"})
+                local meta = core.get_meta(pos_below)
                 meta:set_int("length_remaining", ropes.ropeLength*multiple)
                 meta:set_string("placer", placer:get_player_name())
             end
@@ -187,7 +187,7 @@ local function register_rope_block(multiple, max_multiple, name_prefix,
     if flammable then
         rope_block_def.groups.flammable = flammable
 
-        minetest.register_craft({
+        core.register_craft({
                 type = "fuel",
                 recipe = node_name,
                 burntime = ropes.rope_burn_time * multiple
@@ -195,7 +195,7 @@ local function register_rope_block(multiple, max_multiple, name_prefix,
         })
     end
 
-    minetest.register_node(node_name, rope_block_def)
+    core.register_node(node_name, rope_block_def)
 
     if (multiple ~= 1) then
         -- Only register a recipe to craft this if it's within the permitted multiple range
@@ -207,7 +207,7 @@ local function register_rope_block(multiple, max_multiple, name_prefix,
                     table.insert(rec, "ropes:ropesegment")
                 end
                 --[[
-                    minetest.register_craft({
+                    core.register_craft({
                     output = node_name,
                     type = "shapeless",
                     recipe = rec
@@ -294,13 +294,13 @@ local rope_bottom_def = {
     },
 
     on_construct = function( pos )
-        minetest.sound_play(
+        core.sound_play(
             "ropes_new",{
                 pos = pos, gain = (math.random(5,15)/100),
                 pitch = (math.random(90,110)/100),
                 max_hear_distance = 14, fade = 1,
         })
-        local timer = minetest.get_node_timer( pos )
+        local timer = core.get_node_timer( pos )
         timer:start( 1 )
     end,
 
@@ -314,8 +314,8 @@ local rope_bottom_def = {
     end,
 }
 
-minetest.register_node("ropes:rope", rope_def)
-minetest.register_node("ropes:rope_bottom", rope_bottom_def)
+core.register_node("ropes:rope", rope_def)
+core.register_node("ropes:rope_bottom", rope_bottom_def)
 
 
 

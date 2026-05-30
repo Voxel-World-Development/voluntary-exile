@@ -31,7 +31,7 @@ crafting.register_recipe({
 
 -----------------------------------------------------------
 --Ladder
-minetest.register_node(
+core.register_node(
     "tech:wooden_ladder", {
         description = S("Wooden Ladder"),
         drawtype = "nodebox",
@@ -57,30 +57,30 @@ minetest.register_node(
         sounds = nodes_nature.node_sound_wood_defaults(),
 
         after_place_node = function(pos, _placer, _itemstack, _pointed_thing)
-            local node = minetest.get_node(pos)
+            local node = core.get_node(pos)
             local pos_under = {x = pos.x, y = pos.y - 1, z = pos.z}
-            local under = minetest.get_node(pos_under)
-            if minetest.get_item_group(under.name, "ladder") > 0 then
-                minetest.swap_node(pos, {name = node.name, param1 = node.param1,
-                                         param2 = under.param2})
+            local under = core.get_node(pos_under)
+            if core.get_item_group(under.name, "ladder") > 0 then
+                core.swap_node(pos, {name = node.name, param1 = node.param1,
+                                     param2 = under.param2})
             end
         end,
         -- to handle other nodes being placed against us via item_place()
         on_rightclick = function(pos, _node, clicker, itemstack, pointed_thing)
             local itemname = itemstack:get_name()
-            if minetest.get_item_group(itemname, "ladder") > 0 then
+            if core.get_item_group(itemname, "ladder") > 0 then
                 local pos_over = {x = pos.x, y = pos.y + 1, z = pos.z}
-                local over = minetest.get_node(pos_over)
+                local over = core.get_node(pos_over)
                 if over.name == "air" then
-                    minetest.place_node(pos_over, {name = itemname})
+                    core.place_node(pos_over, {name = itemname})
                     if not EXILE.player_in_creative(clicker) then
                         itemstack:take_item()
                     end
                 end
             else
                 if itemstack:get_definition().type == "node" then
-                    return minetest.item_place_node(itemstack, clicker,
-                                                    pointed_thing)
+                    return core.item_place_node(itemstack, clicker,
+                                                pointed_thing)
                 end
             end
         end
@@ -99,7 +99,7 @@ crafting.register_recipe({
 --good flooring for large multi-story buildings
 
 
-minetest.register_node(
+core.register_node(
     "tech:wooden_floor_boards", {
         description = S("Wooden Floor Boards"),
         drawtype = "nodebox",
@@ -140,7 +140,7 @@ crafting.register_recipe({
 --Wooden Stairs
 
 
-minetest.register_node(
+core.register_node(
     "tech:wooden_stairs", {
         description = S("Wooden Stairs"),
         tiles = {"tech_oiled_wood.png"},

@@ -27,7 +27,7 @@ end
 mobkit.terminal_velocity = sqrt(2*-mobkit.gravity*20) -- 20 meter fall = dead
 mobkit.safe_velocity = sqrt(2*-mobkit.gravity*5) -- 5 m safe fall
 
-local abr = tonumber(minetest.get_mapgen_setting('active_block_range')) or 3
+local abr = tonumber(core.get_mapgen_setting('active_block_range')) or 3
 
 -- UTILITY FUNCTIONS
 
@@ -50,7 +50,7 @@ end
 
 function mobkit.pos_translate2d(pos,yaw,dist)
     -- translate pos dist distance in yaw direction
-    return vector.add(pos,vector.multiply(minetest.yaw_to_dir(yaw),dist))
+    return vector.add(pos,vector.multiply(core.yaw_to_dir(yaw),dist))
 end
 
 function mobkit.is_pos_in_box(pos,bpos,box)
@@ -96,12 +96,12 @@ function mobkit.set_acceleration(thing,vec,limit)
 end
 
 function mobkit.nodeatpos(pos)
-    local node = minetest.get_node_or_nil(pos)
-    if node then return minetest.registered_nodes[node.name] end
+    local node = core.get_node_or_nil(pos)
+    if node then return core.registered_nodes[node.name] end
 end
 
 function mobkit.get_nodename_off(pos,vec)
-    return minetest.get_node(mobkit.pos_shift(pos,vec)).name
+    return core.get_node(mobkit.pos_shift(pos,vec)).name
 end
 
 function mobkit.get_node_pos(pos)
@@ -147,7 +147,7 @@ function mobkit.get_nodes_in_area(pos1,pos2,full)
 
                 cnt=cnt+1
                 if cnt > 125 then
-                    minetest.chat_send_all('get_nodes_in_area: area too big ')
+                    core.chat_send_all('get_nodes_in_area: area too big ')
                     return result
                 end
 
@@ -186,7 +186,7 @@ function mobkit.get_node_height(pos)
                     return npos.y + 0.5,1, false -- todo handle table of boxes
                 end
             elseif node.node_box and node.node_box.type == 'leveled' then
-                return minetest.get_node_level(pos) / 64 - 0.5
+                return core.get_node_level(pos) / 64 - 0.5
                     + mobkit.get_node_pos(pos).y, 0, false
             else
                 return npos.y + 0.5,1, false        -- the unforeseen
@@ -230,7 +230,7 @@ end
 
 function mobkit.get_spawn_pos_abr(dtime,intrvl,radius,chance,reduction)
     dtime = min(dtime,0.1)
-    local plyrs = minetest.get_connected_players()
+    local plyrs = core.get_connected_players()
     intrvl=1/intrvl
 
     if random()<dtime*(intrvl*#plyrs) then
@@ -242,18 +242,18 @@ function mobkit.get_spawn_pos_abr(dtime,intrvl,radius,chance,reduction)
         local yaw
         if spd > 1 then
             -- spawn in the front arc
-            yaw = minetest.dir_to_yaw(vel) + random()*0.35 - 0.75
+            yaw = core.dir_to_yaw(vel) + random()*0.35 - 0.75
         else
             -- random yaw
             yaw = random()*pi*2 - pi
         end
         local pos = plyr:get_pos()
-        local dir = vector.multiply(minetest.yaw_to_dir(yaw),radius)
+        local dir = vector.multiply(core.yaw_to_dir(yaw),radius)
         local pos2 = vector.add(pos,dir)
         pos2.y=pos2.y-5
         local height, liquidflag = mobkit.get_terrain_height(pos2,32)
         if height then
-            local objs = minetest.get_objects_inside_radius(pos,radius*1.1)
+            local objs = core.get_objects_inside_radius(pos,radius*1.1)
             for _,obj in ipairs(objs) do -- count mobs in abrange
                 if not obj:is_player() then
                     local lua = obj:get_luaentity()
@@ -265,7 +265,7 @@ function mobkit.get_spawn_pos_abr(dtime,intrvl,radius,chance,reduction)
             end
             if chance < random() then
                 pos2.y = height
-                objs = minetest.get_objects_inside_radius(pos2,radius*0.95)
+                objs = core.get_objects_inside_radius(pos2,radius*0.95)
                 for _,obj in ipairs(objs) do -- don't spawn if another player around
                     if obj:is_player() then return end
                 end
@@ -302,13 +302,13 @@ function mobkit.dir_to_rot(v,rot)
 
         (v.x==0 and v.z==0) and rot.y
 
-        or minetest.dir_to_yaw(v),
+        or core.dir_to_yaw(v),
         rot.z
     )
 end
 
 function mobkit.rot_to_dir(rot) -- keep rot within <-pi/2,pi/2>
-    local dir = minetest.yaw_to_dir(rot.y)
+    local dir = core.yaw_to_dir(rot.y)
     dir.y = dir.y+tan(rot.x)*vector.length(dir)
     return vector.normalize(dir)
 end
@@ -523,16 +523,16 @@ function mobkit.make_sound(self, sound)
         param_table.gain = in_range(spec.gain)
         param_table.fade = in_range(spec.fade)
         param_table.pitch = in_range(spec.pitch)
-        return minetest.sound_play(spec.name, param_table)
+        return core.sound_play(spec.name, param_table)
     end
-    return minetest.sound_play(spec, param_table)
+    return core.sound_play(spec, param_table)
 end
 
 function mobkit.go_forward_horizontal(self,speed)
     -- sets velocity in yaw direction, y component unaffected
     local y = self.object:get_velocity().y
     local yaw = self.object:get_yaw()
-    local vel = vector.multiply(minetest.yaw_to_dir(yaw),speed)
+    local vel = vector.multiply(core.yaw_to_dir(yaw),speed)
     vel.y = y
     self.object:set_velocity(vel)
 end
@@ -541,7 +541,7 @@ function mobkit.drive_to_pos(self,tpos,speed,turn_rate,dist)
     local pos=self.object:get_pos()
     dist = dist or 0.2
     if mobkit.isnear2d(pos,tpos,dist) then return true end
-    local tyaw = minetest.dir_to_yaw(vector.direction(pos,tpos))
+    local tyaw = core.dir_to_yaw(vector.direction(pos,tpos))
     mobkit.turn2yaw(self,tyaw,turn_rate)
     mobkit.go_forward_horizontal(self,speed)
     return false
@@ -684,9 +684,9 @@ local function sensors()
             end
 
             local pos = self.object:get_pos()
-            --local tim = minetest.get_us_time()
-            self.nearby_objects = minetest.get_objects_inside_radius(pos, range)
-            --minetest.chat_send_all(minetest.get_us_time()-tim)
+            --local tim = core.get_us_time()
+            self.nearby_objects = core.get_objects_inside_radius(pos, range)
+            --core.chat_send_all(core.get_us_time()-tim)
             for i,obj in ipairs(self.nearby_objects) do
                 if obj == self.object then
                     table.remove(self.nearby_objects,i)
@@ -799,7 +799,7 @@ function mobkit.statfunc(self)
     tmptab.memory = self.memory
     tmptab.hp = self.hp
     tmptab.texture_no = self.texture_no
-    return minetest.serialize(tmptab)
+    return core.serialize(tmptab)
 end
 
 function mobkit.actfunc(self, staticdata, dtime_s)
@@ -816,7 +816,7 @@ function mobkit.actfunc(self, staticdata, dtime_s)
     self.time_total = 0
     self.water_drag = self.water_drag or 1
 
-    local sdata = minetest.deserialize(staticdata)
+    local sdata = core.deserialize(staticdata)
     if sdata then
         for k,v in pairs(sdata) do
             self[k] = v
@@ -896,4 +896,4 @@ function mobkit.stepfunc(self,dtime,colinfo)    -- not intended to be modified
 end
 
 -- load example behaviors
-dofile(minetest.get_modpath("mobkit") .. "/example_behaviors.lua")
+dofile(core.get_modpath("mobkit") .. "/example_behaviors.lua")

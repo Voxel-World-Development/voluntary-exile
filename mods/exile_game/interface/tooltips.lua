@@ -3,15 +3,15 @@
 -- Stored in def._tool_tips
 
 -- crafting/api.lua sets meta description using it which appears with mouseover.
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
         local color_esc = core.get_color_escape_sequence
-        for name, def in pairs(minetest.registered_items) do
+        for name, def in pairs(core.registered_items) do
             --[[ takes old descriptions to add tool tips to them
             if not already done
             that tool_tip adds use/place/dig instructions ]]
             if def._orig_desc then
-                minetest.log("error","Tried to set tooltips on "..name..
-                             " twice!")
+                core.log("error","Tried to set tooltips on "..name..
+                         " twice!")
             else
                 local ttip = ""
                 local digtip = def._dig_tip
@@ -42,7 +42,7 @@ minetest.register_on_mods_loaded(function()
 
                     local orig_desc = def.description
 
-                    minetest.override_item(
+                    core.override_item(
                         name, {
                             _tool_tips = ttip,
                             description = orig_desc..ttip,

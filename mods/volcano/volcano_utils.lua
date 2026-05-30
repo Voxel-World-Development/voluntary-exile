@@ -1,6 +1,6 @@
 --
-local water_level = tonumber(minetest.get_mapgen_setting("water_level"))
-local mapgen_seed = tonumber(minetest.get_mapgen_setting("seed"))
+local water_level = tonumber(core.get_mapgen_setting("water_level"))
+local mapgen_seed = tonumber(core.get_mapgen_setting("seed"))
 
 --volcano size
 local max_height = 500
@@ -9,7 +9,7 @@ local depth_root = -2000
 
 --volcano spacing
 local region_mapblocks = 32 --ie 16x80 = 1280 between
-local mapgen_chunksize = tonumber(minetest.get_mapgen_setting("chunksize"))
+local mapgen_chunksize = tonumber(core.get_mapgen_setting("chunksize"))
 local volcano_region_size = region_mapblocks * mapgen_chunksize * 16
 
 --type probabilities
@@ -21,7 +21,7 @@ local state_extinct = 1 - p_active - p_dormant
 local state_none = 1 - p_active - p_dormant - p_extinct
 
 if p_active + p_dormant + p_extinct > 1.0 then
-	minetest.log("error", "[volcano] probabilities of various volcano types adds up to more than 1")
+	core.log("error", "[volcano] probabilities of various volcano types adds up to more than 1")
 end
 
 --shape
@@ -97,7 +97,7 @@ function volcano.nearby(pos)
    math.randomseed(corner_xz.x + corner_xz.z * 2 ^ 8 + mapgen_seed)
 
    local state = math.random()
-   math.randomseed(minetest.get_gametime()) -- fix randomness
+   math.randomseed(core.get_gametime()) -- fix randomness
    if state < state_none then
 		return false
    end
@@ -110,7 +110,7 @@ function volcano.estimate_ground_level(pos)
    if volc.state < state_none then
       return
    end
-   math.randomseed(minetest.get_gametime()) -- fix randomness
+   math.randomseed(core.get_gametime()) -- fix randomness
    local dist2peak = pos:distance(volc.location)
    return volc.depth_peak - dist2peak / volc.slope + 10
 end
@@ -118,7 +118,7 @@ end
 ----------------------------------------------------------------------------------------------
 -- Debugging and sightseeing commands
 
-minetest.register_privilege(
+core.register_privilege(
     "findvolcano",
     {description =
          "Allows players to use a console command to find volcanoes",
@@ -139,7 +139,7 @@ local send_volcano_state = function(pos, name)
 		return false
 	end
 	local location = {x=math.floor(volc.location.x), y=volc.depth_peak, z=math.floor(volc.location.z)}
-	local text = "Peak at " .. minetest.pos_to_string(location)
+	local text = "Peak at " .. core.pos_to_string(location)
 		.. ", Slope: " .. tostring(round(volc.slope, 2))
 		.. ", State: "
 	if volc.state < state_extinct then
@@ -150,7 +150,7 @@ local send_volcano_state = function(pos, name)
 		text = text .. "Active"
 	end
 
-	minetest.chat_send_player(name, text)
+	core.chat_send_player(name, text)
 	return true
 end
 
@@ -168,7 +168,7 @@ local send_nearby_states = function(pos, name)
 	return retval
 end
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "findvolcanoes", {
         params = "pos", -- Short parameter description
         description = "find the volcanoes near the player's map region, or in the map region containing pos if provided",
@@ -181,17 +181,17 @@ minetest.register_chatcommand(
             pos.z = tonumber(pos.z)
             if pos.x and pos.y and pos.z then
                 if not send_nearby_states(pos, name) then
-                    minetest.chat_send_player(name, "No volcanoes near " .. minetest.pos_to_string(pos))
+                    core.chat_send_player(name, "No volcanoes near " .. core.pos_to_string(pos))
                 end
                 return true
             else
-                local playerobj = minetest.get_player_by_name(name)
+                local playerobj = core.get_player_by_name(name)
                 pos = playerobj:get_pos()
                 if not send_nearby_states(pos, name) then
                     pos.x = math.floor(pos.x)
                     pos.y = math.floor(pos.y)
                     pos.z = math.floor(pos.z)
-                    minetest.chat_send_player(name, "No volcanoes near " .. minetest.pos_to_string(pos))
+                    core.chat_send_player(name, "No volcanoes near " .. core.pos_to_string(pos))
                 end
                 return true
             end

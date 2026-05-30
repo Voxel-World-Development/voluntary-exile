@@ -32,7 +32,7 @@ function plant.place_live_prohibited(itemstack, placer, pointed_thing)
     end
     -- do not replace existing plants or grafitti ... or place into liquids or fire
     -- (more precise, exclude everything that is buildable_to)
-    local under = minetest.get_node(pointed_thing.under)
+    local under = core.get_node(pointed_thing.under)
     local def_under = core.registered_nodes[under.name]
     if not def_under or def_under.buildable_to then return itemstack end
     -- implies: item_place_node() will put the plant below pointed_thing.above
@@ -43,7 +43,7 @@ function plant.place_live_prohibited(itemstack, placer, pointed_thing)
     local is_sediment = EXILE.pos_group(pos_below, "sediment")
     if not is_sediment then return itemstack end
     -- also, no placing if not air above pos_below
-    local above = minetest.get_node(pointed_thing.above)
+    local above = core.get_node(pointed_thing.above)
     if not EXILE.is_group(above.name, "air") then return itemstack end
 
     -- not prohibited
@@ -58,7 +58,7 @@ local on_place_plant = function(itemstack, placer, pointed_thing)
     end
     -- not prohibited -> do place
     EXILE.recognize_rapid_placing(itemstack, placer)
-    return minetest.item_place_node(itemstack, placer, pointed_thing)
+    return core.item_place_node(itemstack, placer, pointed_thing)
 end
 
 local sounds = {
@@ -166,7 +166,7 @@ function plant.new(def)
         error("plant.new: needs plant_type to be specified, please specify as either:\n"..
             "herbaceous_plant, woody_plant, mushroom, fibrous_plant, moss, cane, or bamboo")
     end
-    local mod_origin = minetest.get_current_modname()
+    local mod_origin = core.get_current_modname()
     -- add mod_origin to name if not provided
     def.name = def.name:sub(1,1) == ":" and mod_origin..def.name or
         not def.name:match(":") and mod_origin..":"..def.name
@@ -475,7 +475,7 @@ function plant.get_base_props(plant_def)
         plant_soil_preferences = plant_def.soil_preferences,
 
         after_place_node = function(pos, placer, _itemstack, _pointed_thing)
-            if minetest.is_player(placer) and
+            if core.is_player(placer) and
                 not (EXILE.player_in_creative(placer)) then
                 plant.death_chance_on_replant(pos) -- becomes domesticated in function
             end
@@ -542,10 +542,10 @@ function plant.get_canelike_props(plant_def)
     base.move_resistance = plant_def.move_resistance or 2
     base.on_place = function(itemstack, placer, pointed_thing)
         local under = pointed_thing.under
-        local node = minetest.get_node(under)
-        local udef = minetest.registered_nodes[node.name]
+        local node = core.get_node(under)
+        local udef = core.registered_nodes[node.name]
 
-        if node.name == plant_name and not minetest.is_creative_enabled() then
+        if node.name == plant_name and not core.is_creative_enabled() then
             return
         end
         -- Run any on_rightclick function of pointed node
@@ -559,8 +559,8 @@ function plant.get_canelike_props(plant_def)
                                       pointed_thing.under)
         if face.y == -1 then
             EXILE.recognize_rapid_placing(itemstack, placer)
-            minetest.item_place_node(itemstack, placer,
-                                     pointed_thing)
+            core.item_place_node(itemstack, placer,
+                                 pointed_thing)
             return itemstack
         else
             return itemstack
@@ -570,7 +570,7 @@ function plant.get_canelike_props(plant_def)
 end
 
 function plant.register_canelike(plant_def)
-    minetest.register_node(
+    core.register_node(
         get_name(plant_def.name),
         plant.get_canelike_props(plant_def))
 end
@@ -583,7 +583,7 @@ function plant.get_bamboolike_props(plant_def)
 end
 
 function plant.register_bamboolike(plant_def)
-    minetest.register_node(
+    core.register_node(
         get_name(plant_def.name),
         plant.get_bamboolike_props(plant_def))
 end
@@ -629,7 +629,7 @@ function plant.register_plantlike_seedlings(plant_def)
         props.visual_scale = i / nr
         props.groups.seedling = i
         local seedling_name = get_name(plant_def.name,"seedling", i)
-        minetest.register_node(seedling_name, props)
+        core.register_node(seedling_name, props)
         if plant_def.edible_seedling then
             add_food_hooks(seedling_name)
         end
@@ -640,13 +640,13 @@ function plant.register_plantlike_seedlings(plant_def)
         props._next_life_stage = get_name(plant_def.name,"flowering")
     end
     props.groups.seedling = 5
-    minetest.register_node(get_name(plant_def.name,"seedling", nr), props)
+    core.register_node(get_name(plant_def.name,"seedling", nr), props)
     if plant_def.edible_seedling then
         add_food_hooks(get_name(plant_def.name,"seedling", nr))
     end
     -- compatibility with old worlds
-    minetest.register_alias(get_name(plant_def.name).."_seedling",
-                            get_name(plant_def.name,"seedling", nr))
+    core.register_alias(get_name(plant_def.name).."_seedling",
+                        get_name(plant_def.name,"seedling", nr))
 end
 
 function plant.get_plantlike_flowering_props(plant_def)
@@ -674,7 +674,7 @@ function plant.get_plantlike_flowering_props(plant_def)
 end
 
 local function fruiting_on_punch(pos, node, puncher, _pointed_thing)
-    local nodedef = minetest.registered_nodes[minetest.get_node(pos).name]
+    local nodedef = core.registered_nodes[core.get_node(pos).name]
     -- what, we're just going to let you constantly grab fruit??
     if not nodedef._fruitless_name then return end
     local function replace()
@@ -690,7 +690,7 @@ local function fruiting_on_punch(pos, node, puncher, _pointed_thing)
         inv:add_item("main", new_stack)
     elseif not EXILE.stop_on_inv_full(puncher) then
         replace()
-        minetest.add_item(pos, new_stack)
+        core.add_item(pos, new_stack)
     end
 end
 
@@ -744,7 +744,7 @@ end
 
 function plant.register_plantlike_dead_fruitless(plant_def)
     local props = plant.get_plantlike_dead_fruitless_props(plant_def)
-    minetest.register_node(get_name(plant_def.name,"dead_fruitless"), props)
+    core.register_node(get_name(plant_def.name,"dead_fruitless"), props)
 end
 
 function plant.get_plantlike_dead_props(plant_def)
@@ -780,7 +780,7 @@ end
 
 function plant.register_plantlike_dead_fruiting(plant_def)
     local props = plant.get_plantlike_dead_props(plant_def)
-    minetest.register_node(get_name(plant_def.name, "dead"), props)
+    core.register_node(get_name(plant_def.name, "dead"), props)
 end
 
 plant.register_plantlike_dead = plant.register_plantlike_dead_fruiting
@@ -802,7 +802,7 @@ function plant.register_fruit(plant_def)
         props._ncrafting_dye_dcolor = plant_def.dominant_color
     end
     local fruit_name = get_name(plant_def.name, "fruit")
-    minetest.register_craftitem(fruit_name, props)
+    core.register_craftitem(fruit_name, props)
     add_food_hooks(fruit_name)
 end
 
@@ -825,21 +825,21 @@ function plant.register_plantlike_flowering(plant_def)
         props._ncrafting_dye_dcolor = plant_def.dominant_color
     end
     local name = get_name(plant_def.name,"flowering")
-    minetest.register_node(name, props)
+    core.register_node(name, props)
     add_food_hooks(name)
 end
 
 function plant.register_plantlike_fruiting(plant_def)
     local props = plant.get_plantlike_fruiting_props(plant_def)
     local name = get_name(plant_def.name,"fruiting")
-    minetest.register_node(name, props)
+    core.register_node(name, props)
     add_food_hooks(name)
 end
 
 function plant.register_plantlike_fruitless(plant_def)
     local props = plant.get_plantlike_fruitless_props(plant_def)
     local name = get_name(plant_def.name, "fruitless")
-    minetest.register_node(name, props)
+    core.register_node(name, props)
     add_food_hooks(name)
 end
 
@@ -869,8 +869,8 @@ function plant.register_3D(plant_def)
         props._ncrafting_dye_dcolor = plant_def.dominant_color
     end
     props.groups.mature_flora = 1
-    minetest.register_node(get_name(plant_def.name),
-                           props)
+    core.register_node(get_name(plant_def.name),
+                       props)
 end
 
 function plant.get_3D_seedling_props(plant_def)
@@ -892,11 +892,11 @@ function plant.get_3D_seedling_props(plant_def)
 end
 
 function plant.register_3D_seedling(plant_def)
-    minetest.register_node(get_name(plant_def.name,"seedling", 1),
-                           plant.get_3D_seedling_props(plant_def))
+    core.register_node(get_name(plant_def.name,"seedling", 1),
+                       plant.get_3D_seedling_props(plant_def))
     -- compatibility with old worlds
-    minetest.register_alias(get_name(plant_def.name).."_seedling",
-                            get_name(plant_def.name,"seedling", 1))
+    core.register_alias(get_name(plant_def.name).."_seedling",
+                        get_name(plant_def.name,"seedling", 1))
 end
 
 -- A mature, non-seasonal plant. Grasses and such.
@@ -907,12 +907,12 @@ function plant.register_plantlike(plant_def)
         props.groups.ncrafting_dye_candidate = 1
         props._ncrafting_dye_dcolor = plant_def.dominant_color
     end
-    minetest.register_node(get_name(plant_def.name), props)
+    core.register_node(get_name(plant_def.name), props)
 end
 
 function plant.register_plantlike_seedling(plant_def)
-    minetest.register_node(get_name(plant_def.name,"seedling", 1),
-                           plant.get_plantlike_seedling_props(plant_def))
+    core.register_node(get_name(plant_def.name,"seedling", 1),
+                       plant.get_plantlike_seedling_props(plant_def))
 end
 
 function plant.get_seed_base_props(plant_def)
@@ -985,7 +985,7 @@ function plant.get_seed_base_props(plant_def)
             local return_itmstk = on_place_plant(itemstack, placer,
                                                  pointed_thing)
             -- return_itemstack
-            if ( minetest.is_player(placer) and
+            if ( core.is_player(placer) and
                  type(return_itmstk) == "userdata"
                  and return_itmstk:get_count() <= 0 ) then
                 local stack_index = placer:get_wield_index()
@@ -1017,7 +1017,7 @@ function plant.get_seed_base_props(plant_def)
 end
 
 function plant.register_seed(plant_def)
-    minetest.register_node(
+    core.register_node(
         get_name(plant_def.name,"seed"),
         plant.get_seed_base_props(plant_def))
 end
@@ -1036,13 +1036,13 @@ function plant.register_root(plant_def)
     props.selection_box = nil -- clear seed selection_box
     props.stack_max = EXILE.stack_max_medium
     props.walkable = true
-    minetest.register_node(
+    core.register_node(
         get_name(plant_def.name,"root"),
         props)
 end
 
 function plant.register_fuel(plant_def)
-    minetest.register_craft({
+    core.register_craft({
             type = "fuel",
             recipe = get_name(plant_def.name),
             burntime = 1,
@@ -1053,7 +1053,7 @@ end
 local function get_seed_recipe_display(plant_def, source)
     local source_img
 
-    local source_def = minetest.registered_items[source] or minetest.registered_nodes[source]
+    local source_def = core.registered_items[source] or core.registered_nodes[source]
     if source_def then
         source_img = source_def.inventory_image
     end
@@ -1135,8 +1135,8 @@ function plant.register_all(plant_def_list)
                 plant.register_plantlike_fruiting(plant_def)
                 plant.register_plantlike_fruitless(plant_def)
                 -- compatibility with old worlds
-                minetest.register_alias(get_name(plant_def.name),
-                                        get_name(plant_def.name,"fruiting"))
+                core.register_alias(get_name(plant_def.name),
+                                    get_name(plant_def.name,"fruiting"))
             else
                 -- here only Zufani
                 plant.register_plantlike(plant_def)

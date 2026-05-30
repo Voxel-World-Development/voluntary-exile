@@ -16,15 +16,15 @@ end
 local blinkingbar = {}
 
 function EXILE.hotbar_blink(player, color)
-    if not minetest.is_player(player) then return end
+    if not core.is_player(player) then return end
     local pname = player:get_player_name()
     if blinkingbar[pname] then return end
     local img = player:hud_get_hotbar_image()
     if type(color) ~= "string" then color = "#000" end
     player:hud_set_hotbar_image(img.."^[colorize:"..color)
     blinkingbar[pname] = true
-    minetest.after(0.5, function()
-                       if minetest.is_player(player) then
+    core.after(0.5, function()
+                       if core.is_player(player) then
                            player:hud_set_hotbar_image(img)
                        end
                        blinkingbar[pname] = nil
@@ -32,16 +32,16 @@ function EXILE.hotbar_blink(player, color)
 end
 
 function EXILE.warn_inv_full(player)
-    if minetest.is_player(player) then
+    if core.is_player(player) then
         EXILE.hotbar_blink(player, "#F33")
-        minetest.sound_play("failure",
-                            {to_player = player:get_player_name()})
+        core.sound_play("failure",
+                        {to_player = player:get_player_name()})
     end
 end
 
-local mtinvburst = minetest.settings:get_bool("exile_drop_on_full_inv")
+local mtinvburst = core.settings:get_bool("exile_drop_on_full_inv")
 function EXILE.stop_on_inv_full(player)
-    if minetest.is_player(player) then
+    if core.is_player(player) then
         local invburst = player:get_meta():get_string("drop_on_full_inv")
         if ( not invburst and mtinvburst ) or invburst == "true" then
             return false
@@ -51,13 +51,13 @@ function EXILE.stop_on_inv_full(player)
     end
 end
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         -- Set formspec prependl
         local meta = player:get_meta()
         EXILE.apply_gui_theme(player, meta)
         -- Set hotbar textures
         local hud = meta:get_string("hud16")
-            or minetest.settings:get('exile_hud_wide_hotbar')
+            or core.settings:get('exile_hud_wide_hotbar')
             or 'false'
         EXILE.set_hotbar(player,hud)
         player:hud_set_hotbar_selected_image("gui_hotbar_selected.png")

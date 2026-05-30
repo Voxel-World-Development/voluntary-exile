@@ -152,8 +152,8 @@ local function brain(self)
             end
 
             local tod = animals.timeofday()
-            local light = minetest.get_node_light(pos) or 0
-            local lightm = minetest.get_node_light(pos, 0.5) -- daylight level
+            local light = core.get_node_light(pos) or 0
+            local lightm = core.get_node_light(pos, 0.5) -- daylight level
                 or 0
             -- pred-less, rival-less activities
             if not pred and not rival then

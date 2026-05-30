@@ -49,7 +49,7 @@ local function place_tool(itemstack, placer, pointed_thing)
     if not ufdef.walkable then return end
     -- check if a cane_plant or woody_plant and remove the node so that tool places properly
     if abdef.groups and (abdef.groups.woody_plant or abdef.groups.cane_plant) then
-        minetest.set_node(above, {name = "air"})
+        core.set_node(above, {name = "air"})
     end
     -- check if should save meta
     local idata = {fields = {}}
@@ -67,16 +67,16 @@ local function place_tool(itemstack, placer, pointed_thing)
     -- take and place tool
     itemstack:take_item(1)
     local ppos = pointed_thing.above
-    minetest.item_place_node(place_item, placer, pointed_thing)
+    core.item_place_node(place_item, placer, pointed_thing)
 
     -- save to node meta
-    local meta = minetest.get_meta(pointed_thing.above)
+    local meta = core.get_meta(pointed_thing.above)
     meta:from_table(idata)
 
     -- name for debugging
-    local pname = minetest.is_player(placer) and placer:get_player_name() or "non-player"
-    minetest.log("action", pname.." placed "..placed_name.." at "..
-                 ppos.x.."/"..ppos.y.."/"..ppos.z)
+    local pname = core.is_player(placer) and placer:get_player_name() or "non-player"
+    core.log("action", pname.." placed "..placed_name.." at "..
+             ppos.x.."/"..ppos.y.."/"..ppos.z)
     return itemstack
 end
 
@@ -86,7 +86,7 @@ local function on_dig_tool(pos, node, digger)
     local tooldef = core.registered_items[ (ndef._tool or ndef.name:sub(1, -8)) ]
     if not tooldef then return end -- no definition, return
     local meta = core.get_meta(pos) -- we use meta for protection checking
-    if minetest.is_protected(pos, digger, meta) then
+    if core.is_protected(pos, digger, meta) then
         return -- can't dig tools you don't own
     end
     EXILE.protection_on_dig(pos,node,digger,meta)
@@ -108,11 +108,11 @@ local function on_dig_tool(pos, node, digger)
     end
     -- add to player's inventory, otherwise if inventory is full and  player has stop_on_inv_full off, drop as item
     if player_inv:room_for_item("main", stack) then
-        minetest.remove_node(pos)
+        core.remove_node(pos)
         player_inv:add_item("main", stack)
     elseif not EXILE.stop_on_inv_full(digger) then
-        minetest.add_item(pos, stack)
-        minetest.remove_node(pos)
+        core.add_item(pos, stack)
+        core.remove_node(pos)
     end
 end
 
@@ -145,43 +145,43 @@ local function is_spot_valid(node, good_on)
     for i in ipairs(good_on) do
         local group = good_on[i][1]
         local num = good_on[i][2]
-        if minetest.get_item_group(node.name, group) == num then
+        if core.get_item_group(node.name, group) == num then
             return true
         end
     end
     return false
 end
     -- currently unused, replaced by crafting.crafting_item_on_rightclick
-    -- in minetest.register_node()"tech:hammer_" .. mat .. "_placed", ..)
+    -- in core.register_node()"tech:hammer_" .. mat .. "_placed", ..)
     -- opens the hammering spot GUI if the hammer is placed on a solid node
 local function open_hammering_spot_if_valid(pos, node, clicker, itemstack,
                                             pointed_thing)
     local good_on = {{"stone", 1}, {"masonry", 1}, {"boulder", 1},
         {"soft_stone", 1}, {"tree", 1}, {"log", 1}}
     local pos_under = {x = pos.x, y = pos.y - 1, z = pos.z}
-    local ground = minetest.get_node(pos_under)
+    local ground = core.get_node(pos_under)
     if is_spot_valid(ground, good_on) then
         open_hammering_spot(pos, node, clicker, itemstack, pointed_thing)
     else
-        minetest.chat_send_player(
+        core.chat_send_player(
             clicker:get_player_name(),
             "Can't do hammering here! Needs: stone, masonry, tree, or a log.")
     end
 end
 
     -- currently unused, replaced by crafting.crafting_item_on_rightclick
-    -- in minetest.register_node("tech:adze_" .. material .. "_placed", ..)
+    -- in core.register_node("tech:adze_" .. material .. "_placed", ..)
     -- opens the chopping spot GUI if the hammer is placed on a solid node
 local function open_chopping_spot_if_valid(pos, node, clicker, itemstack,
                                            pointed_thing, level)
     local good_on = {{"stone", 1}, {"masonry", 1}, {"soft_stone", 1},
         {"tree", 1}, {"log", 1}}
     local pos_under = {x = pos.x, y = pos.y - 1, z = pos.z}
-    local ground = minetest.get_node(pos_under)
+    local ground = core.get_node(pos_under)
     if is_spot_valid(ground, good_on) then
         open_chopping_spot[level](pos, node, clicker, itemstack, pointed_thing)
     else
-        minetest.chat_send_player(
+        core.chat_send_player(
             clicker:get_player_name(),
             "Can't chop here! Needs: stone, masonry, tree, or a log.")
     end
@@ -192,7 +192,7 @@ end
 -- Tools -----------------------------------------------------------------------
 
 -- simple crafting, purely with bare hands
-minetest.register_tool("tech:bare_hands",
+core.register_tool("tech:bare_hands",
         {
         description = S("Bare Hands"),
         inventory_image = "tech_bare_hands.png",
@@ -205,7 +205,7 @@ minetest.register_tool("tech:bare_hands",
         })
 
 -- crafting with bare hands on a solid base
-minetest.register_tool("tech:hand",
+core.register_tool("tech:hand",
         {
         description = S("Flat Surface"),
         inventory_image = "tech_flat_clear_surface.png",
@@ -248,7 +248,7 @@ local crude_chop2 = crude_chop3 * EXILE.t_scale2
 -- Stone knife ----------------------------
 --a crude chipped stone: 1.snap. 2. chop 3.crum
 
-minetest.register_tool("tech:stone_chopper",
+core.register_tool("tech:stone_chopper",
         {
         description = S("Stone Knife"),
         inventory_image = "tech_tool_stone_chopper.png",
@@ -282,7 +282,7 @@ minetest.register_tool("tech:stone_chopper",
     )
 
 -- Placed stone knife
-minetest.register_node("tech:stone_knife_placed",
+core.register_node("tech:stone_knife_placed",
         {
         description = S("Placed Stone Knife"),
         inventory_image = "tech_tool_stone_chopper.png",
@@ -357,32 +357,32 @@ end
 local tilling = {} -- { pos = count } keeps track of soil currently being tilled
 local function till_soil(player, wielded_item, pointed_thing)
     local toolname = wielded_item:get_name()
-    local tillspeed = minetest.registered_tools[toolname]._till_speed
+    local tillspeed = core.registered_tools[toolname]._till_speed
     if not tillspeed then
         error("till soil called from a tool with no till speed!")
     end
     if not pointed_thing or pointed_thing.type ~= "node" then return end
     local pos = pointed_thing.under
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     local abovepos = vector.new(pos.x, pos.y + 1, pos.z)
-    local above = minetest.get_node(abovepos)
-    local posstr = minetest.pos_to_string(pos)
+    local above = core.get_node(abovepos)
+    local posstr = core.pos_to_string(pos)
     if above.name ~= "air" then -- can't turn soil if there's something on top
         return
     end
-    if minetest.get_item_group(node.name, "spreading") == 1 or
-        minetest.get_item_group(node.name, "fertile_soil") >= 1 then
+    if core.get_item_group(node.name, "spreading") == 1 or
+        core.get_item_group(node.name, "fertile_soil") >= 1 then
         local uses = wielded_item:get_tool_capabilities().groupcaps.tilling.uses
         if false or not (EXILE.player_in_creative(player)) then
             wielded_item:add_wear(65535 / uses)
         end
         if not tilling[posstr] then
             tilling[posstr] = 0
-            minetest.after(10, function(tpos) tilling[tpos] = nil end, posstr)
+            core.after(10, function(tpos) tilling[tpos] = nil end, posstr)
         end
         local particle = dirt_particle(abovepos, node.name)
-        minetest.add_particlespawner(particle)
-        minetest.sound_play("nodes_nature_dig_crumbly", {pos = pos, gain = 0.5})
+        core.add_particlespawner(particle)
+        core.sound_play("nodes_nature_dig_crumbly", {pos = pos, gain = 0.5})
         tilling[posstr] = tilling[posstr] + tillspeed
         if tilling[posstr] >= 10  then
             soil.till(wielded_item, player, pointed_thing)
@@ -394,7 +394,7 @@ end
 -- digging stick ---------------------------------------
 --specialist for digging. Can also till
 
-minetest.register_tool("tech:digging_stick",
+core.register_tool("tech:digging_stick",
         {
         description = S("Digging Stick"),
         inventory_image = "tech_tool_digging_stick.png^[transformR90",
@@ -422,7 +422,7 @@ minetest.register_tool("tech:digging_stick",
     )
 
 -- Placed digging stick
-minetest.register_node("tech:digging_stick_placed",
+core.register_node("tech:digging_stick_placed",
         {
         description = S("Placed Digging Stick"),
         inventory_image = "tech_tool_digging_stick.png^[transformR90",
@@ -509,7 +509,7 @@ local function register_adze(suffix, def)
     uses.snappy = uses.snappy or 1
     uses.crumbly = uses.crumbly or 1
     -- register tool
-    minetest.register_tool(
+    core.register_tool(
         name, {
             description = S("@1 Adze", def.description),
             inventory_image = "tech_tool_adze_" .. suffix .. ".png",
@@ -538,7 +538,7 @@ local function register_adze(suffix, def)
             end,
     })
     -- register placed
-    minetest.register_node(
+    core.register_node(
         name.."_placed", {
             description = S("Placed @1 adze", def.description),
             inventory_image = "tech_tool_adze_"..suffix..".png",
@@ -629,7 +629,7 @@ register_adze("granite", {
 local function register_hammer(suffix, desc)
     -- register tool
     local name = "tech:hammer_"..suffix -- used in tool registration, placed, and recipe
-    minetest.register_tool(
+    core.register_tool(
     name, {
         description = S("@1 Hammer", desc),
         inventory_image = "tech_tool_hammer_" .. suffix .. ".png",
@@ -668,7 +668,7 @@ local function register_hammer(suffix, desc)
         sound = {breaks = "tech_tool_breaks"},
     })
     -- register placed
-    minetest.register_node(
+    core.register_node(
         name.."_placed", {
             description = S("Placed @1 Hammer", desc),
         inventory_image = "tech_tool_hammer_" .. suffix .. ".png",
@@ -728,7 +728,7 @@ register_hammer("granite", S("Granite"))
 --Stone club -----------------------------------------------
 -- A weapon. Not very good for anything else
 -- can stun animals
-minetest.register_tool("tech:stone_club",
+core.register_tool("tech:stone_club",
         {
         description = S("Stone Club"),
         inventory_image = "tech_tool_stone_club.png",
@@ -790,7 +790,7 @@ local iron_crac2 = (EXILE.hand_crac * EXILE.t_scale2) * crude * stone * iron
 -- Axe ----------------------------------------------------
 
 --Axe. best for chopping, snappy
-minetest.register_tool("tech:axe_iron",
+core.register_tool("tech:axe_iron",
         {
         description = S("Iron Axe"),
         inventory_image = "tech_tool_axe_iron.png",
@@ -819,7 +819,7 @@ minetest.register_tool("tech:axe_iron",
     )
 
 -- Placed iron axe
-minetest.register_node("tech:axe_iron_placed",
+core.register_node("tech:axe_iron_placed",
         {
         description = S("Placed Iron Axe"),
         inventory_image = "tech_tool_axe_iron.png",
@@ -870,7 +870,7 @@ crafting.register_recipe({
 -- Shovel -------------------------------------------------
 
 -- shovel... best for digging. Can also till
-minetest.register_tool("tech:shovel_iron",
+core.register_tool("tech:shovel_iron",
         {
         description = S("Iron Shovel"),
         inventory_image = "tech_tool_shovel_iron.png^[transformR90",
@@ -900,7 +900,7 @@ minetest.register_tool("tech:shovel_iron",
     )
 
 -- Placed iron shovel
-minetest.register_node("tech:shovel_iron_placed",
+core.register_node("tech:shovel_iron_placed",
         {
         description = S("Placed Iron Shovel"),
         inventory_image = "tech_tool_shovel_iron.png^[transformR90",
@@ -949,7 +949,7 @@ crafting.register_recipe({
 -- A weapon. Not very good for anything else
 -- can stun animals
 
-minetest.register_tool("tech:mace_iron",
+core.register_tool("tech:mace_iron",
         {
         description = S("Iron Mace"),
         inventory_image = "tech_tool_mace_iron.png",
@@ -983,7 +983,7 @@ crafting.register_recipe({
 -- -Pick Axe ----------------------------------------------
 -- mining, digging
 
-minetest.register_tool("tech:pickaxe_iron",
+core.register_tool("tech:pickaxe_iron",
         {
         description = S("Iron Pickaxe"),
         inventory_image = "tech_tool_pickaxe_iron.png",
@@ -1012,7 +1012,7 @@ minetest.register_tool("tech:pickaxe_iron",
         }
     )
 
-minetest.register_node("tech:pickaxe_iron_placed",
+core.register_node("tech:pickaxe_iron_placed",
         {
         description = S("Placed Iron Pickaxe"),
         inventory_image = "tech_tool_pickaxe_iron.png",
@@ -1065,7 +1065,7 @@ crafting.register_recipe({
 
 -- Iron Hoe ----------------------------------------------
 
-minetest.register_tool("tech:hoe_iron",
+core.register_tool("tech:hoe_iron",
         {
         description = S("Iron Hoe"),
         inventory_image = "tech_tool_hoe_iron.png",
@@ -1092,7 +1092,7 @@ minetest.register_tool("tech:hoe_iron",
         }
     )
 
-minetest.register_node("tech:hoe_iron_placed",
+core.register_node("tech:hoe_iron_placed",
         {
         description = S("Placed Iron Hoe"),
         inventory_image = "tech_tool_hoe_iron.png",

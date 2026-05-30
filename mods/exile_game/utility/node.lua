@@ -1,4 +1,4 @@
-local S = minetest.get_translator("exile_game")
+local S = core.get_translator("exile_game")
 
 -- check if a valid meta was given
 function EXILE.is_meta(meta)
@@ -36,7 +36,7 @@ function EXILE.switch_node(pos, node, after_place)
     if not ndef then
         error("exile_game.switch_node: attempted to switch to an invalid node "..node.name)
     end
-    minetest.swap_node(pos, node)
+    core.swap_node(pos, node)
     -- change meta desc if needed
     -- issue is that, else, we may have
     -- "creator's oldnode" remaining in desc
@@ -46,7 +46,7 @@ function EXILE.switch_node(pos, node, after_place)
     -- because our @1's @2 system may change
     -- or store in initial node a function "how to transform desc" ?
     --]]
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local creator = meta:get_string("creator")
     if creator ~= "" then
         -- get nod'es description, without the tooltip
@@ -206,8 +206,8 @@ end
 
 function EXILE.force_place(pos, node)
     assert(vector.check(pos),"exile_game.force_place: Invalid pos given")
-    minetest.remove_node(pos)
-    minetest.set_node(pos, node)
+    core.remove_node(pos)
+    core.set_node(pos, node)
 end
 
 -- Deprecated
@@ -242,8 +242,8 @@ function EXILE.pos_group(pos, group_name)
             print(debug.traceback())
         else error("pos_group: invalid pos") end
     end
-    local node_name = minetest.get_node(pos).name
-    local group_val = minetest.get_item_group(node_name, group_name)
+    local node_name = core.get_node(pos).name
+    local group_val = core.get_item_group(node_name, group_name)
     if group_val > 0 then return group_val end
 end
 
@@ -279,7 +279,7 @@ end
 
 function EXILE.get_param2(pos)
     assert(vector.check(pos),"exile_game.get_param2: Invalid pos given")
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     return node.param2
 end
 
@@ -316,31 +316,31 @@ function EXILE.on_rightclick(itemstack, user, pointed_thing, aboveorunder)
 end
 
 function EXILE.dig_up(pos, node, digger)
-    if digger == nil or not minetest.is_player(digger) then return end
+    if digger == nil or not core.is_player(digger) then return end
     -- #TODO: allow animals to dig cane plants?
     local lnode = wielded_light.get_unlit_node(node)
     local np = vector.new(pos.x,pos.y,pos.z)
-    local unode = wielded_light.get_unlit_node(minetest.get_node(np))
+    local unode = wielded_light.get_unlit_node(core.get_node(np))
     local count = 0
     local removetable = {}
     while lnode.name == unode.name do
         count = count + 1
         table.insert(removetable, vector.new(np.x, np.y, np.z))
         np.y = np.y + 1
-        unode = wielded_light.get_unlit_node(minetest.get_node(np))
+        unode = wielded_light.get_unlit_node(core.get_node(np))
     end
     if count > 0 then
         local inv = digger:get_inventory()
         if inv:room_for_item("main", lnode.name.." "..tostring(count)) then
-            if minetest.item_pickup then
-                minetest.item_pickup(ItemStack(lnode.name.." "..
+            if core.item_pickup then
+                core.item_pickup(ItemStack(lnode.name.." "..
                                                tostring(count)),
                                      digger)
             else
                 inv:add_item('main', lnode.name.." "..tostring(count))
             end
             for i = 1, #removetable do
-                minetest.set_node(removetable[i], {name = "air"})
+                core.set_node(removetable[i], {name = "air"})
             end
             return true
         else

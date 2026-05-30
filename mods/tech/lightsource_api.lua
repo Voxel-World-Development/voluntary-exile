@@ -24,7 +24,7 @@ end
 lightsource = {}
 
 function lightsource.start_burning(desc, pos)
-    minetest.get_node_timer(pos):start(desc.burn_rate)
+    core.get_node_timer(pos):start(desc.burn_rate)
 end
 
 function lightsource.restore_from_inventory(desc, pos, itemstack, nmeta, imeta)
@@ -41,7 +41,7 @@ end
 --convert fuel number to a string
 function lightsource.update_fuel_infotext(desc, pos, meta)
     local fuel_string
-    meta = meta or minetest.get_meta(pos)
+    meta = meta or core.get_meta(pos)
     local fuel = meta:get_int("fuel") -- 0 if meta field not present
     if fuel < 1 then
         fuel_string = S("Empty")
@@ -56,11 +56,11 @@ end
 
 function lightsource.save_to_inventory(desc, pos, digger, lit)
     if not digger then return false end
-    if minetest.is_protected(pos, digger:get_player_name()) then
+    if core.is_protected(pos, digger:get_player_name()) then
         return false
     end
     -- get node's meta
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local fuel = meta:get_int("fuel")
     local new_stack
     if lit then
@@ -74,42 +74,42 @@ function lightsource.save_to_inventory(desc, pos, digger, lit)
     local player_inv = digger:get_inventory()
     if player_inv:room_for_item("main", new_stack) then
         player_inv:add_item("main", new_stack)
-        minetest.remove_node(pos)
+        core.remove_node(pos)
     elseif not EXILE.stop_on_inv_full(digger) then
-        minetest.add_item(pos, new_stack)
-        minetest.remove_node(pos)
+        core.add_item(pos, new_stack)
+        core.remove_node(pos)
     end
 end
 
 local function check_for_moisture(pos)
     return climate.get_rain(pos)
-        or minetest.find_node_near(pos, 1, {"group:water"})
+        or core.find_node_near(pos, 1, {"group:water"})
 end
 
 local function check_for_air(pos)
-    return minetest.find_node_near(pos, 1, {"group:air"})
+    return core.find_node_near(pos, 1, {"group:air"})
 end
 
 function lightsource.extinguish(desc, pos)
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     node.name = desc.unlit_name
-    minetest.swap_node(pos, node)
+    core.swap_node(pos, node)
     lightsource.update_fuel_infotext(desc, pos)
-    minetest.check_for_falling(pos)
+    core.check_for_falling(pos)
 end
 
 -- FIXME: needs to actually spawn particles
 function lightsource.spawn_particles(_desc, _pos)
     -- if math.random() < 0.8 then
-    --     minetest.sound_play("tech_fire_small",{pos = pos, max_hear_distance = 10, loop = false, gain = 0.1})
+    --     core.sound_play("tech_fire_small",{pos = pos, max_hear_distance = 10, loop = false, gain = 0.1})
     --     --Smoke
-    --     minetest.add_particlespawner(ncrafting.particle_smokesmall(pos))
+    --     core.add_particlespawner(ncrafting.particle_smokesmall(pos))
     -- end
 end
 
 -- timer
 function lightsource.burn_fuel(desc, pos, meta)
-    meta = meta or minetest.get_meta(pos)
+    meta = meta or core.get_meta(pos)
     local fuel = meta:get_int("fuel")
 
     if ( fuel == 0 or not check_for_air(pos) or
@@ -127,10 +127,10 @@ function lightsource.burn_fuel(desc, pos, meta)
 end
 
 function lightsource.ignite(desc, pos, meta)
-    meta = meta or minetest.get_meta(pos)
+    meta = meta or core.get_meta(pos)
     local fuel = meta:get_int("fuel") -- 0 if non existant
     if fuel > 0 then
-        local node = minetest.get_node(pos)
+        local node = core.get_node(pos)
         node.name = desc.lit_name
         EXILE.switch_node(pos, node) -- preserve param2
         meta:set_int("fuel", fuel)
@@ -141,7 +141,7 @@ end
 function lightsource.refill(desc, pos, clicker, itemstack)
     --hit it with oil to restore
     local stack_name = itemstack:get_name()
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local fuel = meta:get_int("fuel") -- 0 if non existant
     if stack_name == desc.fuel_name then
         if fuel < desc.max_fuel then

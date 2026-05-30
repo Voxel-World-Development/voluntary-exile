@@ -1,4 +1,4 @@
-local wp = minetest.get_worldpath()
+local wp = core.get_worldpath()
 
 local map_is_new = io.open(wp.."/env_meta.txt", "r") == nil
 local old_v4_map = core.get_mapgen_setting("use_exile_v4_biomes")

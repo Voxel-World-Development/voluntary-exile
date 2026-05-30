@@ -6,7 +6,7 @@ local nn = nodes_nature
 local climate = climate
 
 local placeholder_id_pairs = ms.placeholder_id_pairs()
-local ignore_id = minetest.get_content_id("ignore")
+local ignore_id = core.get_content_id("ignore")
 
 local chunk_side = ms.chunk_side()
 
@@ -20,23 +20,23 @@ function nn.create_evaporator(args_in)
     local not_found = args.not_found_labels
     local ids = table.copy(placeholder_id_pairs)
     for to_find, replacement in pairs(find_replace_pairs) do
-        local find_id = minetest.get_content_id(to_find)
-        local replacement_id = minetest.get_content_id(replacement)
+        local find_id = core.get_content_id(to_find)
+        local replacement_id = core.get_content_id(replacement)
         ids[find_id] = replacement_id
     end
     local neighbor_ids = {}
     for _, neighbor in pairs(neighbors) do
-        local id = minetest.get_content_id(neighbor)
+        local id = core.get_content_id(neighbor)
         neighbor_ids[id] = true
     end
     local water_ids = {}
     for _, water in pairs(args.water_names) do
-        local id = minetest.get_content_id(water)
+        local id = core.get_content_id(water)
         water_ids[id] = true
     end
     return function(_pos_min, _pos_max, vm_data, chance_in)
         local chance = chance_in or 1/35
-        --local t1 = minetest.get_us_time()
+        --local t1 = core.get_us_time()
         local found = false
         local data = vm_data.nodes
         local data_light = vm_data.light
@@ -115,7 +115,7 @@ function nn.create_evaporator(args_in)
             end
         end
         if found then
-            --minetest.log("error", string.format("elapsed time: %g ms", (minetest.get_us_time() - t1) / 1000))
+            --core.log("error", string.format("elapsed time: %g ms", (core.get_us_time() - t1) / 1000))
             return labels_to_add, labels_to_remove
         else
             return not_found
@@ -139,20 +139,20 @@ function nn.create_soak_out_move_down(args_in)
     local dry_to_wet_ids = table.copy(placeholder_id_pairs)
     local buildable_to_liquid_ids = table.copy(placeholder_id_pairs)
     for wet, dry in pairs(wet_to_dry) do
-        local wet_id = minetest.get_content_id(wet)
-        local dry_id = minetest.get_content_id(dry)
+        local wet_id = core.get_content_id(wet)
+        local dry_id = core.get_content_id(dry)
         wet_to_dry_ids[wet_id] = dry_id
         dry_to_wet_ids[dry_id] = wet_id
     end
     for air, liquid in pairs(buildable_to_liquid) do
-        local buildable_id = minetest.get_content_id(air)
-        local liquid_id = minetest.get_content_id(liquid)
+        local buildable_id = core.get_content_id(air)
+        local liquid_id = core.get_content_id(liquid)
         buildable_to_liquid_ids[buildable_id] = liquid_id
     end
 
     -- The actual worker function
     return function(pos_min, _pos_max, vm_data, _chance)
-        --local t1 = minetest.get_us_time()
+        --local t1 = core.get_us_time()
         local hash = ms.mapchunk_hash(pos_min)
         nn.moisture_orphans[hash] = {}
         local found = false
@@ -353,7 +353,7 @@ function nn.create_soak_out_move_down(args_in)
         found = true
 
         if found then
-            --minetest.log("error", string.format("elapsed time: %g ms", (minetest.get_us_time() - t1) / 1000))
+            --core.log("error", string.format("elapsed time: %g ms", (core.get_us_time() - t1) / 1000))
             return labels_to_add, labels_to_remove
         else
             return not_found
@@ -375,25 +375,25 @@ function nn.create_gravity_soak_in(args_in)
     local liquid_to_air_ids = table.copy(placeholder_id_pairs)
     local seawater_list = args.seawater
     local seawater_ids = table.copy(placeholder_id_pairs)
-    local air_id = minetest.get_content_id(args.air)
+    local air_id = core.get_content_id(args.air)
     for wet, dry in pairs(wet_to_dry) do
-        local wet_id = minetest.get_content_id(wet)
-        local dry_id = minetest.get_content_id(dry)
+        local wet_id = core.get_content_id(wet)
+        local dry_id = core.get_content_id(dry)
         wet_to_dry_ids[wet_id] = dry_id
         dry_to_wet_ids[dry_id] = wet_id
     end
     for air, liquid in pairs(buildable_to_liquid) do
-        local buildable_id = minetest.get_content_id(air)
-        local liquid_id = minetest.get_content_id(liquid)
+        local buildable_id = core.get_content_id(air)
+        local liquid_id = core.get_content_id(liquid)
         buildable_to_liquid_ids[buildable_id] = liquid_id
         liquid_to_air_ids[liquid_id] = air_id
     end
     for _, seawater in pairs(seawater_list) do
-        local seawater_id = minetest.get_content_id(seawater)
+        local seawater_id = core.get_content_id(seawater)
         seawater_ids[seawater_id] = true
     end
     return function(pos_min, _pos_max, vm_data, _chance)
-        --local t1 = minetest.get_us_time()
+        --local t1 = core.get_us_time()
         local found = false
         local data = vm_data.nodes
         local hash = ms.mapchunk_hash(pos_min)
@@ -490,7 +490,7 @@ function nn.create_gravity_soak_in(args_in)
         end
 
         if found then
-            --minetest.log("error", string.format("elapsed time: %g ms", (minetest.get_us_time() - t1) / 1000))
+            --core.log("error", string.format("elapsed time: %g ms", (core.get_us_time() - t1) / 1000))
             return labels_to_add, labels_to_remove
         else
             return not_found

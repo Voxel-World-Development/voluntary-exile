@@ -12,9 +12,9 @@ Temperatures and formspec are updated at each equip/unequip action.
 -- like where do we refresh ? I would like to keep in memory the rotation of the model
 
 -- Internationalization---------------------------------------------------------
-local S = minetest.get_translator("player_api")
+local S = core.get_translator("player_api")
 local FS = function(...)
-    return minetest.formspec_escape(S(...))
+    return core.formspec_escape(S(...))
 end
 --------------------------------------------------------------------------------
 
@@ -55,7 +55,7 @@ local clothing_page = {
         local meta = player:get_meta()
         local cur_tmin = climate.get_temp_string(meta:get_int("clothing_temp_min"), meta)
         local cur_tmax = climate.get_temp_string(meta:get_int("clothing_temp_max"), meta)
-        local basetex = minetest.formspec_escape(
+        local basetex = core.formspec_escape(
             player_api.get_current_texture(player) )
 
         local formspec = {
@@ -171,7 +171,7 @@ end
 -- Allow equip if item is cloth only
 -- block blanket equip if not in bed
 -- Always allow unequip
-minetest.register_allow_player_inventory_action(
+core.register_allow_player_inventory_action(
 function(player, action,inventory, inventory_info)
     -- close old cloths
     -- used for shift click, cloths as transitory inv
@@ -202,7 +202,7 @@ end)
 -- Redirect cloths to the correct inventory if shift-click was used to equip
 local function redirect(player, inventory, from_list, from_index, fromslot)
     if inventory:is_empty(fromslot) then
-        minetest.log("Something got wrong, slot to take from is empty")
+        core.log("Something got wrong, slot to take from is empty")
         return
     end
     local stack = inventory:get_stack(fromslot, 1)
@@ -224,7 +224,7 @@ local function redirect(player, inventory, from_list, from_index, fromslot)
     if inventory:room_for_item(from_list,in_dest) then
         inventory:add_item(from_list,in_dest)
     else
-        minetest.item_drop(in_dest, player, player:get_pos())
+        core.item_drop(in_dest, player, player:get_pos())
         --EXILE.send_message(player:get_player_name(), ("Inventory is full : the clothing you wore was thrown on the floor."),2)
         EXILE.warn_inv_full(player)
     end
@@ -233,7 +233,7 @@ local function redirect(player, inventory, from_list, from_index, fromslot)
 end
 
 -- Update player's inventory and settings if cloths change
-minetest.register_on_player_inventory_action(function(player, _action,
+core.register_on_player_inventory_action(function(player, _action,
     inventory, inventory_info)
     local from_list = inventory_info.from_list
     local to_list = inventory_info.to_list
@@ -264,7 +264,7 @@ end)
 -- This is used to equip cloths from HUD main inventory
 function player_api._on_use_item(itemstack, user, _pointed_thing)
     -- deletes items (or reproduces if programmed differently - gotta fix)
-    if not (minetest.is_player(user) and itemstack) then
+    if not (core.is_player(user) and itemstack) then
         return
     end
 
@@ -311,7 +311,7 @@ function player_api._on_use_item(itemstack, user, _pointed_thing)
             p_inv:add_item("main",in_dest)
             return itemstack
         else
-            minetest.item_drop(in_dest, user, user:get_pos())
+            core.item_drop(in_dest, user, user:get_pos())
             --EXILE.send_message(user:get_player_name(), ("Inventory is full : the clothing you wore was thrown on the floor."))
             EXILE.warn_inv_full(user)
             return itemstack

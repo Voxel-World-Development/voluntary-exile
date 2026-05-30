@@ -1,9 +1,9 @@
 -- Zoom WITT
-local witt = dofile(minetest.get_modpath('exile_game').."/witt_exile/help.lua")
+local witt = dofile(core.get_modpath('exile_game').."/witt_exile/help.lua")
 
 local shown = {}
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         player:set_properties({zoom_fov = 72})
 end)
 
@@ -21,8 +21,8 @@ local function show(player)
         local luaent = ptd.ref:get_luaentity()
         local obj = luaent.name
         local extra = luaent.witt_extra or {}
-        local ndesc = minetest.registered_entities[obj]._desc
-        local icon = minetest.registered_items[obj]
+        local ndesc = core.registered_entities[obj]._desc
+        local icon = core.registered_items[obj]
         if icon then
             icon = icon.inventory_image and icon.inventory_image.."^[resize:16x16"
         end
@@ -36,7 +36,7 @@ local function show(player)
 
     if ( ptd.type ~= "node" ) then return end
 
-    local node = minetest.get_node(ptd.under)
+    local node = core.get_node(ptd.under)
     local nname = node.name
 
     if not nname then return end
@@ -61,11 +61,11 @@ local function show(player)
 end
 
 local time = 0
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
         time = time + dtime
         if time < 0.1 then return end
         time = 0
-        for _, player in ipairs(minetest.get_connected_players()) do
+        for _, player in ipairs(core.get_connected_players()) do
             local ctl = player:get_player_control()
             if ctl.zoom then
                 show(player)

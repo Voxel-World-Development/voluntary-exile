@@ -1,9 +1,9 @@
 --------------------------------------------------------------------------------
 -- Tutorial nodes
 
-local S = minetest.get_translator("tutorial_exile")
+local S = core.get_translator("tutorial_exile")
 
-minetest.register_node(
+core.register_node(
     "tutorial_exile:invisible_wall", {
         description = "Tutorial boundary wall",
         tiles = {"climate_air.png"},
@@ -23,7 +23,7 @@ minetest.register_node(
 })
 
 
-minetest.register_ore({
+core.register_ore({
         ore_type        = "stratum",
         ore             = "tutorial_exile:invisible_wall",
         wherein         = {"air"},
@@ -33,7 +33,7 @@ minetest.register_ore({
         stratum_thickness = 1,
 })
 
-minetest.register_node(
+core.register_node(
     'tutorial_exile:wall', {
         description = S('Tutorial wall'),
         tiles = {
@@ -42,7 +42,7 @@ minetest.register_node(
         groups = { not_in_creative_inventory = 1 },
 })
 
-minetest.register_node(
+core.register_node(
     'tutorial_exile:iron_wall', {
         description = S('Tutorial iron wall'),
         tiles = {{
@@ -57,18 +57,18 @@ minetest.register_node(
         groups = { not_in_creative_inventory = 1 },
 })
 
-if minetest.is_creative_enabled() then
-    minetest.override_item("tutorial_exile:invisible_wall", {
+if core.is_creative_enabled() then
+    core.override_item("tutorial_exile:invisible_wall", {
                                drawtype = "glasslike",
                                pointable = true,
                                diggable = true,
                                groups = {crumbly = 1, cracky = 3,
                                          temp_pass = 1},
     })
-    minetest.override_item('tutorial_exile:wall', {
+    core.override_item('tutorial_exile:wall', {
                                groups = {crumbly = 1, cracky = 3},
     })
-    minetest.override_item('tutorial_exile:iron_wall', {
+    core.override_item('tutorial_exile:iron_wall', {
                                groups = {crumbly = 1, cracky = 3},
     })
 end
@@ -95,20 +95,20 @@ local lpdef = {
         itemstack:replace(pfx..tostring(num))
     end,
 }
-if minetest.is_creative_enabled() then lpdef.diggable = true end
+if core.is_creative_enabled() then lpdef.diggable = true end
 for i = 1, 8 do
     local def = table.copy(lpdef)
     local name = lpname..tostring(i)
     def.tiles[1].name = name..".png"
-    if i == 1 and minetest.is_creative_enabled() then
+    if i == 1 and core.is_creative_enabled() then
         def.groups.not_in_creative_inventory = 0
     end
-    minetest.register_node("tutorial_exile:"..name, def)
+    core.register_node("tutorial_exile:"..name, def)
 end
 
 --- Inactive dummy nodes
 
-minetest.register_node(
+core.register_node(
     "tutorial_exile:sand", {
         description = S("Sand"),
         tiles = {"nodes_nature_sand.png"
@@ -119,7 +119,7 @@ minetest.register_node(
 })
 
 
-minetest.register_node(
+core.register_node(
     "tutorial_exile:wet_silt", {
         description = S("Wet Silt"),
         tiles = {"nodes_nature_silt.png^nodes_nature_mud.png",
@@ -134,7 +134,7 @@ minetest.register_node(
                    not_in_creative_inventory = 1 }
 })
 
-minetest.register_node(
+core.register_node(
     "tutorial_exile:demo_fire", {
         description = S("Demonstration fire"),
         drawtype = "nodebox",
@@ -170,7 +170,7 @@ ncrafting.register_switch(
 })
 
 
-minetest.register_node(
+core.register_node(
     'tutorial_exile:open_door', {
         description = 'Tutorial Doorway',
         drawtype = "airlike",
@@ -182,10 +182,10 @@ minetest.register_node(
         floodable = false,
         groups = { frobbable = 1, not_in_creative_inventory = 1 },
         _on_frob = function(pos)
-            minetest.swap_node(pos, {name="tutorial_exile:closed_door"})
+            core.swap_node(pos, {name="tutorial_exile:closed_door"})
         end
 })
-minetest.register_node(
+core.register_node(
     'tutorial_exile:closed_door', {
         description = S('Tutorial force field'),
         tiles = {
@@ -196,17 +196,17 @@ minetest.register_node(
         light_source = 6,
         use_texture_alpha = "blend",
         _on_frob = function(pos)
-            minetest.swap_node(pos, {name = "tutorial_exile:open_door"})
+            core.swap_node(pos, {name = "tutorial_exile:open_door"})
         end
 })
 
-if minetest.is_creative_enabled() then
-    minetest.override_item(
+if core.is_creative_enabled() then
+    core.override_item(
         "tutorial_exile:basalt_hand_switch",
         {
             groups = { switch = 1, crumbly = 1, cracky = 3 },
     })
-    minetest.override_item(
+    core.override_item(
         "tutorial_exile:open_door",
         {
             groups = { frobbable = 1, crumbly = 1, cracky = 3 },
@@ -276,11 +276,11 @@ local info = { -- #TODO: set up locales, template.txt etc
 }
 
 local function display_info(pos, player)
-    if not player or not minetest.is_player(player) then return end
-    local meta = minetest.get_meta(pos)
+    if not player or not core.is_player(player) then return end
+    local meta = core.get_meta(pos)
     local itext = meta:get("tutinfo_text")
     if itext == "delete" then
-        minetest.set_node(pos, { name = "air" })
+        core.set_node(pos, { name = "air" })
         return
     end
     itext = info[itext] or "INFO"
@@ -291,14 +291,14 @@ local function display_info(pos, player)
     local height = meta:get("tutinfo_height") or"4.5"
     local btnx = ( (tonumber(width) or 7) / 2) - 1
     local btny = height - 1.5
-    minetest.show_formspec(player:get_player_name(),
-                           "informational",
-                           "formspec_version[3]"..
-                           "size["..width..","..height.."]"..
-                           "hypertext[0.5,0.75;"..
-                           width - 1 ..","..(height-2.5)..";introtext;"..
-                           itext.."]"..
-                           "button_exit["..btnx..","..btny..";2,1;X;- X -]")
+    core.show_formspec(player:get_player_name(),
+                       "informational",
+                       "formspec_version[3]"..
+                       "size["..width..","..height.."]"..
+                       "hypertext[0.5,0.75;"..
+                       width - 1 ..","..(height-2.5)..";introtext;"..
+                       itext.."]"..
+                       "button_exit["..btnx..","..btny..";2,1;X;- X -]")
 end
 
 ncrafting.register_switch(
@@ -320,17 +320,17 @@ ncrafting.register_switch(
             display_info(pos, player)
         end,
         on_rightclick = function(pos, _, puncher)
-            if not minetest.is_player(puncher) then return end
+            if not core.is_player(puncher) then return end
             display_info(pos, puncher)
         end,
         on_punch = function(pos, _, puncher)
-            if not minetest.is_player(puncher) then return end
+            if not core.is_player(puncher) then return end
             display_info(pos, puncher)
         end,
 })
 
-if minetest.is_creative_enabled() then
-    minetest.override_item("tutorial_exile:info_node",
+if core.is_creative_enabled() then
+    core.override_item("tutorial_exile:info_node",
                            {
                                groups = { crumbly = 1, cracky = 3 },
     })
@@ -363,19 +363,19 @@ ncrafting.register_switch(
             exit_prompt(player)
         end,
         on_rightclick = function(_pos, _, puncher)
-            if not minetest.is_player(puncher) then return end
+            if not core.is_player(puncher) then return end
             exit_prompt(puncher)
         end,
         on_punch = function(_pos, _, puncher)
-            if not minetest.is_player(puncher) then return end
+            if not core.is_player(puncher) then return end
             exit_prompt(puncher)
         end,
 })
 
-if minetest.is_creative_enabled() then
-    minetest.override_item("tutorial_exile:exit_button",
-                           {
-                               groups = { crumbly = 1, cracky = 3 },
+if core.is_creative_enabled() then
+    core.override_item("tutorial_exile:exit_button",
+                       {
+                           groups = { crumbly = 1, cracky = 3 },
     })
 end
 

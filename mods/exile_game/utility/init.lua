@@ -1,4 +1,4 @@
-local modpath=minetest.get_modpath('exile_game').."/utility"
+local modpath=core.get_modpath('exile_game').."/utility"
 dofile(modpath..'/general.lua')
 dofile(modpath..'/item.lua')
 dofile(modpath..'/node.lua')

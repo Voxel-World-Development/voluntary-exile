@@ -168,7 +168,7 @@ local function tracking()
             end
         end
     end
-    minetest.after(1.5, tracking)
+    core.after(1.5, tracking)
 end
 local function begin_tracking()
     if not tracking_started then
@@ -203,7 +203,7 @@ local function TutorialShelterFire(pos)
     EXILE.switch_node(pos, "tech:small_wood_fire")
     local meta = core.get_meta(pos)
     meta:set_string("hot_air", "Y")
-    minetest.check_for_falling(pos)
+    core.check_for_falling(pos)
 
     local name = player:get_player_name()
     core.after(12, OpenFireGate, pos, player, name)

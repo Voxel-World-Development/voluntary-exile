@@ -28,7 +28,7 @@ function creative.init_creative_inventory(player)
         start_i = 0
     }
 
-    minetest.create_detached_inventory(
+    core.create_detached_inventory(
         "creative_" .. player_name, {
             allow_move = function(_inv, _from_list, _from_index, to_list,
                                   _to_index, count, player2)
@@ -50,9 +50,9 @@ function creative.init_creative_inventory(player)
             end,
             on_take = function(_inv, _listname, _index, stack, _player2)
                 if stack and stack:get_count() > 0 then
-                    minetest.log("action", player_name ..
-                                 " takes " .. stack:get_name()..
-                                 " from creative inventory")
+                    core.log("action", player_name ..
+                             " takes " .. stack:get_name()..
+                             " from creative inventory")
                 end
             end,
                                     }, player_name)
@@ -62,14 +62,14 @@ end
 
 function creative.update_creative_inventory(player_name, tab_content)
     local creative_list = {}
-    local lang_code = minetest.get_player_information(player_name).lang_code
+    local lang_code = core.get_player_information(player_name).lang_code
     local inv = player_inventory[player_name] or
         creative.init_creative_inventory(
-            minetest.get_player_by_name(player_name))
+            core.get_player_by_name(player_name))
 
-    local player_inv = minetest.get_inventory({type = "detached",
-                                               name = "creative_" ..
-                                                   player_name})
+    local player_inv = core.get_inventory({type = "detached",
+                                           name = "creative_" ..
+                                                  player_name})
 
     local items = inventory_cache[tab_content]
         or init_creative_cache(tab_content)
@@ -77,7 +77,7 @@ function creative.update_creative_inventory(player_name, tab_content)
     -- filter part : look for filter in name or short_description
     for name, def in pairs(items) do
         -- get the description in correct language
-        local desc =  minetest.get_translated_string(lang_code, def.description)
+        local desc =  core.get_translated_string(lang_code, def.description)
         -- remove accent + lowercap
         desc = EXILE.make_search_string(desc)
         -- if name (in English as in code) or description matches filter, do
@@ -95,7 +95,7 @@ function creative.update_creative_inventory(player_name, tab_content)
 end
 
 -- Create the trash field
-local trash = minetest.create_detached_inventory(
+local trash = core.create_detached_inventory(
     "creative_trash", {
         -- Allow the stack to be placed and remove it in on_put()
         -- This allows the creative inventory to restore the stack
@@ -126,11 +126,11 @@ function creative.register_tab(name, title, items)
                 local start_i = inv.start_i or 0
                 local pagenum = math.floor(start_i / (3*8) + 1)
                 local pagemax = math.ceil(inv.size / (3*8))
-                local esc = minetest.formspec_escape
+                local esc = core.formspec_escape
                 return sfinv.make_formspec_for_exile(
                     player, context,
                     "label[7.8,5;" ..
-                    minetest.colorize("#FFFF00", tostring(pagenum)) ..
+                    core.colorize("#FFFF00", tostring(pagenum)) ..
                     " / " .. tostring(pagemax) .. "]" ..
 
                     "listcolors[#00000069;#5A5A5A;#141318;#30434C;#FFF]" ..
@@ -202,10 +202,10 @@ function creative.register_tab(name, title, items)
     })
 end
 
-creative.register_tab("all", S("All"), minetest.registered_items)
-creative.register_tab("nodes", S("Nodes"), minetest.registered_nodes)
-creative.register_tab("tools", S("Tools"), minetest.registered_tools)
-creative.register_tab("craftitems", S("Items"), minetest.registered_craftitems)
+creative.register_tab("all", S("All"), core.registered_items)
+creative.register_tab("nodes", S("Nodes"), core.registered_nodes)
+creative.register_tab("tools", S("Tools"), core.registered_tools)
+creative.register_tab("craftitems", S("Items"), core.registered_craftitems)
 
 -- to be used for tab order in sfinv
 creative.tab_list = {"all", "nodes", "tools", "craftitems"}

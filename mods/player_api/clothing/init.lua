@@ -16,7 +16,7 @@ clothing = {
 }
 ]]--
 
-local modpath = minetest.get_modpath("player_api")
+local modpath = core.get_modpath("player_api")
 
 -- where cloths inventory and registration function are defined
 dofile(modpath .. "/clothing/cloth_definitions.lua")
@@ -29,7 +29,7 @@ dofile(modpath .. "/clothing/equip.lua")
 
 -- update texture, temp and armor effects, and clothing tab formspec
 function player_api.update_player(player)
-    if not minetest.is_player(player) then
+    if not core.is_player(player) then
         return
     end
     -- update texture

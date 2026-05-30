@@ -20,12 +20,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 --]]
 
-dofile(minetest.get_modpath("rings") .. "/noise.lua")
+dofile(core.get_modpath("rings") .. "/noise.lua")
 noise_handler = noise_handler
 
-local c_ring_o = minetest.get_content_id("rings:antiquorium")
+local c_ring_o = core.get_content_id("rings:antiquorium")
 -- outer shell material
-local c_ring_i = minetest.get_content_id("rings:moon_glass")
+local c_ring_i = core.get_content_id("rings:moon_glass")
 -- inner shell material -- TODO: replace this with a glowing material
 
 --[[ allow tree trunks to "grow" through rings by not deleting them during ring creation --]]
@@ -34,7 +34,7 @@ local c_ring_i = minetest.get_content_id("rings:moon_glass")
 
 local c_node_list = {}
 -- get content ids for all tree types
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
         local nn_tree_lists = core.ipc_get("nodes_nature:tree_list")
         for _, treelist in pairs(nn_tree_lists) do
             local tree = core.registered_nodes[treelist.tree]
@@ -89,7 +89,7 @@ local nobj_3d_r = noise_handler.get_noise_object(np_3d_ring, chunk_size)
 
 local data = {}
 
-minetest.register_on_generated(function(vm, minp, maxp, blockseed)
+core.register_on_generated(function(vm, minp, maxp, blockseed)
     -- check block elevation (not too high or low)
     if maxp.y < 40 or minp.y > 80 then
         return

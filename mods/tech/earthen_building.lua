@@ -12,7 +12,7 @@ local c_alpha = EXILE.compat_alpha
 -- walls made from stacked stones (no mortar, hence dry)
 -- made from loose found stones
 
-minetest.register_node(
+core.register_node(
     "tech:drystack", {
         description = S("Drystack"),
         tiles = {"tech_drystack.png"},
@@ -44,7 +44,7 @@ stairs.register_stair_and_slab({
 ------------------------------------------
 --MUDBRICK
 
-minetest.register_node(
+core.register_node(
     'tech:mudbrick', {
         description = S('Mudbrick'),
         tiles = {"tech_mudbrick.png"},
@@ -74,7 +74,7 @@ stairs.register_stair_and_slab({
 ------------------------------------------
 --RAMMED EARTH
 
-minetest.register_node('tech:rammed_earth', {
+core.register_node('tech:rammed_earth', {
                            description = S('Rammed Earth'),
                            tiles = {
                                "tech_rammed_earth.png",
@@ -175,8 +175,8 @@ for i = 1, #soiltable do
         if j > 1 then wicker = wicker.."^nodes_nature_mud.png" end
         wdef2.tiles = {wicker, tile, tile, tile, tile, tile }
 
-        minetest.register_node(bn..soiltable[i]..wtable[j],
-                               wdef2)
+        core.register_node(bn..soiltable[i]..wtable[j],
+                           wdef2)
     end
     tgcr.register_replacement(bn..soiltable[i]..wtable[1],
                               bn..soiltable[i]..wtable[2], c.REPLACEMENT_WET)
@@ -189,20 +189,20 @@ for i = 1, #soiltable do
 end
 
 local function wellmaker(user,itemstack, pointed_thing)
-    if not user or not minetest.is_player(user) then return end
+    if not user or not core.is_player(user) then return end
     if not pointed_thing or pointed_thing.type ~= "node" then return end
-    local node = minetest.get_node(pointed_thing.under)
-    if minetest.get_item_group(node.name, "sediment") == 0 then return end
-    local def = minetest.registered_nodes[node.name]
+    local node = core.get_node(pointed_thing.under)
+    if core.get_item_group(node.name, "sediment") == 0 then return end
+    local def = core.registered_nodes[node.name]
     if not def then return end
     if type(def.drop) == "table" then
         -- #TODO: Handle tables in soil def, or replace with a better system
         return
     end
     local soil = string.gsub(def.drop or def.name, def.mod_origin..":", "")
-    local look = minetest.yaw_to_dir(user:get_look_horizontal())
-    local p2 = minetest.dir_to_wallmounted(look)
-    minetest.set_node(pointed_thing.under, {name = bn..soil, param2 = p2})
+    local look = core.yaw_to_dir(user:get_look_horizontal())
+    local p2 = core.dir_to_wallmounted(look)
+    core.set_node(pointed_thing.under, {name = bn..soil, param2 = p2})
     if EXILE.player_in_creative(user) then return end
     itemstack:take_item()
     return itemstack
@@ -211,7 +211,7 @@ end
 -----------------------------------------------------------
 --WATTLE
 
-minetest.register_node(
+core.register_node(
     'tech:wattle', {
         description = S('Wattle'),
         drawtype = "nodebox",
@@ -258,7 +258,7 @@ minetest.register_node(
 })
 
 --a crude window... or for resource saving
-minetest.register_node(
+core.register_node(
     'tech:wattle_loose', {
         description = S('Loose Wattle'),
         drawtype = "nodebox",
@@ -306,7 +306,7 @@ ncrafting.register_sieve("tech:wattle")
 ncrafting.register_sieve("tech:wattle_loose")
 
 --Add mud to your wattles
-minetest.register_node(
+core.register_node(
     'tech:wattle_and_daub', {
         description = S('Wattle and Daub'),
         drawtype = "nodebox",
@@ -356,14 +356,14 @@ minetest.register_node(
 --TODO: Make it detect wattle or doors and rotate itself to match
 
 local function wdf_connect_to_door(pos)
-    local pnode = minetest.get_node(pos)
-    local door = minetest.find_nodes_in_area(
+    local pnode = core.get_node(pos)
+    local door = core.find_nodes_in_area(
         {x = pos.x - 1, y = pos.y - 2, z = pos.z - 1},
         {x = pos.x + 1, y = pos.y + 2, z = pos.z + 1},
         {"group:door"}  )
     if #door > 0 then -- #TODO: Replace this big ugly table
         local vec = vector.round(vector.direction(pos, door[1]))
-        local dnode = minetest.get_node(door[1])
+        local dnode = core.get_node(door[1])
         if vec.x == 1 then --east
             if dnode.param2 == 2 then pnode.param2 = 20 end
             if dnode.param2 == 0 then pnode.param2 = 2  end
@@ -387,13 +387,13 @@ local function wdf_connect_to_door(pos)
             if dnode.param2 == 3 then pnode.param2 = 9  end
             if dnode.param2 == 1 then pnode.param2 = 7  end
         end
-        minetest.swap_node(pos, {name = "tech:wattle_door_frame",
-                                 param1 = pnode.param1,
-                                 param2 = pnode.param2})
+        core.swap_node(pos, {name = "tech:wattle_door_frame",
+                             param1 = pnode.param1,
+                             param2 = pnode.param2})
     end
 end
 
-minetest.register_node(
+core.register_node(
     'tech:wattle_door_frame', {
         description = S('Wattle Door Frame'),
         drawtype = "nodebox",
@@ -424,7 +424,7 @@ minetest.register_node(
 ------------------------------------------
 --THATCH
 
-minetest.register_node(
+core.register_node(
     'tech:thatch', {
         description = S('Thatch'),
         tiles = {"tech_thatch.png"},
@@ -440,9 +440,9 @@ minetest.register_node(
         on_burn = function(pos)
             if math.random()<0.5 then
                 EXILE.switch_node(pos, "tech:small_wood_fire")
-                minetest.check_for_falling(pos)
+                core.check_for_falling(pos)
             else
-                minetest.remove_node(pos)
+                core.remove_node(pos)
             end
         end,
 })
@@ -461,7 +461,7 @@ stairs.register_stair_and_slab({
     nodes_nature.node_sound_leaves_defaults()
 })
 
-minetest.override_item(
+core.override_item(
     "stairs:slab_thatch", {
         _use_tip = S("Combine with another slab"),
         _combines_by_hand = "tech:thatch",

@@ -4,7 +4,7 @@
 
 local mapscan = ...
 
-local wpath = minetest.get_worldpath()
+local wpath = core.get_worldpath()
 local file = io.open(wpath.."/world.mt", "r")
 
 while file do

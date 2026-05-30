@@ -17,12 +17,12 @@ local cc = {
 }
 
 local function chat_display(name, label, value)
-    minetest.chat_send_player(name, minetest.colorize(cc[1], label))
-    minetest.chat_send_player(name, minetest.colorize(cc[2], value))
+    core.chat_send_player(name, core.colorize(cc[1], label))
+    core.chat_send_player(name, core.colorize(cc[2], value))
 end
 
 local function chat_data(name, msg)
-    minetest.chat_send_player(name, minetest.colorize(cc[2], msg))
+    core.chat_send_player(name, core.colorize(cc[2], msg))
 end
 ------------------------------------
 --LIGHT METER
@@ -36,25 +36,25 @@ local light_meter = function(user, pointed_thing)
     local measure
     if pointed_thing and pointed_thing.type == "node" then
         local tgt = pointed_thing.under
-        measure = vector.check(tgt) and minetest.get_node_light(tgt) or nil
+        measure = vector.check(tgt) and core.get_node_light(tgt) or nil
         if measure == 0 then
             -- It's a solid node, the user probably wants the spot above instead
             tgt = pointed_thing.over
-            measure = vector.check(tgt) and minetest.get_node_light(tgt) or nil
+            measure = vector.check(tgt) and core.get_node_light(tgt) or nil
         end
     end
     if not measure then
         local pos = user:get_pos()
-        measure = ((minetest.get_node_light({x = pos.x,
-                                             y = pos.y,
-                                             z = pos.z})) or 0)
+        measure = ((core.get_node_light({x = pos.x,
+                                         y = pos.y,
+                                         z = pos.z})) or 0)
     end
     chat_display(name, S("LIGHT MEASUREMENT:"),
         S("LIGHT LEVEL = @1", tostring(measure)))
 end
 
 
-minetest.register_craftitem("artifacts:light_meter", {
+core.register_craftitem("artifacts:light_meter", {
     description = S("Light Meter"),
     inventory_image = "artifacts_light_meter.png",
     stack_max = 1,
@@ -84,14 +84,14 @@ local function init_probe(user, pointed_thing)
         return
     end
 
-    local under = minetest.get_node(pointed_thing.under)
+    local under = core.get_node(pointed_thing.under)
     local param2 = under.param2
-    local nodedef = minetest.registered_nodes[under.name]
+    local nodedef = core.registered_nodes[under.name]
     if not nodedef then
         return
     end
     local name = user:get_player_name()
-    local meta = minetest.get_meta(pointed_thing.under)
+    local meta = core.get_meta(pointed_thing.under)
     return  name, meta, nodedef, param2
 end
 
@@ -123,12 +123,12 @@ local temp_probe = function(user, pointed_thing)
                  S("OBJECT TEMPERATURE MEASUREMENT:"),
                  S("TEMPERATURE = "))
     chat_data(name, measure)
-    --minetest.sound_play("ecobots2_tool_good",
+    --core.sound_play("ecobots2_tool_good",
     -- {gain = 0.2, pos = pos, max_hear_distance = 5})
 end
 
 
-minetest.register_craftitem("artifacts:temp_probe", {
+core.register_craftitem("artifacts:temp_probe", {
     description = S("Temperature Probe"),
     inventory_image = "artifacts_temp_probe.png",
     wield_image = "artifacts_temp_probe.png^[transformR90",
@@ -161,7 +161,7 @@ local fuel_probe = function(user, pointed_thing)
 end
 
 
-minetest.register_craftitem("artifacts:fuel_probe", {
+core.register_craftitem("artifacts:fuel_probe", {
     description = S("Fuel Probe"),
     inventory_image = "artifacts_fuel_probe.png",
     wield_image = "artifacts_fuel_probe.png^[transformR90",
@@ -194,7 +194,7 @@ local smelter_probe = function(user, pointed_thing)
 end
 
 
-minetest.register_craftitem("artifacts:smelter_probe", {
+core.register_craftitem("artifacts:smelter_probe", {
     description = S("Smelter Probe"),
     inventory_image = "artifacts_smelter_probe.png",
     wield_image = "artifacts_smelter_probe.png^[transformR90",
@@ -228,7 +228,7 @@ local potters_probe = function(user, pointed_thing)
 end
 
 
-minetest.register_craftitem("artifacts:potters_probe", {
+core.register_craftitem("artifacts:potters_probe", {
     description = S("Potter's Probe"),
     inventory_image = "artifacts_potters_probe.png",
     wield_image = "artifacts_potters_probe.png^[transformR90",
@@ -261,7 +261,7 @@ local chefs_probe = function(user, pointed_thing)
 end
 
 
-minetest.register_craftitem("artifacts:chefs_probe", {
+core.register_craftitem("artifacts:chefs_probe", {
     description = S("Chef's Probe"),
     inventory_image = "artifacts_chefs_probe.png",
     wield_image = "artifacts_chefs_probe.png^[transformR90",
@@ -286,7 +286,7 @@ local admins_probe = function(user, pointed_thing)
     if not name then
         return
     end
-    local groups = minetest.serialize(ndef.groups)
+    local groups = core.serialize(ndef.groups)
     groups = groups:gsub("return ", "")
     groups = groups:gsub("{", "")
     groups = groups:gsub("}", "")
@@ -363,7 +363,7 @@ local farmers_probe = function(user, pointed_thing)
 end
 
 
-minetest.register_craftitem("artifacts:farmers_probe", {
+core.register_craftitem("artifacts:farmers_probe", {
     description = S("Farmer's Probe"),
     inventory_image = "artifacts_farmers_probe.png",
     wield_image = "artifacts_farmers_probe.png^[transformR90",
@@ -396,7 +396,7 @@ local chisel = {
     },
     sound = {breaks = "tech_tool_breaks"},
 }
-minetest.register_tool("artifacts:antiquorium_chisel", chisel)
+core.register_tool("artifacts:antiquorium_chisel", chisel)
 
 
 
@@ -409,7 +409,7 @@ local spyglass_players = {}
 local function use_spyglass(player)
     local p_name = player:get_player_name()
     local function remove_scope()
-        if not player or not minetest.is_player(player) then
+        if not player or not core.is_player(player) then
             spyglass_players[p_name] = nil
             return
         end
@@ -435,18 +435,18 @@ local function use_spyglass(player)
             scale = { x = -100, y = -100},
             offset = {x = 0, y = 0}
     })
-    minetest.sound_play("artifacts_scope_zoom",{
-                            pos = player:get_pos(),
-                            pitch = 1 + (math.random(-10,10)/100),
-                            gain = 0.9,
-                            max_hear_distance = 4,
+    core.sound_play("artifacts_scope_zoom",{
+                        pos = player:get_pos(),
+                        pitch = 1 + (math.random(-10,10)/100),
+                        gain = 0.9,
+                        max_hear_distance = 4,
     })
     player:set_fov(10, false, .4)
 
     -- utilize this function every 0.5 seconds
     --  to check if the player should be zoomed in or not
     local function verify()
-        if not player or not minetest.is_player(player) then
+        if not player or not core.is_player(player) then
             remove_scope()
             return
         end
@@ -463,7 +463,7 @@ local function use_spyglass(player)
             return
         end
         -- still using the spyglass
-        minetest.after(0.5, verify)
+        core.after(0.5, verify)
     end
     verify()
 
@@ -497,7 +497,7 @@ local spyglass_def = {
     end,
     _place_tip = S("View far distances"),
 }
-minetest.register_craftitem("artifacts:spyglass", spyglass_def)
+core.register_craftitem("artifacts:spyglass", spyglass_def)
 
 
 ------------------------------------
@@ -513,7 +513,7 @@ local animal_probe = function(user, pointed_thing)
         local nodedef = EXILE.get_nodedef(pos)
         -- not a node, has no groups, or isn't an egg
         if not (nodedef and nodedef.groups and nodedef.groups.egg) then return end
-        local timer = minetest.get_node_timer(pos)
+        local timer = core.get_node_timer(pos)
         local timeout = timer:get_timeout()
         local gest_perc = timeout ~= 0 and math.floor((timer:get_elapsed()/timeout)*100)
         local egg_str = gest_perc and S("Gestation: @1%", gest_perc) or S("EGG IS DEAD")
@@ -524,7 +524,7 @@ local animal_probe = function(user, pointed_thing)
     elseif pointed_thing.type ~= "object" then return end
     -- getting info of the entity
     local pt_ref = pointed_thing.ref
-    if minetest.is_player(pt_ref) then
+    if core.is_player(pt_ref) then
         local pt_meta = pt_ref:get_meta()
         -- index 1 is years, index 2 is days
         local age = {
@@ -560,7 +560,7 @@ local animal_probe = function(user, pointed_thing)
         }
         local p_name = S("SELF") -- default to self if singleplayer
         -- get player name if multiplayer
-        if not minetest.is_singleplayer() then
+        if not core.is_singleplayer() then
             p_name = pt_ref:get_player_name()
         end
         -- now to send the info!
@@ -609,7 +609,7 @@ local animal_probe = function(user, pointed_thing)
 end
 
 
-minetest.register_craftitem("artifacts:animal_probe", {
+core.register_craftitem("artifacts:animal_probe", {
     description = S("Animal Probe"),
     inventory_image = "artifacts_animal_probe.png",
     wield_image = "artifacts_animal_probe.png^[transformR90",
@@ -631,7 +631,7 @@ minetest.register_craftitem("artifacts:animal_probe", {
 })
 
 -- Group probe (only for developers)
-minetest.register_craftitem("artifacts:admins_probe", {
+core.register_craftitem("artifacts:admins_probe", {
     description = S("Admin's Probe"),
     inventory_image = "artifacts_admins_probe.png",
     wield_image = "artifacts_admins_probe.png^[transformR90",

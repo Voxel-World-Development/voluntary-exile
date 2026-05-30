@@ -11,22 +11,22 @@ local function water_pot(pos, pot_name, elapsed)
     if light == 15 then
         if climate.get_rain(pos, light) or
             climate.time_since_rain(elapsed) > 0 then
-            minetest.swap_node(pos, {name = pot_name.."_freshwater"})
+            core.swap_node(pos, {name = pot_name.."_freshwater"})
             return
         end
     else
         --drain wet sediment into the pot
         --or melt snow and ice
         local posa =        {x = pos.x, y = pos.y+1, z = pos.z}
-        local name_a = minetest.get_node(posa).name
+        local name_a = core.get_node(posa).name
         if name_a == "air" then
             return true
         elseif (name_a == "nodes_nature:ice" or
                 name_a == "nodes_nature:snow_block" or
                 name_a == "nodes_nature:freshwater_source" ) then
             if climate.can_thaw(posa) then
-                minetest.swap_node(pos, {name = pot_name.."_freshwater"})
-                minetest.remove_node(posa)
+                core.swap_node(pos, {name = pot_name.."_freshwater"})
+                core.remove_node(posa)
                 return
             end
         end
@@ -36,7 +36,7 @@ end
 
 -- checks if can drink, and sets player's thirst if can
 local function drink_water(player)
-    if not minetest.is_player(player) then
+    if not core.is_player(player) then
         return
     end
     local meta = player:get_meta()
@@ -224,9 +224,9 @@ crafting.register_recipe({
 local function drink(pos, node, clicker, _itemstack, _pointed_thing)
     if drink_water(clicker) then
         EXILE.switch_node(pos, liquid_store.get_empty(node.name))
-        minetest.sound_play("nodes_nature_slurp",
-                            {pos = pos, max_hear_distance = 3,
-                             gain = 0.25})
+        core.sound_play("nodes_nature_slurp",
+                        {pos = pos, max_hear_distance = 3,
+                         gain = 0.25})
     end
 end
 
@@ -285,7 +285,7 @@ for mat, _ in pairs (mats_def) do
             return ncrafting.set_roast(pos, 5, 10)
         end
         def.on_timer = function(pos, _elapsed)
-            local name = minetest.get_node(pos).name
+            local name = core.get_node(pos).name
             -- temp of 102C
             -- change name from clay_water_salt_water to clay_water_pot_dry_salt
             if not ncrafting.roast(pos, name, name:sub(1,#name-10).."pot_dry_salt", nil, 102) then
@@ -303,7 +303,7 @@ for mat, _ in pairs (mats_def) do
 end
 
 -- pot with collectable salt
-minetest.register_node("tech:clay_water_pot_dry_salt",{
+core.register_node("tech:clay_water_pot_dry_salt",{
     description = S("Salty Clay Water Pot"),
     tiles = {
         "tech_pottery.png^tech_pot_empty.png",

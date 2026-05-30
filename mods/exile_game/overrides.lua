@@ -1,22 +1,21 @@
 --overrides.lua
---Alters base minetest functions for:
+--Alters base core functions (Luanti) for:
 --item_place
 --is_protected
 --fall damage
 
-minetest = minetest
 core = core
 
 local fall_damage_multiplier = 1.5
 
-minetest.override_item("air", { groups = { air = 1,
-                                           not_in_creative_inventory = 1} })
+core.override_item("air", { groups = { air = 1,
+                                       not_in_creative_inventory = 1} })
 
 -- check for/do on_rightclick() of pointed_thing,
--- required for our minetest.item_place() and
--- for items with a custom on_place() which does not use minetest.item_place()
+-- required for our core.item_place() and
+-- for items with a custom on_place() which does not use core.item_place()
 function EXILE.pointed_thing_on_rightclick(itemstack, placer, pointed_thing)
-    if pointed_thing.type == "node" and minetest.is_player(placer) then
+    if pointed_thing.type == "node" and core.is_player(placer) then
         local ndef = EXILE.get_nodedef( pointed_thing.under )
 
         if ndef and (ndef.override_sneak == true
@@ -51,14 +50,14 @@ function EXILE.set_craft_station_on_rightclick(func)
     end
 end
 
--- Helper for minetest.item_place, a general on_place() for empty stacks i.e.
+-- Helper for core.item_place, a general on_place() for empty stacks i.e.
 -- for hand items (creative, non-creative, ...).
 -- Opens crafting when the player pointed on top of a node of group
 -- 'craft_ground' (while excluding stairs and slopes), if air is above that
 -- node.
 -- returns: false if conditions are not met or true otherwise
 local hand_on_place = function(clicker, pointed_thing)
-    if not minetest.is_player(clicker) or not pointed_thing
+    if not core.is_player(clicker) or not pointed_thing
         or pointed_thing.type ~= "node" then
 
         return false
@@ -252,7 +251,7 @@ function EXILE.recognize_rapid_placing(itemstack, placer)
 end
 
 
------ overriding minetest.item_place, ... -----
+----- overriding core.item_place, ... -----
 
 --A new item_place that allows disabling sneak-rightclick behavior for nodes.
 --Needed for tech:stick. Also on_place() for empty hand is handled specially
@@ -260,7 +259,7 @@ end
 --As an additional option it enables to support replacements for on_rightclick()
 --whose return value could indicate whether it does also permit item_place_node()
 --(unless the wielded item does override on_place() to not call item_place()).
-function minetest.item_place(itemstack, placer, pointed_thing, param2)
+function core.item_place(itemstack, placer, pointed_thing, param2)
     --core.log("Exile.item_place")
     -- Call on_rightclick if the pointed node defines it
     local on_click = EXILE.pointed_thing_on_rightclick(itemstack, placer,
@@ -293,16 +292,16 @@ function minetest.item_place(itemstack, placer, pointed_thing, param2)
     -- no interaction with pointed thing -> just place a node
     if itemstack:get_definition( ).type == "node" then
         EXILE.recognize_rapid_placing(itemstack, placer)
-        return minetest.item_place_node( itemstack, placer,
-                                         pointed_thing, param2 )
+        return core.item_place_node( itemstack, placer,
+                                     pointed_thing, param2 )
     end
     return itemstack, nil
 end
 
 
 --Basic protection support
-local old_is_protected = minetest.is_protected
-function minetest.is_protected(pos, name, pos_meta)
+local old_is_protected = core.is_protected
+function core.is_protected(pos, name, pos_meta)
     -- custom userdata or tables with get_player_name() permitted
     name = type(name) == "string" and name
         or (type(name) == "userdata"
@@ -314,9 +313,9 @@ function minetest.is_protected(pos, name, pos_meta)
     end
     -- you can specify the meta as third argument
     pos_meta = type(pos_meta) == "userdata" and pos_meta
-        or minetest.get_meta(pos)
+        or core.get_meta(pos)
     local owner = pos_meta:get_string("owner") -- original protector of node
-    local bypass = minetest.check_player_privs(name, "protection_bypass")
+    local bypass = core.check_player_privs(name, "protection_bypass")
     -- check if owner is nil, owner is equal to name, or bypass,
     --   otherwise assume no access (false)
     local access = ( owner == ""
@@ -328,7 +327,7 @@ function minetest.is_protected(pos, name, pos_meta)
     if not access then
         local access_list = pos_meta:get_string("access_list")
         -- if access_list, then parse its json
-        access_list = access_list ~= "" and minetest.parse_json(access_list)
+        access_list = access_list ~= "" and core.parse_json(access_list)
             or nil
         if access_list then
             for _,granted in ipairs(access_list) do
@@ -344,15 +343,15 @@ function minetest.is_protected(pos, name, pos_meta)
     if not access then
         return true
     end
-    -- minetest's old protection always returns false so this is pointless...
+    -- Luanti's old protection always returns false so this is pointless...
     return old_is_protected(pos, name, pos_meta)
 end
 
-local old_node_dig = minetest.node_dig
-function minetest.node_dig(pos, node, digger)
+local old_node_dig = core.node_dig
+function core.node_dig(pos, node, digger)
     -- Return protection nail if node was nailed
     EXILE.protection_on_dig(pos,node,digger)
-    if minetest.is_player(digger)
+    if core.is_player(digger)
         and not EXILE.player_in_creative(digger) then
 
         local witem = digger:get_wielded_item()
@@ -383,11 +382,11 @@ function minetest.node_dig(pos, node, digger)
 end
 
 -- Transfer metadata from node to item and back.
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
         -- Add a preserve_metadata callback to all nodes
-        for oName, override in pairs( minetest.registered_nodes ) do
+        for oName, override in pairs( core.registered_nodes ) do
             local old_preserve_metadata = override.preserve_metadata
-            minetest.override_item(
+            core.override_item(
                 oName, {
                     preserve_metadata = function(pos, oldnode, oldmeta, drops)
                         local imeta = drops[1] and drops[1]:get_meta()
@@ -403,12 +402,12 @@ minetest.register_on_mods_loaded(function()
                     end,
             })
             local old_after_place_node = override.after_place_node
-            minetest.override_item(
+            core.override_item(
                 oName, {
                     after_place_node = function(pos, placer, itemstack,
                                                 pointed_thing)
                         local imeta = itemstack:get_meta()
-                        local meta = minetest.get_meta(pos)
+                        local meta = core.get_meta(pos)
                         EXILE.metadata.after_place_node(imeta,meta)
                         -- provides additional parameters: nodemeta, itemstack meta
                         if type(old_after_place_node) == 'function' then
@@ -422,7 +421,7 @@ minetest.register_on_mods_loaded(function()
 end)
 
 --Increase fall damage
-minetest.register_on_player_hpchange(function(player, hp_change, reason)
+core.register_on_player_hpchange(function(player, hp_change, reason)
         if reason.type == "fall" then
             hp_change = hp_change*fall_damage_multiplier
         end
@@ -461,7 +460,7 @@ local facedir_to_euler = {
     {y = math.pi/2, x = math.pi, z = 0}
 }
 
-minetest.register_entity(
+core.register_entity(
     ":__builtin:falling_node", {
         initial_properties = {
             visual = "item",
@@ -491,19 +490,19 @@ minetest.register_entity(
                     end
                 end
             end
-            local def = minetest.registered_nodes[node.name]
+            local def = core.registered_nodes[node.name]
             if not def then
                 -- Don't allow unknown nodes to fall
-                minetest.log("info",
-                             "Unknown falling node removed at "..
-                             minetest.pos_to_string(self.object:get_pos()))
+                core.log("info",
+                         "Unknown falling node removed at "..
+                         core.pos_to_string(self.object:get_pos()))
                 self.object:remove()
                 return
             end
             self.meta = meta
 
             -- Cache whether we're supposed to float on water
-            self.floats = minetest.get_item_group(node.name, "float") ~= 0
+            self.floats = core.get_item_group(node.name, "float") ~= 0
 
             -- Save liquidtype for falling water
             self.liquidtype = def.liquidtype
@@ -536,8 +535,8 @@ minetest.register_entity(
                 })
             elseif def.drawtype ~= "airlike" then
                 local itemstring = node.name
-                if minetest.is_colored_paramtype(def.paramtype2) then
-                    itemstring = minetest.itemstring_with_palette(
+                if core.is_colored_paramtype(def.paramtype2) then
+                    itemstring = core.itemstring_with_palette(
                         itemstring, node.param2)
                 end
                 -- FIXME: solution needed for paramtype2 == "leveled"
@@ -686,14 +685,14 @@ minetest.register_entity(
                 node = self.node,
                 meta = self.meta,
             }
-            return minetest.serialize(ds)
+            return core.serialize(ds)
         end,
 
         on_activate = function(self, staticdata)
             self.object:set_armor_groups({immortal = 1})
             self.object:set_acceleration(vector.new(0, -gravity, 0))
 
-            local ds = minetest.deserialize(staticdata)
+            local ds = core.deserialize(staticdata)
             if ds and ds.node then
                 self:set_node(ds.node, ds.meta)
             elseif ds then
@@ -704,7 +703,7 @@ minetest.register_entity(
         end,
 
         try_place = function(self, bcp, bcn)
-            local bcd = minetest.registered_nodes[bcn.name]
+            local bcd = core.registered_nodes[bcn.name]
             -- Add levels if dropped on same leveled node
             if bcd and bcd.paramtype2 == "leveled" and
                 bcn.name == self.node.name then
@@ -712,7 +711,7 @@ minetest.register_entity(
                 if (addlevel or 0) <= 0 then
                     addlevel = bcd.leveled
                 end
-                if minetest.add_node_level(bcp, addlevel) < addlevel then
+                if core.add_node_level(bcp, addlevel) < addlevel then
                     return true
                 elseif bcd.buildable_to then
                     -- Node level has already reached max, don't place anything
@@ -726,41 +725,41 @@ minetest.register_entity(
                 ((not self.floats or bcd.liquidtype == "none") or
                     (self.floats and self.liquidtype ~= "none"
                      and bcd.liquidtype ~= "source")) then
-                minetest.remove_node(bcp)
+                core.remove_node(bcp)
             else
                 np.y = np.y + 1
             end
 
             -- Check what's here
-            local n2 = minetest.get_node(np)
-            local nd = minetest.registered_nodes[n2.name]
+            local n2 = core.get_node(np)
+            local nd = core.registered_nodes[n2.name]
             -- If it's not air or liquid, remove node and replace it with
             -- it's drops
             if n2.name ~= "air" and (not nd or nd.liquidtype ~= "source") then
                 if nd and nd.buildable_to == false then
                     nd.on_dig(np, n2, nil)
                     -- If it's still there, it might be protected
-                    if minetest.get_node(np).name == n2.name then
+                    if core.get_node(np).name == n2.name then
                         return false
                     end
                 else
-                    minetest.remove_node(np)
+                    core.remove_node(np)
                 end
             end
 
             -- Create node
-            local def = minetest.registered_nodes[self.node.name]
+            local def = core.registered_nodes[self.node.name]
             if def then
-                minetest.add_node(np, self.node)
+                core.add_node(np, self.node)
                 if self.meta then
-                    minetest.get_meta(np):from_table(self.meta)
+                    core.get_meta(np):from_table(self.meta)
                 end
                 if def.sounds and def.sounds.place then
-                    minetest.sound_play(def.sounds.place, {pos = np}, true)
+                    core.sound_play(def.sounds.place, {pos = np}, true)
                 end
             end
             ncrafting.placement_physics(np, self.node)
-            minetest.check_for_falling(np)
+            core.check_for_falling(np)
             return true
         end,
 
@@ -771,9 +770,9 @@ minetest.register_entity(
                 local pos = self.object:get_pos()
 
                 local bcp = pos:offset(0, -0.7, 0):round()
-                local bcn = minetest.get_node(bcp)
+                local bcn = core.get_node(bcp)
 
-                local bcd = minetest.registered_nodes[bcn.name]
+                local bcd = core.registered_nodes[bcn.name]
                 if bcd and bcd.liquidtype ~= "none" then
                     if self:try_place(bcp, bcn) then
                         self.object:remove()
@@ -797,7 +796,7 @@ minetest.register_entity(
                         end
                     elseif info.axis == "y" then
                         bcp = info.node_pos
-                        bcn = minetest.get_node(bcp)
+                        bcn = core.get_node(bcp)
                         break
                     end
                 end
@@ -840,8 +839,8 @@ minetest.register_entity(
                 -- almost always indicates collision with the bottom node.
                 -- Compensate for this by checking the top node
                 bcp.y = bcp.y + 1
-                bcn = minetest.get_node(bcp)
-                local def = minetest.registered_nodes[bcn.name]
+                bcn = core.get_node(bcp)
+                local def = core.registered_nodes[bcn.name]
                 if not (def and def.walkable) then
                     failure = true -- This is unexpected, fail
                 end
@@ -853,9 +852,9 @@ minetest.register_entity(
             end
 
             if failure then
-                local drops = minetest.get_node_drops(self.node, "")
+                local drops = core.get_node_drops(self.node, "")
                 for _, item in pairs(drops) do
-                    minetest.add_item(pos, item)
+                    core.add_item(pos, item)
                 end
             end
             self.object:remove()
@@ -974,29 +973,29 @@ local function drop_attached_node(p)
     end
 end
 
-function minetest.check_single_for_falling(p)
-    local n = minetest.get_node(p)
-    if minetest.get_item_group(n.name, "falling_node") ~= 0 then
+function core.check_single_for_falling(p)
+    local n = core.get_node(p)
+    if core.get_item_group(n.name, "falling_node") ~= 0 then
         local p_bottom = vector.offset(p, 0, -1, 0)
         -- Only spawn falling node if node below is loaded
-        local n_bottom = minetest.get_node_or_nil(p_bottom)
-        local d_bottom = n_bottom and minetest.registered_nodes[n_bottom.name]
+        local n_bottom = core.get_node_or_nil(p_bottom)
+        local d_bottom = n_bottom and core.registered_nodes[n_bottom.name]
         if d_bottom then
             local same = n.name == n_bottom.name
             -- Let leveled nodes fall if it can merge with the bottom node
             if same and d_bottom.paramtype2 == "leveled" and
-                minetest.get_node_level(p_bottom) <
-                minetest.get_node_max_level(p_bottom) then
+                core.get_node_level(p_bottom) <
+                core.get_node_max_level(p_bottom) then
                 local success, _ = convert_to_falling_node(p, n)
                 return success
             end
-            local d_falling = minetest.registered_nodes[n.name]
+            local d_falling = core.registered_nodes[n.name]
             -- Otherwise only if the bottom node is considered "fall through"
             if not same and
                 (not d_bottom.walkable or d_bottom.buildable_to) and
-                ((minetest.get_item_group(n.name, "float") == 0 or
+                ((core.get_item_group(n.name, "float") == 0 or
                   d_bottom.liquidtype == "none") or
-                    (minetest.get_item_group(n.name, "float") > 0 and
+                    (core.get_item_group(n.name, "float") > 0 and
                      d_falling.liquidtype == "source" and
                      d_bottom.liquidtype ~= "source")) then
                 local success, _ = convert_to_falling_node(p, n)
@@ -1005,7 +1004,7 @@ function minetest.check_single_for_falling(p)
         end
     end
 
-    local an = minetest.get_item_group(n.name, "attached_node")
+    local an = core.get_item_group(n.name, "attached_node")
     if an ~= 0 then
         if not builtin_shared.check_attached_node(p, n, an) then
             drop_attached_node(p)

@@ -73,8 +73,8 @@ local zone_formspec -- function defined far below, but used in save code
 -- Utility functions
 
 local function generate_id(pos)
-    return minetest.sha1(tostring(minetest.get_gametime())..
-                         minetest.pos_to_string(pos))
+    return core.sha1(tostring(core.get_gametime())..
+                              core.pos_to_string(pos))
 end
 
 local function add_zbts(id)
@@ -237,8 +237,8 @@ function zone.check(pos, zone_type)
     -- Call this to ask if a pos is inside a zone of your "zone_type"
     -- Return value is depth and current zone fields
     if not zonebytype[zone_type] then
-        minetest.log("error", "attempted to check non-existent zone type "..
-                     dump(zone_type))
+        core.log("error", "attempted to check non-existent zone type "..
+                 dump(zone_type))
         return
     end
     local list = {}
@@ -303,10 +303,10 @@ local function metaload(meta) -- Deserialize zonedef values from meta
         local val = getval(meta,"ztr_"..key)
         if val then
             if vector.check(zonedef_default[key]) then -- It's a vector!
-                val = minetest.deserialize(val) or val
+                val = core.deserialize(val) or val
                 val = vector.new(val.x, val.y, val.z)
             elseif type(zonedef_default[key]) == "table" then
-                val = minetest.deserialize(val) or val
+                val = core.deserialize(val) or val
             end
             if type(zonedef_default[key]) == "number" then
                 val = tonumber(val)
@@ -322,7 +322,7 @@ local function metaload(meta) -- Deserialize zonedef values from meta
     for nm, _ in pairs(zoneinfo) do
         local val = getval(meta,"ztrd_"..nm)
         if val then
-            def["ztrd_"..nm] = minetest.deserialize(val)
+            def["ztrd_"..nm] = core.deserialize(val)
         end
     end
     calc_size(def)
@@ -355,12 +355,12 @@ local function metaset(meta, def)
     for key, _ in pairs(zonedef_default) do
         local val = def[key]
         if type(zonedef_default[key]) == "table" then
-            val = minetest.serialize(val)
+            val = core.serialize(val)
         end
         if vector.check(zonedef_default[key]) -- It's supposed to be a vector!
             and vector.check(val) then -- and it is
 
-            val = minetest.pos_to_string(val)
+            val = core.pos_to_string(val)
         end
         meta:set_string("ztr_"..key, val)
     end
@@ -374,7 +374,7 @@ local function metaset(meta, def)
                 -- must be done elsewhere, this has to run once per node
             else
                 meta:set_string("ztrd_"..nm,
-                                minetest.serialize(def["ztrd_"..nm]))
+                                core.serialize(def["ztrd_"..nm]))
             end
         end
     end
@@ -395,17 +395,17 @@ local function sink_zone(def) -- Write zonedef values out to all known triggers
     local triggers = def.triggerpos
     if triggers then
         for c = 1, #triggers do
-            local meta = minetest.get_meta(triggers[c])
+            local meta = core.get_meta(triggers[c])
             metaset(meta, def)
         end
     end
     -- Also update copies of this trigger in player inventory
-    for _, player in ipairs(minetest.get_connected_players()) do
+    for _, player in ipairs(core.get_connected_players()) do
         local plinv = player:get_inventory()
         local main = plinv:get_list("main")
         for i = 1, #main do
             local stack = main[i]
-            if minetest.get_item_group(stack:get_name(), "trigger") == 2 then
+            if core.get_item_group(stack:get_name(), "trigger") == 2 then
                 local imeta = stack:get_meta()
                 if imeta:get_string("ztr_id") == def.id then
                     metaset(imeta, def)
@@ -450,22 +450,22 @@ function zone.instance(newpos, ztable)
 
     local oid = ztable.ztr_id -- original id, before it's overwritten
     if oid and ins[oid] then
-        ztable.ztr_thispos = minetest.serialize(newpos)
+        ztable.ztr_thispos = core.serialize(newpos)
         return copy_from_ins(ztable, oid) -- restore from previously seen table
     end
     ztable.ztr_id = generate_id(newpos)
-    local thispos = minetest.deserialize(ztable.ztr_thispos)
-    local base = minetest.deserialize(ztable.ztr_base)
+    local thispos = core.deserialize(ztable.ztr_thispos)
+    local base = core.deserialize(ztable.ztr_base)
     local offset = vector.subtract(newpos, thispos)
     base = vector.add(base, offset)
-    ztable.ztr_base = minetest.serialize(base)
-    ztable.ztr_thispos = minetest.serialize(newpos)
-    local trigtable = minetest.deserialize(ztable.ztr_triggerpos)
+    ztable.ztr_base = core.serialize(base)
+    ztable.ztr_thispos = core.serialize(newpos)
+    local trigtable = core.deserialize(ztable.ztr_triggerpos)
     for i = 1, #trigtable do
         local item = vector.add(trigtable[i], offset)
         trigtable[i] = item
     end
-    ztable.ztr_triggerpos = minetest.serialize(trigtable)
+    ztable.ztr_triggerpos = core.serialize(trigtable)
     ins[oid] = table.copy(ztable) -- store this for the next trigger of this zone
     ins[oid].ztr_thispos = nil -- but not "thispos" as it will change
     return ztable
@@ -517,7 +517,7 @@ end
 
 local function node_is_loaded(pos, id)
     if not vector.check(pos) then return false end -- it's a bad entry
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     if node.name == "ignore" then
         return false
     else
@@ -553,7 +553,7 @@ local function check_triggers_loaded(id, def)
     local count = 1
     for i = 1, #def.triggerpos do
         if def.triggerpos[count] then
-            local node = minetest.get_node(def.triggerpos[count])
+            local node = core.get_node(def.triggerpos[count])
             if node.name ~= "exile_game:zone_trigger" then
                 remove_trigger(def.triggerpos[count], id)
             else
@@ -567,7 +567,7 @@ local function check_for_expiry()
     local expireme = {}
     for id, testing in pairs(zonelist) do
         if testing.noexpiry then break end -- Externally managed, no expiration
-        local ctime = minetest.get_gametime()
+        local ctime = core.get_gametime()
         if not testing.lastcheck or
             ( ctime > (testing.lastcheck + zoneduration)
               and not node_is_loaded(testing.lastcorner) ) then
@@ -582,13 +582,13 @@ local function check_for_expiry()
         check_triggers_loaded(id, testing)
     end
     for i = 1, #expireme do
-        minetest.log("action", "Expired id: ",expireme[i])
+        core.log("action", "Expired id: ",expireme[i])
         expireme[i] = nil  -- do nothing yet, just empty the table
     end
 end
 
 local timer = 0
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
         timer = timer + dtime
         if timer > checkrate then
             timer = 0
@@ -605,7 +605,7 @@ local rindex = {} -- find the name of a zone type from its index
 local idx = 1
 local comma = "" -- no comma before the first, or after the last
 
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
         for nm, val in pairs(zoneinfo) do
             dropdownstring = dropdownstring..comma..val["help"][1]
             index[nm] = idx
@@ -734,14 +734,14 @@ local function ztrecfields(pos, formname, fields, sender)
             end
         end
     end
-    local node = minetest.get_node(pos)
-    local trtype = minetest.get_item_group(node.name, "trigger")
+    local node = core.get_node(pos)
+    local trtype = core.get_item_group(node.name, "trigger")
     if trtype == nil or trtype ~= 2 then return end
-    local nmeta = minetest.get_meta(pos)
+    local nmeta = core.get_meta(pos)
     local id = nmeta:get("ztr_id")
     def = zonelist[id]
     if not def then
-        minetest.log("error", "No def found for id ",id)
+        core.log("error", "No def found for id ",id)
         return
     end
     local saveout = false
@@ -793,7 +793,7 @@ end
 
 -- Nodes -----------------------------------------------------------------
 
-minetest.register_node("exile_game:zone_trigger", {
+core.register_node("exile_game:zone_trigger", {
                            description = S("Exile zone trigger node"),
                            tiles = {"climate_air.png"},
                            drawtype = "airlike",
@@ -807,7 +807,7 @@ minetest.register_node("exile_game:zone_trigger", {
                            use_texture_alpha = "blend",
 })
 
-if minetest.is_creative_enabled() then
+if core.is_creative_enabled() then
     local zone_ovr = {
         drawtype = "glasslike",
         pointable = true,
@@ -819,7 +819,7 @@ if minetest.is_creative_enabled() then
         },
         after_place_node = function(pos, placer, itemstack, pointed_thing, nmeta, imeta)
             nmeta = nmeta or core.get_node(pos)
-            local serpos = minetest.serialize(pos)
+            local serpos = core.serialize(pos)
             nmeta:set_string("ztr_thispos", serpos)
 
             imeta = imeta or itemstack:get_meta()
@@ -845,13 +845,13 @@ if minetest.is_creative_enabled() then
             oldmeta.ztr_thispos = nil
             local def, _ = metaload(oldmeta)
             metaset(imeta, def)
-            local oinv = minetest.get_meta(pos):get_inventory()
+            local oinv = core.get_meta(pos):get_inventory()
             local list = oinv:get_lists() -- #TODO: test when we have inv ztrigs
             imeta:set_string("inventory", EXILE.invlists2string(list))
             imeta:set_string("tr_selected", oldmeta["tr_selected"])
         end,
         on_dig = function(pos, node, digger)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local id = meta:get_string("ztr_id")
             if not id then return false end
             remove_trigger(pos, id)
@@ -860,42 +860,42 @@ if minetest.is_creative_enabled() then
             local main = inv:get_list("main")
             for i = 1, #main do
                 local stack = main[i]
-                if minetest.get_item_group(stack:get_name(), "trigger") == 2 then
+                if core.get_item_group(stack:get_name(), "trigger") == 2 then
                     local imeta = stack:get_meta()
                     if imeta:get_string("ztr_id") == id then
-                        minetest.remove_node(pos)
+                        core.remove_node(pos)
                         return
                     end
                 end
             end
-            return minetest.node_dig(pos, node, digger)
+            return core.node_dig(pos, node, digger)
         end,
         on_receive_fields = function(...)
             ztrecfields(...)
         end,
         on_destruct = function(pos)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local zoneid = meta:get("ztr_id")
             remove_trigger(pos, zoneid) -- just in case on_dig didn't run
         end,
     }
-    minetest.override_item('exile_game:zone_trigger', zone_ovr)
+    core.override_item('exile_game:zone_trigger', zone_ovr)
 end
 
-minetest.register_lbm({
+core.register_lbm({
         label = "zonetriggers",
         name = "exile_game:zonetriggers",
         nodenames = "exile_game:zone_trigger",
         run_at_every_load = true,
         action = function(pos, node, dtime_s)
-            hoist_zone(minetest.get_meta(pos), pos)
+            hoist_zone(core.get_meta(pos), pos)
         end,
 })
 
 __DEBUG__ = __DEBUG__
 
 if __DEBUG__ then
-    minetest.register_chatcommand(
+    core.register_chatcommand(
         "inspectzone",{
             privs = "server",
             description = "Print list of zone ids, "..
@@ -925,7 +925,7 @@ if __DEBUG__ then
                 print("No ID containing "..param.." was found")
             end
     })
-    minetest.register_chatcommand(
+    core.register_chatcommand(
         "inspectzbts",{
             privs = "server",
             description = "Print list of zone-by-type entries, "..

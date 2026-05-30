@@ -189,7 +189,7 @@ grafitti.register_brush(
         palette = "tech:scratching"
 })
 
-minetest.override_item(
+core.override_item(
     "tech:stone_etcher", {
         _use_tip = S("Flip to stone knife"),
         _on_use_item = function(player, wielded_item, _pointed_thing)

@@ -1,30 +1,30 @@
 local c_alpha = EXILE.compat_alpha
 
 local function destruct_bed(pos, n)
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     local other
 
     if n == 2 then
-        local dir = minetest.facedir_to_dir(node.param2)
+        local dir = core.facedir_to_dir(node.param2)
         other = vector.subtract(pos, dir)
     elseif n == 1 then
-        local dir = minetest.facedir_to_dir(node.param2)
+        local dir = core.facedir_to_dir(node.param2)
         other = vector.add(pos, dir)
     end
 
     if EXILE.pos_group(other,"bed") then
         -- Swap node leaves meta, but doesn't call destruct_bed again
-        minetest.swap_node(other, {name = "air"})
-        minetest.remove_node(other) -- Now clear meta
-        minetest.check_for_falling(other)
+        core.swap_node(other, {name = "air"})
+        core.remove_node(other) -- Now clear meta
+        core.check_for_falling(other)
     end
 end
 
 
 local function is_invalid_pos(pos, player_name)
-    if minetest.is_protected(pos, player_name) and
-        not minetest.check_player_privs(player_name, "protection_bypass") then
-        minetest.record_protection_violation(pos, player_name)
+    if core.is_protected(pos, player_name) and
+        not core.check_player_privs(player_name, "protection_bypass") then
+        core.record_protection_violation(pos, player_name)
         return true
     end
 
@@ -74,7 +74,7 @@ function bed_rest.register_bed(name, def)
 
         on_place = function(itemstack, placer, pointed_thing)
             local under = pointed_thing.under
-            local node = minetest.get_node(under)
+            local node = core.get_node(under)
             local udef = EXILE.get_nodedef(under)
             if udef and udef.on_rightclick and
                 not (placer and placer:is_player() and
@@ -100,16 +100,16 @@ function bed_rest.register_bed(name, def)
             end
 
             local dir = placer and placer:get_look_dir() and
-                minetest.dir_to_facedir(placer:get_look_dir()) or 0
-            local botpos = vector.add(pos, minetest.facedir_to_dir(dir))
+                core.dir_to_facedir(placer:get_look_dir()) or 0
+            local botpos = vector.add(pos, core.facedir_to_dir(dir))
             if is_invalid_pos(botpos, playername) then
                 return itemstack
             end
 
-            minetest.set_node(pos, {name = name .. "_bottom", param2 = dir})
+            core.set_node(pos, {name = name .. "_bottom", param2 = dir})
             -- adds infotext
             EXILE.infotext_set_new(pos)
-            minetest.set_node(botpos, {name = name .. "_top", param2 = dir})
+            core.set_node(botpos, {name = name .. "_top", param2 = dir})
 
             if not (EXILE.player_in_creative(placer)) then
                 itemstack:take_item()
@@ -118,7 +118,7 @@ function bed_rest.register_bed(name, def)
         end,
 
         preserve_metadata = function(pos, oldnode, oldmeta, drops)
-            local bedInv = minetest.get_meta(pos):get_inventory()
+            local bedInv = core.get_meta(pos):get_inventory()
             local blanket=bedInv:get_stack('main',1)
             if blanket:get_count() > 0 then
                 drops[2]=blanket
@@ -137,9 +137,9 @@ function bed_rest.register_bed(name, def)
         end,
 
         on_rotate = function(pos, node, user, _, new_param2)
-            local dir = minetest.facedir_to_dir(node.param2)
+            local dir = core.facedir_to_dir(node.param2)
             local p = vector.add(pos, dir)
-            local node2 = minetest.get_node_or_nil(p)
+            local node2 = core.get_node_or_nil(p)
             -- don't rotate if second part of the bed is wrong:
             if not node2 -- if there is no second part of the bed
                 -- if it is node2 is not the top part of a bed
@@ -149,29 +149,29 @@ function bed_rest.register_bed(name, def)
 
                 return false
             end
-            if minetest.is_protected(p, user:get_player_name()) then
-                minetest.record_protection_violation(p, user:get_player_name())
+            if core.is_protected(p, user:get_player_name()) then
+                core.record_protection_violation(p, user:get_player_name())
                 return false
             end
             if new_param2 % 32 > 3 then
                 return false
             end
-            local newp = vector.add(pos, minetest.facedir_to_dir(new_param2))
-            local node3 = minetest.get_node_or_nil(newp)
-            local node_def = node3 and minetest.registered_nodes[node3.name]
+            local newp = vector.add(pos, core.facedir_to_dir(new_param2))
+            local node3 = core.get_node_or_nil(newp)
+            local node_def = node3 and core.registered_nodes[node3.name]
             if not node_def or not node_def.buildable_to then
                 return false
             end
-            if minetest.is_protected(newp, user:get_player_name()) then
-                minetest.record_protection_violation(newp, user:get_player_name())
+            if core.is_protected(newp, user:get_player_name()) then
+                core.record_protection_violation(newp, user:get_player_name())
                 return false
             end
             node.param2 = new_param2
             -- do not remove_node here - it will trigger destroy_bed()
-            minetest.swap_node(p, {name = "air"})
-            minetest.remove_node(p)
-            minetest.swap_node(pos, node)
-            minetest.swap_node(newp, {name = name .. "_top", param2 = new_param2})
+            core.swap_node(p, {name = "air"})
+            core.remove_node(p)
+            core.swap_node(pos, node)
+            core.swap_node(newp, {name = name .. "_top", param2 = new_param2})
             return true
         end,
         can_dig = function(pos, player)
@@ -190,7 +190,7 @@ function bed_rest.register_bed(name, def)
             return infotext
         end
     }
-    minetest.register_node(name .. "_bottom", bottom_def)
+    core.register_node(name .. "_bottom", bottom_def)
 
     local top_def = {
         drawtype = "nodebox",
@@ -212,8 +212,8 @@ function bed_rest.register_bed(name, def)
             destruct_bed(pos, 2)
         end,
         can_dig = function(pos, player)
-            local node = minetest.get_node(pos)
-            local dir = minetest.facedir_to_dir(node.param2)
+            local node = core.get_node(pos)
+            local dir = core.facedir_to_dir(node.param2)
             local p = vector.add(pos, dir)
             return bed_rest.can_dig(p, player)
         end,
@@ -224,9 +224,9 @@ function bed_rest.register_bed(name, def)
         on_punch = def.on_punch,
 
     }
-    minetest.register_node(name .. "_top" ,top_def)
+    core.register_node(name .. "_top" ,top_def)
 
-    minetest.register_alias(name, name .. "_bottom")
+    core.register_alias(name, name .. "_bottom")
 end
 
 
@@ -263,7 +263,7 @@ function bed_rest.register_seat(name, def)
 
         on_place = function(itemstack, placer, pointed_thing)
             local under = pointed_thing.under
-            local node = minetest.get_node(under)
+            local node = core.get_node(under)
             local udef = EXILE.get_nodedef(under)
             if udef and udef.on_rightclick and
                 not (placer and placer:is_player() and
@@ -289,9 +289,9 @@ function bed_rest.register_seat(name, def)
             end
 
             local dir = placer and placer:get_look_dir() and
-                minetest.dir_to_facedir(placer:get_look_dir()) or 0
+                core.dir_to_facedir(placer:get_look_dir()) or 0
 
-            minetest.set_node(pos, {name = name, param2 = dir})
+            core.set_node(pos, {name = name, param2 = dir})
             -- adds infotext
             EXILE.infotext_set_new(pos)
 
@@ -327,5 +327,5 @@ function bed_rest.register_seat(name, def)
     if seat_def.drawtype == "mesh" then
         seat_def.collision_box = seat_def.selection_box
     end
-    minetest.register_node(name, seat_def)
+    core.register_node(name, seat_def)
 end

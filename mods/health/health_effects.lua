@@ -109,15 +109,15 @@ local function vomit(player, meta, repeat_min, repeat_max, delay_min, delay_max,
 
     for _=1, ranrep do
         randel = randel + random(delay_min, delay_max)
-        minetest.after(
+        core.after(
             randel, function()
                 if not is_illness_valid(player,meta,life_num) then
                     return
                 end
 
                 local pos = player:get_pos()
-                minetest.sound_play("health_vomit",
-                                    {pos = pos, gain = 0.5, max_hear_distance = 2})
+                core.sound_play("health_vomit",
+                                {pos = pos, gain = 0.5, max_hear_distance = 2})
 
                 local rant = random(t_min, t_max)
                 local ranh = random(h_min, h_max)
@@ -144,7 +144,7 @@ local function stagger(player, meta, repeat_min, repeat_max,
 
     for _=1, ranrep do
         randel = randel + random(delay_min, delay_max)
-        minetest.after(
+        core.after(
             randel, function()
                 if not is_illness_valid(player,meta,life_num) then
                     return
@@ -168,14 +168,14 @@ local function organ_failure(player, repeat_min, repeat_max,
 
     local ranrep = random(repeat_min, repeat_max)
     local name = player:get_player_name()
-    append_sound(player,minetest.sound_play("health_heart",
-                                            {to_player = name, gain = 0.5}))
+    append_sound(player,core.sound_play("health_heart",
+                                        {to_player = name, gain = 0.5}))
 
     local randel = 0
 
     for _=1, ranrep do
         randel = randel + random(delay_min, delay_max)
-        minetest.after(randel, function()
+        core.after(randel, function()
                            if not is_illness_valid(player,nil,life_num) then
                                return
                            end
@@ -201,7 +201,7 @@ local function auditory_hallucination(player, repeat_min, repeat_max,
 
     for _=1, ranrep do
         randel = randel + random(delay_min, delay_max)
-        minetest.after(
+        core.after(
             randel, function()
                 if not is_illness_valid(player,nil,life_num) then
                     return
@@ -217,9 +217,9 @@ local function auditory_hallucination(player, repeat_min, repeat_max,
 
                 append_sound(
                     player,
-                    minetest.sound_play("health_hallucinate",
-                                        {to_player = name, pos = pos,
-                                         gain = random(min_gain,max_gain)}))
+                    core.sound_play("health_hallucinate",
+                                    {to_player = name, pos = pos,
+                                     gain = random(min_gain,max_gain)}))
         end)
     end
 end
@@ -309,7 +309,7 @@ local function update_list_swap(player, meta, effects_list, name, replace)
     local num = #effects_list or 0
     HEALTH.set_int(player, meta, "effects_num", num)
 
-    meta:set_string("effects_list", minetest.serialize(effects_list))
+    meta:set_string("effects_list", core.serialize(effects_list))
 
 end
 
@@ -1176,7 +1176,7 @@ function HEALTH.photosensitivity(order, player, meta, effects_list, stats)
     --you're fine unless in the sun
     local pos = player:get_pos()
     pos.y = pos.y + 0.8
-    local light = minetest.get_node_light(pos) or 0
+    local light = core.get_node_light(pos) or 0
     if light >= 13 then
 
         if order == 1 then
@@ -1241,7 +1241,7 @@ function HEALTH.meta_stim(order, player, meta, effects_list, stats)
     --only applies effect if not in bright light
     local pos = player:get_pos()
     pos.y = pos.y + 0.8
-    local light = minetest.get_node_light(pos) or 0
+    local light = core.get_node_light(pos) or 0
     if light <= 14 then
 
 
@@ -1342,10 +1342,10 @@ function HEALTH.meta_stim(order, player, meta, effects_list, stats)
             end
 
             --I am a GOD!
-            minetest.sound_play(
+            core.sound_play(
                 {name="health_superpower", gain=1},
                 {pos=pos, max_hear_distance=20})
-            minetest.add_particlespawner({
+            core.add_particlespawner({
                     amount = 80,
                     time = 18,
                     minpos = {x=pos.x+7, y=pos.y+7, z=pos.z+7},
@@ -1445,12 +1445,12 @@ end
 --this is specific to each health effect so must call that function
 function HEALTH.add_new_effect(player, name)
 
-    if not minetest.is_player(player) then
+    if not core.is_player(player) then
         return -- we don't give effects to sneachans
     end
     local meta = player:get_meta()
     local effects_list = meta:get_string("effects_list")
-    effects_list = minetest.deserialize(effects_list) or {}
+    effects_list = core.deserialize(effects_list) or {}
 
     --effect already present. call function to decide how to progress it
     for _, effect in ipairs(effects_list) do
@@ -1504,7 +1504,7 @@ function HEALTH.add_new_effect(player, name)
     table.insert(effects_list, name)
     local num = #effects_list or 0
     HEALTH.set_int(player, meta, "effects_num", num)
-    meta:set_string("effects_list", minetest.serialize(effects_list))
+    meta:set_string("effects_list", core.serialize(effects_list))
 
 end
 
@@ -1518,7 +1518,7 @@ function HEALTH.remove_new_effect(player, name)
 
     local meta = player:get_meta()
     local effects_list = meta:get_string("effects_list")
-    effects_list = minetest.deserialize(effects_list) or {}
+    effects_list = core.deserialize(effects_list) or {}
 
     --effect is present. call function to decide how to regress it
     for _, effect in ipairs(effects_list) do
@@ -1593,7 +1593,7 @@ if __DEBUG__ then
         end
         local i = data_table + 1
         if i < #effects then
-            minetest.after(
+            core.after(
                 0.1, function()
                     EXILE.yes_or_no(playername,
                                       (" Do you want to add "..effects[i].."?"),
@@ -1603,7 +1603,7 @@ if __DEBUG__ then
         end
     end
 
-    minetest.register_craftitem(
+    core.register_craftitem(
         "health:bug_test_food", {
             description = "Bug TESTING Poison",
             inventory_image = "tech_vegetable_oil.png",
@@ -1620,7 +1620,7 @@ if __DEBUG__ then
             end,
     })
 
-    minetest.register_craftitem(
+    core.register_craftitem(
         "health:bug_test_food2", {
             description = "Bug TESTING Panacea",
             inventory_image = "tech_vegetable_oil.png",
@@ -1632,7 +1632,7 @@ if __DEBUG__ then
 
                 local meta = user:get_meta()
                 meta:set_int("effects_num", 0 )
-                meta:set_string("effects_list", minetest.serialize({}))
+                meta:set_string("effects_list", core.serialize({}))
             end,
     })
 

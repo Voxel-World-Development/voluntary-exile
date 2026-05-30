@@ -22,8 +22,8 @@ local heat = 450
 local on_dig = function(pos, node, digger)
     if not core.is_player(digger) then return end
 
-    local meta = minetest.get_meta(pos)
-    if minetest.is_protected(pos, digger, meta) then
+    local meta = core.get_meta(pos)
+    if core.is_protected(pos, digger, meta) then
         return false
     end
 
@@ -41,10 +41,10 @@ local on_dig = function(pos, node, digger)
     local player_inv = digger:get_inventory()
     if player_inv:room_for_item("main", new_stack) then
         player_inv:add_item("main", new_stack)
-        minetest.remove_node(pos)
+        core.remove_node(pos)
     elseif not EXILE.stop_on_inv_full(digger) then
-        minetest.add_item(pos, new_stack)
-        minetest.remove_node(pos)
+        core.add_item(pos, new_stack)
+        core.remove_node(pos)
     end
 end
 
@@ -69,8 +69,8 @@ end
 -------------------------------------------
 --drop dead torch. Fuel used up or damaged somehow.
 local function drop_dead_torch(pos)
-    minetest.add_item(pos, ItemStack('tech:stick'))
-    minetest.set_node(pos, {name = 'air'})
+    core.add_item(pos, ItemStack('tech:stick'))
+    core.set_node(pos, {name = 'air'})
 end
 
 -------------------------------------------
@@ -78,13 +78,13 @@ end
 local function can_burn_air(pos)
     --extinguish
     if climate.get_rain(pos)
-    or minetest.find_node_near(pos, 1, {"group:water"}) then
+    or core.find_node_near(pos, 1, {"group:water"}) then
         drop_dead_torch(pos)
         return false
     end
 
     --check for the presence of air
-    if minetest.find_node_near(pos, 1, {"air"}) then
+    if core.find_node_near(pos, 1, {"air"}) then
         return true
     else
         --go out
@@ -96,11 +96,11 @@ end
 --Particle Effects
 local function torch_fire_on(pos)
     if math.random()<0.8 then
-        minetest.sound_play("tech_fire_small",
+        core.sound_play("tech_fire_small",
                             {pos=pos, max_hear_distance = 10,
                              loop=false, gain=0.1})
         --Smoke
-        minetest.add_particlespawner(ncrafting.particle_smokesmall(pos))
+        core.add_particlespawner(ncrafting.particle_smokesmall(pos))
     end
 end
 
@@ -109,8 +109,8 @@ end
 
 local function on_throw(itemstack, dropper, pos)
     -- newpos = {x = pos.x, y = pos.y+1.5, z=pos.z} -- Add vector to put it forward
-    local obj = minetest.add_entity({x = pos.x, y = pos.y+1.5, z = pos.z},
-        "tech:torch_entity")
+    local obj = core.add_entity({x = pos.x, y = pos.y+1.5, z = pos.z},
+                                "tech:torch_entity")
     --fuel of thrown torch is current fuel, or base_fuel if new torch
     local fuel = tonumber(itemstack:get_meta():get("fuel")) or base_fuel
     obj:get_luaentity(obj):set_fuel(fuel)
@@ -138,25 +138,25 @@ function torch_entity:on_step(_dtime, _moveresult)
     if vel.y == 0 then
 
         local pos = self.object:get_pos()
-        local here = minetest.get_node(pos)
-        local def = minetest.registered_nodes[here.name]
+        local here = core.get_node(pos)
+        local def = core.registered_nodes[here.name]
         if not here.name then -- we're in an unloaded spot, just forget it
             self.remove()
             return
         end
         if def.groups.water and def.groups.water > 0 then
-            minetest.sound_play("nodes_nature_cool_lava",
-                                {pos = pos, max_hear_distance = 16, gain = 0.1})
+            core.sound_play("nodes_nature_cool_lava",
+                            {pos = pos, max_hear_distance = 16, gain = 0.1})
         elseif def.groups.igniter and def.groups.igniter > 0 then
-            minetest.sound_play("inferno_extinguish_flame.2",
-                                {pos = pos, max_hear_distance = 16, gain = 0.1})
+            core.sound_play("inferno_extinguish_flame.2",
+                            {pos = pos, max_hear_distance = 16, gain = 0.1})
         elseif not def.buildable_to then
             local torchent = ItemStack("tech:torch")
             torchent:get_meta():set_int("fuel", self.fuel)
-            minetest.item_drop(torchent, nil, pos)
+            core.item_drop(torchent, nil, pos)
         else
-            minetest.place_node(pos, {name = "tech:torch"})
-            local heremeta = minetest.get_meta(pos)
+            core.place_node(pos, {name = "tech:torch"})
+            local heremeta = core.get_meta(pos)
             heremeta:set_int("fuel", self.fuel)
         end
         self.object:remove()
@@ -169,19 +169,19 @@ function torch_entity:set_fuel(val)
     self.fuel = val
 end
 
-minetest.register_entity("tech:torch_entity", torch_entity)
+core.register_entity("tech:torch_entity", torch_entity)
 
 -------------------------------------------
 
 local function on_flood(pos, _oldnode, _newnode)
     drop_dead_torch(pos)
-    --minetest.add_item(pos, ItemStack("tech:torch 1"))
+    --core.add_item(pos, ItemStack("tech:torch 1"))
     -- Play flame-extinguish sound if liquid is not an 'igniter'
     --[[
-        local nodedef = minetest.registered_items[newnode.name]
+        local nodedef = core.registered_items[newnode.name]
         if not (nodedef and nodedef.groups and
         nodedef.groups.igniter and nodedef.groups.igniter > 0) then
-        minetest.sound_play(
+        core.sound_play(
         "default_cool_lava",
         {pos = pos, max_hear_distance = 16, gain = 0.1}
         )
@@ -231,17 +231,17 @@ local function register_torch_node (name, given_def)
 
         on_construct = function(pos)
             --duration of burn
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             meta:set_int("fuel", base_fuel)
             --fire effects..
-            minetest.get_node_timer(pos):start(
+            core.get_node_timer(pos):start(
                 math.random(base_burn_rate-1,base_burn_rate+1))
         end,
 
         after_place_node = after_place_node,
 
         on_timer =function(pos, _elapsed)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local fuel = meta:get_int("fuel")
             if fuel < 1 then
                 drop_dead_torch(pos)
@@ -302,7 +302,7 @@ register_torch_node("tech:torch", {
             end
             return itemstack
         end
-        if ( minetest.is_player(placer)
+        if ( core.is_player(placer)
              and not placer:get_player_control().sneak) then
             local on_click = EXILE.on_rightclick(itemstack, placer,
                                                    pointed_thing)
@@ -310,7 +310,7 @@ register_torch_node("tech:torch", {
                 return on_click or itemstack
             end
         end
-        local wdir = minetest.dir_to_wallmounted(
+        local wdir = core.dir_to_wallmounted(
             vector.subtract(under, above))
         local fakestack = itemstack
         if wdir == 0 then
@@ -321,7 +321,7 @@ register_torch_node("tech:torch", {
             fakestack:set_name("tech:torch_wall")
         end
 
-        itemstack = minetest.item_place(
+        itemstack = core.item_place(
             fakestack, placer, pointed_thing, wdir)
         itemstack:set_name("tech:torch")
 

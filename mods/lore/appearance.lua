@@ -29,11 +29,11 @@ local function NewBody(player)
     player_api.add_player_hand(player)
 end
 
-minetest.register_on_newplayer(function(player)
+core.register_on_newplayer(function(player)
         NewBody(player)
 end)
 
-minetest.register_on_respawnplayer(function(player)
+core.register_on_respawnplayer(function(player)
         local meta = player:get_meta()
         if meta:get("playtime_suspended") then
             -- no new body during tutorial, but re-add the hand item
@@ -45,7 +45,7 @@ minetest.register_on_respawnplayer(function(player)
 end)
 
 -- Update appearance when the player joins
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
     -- make sure, existing players get the new hand item, too
     player_api.add_player_hand(player)
 end)

@@ -13,7 +13,7 @@ local c_alpha = EXILE.compat_alpha
 ------ MINERAL PRODUCTS
 
 -- sea salt
-minetest.register_node("tech:salt_sea", {
+core.register_node("tech:salt_sea", {
     description = S("Sea Salt"),
     tiles = {"tech_salt_refined.png"},
     inventory_image = "tech_salt_refined_icon.png",
@@ -38,7 +38,7 @@ minetest.register_node("tech:salt_sea", {
 
 --bitter maraka flour
 -- unusable flour. Requires water treatment.
-minetest.register_node(
+core.register_node(
     'tech:maraka_flour_bitter', {
         description = S('Bitter Maraka Flour'),
         tiles = {"tech_flour_bitter.png"},
@@ -59,7 +59,7 @@ minetest.register_node(
 
 -- maraka flour
 --usable flour.
-minetest.register_node(
+core.register_node(
     'tech:maraka_flour', {
         description = S('Maraka Flour'),
         tiles = {"tech_flour.png"},
@@ -72,7 +72,7 @@ minetest.register_node(
 
 
 --maraka cake, prior to baking
-minetest.register_node(
+core.register_node(
     "tech:maraka_bread", {
         description = S("Unbaked Maraka Cake"),
         tiles = {"tech_flour.png"},
@@ -90,7 +90,7 @@ minetest.register_node(
 })
 
 --maraka cake,baked
-minetest.register_node(
+core.register_node(
     "tech:maraka_bread_cooked", {
         description = S("Maraka Cake"),
         tiles = {"tech_flour_strong.png"},
@@ -110,7 +110,7 @@ minetest.register_node(
 })
 
 --maraka cake, burned
-minetest.register_node(
+core.register_node(
     "tech:maraka_bread_burned", {
         description = S("Maraka Cake Burned"),
         tiles = {"tech_flour_burned.png"},
@@ -131,7 +131,7 @@ minetest.register_node(
 
 -----------
 --Anperla
-minetest.register_node(
+core.register_node(
     "tech:peeled_anperla", {
         description = S("Peeled Anperla Tuber"),
         tiles = {"tech_flour.png"},
@@ -148,7 +148,7 @@ minetest.register_node(
         sounds = nodes_nature.node_sound_dirt_defaults(),
 })
 
-minetest.register_node(
+core.register_node(
     "tech:peeled_anperla_burned", {
         description = S("Burned Anperla Tuber"),
         tiles = {"tech_flour_burned.png"},
@@ -166,7 +166,7 @@ minetest.register_node(
         _use_tip = S("Eat"),
 })
 
-minetest.register_node(
+core.register_node(
     "tech:peeled_anperla_cooked", {
         description = S("Cooked Anperla Tuber"),
         tiles = {"tech_tuber_cooked.png"},
@@ -185,7 +185,7 @@ minetest.register_node(
 })
 
 --mash (a way to bulk cook tubers - 6 at once)
-minetest.register_node(
+core.register_node(
     "tech:mashed_anperla", {
         description = S("Mashed Anperla (uncooked)"),
         tiles = {"tech_flour.png"},
@@ -202,7 +202,7 @@ minetest.register_node(
         sounds = nodes_nature.node_sound_dirt_defaults(),
 })
 
-minetest.register_node(
+core.register_node(
     "tech:mashed_anperla_cooked", {
         description = S("Mashed Anperla"),
         tiles = {"tech_tuber_cooked.png"},
@@ -220,7 +220,7 @@ minetest.register_node(
         _use_tip = S("Eat"),
 })
 
-minetest.register_node(
+core.register_node(
     "tech:mashed_anperla_burned", {
         description = S("Burned Anperla"),
         tiles = {"tech_flour_burned.png"},
@@ -251,7 +251,7 @@ crafting.register_group_desc("cake_dough", S("cake dough"))
 
 -- rhuya flour (RAW)
 -- needs to be cooked to purify toxins
-minetest.register_node(
+core.register_node(
     "tech:rhuya_flour", {
         description = S("Raw Rhuya Flour"),
         tiles = {"tech_rhuya_flour.png"},
@@ -267,7 +267,7 @@ minetest.register_node(
 })
 
 -- purified rhuya flour
-minetest.register_node(
+core.register_node(
     "tech:rhuya_flour_cooked",  {
         description = S("Rhuya Flour"),
         tiles = {"tech_flour.png"},
@@ -285,7 +285,7 @@ minetest.register_node(
 -- HARDY rhuya flour (RAW)
 -- needs to be cooked also
 
-minetest.register_node(
+core.register_node(
     "tech:rhuya_wintery_flour", {
         description = S("Raw Hardy Rhuya Flour"),
         tiles = {"tech_rhuya_flour_wintery.png"},
@@ -302,7 +302,7 @@ minetest.register_node(
 })
 
 -- purified wintery rhuya flour
-minetest.register_node(
+core.register_node(
     "tech:rhuya_wintery_flour_cooked",  {
         description = S("Hardy Rhuya Flour"),
         tiles = {"tech_flour_strong.png"},
@@ -319,11 +319,11 @@ minetest.register_node(
 })
 
 -- better standardize node names
-minetest.register_alias_force("tech:rhuya_flour_wintery", "tech:rhuya_wintery_flour")
-minetest.register_alias_force("tech:rhuya_flour_wintery_cooked",  "tech:rhuya_wintery_flour_cooked")
+core.register_alias_force("tech:rhuya_flour_wintery", "tech:rhuya_wintery_flour")
+core.register_alias_force("tech:rhuya_flour_wintery_cooked",  "tech:rhuya_wintery_flour_cooked")
 
 -- oops, you burnt it!
-minetest.register_node(
+core.register_node(
     "tech:rhuya_flour_burned",  {
         description = S("Burnt Rhuya Flour"),
         tiles = {"tech_flour_burned.png"},
@@ -339,7 +339,7 @@ minetest.register_node(
 })
 
 -- all-purpose flour
-minetest.register_node(
+core.register_node(
     "tech:all_flour",  {
         description = S("All-Purpose Flour"),
         -- texture should always be an equal mix of cake flour and bread flour (tech_flour vs tech_flour_strong)
@@ -357,7 +357,7 @@ minetest.register_node(
 
 -- BARSHOCHA FLOUR
 -- needs to be treated with lye (potash solution) to remove toxins
-minetest.register_node(
+core.register_node(
     "tech:barszcz_flour_raw", {
         description = S("Uncured Barshocha Flour"),
         tiles = {"tech_flour_bitter.png"},
@@ -385,7 +385,7 @@ minetest.register_node(
 })
 
 -- bready flour
-minetest.register_node(
+core.register_node(
     "tech:barszcz_flour", {
         description = S("Cured Barshocha Flour"),
         tiles = {"tech_flour_strong.png"},
@@ -411,7 +411,7 @@ local dough_infection = ncrafting.dough_infection -- params; player, pos, nodede
 local dough_preserve_metadata = ncrafting.dough_preserve_metadata -- params; pos, oldnode, oldmeta, drops
 local dough_after_place_node = ncrafting.dough_after_place_node -- params; pos, placer, itemstack, pointed_thing
 
-minetest.register_node(
+core.register_node(
     "tech:maraka_dough",  {
         description = S("Maraka Dough"),
         tiles = {"tech_dough_strong.png"},
@@ -429,7 +429,7 @@ minetest.register_node(
         _ferment_temp_range = dough_yeast_temp_range,
         _ferment_to = "tech:maraka_dough_fermented",
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(ncrafting.ferment_interval)
+            core.get_node_timer(pos):start(ncrafting.ferment_interval)
         end,
         on_microbial_infection = dough_infection,
         on_timer = get_dough_on_timer(),
@@ -437,7 +437,7 @@ minetest.register_node(
         after_place_node = dough_after_place_node
 })
 
-minetest.register_node(
+core.register_node(
     "tech:rhuya_dough",  {
         description = S("Rhuya Dough"),
         tiles = {"tech_dough.png"},
@@ -455,7 +455,7 @@ minetest.register_node(
         _ferment_temp_range = dough_yeast_temp_range,
         _ferment_to = "tech:rhuya_dough_fermented",
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(ncrafting.ferment_interval)
+            core.get_node_timer(pos):start(ncrafting.ferment_interval)
         end,
         on_microbial_infection = dough_infection,
         on_timer = get_dough_on_timer(),
@@ -463,7 +463,7 @@ minetest.register_node(
         after_place_node = dough_after_place_node
 })
 
-minetest.register_node(
+core.register_node(
     "tech:rhuya_wintery_dough",  {
         description = S("Hardy Rhuya Dough"),
         tiles = {"tech_dough_strong.png"},
@@ -481,7 +481,7 @@ minetest.register_node(
         _ferment_temp_range = dough_yeast_temp_range,
         _ferment_to = "tech:rhuya_wintery_dough_fermented",
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(ncrafting.ferment_interval)
+            core.get_node_timer(pos):start(ncrafting.ferment_interval)
         end,
         on_microbial_infection = dough_infection,
         on_timer = get_dough_on_timer(0.03), -- 3% chance
@@ -489,7 +489,7 @@ minetest.register_node(
         after_place_node = dough_after_place_node
 })
 
-minetest.register_node(
+core.register_node(
     "tech:all_dough",  {
         description = S("All-Purpose Dough"),
         -- likewise to all-purpose flour, texture must be a mix of regular and strong dough
@@ -508,7 +508,7 @@ minetest.register_node(
         _ferment_temp_range = dough_yeast_temp_range,
         _ferment_to = "tech:all_dough_fermented",
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(ncrafting.ferment_interval)
+            core.get_node_timer(pos):start(ncrafting.ferment_interval)
         end,
         on_microbial_infection = dough_infection,
         on_timer = get_dough_on_timer(0.02), -- 2% chance
@@ -516,7 +516,7 @@ minetest.register_node(
         after_place_node = dough_after_place_node
 })
 
-minetest.register_node(
+core.register_node(
     "tech:barszcz_dough",  {
         description = S("Barshocha Dough"),
         tiles = {"tech_dough_strong.png"},
@@ -534,7 +534,7 @@ minetest.register_node(
         _ferment_temp_range = dough_yeast_temp_range,
         _ferment_to = "tech:barszcz_dough_fermented",
         on_construct = function(pos)
-            minetest.get_node_timer(pos):start(ncrafting.ferment_interval)
+            core.get_node_timer(pos):start(ncrafting.ferment_interval)
         end,
         on_microbial_infection = dough_infection,
         on_timer = get_dough_on_timer(0.005), -- 0.5% chance
@@ -554,7 +554,7 @@ ncrafting.register_spreadable_microbe("yeast_dough",{
 
 local ferm_dough_preserve_metadata = ncrafting.dough_fermented_preserve_metadata -- params; pos, oldnode, oldmeta, drops
 
-minetest.register_node(
+core.register_node(
     "tech:maraka_dough_fermented",  {
         description = S("Fermented @1",S("Maraka Dough")),
         tiles = {"tech_dough_strong.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
@@ -571,7 +571,7 @@ minetest.register_node(
         preserve_metadata = ferm_dough_preserve_metadata
 })
 
-minetest.register_node(
+core.register_node(
     "tech:rhuya_dough_fermented",  {
         description = S("Fermented @1",S("Rhuya Dough")),
         tiles = {"tech_dough.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
@@ -588,7 +588,7 @@ minetest.register_node(
         preserve_metadata = ferm_dough_preserve_metadata
 })
 
-minetest.register_node(
+core.register_node(
     "tech:rhuya_wintery_dough_fermented",  {
         description = S("Fermented @1",S("Hardy Rhuya Dough")),
         tiles = {"tech_dough_strong.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
@@ -608,7 +608,7 @@ minetest.register_node(
         end
 })
 
-minetest.register_node(
+core.register_node(
     "tech:barszcz_dough_fermented",  {
         description = S("Fermented @1",S("Barshocha Dough")),
         tiles = {"tech_dough_strong.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
@@ -628,7 +628,7 @@ minetest.register_node(
         end
 })
 
-minetest.register_node(
+core.register_node(
     "tech:all_dough_fermented",  {
         description = S("Fermented @1",S("All-Purpose Dough")),
         tiles = {"tech_dough_all.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
@@ -650,7 +650,7 @@ minetest.register_node(
 ---- BREADS
 
 -- peasant's bread, not much flavour, just basic bread
-minetest.register_node(
+core.register_node(
     "tech:bread_black", {
         description = S("Black Bread"),
         groups = {dig_immediate = 3, falling_node=1, baked_bread=1},
@@ -670,7 +670,7 @@ minetest.register_node(
 })
 
 -- cakey type of bread, moist and soft
-minetest.register_node(
+core.register_node(
     "tech:bread_crumbly", {
         description = S("Crumbly Bread"),
         groups = {dig_immediate = 3, falling_node=1, crumbly_bread=1},
@@ -689,7 +689,7 @@ minetest.register_node(
 })
 
 -- basically a type of flatbread
-minetest.register_node(
+core.register_node(
     "tech:bread_unleavened",  {
         description = S("Unleavened Bread"),
         tiles = {"tech_bread_unleavened.png"},
@@ -705,7 +705,7 @@ minetest.register_node(
 })
 
 -- likely similar texture to say a muffin, very cakey
-minetest.register_node(
+core.register_node(
     "tech:bread_unleavened_crumbly",  {
         description = S("Fluffy Unleavened Bread"),
         tiles = {"tech_bread_unleavened_crumbly.png"},
@@ -722,7 +722,7 @@ minetest.register_node(
 
 -- all-purpose breads
 -- reference: https://www.allrecipes.com/recipe/241680/unleavened-bread-for-communion/
-minetest.register_node(
+core.register_node(
     "tech:bread_unleavened_all",  {
         description = S("Basic Crackerbread"),
         tiles = {"tech_bread_unleavened_all.png"},
@@ -738,7 +738,7 @@ minetest.register_node(
 })
 
 -- all-purpose dough baked (not sure what it'd exactly be, but I imagine soft? - TPH)
-minetest.register_node(
+core.register_node(
     "tech:bread_all", {
         description = S("Soft Bread"),
         groups = {dig_immediate = 3, falling_node=1, baked_bread=1},
@@ -758,7 +758,7 @@ minetest.register_node(
 })
 
 -- yuck! can't eat this!
-minetest.register_node(
+core.register_node(
     "tech:bread_burned",  {
         description = S("Burned Bread"),
         groups = {dig_immediate = 3, falling_node=1, compostable=1},
@@ -944,7 +944,7 @@ end
 -- ANIMAL PRODUCTS
 
 -- cracked egg
-minetest.register_node(
+core.register_node(
     "tech:yolk_and_albumen",{
         description = S("Cracked Egg"),
         tiles = {"tech_yolkandalbumen.png"},
@@ -968,7 +968,7 @@ minetest.register_node(
 })
 
 -- cooked da egg
-minetest.register_node(
+core.register_node(
     "tech:yolk_and_albumen_cooked",{
         description = S("Fried Egg"),
         tiles = {"tech_fried_egg.png"},

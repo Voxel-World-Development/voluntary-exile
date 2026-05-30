@@ -1,9 +1,9 @@
-local S = minetest.get_translator("crafting")
+local S = core.get_translator("crafting")
 -- Crafting formspec in inventory formspec -------------------------------------
 --------------------------------------------------------------------------------
 
 -- Register help formspec as inv tab
-if not minetest.global_exists("sfinv") then error("Sfinv is missing?") end
+if not core.global_exists("sfinv") then error("Sfinv is missing?") end
 
 -- returns a formspec to show a single crafting option
 -- `pos`: string of the form "<X>,<Y>"

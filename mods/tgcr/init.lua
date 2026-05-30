@@ -84,18 +84,18 @@ end
 
 -- make_replacement(pos, "spreading:", "mod1:dirt_grassy_dry")
 function tgcr.make_replacement(pos, replacement_kind, activation_source_name)
-    local source = minetest.get_node(pos)
+    local source = core.get_node(pos)
     local target = {
         name = tgcr.find_replacement(source.name, replacement_kind,
                                      activation_source_name),
         param2 = source.param2
     }
-    local node_setter = minetest.set_node
+    local node_setter = core.set_node
     if get_replacement_cfg(replacement_kind, "discard_param2") then
         target.param2 = nil
     end
     if get_replacement_cfg(replacement_kind, "keep_meta") then
-        node_setter = minetest.swap_node
+        node_setter = core.swap_node
     end
     node_setter(pos, target)
 end
@@ -148,7 +148,7 @@ function tgcr.delayed_register_replacement(source_node_name, target_node_name,
     })
 end
 
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
         for _, arg in ipairs(delayed_args) do
             tgcr.register_replacement(arg[1], arg[2], arg[3], arg[4])
         end

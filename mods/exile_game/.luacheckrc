@@ -15,7 +15,7 @@ read_globals = {
 	"PseudoRandom", "ItemStack",
 	"intllib", "string.split",
     -- mods, mandatory dependencies for this mod
-    "sfinv", "minetest", "wielded_light"
+    "sfinv", "wielded_light"
 }
 
 exclude_files = {".luacheckrc"}

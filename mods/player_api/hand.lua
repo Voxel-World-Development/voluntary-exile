@@ -38,7 +38,7 @@ core.override_item("", {
 -- The hand
 -- does not override core.registered_items[""]
 -- use core.registered_items["player_api:hand"] instead
-minetest.register_item(
+core.register_item(
     "player_api:hand", {
         description = S("Your hand"),
         type = "none",

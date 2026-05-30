@@ -37,11 +37,11 @@ local seasons = nn.seasons
 
 -- Leafdecay
 local function leafdecay_after_destruct(pos, _oldnode, def)
-    for _, v in pairs(minetest.find_nodes_in_area(
+    for _, v in pairs(core.find_nodes_in_area(
                           vector.subtract(pos, def.radius),
                           vector.add(pos, def.radius), def.leaves)) do
-        local node = minetest.get_node(v)
-        local timer = minetest.get_node_timer(v)
+        local node = core.get_node(v)
+        local timer = core.get_node_timer(v)
         if node.param2 == 0 and not timer:is_started() then
             timer:start(random(20, 120) / 10)
         end
@@ -49,12 +49,12 @@ local function leafdecay_after_destruct(pos, _oldnode, def)
 end
 
 local function leafdecay_on_timer(pos, def)
-    if minetest.find_node_near(pos, def.radius, def.trunks) then
+    if core.find_node_near(pos, def.radius, def.trunks) then
         return false
     end
 
-    local node = minetest.get_node(pos)
-    local drops = minetest.get_node_drops(node.name)
+    local node = core.get_node(pos)
+    local drops = core.get_node_drops(node.name)
     for _, item in ipairs(drops) do
         local is_leaf
         for _, v in pairs(def.leaves) do
@@ -62,9 +62,9 @@ local function leafdecay_on_timer(pos, def)
                 is_leaf = true
             end
         end
-        if minetest.get_item_group(item, "leafdecay_drop") ~= 0 or
+        if core.get_item_group(item, "leafdecay_drop") ~= 0 or
             not is_leaf then
-            minetest.add_item({
+            core.add_item({
                     x = pos.x - 0.5 + random(),
                     y = pos.y - 0.5 + random(),
                     z = pos.z - 0.5 + random(),
@@ -72,8 +72,8 @@ local function leafdecay_on_timer(pos, def)
         end
     end
 
-    minetest.remove_node(pos)
-    minetest.check_for_falling(pos)
+    core.remove_node(pos)
+    core.check_for_falling(pos)
 end
 
 local function register_leafdecay(def)
@@ -81,18 +81,18 @@ local function register_leafdecay(def)
     assert(def.trunks)
     assert(def.radius)
     for _, v in pairs(def.trunks) do
-        minetest.override_item(v, {
-                                   after_destruct = function(pos, oldnode)
-                                       leafdecay_after_destruct(pos, oldnode,
-                                                                def)
-                                   end,
+        core.override_item(v, {
+                               after_destruct = function(pos, oldnode)
+                                   leafdecay_after_destruct(pos, oldnode,
+                                                            def)
+                               end,
         })
     end
     for _, v in pairs(def.leaves) do
-        minetest.override_item(v, {
-                                   on_timer = function(pos)
-                                       leafdecay_on_timer(pos, def)
-                                   end,
+        core.override_item(v, {
+                               on_timer = function(pos)
+                                   leafdecay_on_timer(pos, def)
+                               end,
         })
     end
 end
@@ -160,12 +160,12 @@ end
 -- e.g. has relating leaves, fruits, or trunks
 -- permits tree-less leaves and fruits to regrow from each other
 local function tree_mark_can_regrow(pos, def)
-    def = type(def) == "string" and minetest.registered_nodes[def]
-        or type(def) == "table" and minetest.registered_nodes[def.name]
+    def = type(def) == "string" and core.registered_nodes[def]
+        or type(def) == "table" and core.registered_nodes[def.name]
         or EXILE.get_nodedef(def)
     if not def then return false end
     -- get tree variant for information
-    local tree_def = minetest.registered_nodes[def.tree]
+    local tree_def = core.registered_nodes[def.tree]
     if not tree_def then
         -- oh wait, we're the tree! ah silly me
         if def and def.groups and def.groups.tree then
@@ -200,7 +200,7 @@ local function tree_mark_can_regrow(pos, def)
                 npos.z = pos.z + z
                 -- if not original position
                 if not (x == 0 and y == 0 and z == 0) then
-                    local nodename = minetest.get_node(npos).name
+                    local nodename = core.get_node(npos).name
                     nodes[nodename] = (nodes[nodename] and nodes[nodename] + 1)
                         or 1
                 end
@@ -228,20 +228,20 @@ end
 local function tree_mark_timer(pos, elapsed)
     -- let's run this around again folks!
     if seasons.is_winter() then return true end
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local saved_name = meta:get_string("saved_name")
     -- backwards compatibility for fruit (get alias of saved_name if exists)
-    if not minetest.registered_nodes[saved_name] then
-        saved_name = minetest.registered_aliases[saved_name]
+    if not core.registered_nodes[saved_name] then
+        saved_name = core.registered_aliases[saved_name]
     end
     -- Tree mark w/no name from schematic or a nil node, remove
-    if saved_name == "" or not minetest.registered_nodes[saved_name] then
-        minetest.remove_node(pos)
+    if saved_name == "" or not core.registered_nodes[saved_name] then
+        core.remove_node(pos)
         return false
     end
     -- now for nodes, timer stuff
-    local node = minetest.get_node(pos)
-    local nodedef = minetest.registered_nodes[saved_name]
+    local node = core.get_node(pos)
+    local nodedef = core.registered_nodes[saved_name]
     local timer_data = get_mark_timer_data(
         nodedef,
         ( nodedef.name:sub(-6) == "leaves" and "leaves"
@@ -249,10 +249,10 @@ local function tree_mark_timer(pos, elapsed)
           or nil ) )
     -- could not get timer_data (how???), remove node
     if not timer_data then
-        minetest.remove_node(pos)
+        core.remove_node(pos)
         return false
     end
-    local ntimer = minetest.get_node_timer(pos)
+    local ntimer = core.get_node_timer(pos)
     local timeout = ntimer:get_timeout()
     -- timer is unnecessarily long, shorten back down
     if timeout > timer_data.max then
@@ -268,10 +268,10 @@ local function tree_mark_timer(pos, elapsed)
             if node.param2 == 16 and nodedef.place_param2 then
                 node.param2 = nodedef.place_param2
             end
-            minetest.set_node(pos, {name=saved_name, param2 = node.param2})
+            core.set_node(pos, {name=saved_name, param2 = node.param2})
             -- no rain, so wait, but for a shorter time
         else
-            minetest.get_node_timer(pos):set(timer_data.mutate_time(timeout), 0)
+            core.get_node_timer(pos):set(timer_data.mutate_time(timeout), 0)
             return true
         end
     else
@@ -280,7 +280,7 @@ local function tree_mark_timer(pos, elapsed)
         if season_n == 1 and season_day < 11 then
             return true -- wait until late spring to give up on regrowth
         end
-        minetest.remove_node(pos) -- it's dead, Jim!
+        core.remove_node(pos) -- it's dead, Jim!
     end
 end
 
@@ -288,7 +288,7 @@ end
 --Mark
 --used to regrow fruit, leaves, trunks on trees
 
-minetest.register_node(
+core.register_node(
     "nodes_nature:tree_mark", {
         description = S("Tree Marker"),
         drawtype = "airlike",
@@ -308,7 +308,7 @@ minetest.register_node(
 
 -- DEBUG: uncomment to make tree marks visible and pointable
 --[[
-    minetest.override_item(
+    core.override_item(
     "nodes_nature:tree_mark", {
     tiles = {"climate_air.png"},
     post_effect_color = {a = 5, r = 254, g = 254, b = 254},
@@ -325,9 +325,9 @@ minetest.register_node(
 -- save dug tree part as a tree mark
 -- by_player parameter is currently unused (why did we have this?)
 local function save_to_tree_mark(pos, oldnode, _by_player)
-    minetest.set_node(pos, {name = "nodes_nature:tree_mark",
-                            param2 = oldnode.param2})
-    local meta = minetest.get_meta(pos)
+    core.set_node(pos, {name = "nodes_nature:tree_mark",
+                         param2 = oldnode.param2})
+    local meta = core.get_meta(pos)
     meta:set_string("saved_name", oldnode.name)
 end
 
@@ -379,7 +379,7 @@ function trees.register_leaves(name, def, tree)
     def.after_place_node = def.after_place_node or function(pos, placer,
                                                             _itemstack)
         if EXILE.player_in_creative(placer)
-            or not minetest.is_player(placer) then
+            or not core.is_player(placer) then
 
             return
         end
@@ -389,23 +389,23 @@ function trees.register_leaves(name, def, tree)
 
     def.after_destruct = def.after_destruct or function(pos, node)
         -- wild
-        if node.param2 < 128 and minetest.is_creative_enabled() == false then
+        if node.param2 < 128 and core.is_creative_enabled() == false then
             save_to_tree_mark(pos, node, false)
             local season, day = seasons.get_season_and_day()
             -- late winter (hunger)
             if season == 4 then
                 local remaining = 20 - day
-                minetest.get_node_timer(pos):start(
+                core.get_node_timer(pos):start(
                     random(remaining * 1200, (remaining+5)*1200)
                                                   )
                 -- not winter
             else
-                minetest.log("info", "Node at "..
-                             pos.x.."/"..pos.y.."/"..pos.z..
-                             " was destroyed outside winter")
+                core.log("info", "Node at "..
+                         pos.x.."/"..pos.y.."/"..pos.z..
+                         " was destroyed outside winter")
                 -- nodetimer time
                 local timer_data = get_mark_timer_data(def,"leaves")
-                minetest.get_node_timer(pos):start(timer_data.get_new_time())
+                core.get_node_timer(pos):start(timer_data.get_new_time())
             end
         end
     end
@@ -413,17 +413,17 @@ function trees.register_leaves(name, def, tree)
     def.after_dig_node = def.after_dig_node or function(pos, oldnode,
                                                         _oldmetadata, _digger)
         -- wild
-        if oldnode.param2 < 128 and minetest.is_creative_enabled() == false then
+        if oldnode.param2 < 128 and core.is_creative_enabled() == false then
             save_to_tree_mark(pos, oldnode, true)
             local timer_data = get_mark_timer_data(def,"leaves")
-            minetest.get_node_timer(pos):start(timer_data.get_new_time())
+            core.get_node_timer(pos):start(timer_data.get_new_time())
         end
     end
 
     -- finalizing leaves definition and updating def variable to it
     --  (for use by functions above)
-    minetest.register_node(name,def)
-    def = minetest.registered_nodes[name]
+    core.register_node(name,def)
+    def = core.registered_nodes[name]
     return def -- return def for use
 end
 
@@ -503,7 +503,7 @@ function trees.register_fruit(name, def, tree)
     def.after_place_node = def.after_place_node or function(pos, placer,
                                                             _itemstack)
         if EXILE.player_in_creative(placer)
-            or not minetest.is_player(placer) then
+            or not core.is_player(placer) then
 
             return
         end
@@ -513,41 +513,41 @@ function trees.register_fruit(name, def, tree)
 
     def.after_destruct = def.after_destruct or function(pos, node,
                                                         _oldmetadata, _digger)
-        if node.param2 < 128 and minetest.is_creative_enabled() == false then
+        if node.param2 < 128 and core.is_creative_enabled() == false then
             save_to_tree_mark(pos, node, false)
             local season, day = seasons.get_season_and_day()
             -- late winter (hunger)
             if season == 4 then
                 local remaining = 20 - day
-                minetest.get_node_timer(pos):start(
+                core.get_node_timer(pos):start(
                     random(remaining * 1200, (remaining+5)*1200)
                                                   )
                 -- not winter
             else
                 -- nodetimer time
                 local timer_data = get_mark_timer_data(def,"fruit")
-                minetest.get_node_timer(pos):start(timer_data.get_new_time())
+                core.get_node_timer(pos):start(timer_data.get_new_time())
             end
         end
     end
 
     def.after_dig_node = def.after_dig_node or function(pos, oldnode,
                                                         _oldmetadata, _digger)
-        if oldnode.param2 < 128 and minetest.is_creative_enabled() == false then
+        if oldnode.param2 < 128 and core.is_creative_enabled() == false then
             save_to_tree_mark(pos, oldnode, true)
             local timer_data = get_mark_timer_data(def,"fruit")
-            minetest.get_node_timer(pos):start(timer_data.get_new_time())
+            core.get_node_timer(pos):start(timer_data.get_new_time())
         end
     end
 
     -- finalizing fruit_def
     local food_table = def.food_table
     def.food_table = nil
-    minetest.register_node(name,def) -- define node first before food_table
+    core.register_node(name,def) -- define node first before food_table
     -- permit food_table argument if provided
     HEALTH.add_food_hooks(name, food_table)
     -- updating def for use by above functions
-    def = minetest.registered_nodes[name]
+    def = core.registered_nodes[name]
     return def -- return def for use
 end
 
@@ -618,17 +618,17 @@ function trees.register_tree(name,def)
     def.is_ground_content = false
     def.sounds = def.sounds or nodes_nature.node_sound_wood_defaults()
     -- functions
-    def.on_place = def.on_place or minetest.rotate_node
+    def.on_place = def.on_place or core.rotate_node
     def.after_place_node = def.after_place_node or function(pos, _placer,
                                                             _itemstack)
-        minetest.set_node(pos, {name=def.name, param2 = 1 + 128})
+        core.set_node(pos, {name=def.name, param2 = 1 + 128})
     end
     def.after_dig_node = def.after_dig_node or function(pos, node)
         -- wild
-        if node.param2 < 128 and minetest.is_creative_enabled() == false then
+        if node.param2 < 128 and core.is_creative_enabled() == false then
             save_to_tree_mark(pos, node, true)
             local timer_data = get_mark_timer_data(def)
-            minetest.get_node_timer(pos):start(timer_data.get_new_time())
+            core.get_node_timer(pos):start(timer_data.get_new_time())
         end
     end
     -- tree log (when a tree trunk is cut)
@@ -665,14 +665,14 @@ function trees.register_tree(name,def)
     log_def.is_ground_content = false
     log_def.sounds = log_def.sounds or def.sounds
     -- functions
-    log_def.on_place = log_def.on_place or minetest.rotate_node
+    log_def.on_place = log_def.on_place or core.rotate_node
     -- register log
-    minetest.register_node(log_def.name,log_def)
+    core.register_node(log_def.name,log_def)
 
     -- after log definition stuff
     def.drop = log_def.name
     -- register tree trunk
-    minetest.register_node(def.name,def)
+    core.register_node(def.name,def)
     -- set leafdecay mechanics
     local tree_leafdecay = {
         trunks = {def.name},

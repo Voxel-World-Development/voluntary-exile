@@ -2,9 +2,9 @@
 
 local item_names = {} -- [player_name] = { hud, dtime, itemname }
 local dlimit = 3  -- HUD element will be hidden after this many seconds
-local air_hud_mod = minetest.get_modpath("4air")
-local hud_mod = minetest.get_modpath("hud")
-local hudbars_mod = minetest.get_modpath("hudbars")
+local air_hud_mod = core.get_modpath("4air")
+local hud_mod = core.get_modpath("hud")
+local hudbars_mod = core.get_modpath("hudbars")
 local hud_type = EXILE.hud_type
 local tool_tip_color = EXILE.TOOLTIP_COLOR
 local color_esc = core.get_color_escape_sequence
@@ -32,11 +32,11 @@ local function set_hud(player)
     }
 end
 
-minetest.register_on_joinplayer(function(player)
-        minetest.after(0, set_hud, player)
+core.register_on_joinplayer(function(player)
+        core.after(0, set_hud, player)
 end)
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
         item_names[player:get_player_name()] = nil
 end)
 
@@ -63,8 +63,8 @@ local function get_use_string(def)
     return desc
 end
 
-minetest.register_globalstep(function(dtime)
-        for _, player in pairs(minetest.get_connected_players()) do
+core.register_globalstep(function(dtime)
+        for _, player in pairs(core.get_connected_players()) do
             local pname = player:get_player_name()
             local data = item_names[pname]
             if not data or not data.hud then
@@ -90,10 +90,10 @@ minetest.register_globalstep(function(dtime)
                 data.dtime = 0
 
                 local desc = stack:get_short_description() or itemname -- here
-                local def = minetest.registered_items[itemname]
+                local def = core.registered_items[itemname]
                 if not def then
-                    minetest.log("action", pname.." wielded an invalid"..
-                                 " object, "..itemname)
+                    core.log("action", pname.." wielded an invalid"..
+                             " object, "..itemname)
                 else
                     desc = desc..get_use_string(def)
 

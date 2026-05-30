@@ -12,20 +12,20 @@ local disable_tutorial = settings:get_bool("exile_notutorialprompt",false)
 
 
 
-local S = minetest.get_translator("tutorial_exile")
+local S = core.get_translator("tutorial_exile")
 tutorial = {}
 
 tutorial.enable_tutorial = not disable_tutorial
 
-local mstore = minetest.get_mod_storage() ;  tutorial.mstore = mstore
+local mstore = core.get_mod_storage() ;  tutorial.mstore = mstore
 
-local modpath = minetest.get_modpath("tutorial_exile")
+local modpath = core.get_modpath("tutorial_exile")
 dofile(modpath..'/nodes.lua')
 dofile(modpath..'/overrides.lua')
 dofile(modpath..'/entities.lua')
 
 local stage = dofile(modpath..'/stage.lua')
-local worldpath=minetest.get_worldpath()
+local worldpath=core.get_worldpath()
 
 --------------------------------------------------------------------------------
 -- Start/quit from tutorial
@@ -115,7 +115,7 @@ function tutorial.init(player)
     if pstore[name] then  -- Is the player already in?
         return
     end
-    minetest.show_formspec(name, "tutorial_exile:confirm", confirmspec)
+    core.show_formspec(name, "tutorial_exile:confirm", confirmspec)
 end
 
 -- save player's state before entering the tutorial
@@ -220,7 +220,7 @@ local function after_tutorial(player)
     local name = player:get_player_name()
     pstore[name] = nil
 end
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
         if not core.is_player(player) then return end -- logged out?
         if formname == "tutorial_exile:confirm" then
             if not fields.take_tut then -- pressed refuse, or closed the form
@@ -241,7 +241,7 @@ function tutorial.exit(player)
 end
 
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "tutorial",{
         description = "Start or restart the tutorial",
         func = function(name, _param)
@@ -250,17 +250,17 @@ minetest.register_chatcommand(
             end
             local tmp = disable_tutorial
             disable_tutorial = false
-            minetest.chat_send_player(name, S("Starting tutorial"))
-            tutorial.init(minetest.get_player_by_name(name), nil)
+            core.chat_send_player(name, S("Starting tutorial"))
+            tutorial.init(core.get_player_by_name(name), nil)
             disable_tutorial = tmp
         end
 })
-minetest.register_chatcommand(
+core.register_chatcommand(
     "quit_tutorial",{
         description = "Exit the tutorial",
         func = function(name, _param)
-            minetest.chat_send_player(name, S("Stopping tutorial"))
-            tutorial.exit(minetest.get_player_by_name(name))
+            core.chat_send_player(name, S("Stopping tutorial"))
+            tutorial.exit(core.get_player_by_name(name))
         end
 })
 
@@ -271,9 +271,9 @@ if not __DEBUG__ then return end
 -- Debug commands
 
 
-if minetest.get_modpath("worldedit") then
+if core.get_modpath("worldedit") then
     worldedit = worldedit
-    minetest.register_chatcommand(
+    core.register_chatcommand(
         "save_tutr",{
             privs = "server",
             params = "<filename>",
@@ -287,28 +287,28 @@ if minetest.get_modpath("worldedit") then
                 if not vector.check(pos1) or not vector.check(pos2) then
                     return false, "Invalid positions, use worldedit //1 and //2"
                 end
-                minetest.chat_send_player(name, "Saving region named "..param)
+                core.chat_send_player(name, "Saving region named "..param)
                 return EXILE.save_region(pos1, pos2, param)
             end
     })
 end
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "load_tutr",{
         privs = "server",
         params = "<filename>",
         description = "Load a tutorial region and place it at the player",
         func = function(name,param)
             if core.check_player_privs(name, "server") == false then return end
-            minetest.chat_send_player(name, "Loading region named "..param)
-            local player = minetest.get_player_by_name(name)
+            core.chat_send_player(name, "Loading region named "..param)
+            local player = core.get_player_by_name(name)
             local pos = player:get_pos()
             local file = io.open(worldpath.."/"..param..".ex_schm","rb")
             return EXILE.load_region(pos, file)
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "size_tutr",{
         privs = "server",
         params = "<filename>",
@@ -324,16 +324,16 @@ minetest.register_chatcommand(
             local p2 = range.pos2
             local size = vector.subtract(p2, p1)
             local str = "Read file: "..param..".ex_schm\n"..
-                "pos1: "..minetest.pos_to_string(p1).."  "..
-                "pos2: "..minetest.pos_to_string(p2).."\n"..
-                "size: "..minetest.pos_to_string(size)..
+                "pos1: "..core.pos_to_string(p1).."  "..
+                "pos2: "..core.pos_to_string(p2).."\n"..
+                "size: "..core.pos_to_string(size)..
                 ": "..(size.x * size.y * size.z).." nodes"
-            minetest.log("action", str)
+            core.log("action", str)
             return true, str
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "tutr_startpos",{
         privs = "server",
         func = function(name, _param)

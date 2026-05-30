@@ -6,11 +6,11 @@
 
 stairs = {}
 
-local S = minetest.get_translator("stairs")
+local S = core.get_translator("stairs")
 
 -- Get setting for replace ABM
 
-local replace = minetest.settings:get_bool("enable_stairs_replace_abm")
+local replace = core.settings:get_bool("enable_stairs_replace_abm")
 
 local function rotate_and_place(itemstack, placer, pointed_thing)
     local p0 = pointed_thing.under
@@ -20,10 +20,10 @@ local function rotate_and_place(itemstack, placer, pointed_thing)
     if placer then
         local placer_pos = placer:get_pos()
         if placer_pos then
-            param2 = minetest.dir_to_facedir(vector.subtract(p1, placer_pos))
+            param2 = core.dir_to_facedir(vector.subtract(p1, placer_pos))
         end
 
-        local finepos = minetest.pointed_thing_to_face_pos(placer,
+        local finepos = core.pointed_thing_to_face_pos(placer,
                                                            pointed_thing)
         local fpos = finepos.y % 1
 
@@ -37,7 +37,7 @@ local function rotate_and_place(itemstack, placer, pointed_thing)
             end
         end
     end
-    return minetest.item_place(itemstack, placer, pointed_thing, param2)
+    return core.item_place(itemstack, placer, pointed_thing, param2)
 end
 
 function stairs.register_recipies(recipeitem,craft_station, recycle, recycle_station, subname, prefix)
@@ -192,18 +192,18 @@ function stairs.register_slab(params, droptype)
         fixed = {-0.5, -0.5, -0.5, 0.5, 0, 0.5},
     }
     slab_def.on_place = function(itemstack, placer, pointed_thing)
-        local under = minetest.get_node(pointed_thing.under)
+        local under = core.get_node(pointed_thing.under)
 
-        local def = minetest.registered_nodes[under.name]
+        local def = core.registered_nodes[under.name]
         if def and def.on_rightclick then
             return def.on_rightclick(pointed_thing.under, under,
                                      placer, itemstack, pointed_thing)
         end
         if under and under.name:find("^stairs:slab_") then
             -- place slab using under node orientation
-            local dir = minetest.dir_to_facedir(vector.subtract(
-                                                   pointed_thing.above, pointed_thing.under),
-                                                true)
+            local dir = core.dir_to_facedir(vector.subtract(
+                                                pointed_thing.above, pointed_thing.under),
+                                            true)
 
             local p2 = under.param2
 
@@ -217,10 +217,10 @@ function stairs.register_slab(params, droptype)
 
             -- else attempt to place node with proper param2
             if EXILE.player_in_creative(placer) then
-                minetest.item_place_node(itemstack, placer, pointed_thing, p2)
+                core.item_place_node(itemstack, placer, pointed_thing, p2)
                 return itemstack
             end
-            return minetest.item_place_node(itemstack, placer, pointed_thing, p2)
+            return core.item_place_node(itemstack, placer, pointed_thing, p2)
         else
             return rotate_and_place(itemstack, placer, pointed_thing)
         end
@@ -235,20 +235,20 @@ end
 -- Disabled by default.
 -- currently activated for normal stair and slab, registered above
 if replace then
-    minetest.register_abm({
+    core.register_abm({
             label = "Slab replace",
             nodenames = {"group:slabs_replace"},
             interval = 16,
             chance = 1,
             action = function(pos, node)
-                node.name = minetest.registered_nodes[node.name].replace_name
+                node.name = core.registered_nodes[node.name].replace_name
                 node.param2 = node.param2 + 20
                 if node.param2 == 21 then
                     node.param2 = 23
                 elseif node.param2 == 23 then
                     node.param2 = 21
                 end
-                minetest.set_node(pos, node)
+                core.set_node(pos, node)
             end,
     })
 end
@@ -324,7 +324,7 @@ function stairs.register_stair_and_slab(params)
         droptypesub = string.split(droptypemain,":")[2]
     end
     -- do stairs exist ?
-    local stexist = minetest.registered_nodes["stairs:stair_"..droptypesub]
+    local stexist = core.registered_nodes["stairs:stair_"..droptypesub]
 
     -- register stairs
     local func

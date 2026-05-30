@@ -19,7 +19,7 @@ local base_def = {
     _on_use_node = function(player, _pointed_node,
                             pointed_thing, _wielded_item)
         local pos = pointed_thing.under
-        local this = minetest.registered_nodes[minetest.get_node(pos).name]
+        local this = core.registered_nodes[core.get_node(pos).name]
         if this then
             local params = EXILE.merge_tables(
                 { -- User can't set pos, but we can let them override sounds
@@ -27,15 +27,15 @@ local base_def = {
                     max_hear_distance = 6
                 },
                 this._switch_sound_params or {} )
-            minetest.sound_play(this._switch_sound,
-                                params, true)
+            core.sound_play(this._switch_sound,
+                            params, true)
         end
-        local machines = minetest.find_nodes_in_area(
+        local machines = core.find_nodes_in_area(
             vector.new(pos.x-1, pos.y-1, pos.z-1),
             vector.new(pos.x+1, pos.y+1, pos.z+1),
             { "group:frobbable" }, true)
         for name, allpos in pairs(machines) do
-            local def = minetest.registered_nodes[name]
+            local def = core.registered_nodes[name]
             if not def then print("This shouldn't be possible") end
             for _, fpos in ipairs(allpos) do
                 def._on_frob(fpos, player)
@@ -45,6 +45,6 @@ local base_def = {
 }
 
 function ncrafting.register_switch(name, def_overrides)
-    minetest.register_node(name,
-                           EXILE.merge_tables(base_def, def_overrides))
+    core.register_node(name,
+                       EXILE.merge_tables(base_def, def_overrides))
 end

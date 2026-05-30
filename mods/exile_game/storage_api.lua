@@ -109,7 +109,7 @@ end
 
 function storage.can_dig(pos,player,can_grab)
     local inv_empty = true
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
 
     if not can_grab then
         local inv = meta:get_inventory()
@@ -120,7 +120,7 @@ function storage.can_dig(pos,player,can_grab)
 end
 
 function storage.on_construct(pos, width, height)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
 
     local form = storage.get_storage_formspec(pos, width, height, meta)
     meta:set_string("formspec", form)
@@ -132,7 +132,7 @@ end
 function storage.on_receive_fields(pos, formname, fields, sender, width, height)
     local label = fields.label
     -- only get meta if set label was triggered and sender is a player
-    local meta = label and minetest.is_player(sender) and minetest.get_meta(pos)
+    local meta = label and core.is_player(sender) and core.get_meta(pos)
         or nil
     -- thus we can use meta to check if we can set up the new label
     if meta and can_interact(pos,sender, meta) then
@@ -147,7 +147,7 @@ function storage.on_receive_fields(pos, formname, fields, sender, width, height)
         -- only play sounds if no more folk are watching
         --   and if not protected from watcher
         if #get_watchers(pos) < 1
-            and not minetest.is_protected(pos, sender, meta) then
+            and not core.is_protected(pos, sender, meta) then
 
             EXILE.sound_play_watcher(pos, nil, false)
         end
@@ -164,10 +164,10 @@ function storage.dump_inventory(pos, meta)
         "mods/"..modname.."dump_inventory: Invalid pos provided!")
 
     -- verify if the dumped inventory belongs to a storage container
-    local stor_node = minetest.get_node(pos)
+    local stor_node = core.get_node(pos)
     if not EXILE.is_group(stor_node.name,"storage") then return end
 
-    meta = type(meta) == "userdata" and meta or minetest.get_meta(pos)
+    meta = type(meta) == "userdata" and meta or core.get_meta(pos)
     -- don't attempt to empty out an empty inventory
     local inv = meta:get_inventory()
     if inv:is_empty("main") then
@@ -180,18 +180,18 @@ function storage.dump_inventory(pos, meta)
         itemstack = inv:remove_item("main",itemstack)
 
         -- drop items
-        minetest.item_drop(itemstack, nil, dump_pos)
+        core.item_drop(itemstack, nil, dump_pos)
     end
 end
 
 -- to_burnt
 -- optional meta argument, otherwise gets meta
 local function to_burnt(pos, meta)
-    local stor_node = minetest.get_node(pos)
+    local stor_node = core.get_node(pos)
     if not EXILE.is_group(stor_node.name,"storage") then
         return -- not storage, why did this get ran?
     end
-    stor_node = minetest.registered_nodes[stor_node.name]
+    stor_node = core.registered_nodes[stor_node.name]
     local burn_to = stor_node.burn_to
     -- can't be burned lol
     if type(burn_to) ~= "string" then
@@ -199,11 +199,11 @@ local function to_burnt(pos, meta)
     end
     -- if burn_to empty, assume air, otherwise use burn_to
     burn_to = burn_to == "" and "air" or burn_to
-    burn_to = minetest.registered_nodes[burn_to]
+    burn_to = core.registered_nodes[burn_to]
     -- could not find burn_to node
     if not burn_to then return end
 
-    meta = type(meta) == "userdata" and meta or minetest.get_meta(pos)
+    meta = type(meta) == "userdata" and meta or core.get_meta(pos)
     if type(stor_node.metadata_inventory_dump) == "function" then
         -- run on_dump code
         stor_node.metadata_inventory_dump(pos, meta)
@@ -347,7 +347,7 @@ function storage.register_storage(name,def)
                                                             itemstack,
                                                             pointed_thing, nmeta, imeta)
         --Update formspec and infotext
-        if (minetest.is_player(placer) and def.protected == true) then
+        if (core.is_player(placer) and def.protected == true) then
             local p_name = placer:get_player_name() or ""
             nmeta = nmeta or core.get_meta(pos)
             nmeta:set_string("owner", p_name)
@@ -369,7 +369,7 @@ function storage.register_storage(name,def)
     end
 
     -- register the node
-    minetest.register_node(name,def)
+    core.register_node(name,def)
 end
 
 -- burnt storage pile code
@@ -389,7 +389,7 @@ local burnt_storage = {
     groups = {burnt = 1, dig_immediate = 3, no_dump = 1},
 
     on_construct = function(pos)
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         local width = meta:get_int("formspec_width")
         local height = meta:get_int("formspec_height")
         if (width ~= 0 and height ~= 0) then

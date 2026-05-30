@@ -23,7 +23,7 @@ local function ensure_chunk_labels(hash, labels)
     label_store:save_to_disk()
 end
 
-minetest.register_lbm({
+core.register_lbm({
         name = "exile_mapgen:spring_chunk_lbm",
         label = "Spring soil finder for mapchunk shepherd",
         nodenames = spring_soils,
@@ -39,7 +39,7 @@ local winter_labels = {
     "seasonal_plants",
 }
 
-minetest.register_lbm({
+core.register_lbm({
         name = "exile_mapgen:winter_chunk_lbm",
         label = "Winter soil finder for mapchunk shepherd",
         nodenames = winter_soils,
@@ -51,7 +51,7 @@ minetest.register_lbm({
 })
 
 
-minetest.register_lbm({
+core.register_lbm({
         name = "exile_mapgen:moisture_spread_lbm",
         label = "Moisture spread finder for mapchunk shepherd",
         nodenames = {"group:wet_sediment", "group:dry_sediment"},
@@ -62,7 +62,7 @@ minetest.register_lbm({
         end,
 })
 
-minetest.register_lbm({
+core.register_lbm({
         name = "exile_mapgen:leaf_lbm",
         label = "Leaf finder for mapchunk shepherd",
         nodenames = {"group:drops_leaves"},
@@ -73,7 +73,7 @@ minetest.register_lbm({
         end,
 })
 
-minetest.register_lbm({
+core.register_lbm({
         name = "exile_mapgen:leafdrop_lbm",
         label = "Leaf mark finder for mapchunk shepherd",
         nodenames = {"group:leaf_marker"},
@@ -84,7 +84,7 @@ minetest.register_lbm({
         end,
 })
 
-minetest.register_lbm({
+core.register_lbm({
         name = "exile_mapgen:ocean_lbm",
         label = "Saltwater finder for mapchunk shepherd",
         nodenames = {"nodes_nature:salt_water_source"},
@@ -95,7 +95,7 @@ minetest.register_lbm({
         end,
 })
 
-minetest.register_lbm({
+core.register_lbm({
         name = "exile_mapgen:water_gravity_lbm",
         label = "Freshwater finder for mapchunk shepherd",
         nodenames = {"nodes_nature:freshwater_source"},

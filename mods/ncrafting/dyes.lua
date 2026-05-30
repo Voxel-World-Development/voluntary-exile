@@ -27,8 +27,8 @@ local dyecolor = { [0] = "#ffffff", -- white or none
 function ncrafting.dye_to_colorstring(palette)
     if not palette then return end
     if palette > 31 then -- this is from a colorwallmounted param2
-        minetest.log("warning", "ncrafting.dye_to_colorstring run on a param2 "..
-                     "palette value not divided by 8!")
+        core.log("warning", "ncrafting.dye_to_colorstring run on a param2 "..
+                 "palette value not divided by 8!")
         palette = math.floor(palette / 8)
     end
     if dyecolor[palette] then
@@ -39,11 +39,11 @@ function ncrafting.dye_to_colorstring(palette)
 end
 
 for name, number in pairs(dyelist) do
-    minetest.register_craftitem(":ncrafting:dye_"..name, {
-                                    description = S("@1 dye", S(name)),
-                                    inventory_image = "blank_dye.png",
-                                    color = ncrafting.dye_to_colorstring(number),
-                                    _ncrafting_dye_color = number
+    core.register_craftitem(":ncrafting:dye_"..name, {
+                                description = S("@1 dye", S(name)),
+                                inventory_image = "blank_dye.png",
+                                color = ncrafting.dye_to_colorstring(number),
+                                _ncrafting_dye_color = number
     })
 end
 
@@ -118,13 +118,13 @@ local function CandidateList()
     -- as a dye source yet
     dye_candidates = ncrafting.loadstore("dye_candidates") or {}
 
-    for nm, def in pairs(minetest.registered_items) do
+    for nm, def in pairs(core.registered_items) do
         if def.groups.ncrafting_dye_candidate and is_excluded(nm, def) then
             def.groups.ncrafting_dye_candidate = nil
             dye_candidates[nm] = nil
             if dye_source[nm] then
-                minetest.log("action","Dye: Clearing "..dye_source[nm].color..
-                             " dye because "..nm.." is not a valid candidate")
+                core.log("action","Dye: Clearing "..dye_source[nm].color..
+                         " dye because "..nm.." is not a valid candidate")
                 dye_source[nm] = nil
             end
         elseif def.groups.ncrafting_dye_candidate ~= nil then
@@ -159,7 +159,7 @@ end
 local function GenerateDyes(seed) -- Generate dye_sources based on mapgen seed
     local rando = PcgRandom(seed)
     for dye, _ in pairs(undefined_dyes) do
-        minetest.log("action","Dye: Generating "..dye.." dye")
+        core.log("action","Dye: Generating "..dye.." dye")
         -- create tables to roll on for any new dyes
         local rolltable = NewRollTable(dye)
         local max = #rolltable
@@ -177,31 +177,31 @@ local function GenerateDyes(seed) -- Generate dye_sources based on mapgen seed
     for k, v in pairs(dye_source) do
         stringy = stringy .. k .. " = ".. v.color .. " by ".. v.method .."\n"
     end
-    minetest.log("info", "Dye sources:")
-    minetest.log("info", "Dye: "..stringy)
+    core.log("info", "Dye sources:")
+    core.log("info", "Dye: "..stringy)
 end
 
 local function SelectSeed()
-    local doworldseed = minetest.settings:get("ncrafting_worldseed")
+    local doworldseed = core.settings:get("ncrafting_worldseed")
     if doworldseed == nil then
         doworldseed = true
     end
     if doworldseed == true then
-        minetest.log("action","Dye generation phase -- using the world seed")
-        return minetest.get_mapgen_setting("seed")
+        core.log("action","Dye generation phase -- using the world seed")
+        return core.get_mapgen_setting("seed")
     else
-        minetest.log("action","Dye generation phase -- using a random seed")
+        core.log("action","Dye generation phase -- using a random seed")
         return math.random() * 100000000000000
     end
 end
 
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
         dye_source = ncrafting.loadstore64("dye_source") or {}
         CandidateList()
         GenerateDyes(SelectSeed())
         ncrafting.savestore("dye_candidates", dye_candidates)
         ncrafting.savestore64("dye_source", dye_source)
-        minetest.log("action","Dye generation finished")
+        core.log("action","Dye generation finished")
 end)
 
 -----------------------------------------------
@@ -226,12 +226,12 @@ local function bundlename(meta, plant, treatment)
     if treatment == nil and meta then
         treatment = meta:get_string("ncrafting:bundle_treatment")
     end
-    local def = minetest.registered_items[plant]
+    local def = core.registered_items[plant]
     if def and (def._orig_desc or def.description) then
         fmt_plant = (def._orig_desc or def.description)
     else
-        minetest.log("error",
-                     "NCRAFTING: Bundle could not get name of plant: "..plant)
+        core.log("error",
+                 "NCRAFTING: Bundle could not get name of plant: "..plant)
     end
     if treatment and treatment ~= "" then
         fmt_treatment = S(methodstring[treatment])
@@ -252,7 +252,7 @@ bundledef = {
     groups = { dig_immediate = 3, heatable = 50, _ncrafting_bundle = 1,
                falling_node = 1, timer = 15, compostable = 1 },
     after_place_node = function(pos, _placer, itemstack, _pointed_thing)
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         local imeta = itemstack:get_meta()
         local plant = imeta:get_string("ncrafting:bundled_plant")
         local treatment = imeta:get_string("ncrafting:bundle_treatment")
@@ -283,16 +283,16 @@ for name, number in pairs(bundlelist) do
     nbdef._ncrafting_dcolor = name
     local tbdef = table.copy(nbdef) -- don't want the nbdef.on_construct in here
     nbdef.on_construct = function(pos)
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         meta:set_string("soaking", 100) -- 10 minutes @ 6 seconds a pop
         -- any other methods need to have meta strings set in here + timer events
         ncrafting.start_bake(pos, 15) -- 1.5 minutes to bake
     end
     nbdef.on_timer = function(pos, elapsed)
-        local selfname = minetest.get_node(pos).name
+        local selfname = core.get_node(pos).name
         local continue
         local color = string.sub(selfname,18)
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         local oldtreat = meta:get_string("ncrafting:bundle_treatment") or ""
         continue = ncrafting.do_soak(pos, "ncrafting:bundle_treated_"..color,
                                      ncrafting.cook_rate, elapsed)
@@ -311,16 +311,16 @@ for name, number in pairs(bundlelist) do
         return continue
     end
 
-    minetest.register_node(":ncrafting:bundle_"..name, nbdef)
+    core.register_node(":ncrafting:bundle_"..name, nbdef)
     tbdef.on_construct = function(pos)
-        local meta = minetest.get_meta(pos)
+        local meta = core.get_meta(pos)
         if meta["ncrafting:bundle_failed"] == "true" then
             return -- this is a failed bundle, don't treat it further
         end
         ncrafting.start_bake(pos, 15) -- 1.5 minutes to bake
     end
     tbdef.on_timer = function(pos, elapsed)
-        local selfname = minetest.get_node(pos).name
+        local selfname = core.get_node(pos).name
         local color = string.sub(selfname,26)
         local continue = ncrafting.do_bake(pos, elapsed,
                                            160, 15,
@@ -328,7 +328,7 @@ for name, number in pairs(bundlelist) do
                                            color, --cooked
                                            "ncrafting:bundle_treated_black")
         if not continue then -- we've burned, change the infotext
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             meta:set_string("infotext",  bundlename(meta))
         end
         return continue
@@ -338,7 +338,7 @@ for name, number in pairs(bundlelist) do
     tbdef.groups.not_in_creative_inventory = 1
     tbdef._ncrafting_dcolor = name
     tbdef._ncrafting_bundle = 2
-    minetest.register_node(":ncrafting:bundle_treated_"..name, tbdef)
+    core.register_node(":ncrafting:bundle_treated_"..name, tbdef)
 end
 
 -----------------------------------------------
@@ -375,7 +375,7 @@ core.register_on_mods_loaded(function()
 end)
 
 local function adjust_button(pos)
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     local inv  = meta:get_inventory()
     local craftslot = inv:get_stack("craft", 1)
     local count = craftslot:get_count() or 0
@@ -389,7 +389,7 @@ local function adjust_button(pos)
     meta:set_string("formspec", newspec)
 end
 
-minetest.register_node(
+core.register_node(
     ":ncrafting:dye_table", {
         description = S("Dyer's Table\n(Used to create dyes)"),
         short_description = S("Dyer's Table"),
@@ -418,14 +418,14 @@ minetest.register_node(
         groups = {flammable = 1, temp_pass = 1, dig_immediate=3},
         --sounds = nodes_nature.node_sound_stone_defaults(),
         on_dig = function(pos, node, digger)
-            local inv = minetest.get_meta(pos):get_inventory()
+            local inv = core.get_meta(pos):get_inventory()
             if inv:is_empty("craft") and inv:is_empty("craftresult") then
-                minetest.node_dig(pos, node, digger)
+                core.node_dig(pos, node, digger)
                 return true
             end
         end,
         after_place_node = function(pos, _placer, _itemstack, _pointed_thing)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             meta:set_string("formspec", table_formspec[0])
             local inv = meta:get_inventory()
             inv:set_size("craft", 1)
@@ -443,7 +443,7 @@ minetest.register_node(
 
                 return 0
             end
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             if def.groups.ncrafting_dye_candidate then -- plants to be bundled
                 local craftslot = meta:get_inventory():get_stack(listname,
                                                                  index)
@@ -467,7 +467,7 @@ minetest.register_node(
             adjust_button(pos)
         end,
         on_receive_fields = function(pos, _formname, fields, _sender)
-            local meta = minetest.get_meta(pos)
+            local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             if fields.dyebundle then -- bundle 4 plants together
                 local plants = inv:get_stack("craft", 1)
@@ -502,8 +502,8 @@ minetest.register_node(
                     result = "ncrafting:dye_"..dye_source[plants].color.." 2"
                     inv:set_stack("craft", 1, ItemStack(""))
                 else
-                    minetest.sound_play("snappy",{pos = pos, gain = 5,
-                                                  max_hear_distance = 8})
+                    core.sound_play("snappy",{pos = pos, gain = 5,
+                                              max_hear_distance = 8})
                     bmeta:set_string("ncrafting:bundle_failed", "true")
                     bmeta:set_string("description", bundlename(bmeta,
                                                                plants,
@@ -536,7 +536,7 @@ end)
 
 
 local function clear_pot(pos) -- Initial set up for new pot
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     meta:set_string("formspec", pot_formspec)
     local inv = meta:get_inventory()
     inv:set_size("main", 1)
@@ -546,14 +546,14 @@ local function potdump(clicked_yes, data_table, player, _playername)
     -- Dump out a pot's contents, clearing it for new dye
     if clicked_yes then
         local pos = data_table.potpos
-        local pot = minetest.get_node(pos)
-        local inv = minetest.get_meta(pos):get_inventory()
+        local pot = core.get_node(pos)
+        local inv = core.get_meta(pos):get_inventory()
         if not inv:is_empty("main") then
-            minetest.item_drop(inv:get_stack("main", 1), player, pos)
+            core.item_drop(inv:get_stack("main", 1), player, pos)
         end
         -- #TODO: Add a particle "splash" here
         pot.param2 = 250
-        minetest.set_node(pos, pot)
+        core.set_node(pos, pot)
         clear_pot(pos)
     end
 end
@@ -579,15 +579,15 @@ local function dyepot_stir(pos, puncher)
         end
         return curcolor
     end
-    local node = minetest.get_node(pos)
-    local meta = minetest.get_meta(pos)
+    local node = core.get_node(pos)
+    local meta = core.get_meta(pos)
     local inv = meta:get_inventory()
     if inv:is_empty("main") then
-        minetest.node_dig(pos, node, puncher)
+        core.node_dig(pos, node, puncher)
         return true
     end
-    local color = minetest.strip_param2_color(node.param2,
-                                              "colorwallmounted")
+    local color = core.strip_param2_color(node.param2,
+                                          "colorwallmounted")
     local rotation = node.param2 - color
     color = color / 8 -- param2 is 8-248, shift right to 0-32 for ease of use
     local stack = inv:get_stack("main", 1)
@@ -614,7 +614,7 @@ local function check_punch(pos, node, puncher, name)
     playerpos.y = playerpos.y + 1 -- players look from the upper node, not lower
     local lookdir = vector.multiply(puncher:get_look_dir(), 2)
     local pointed = vector.add(playerpos, lookdir)
-    local ray = minetest.raycast(playerpos, pointed, false)
+    local ray = core.raycast(playerpos, pointed, false)
     local hit = nil
     for pointed_thing in ray do
         if vector.equals(pointed_thing.under, pos) == true then
@@ -623,8 +623,8 @@ local function check_punch(pos, node, puncher, name)
     end
     local click = puncher:get_player_control().LMB
     if click and hit then
-        stirringplayers[name] = minetest.after(stirspeed, check_punch, pos,
-                                               node, puncher, name)
+        stirringplayers[name] = core.after(stirspeed, check_punch, pos,
+                                           node, puncher, name)
         dyepot_stir(pos, puncher)
     elseif stirringplayers[name] then
         stirringplayers[name]:cancel()
@@ -638,15 +638,15 @@ local function dyepot_punch(pos, node, puncher, _pointed_thing)
         return
     end
     dyepot_stir(pos, puncher)
-    stirringplayers[name] = minetest.after(stirspeed, check_punch, pos,
-                                           node, puncher, name)
+    stirringplayers[name] = core.after(stirspeed, check_punch, pos,
+                                       node, puncher, name)
 end
 
 local function add_dye(pos, _stack, def)
     --if a dye is added, set the pot's color
-    local node = minetest.get_node(pos)
-    local potdye = minetest.strip_param2_color(node.param2,
-                                               "colorwallmounted")
+    local node = core.get_node(pos)
+    local potdye = core.strip_param2_color(node.param2,
+                                           "colorwallmounted")
     local rot = node.param2 - potdye
     potdye = potdye / 8
     local dye = def._ncrafting_dye_color
@@ -655,14 +655,14 @@ local function add_dye(pos, _stack, def)
         math.floor((potdye - 1) / 3) ==
         math.floor((dye - 1) / 3) then -- same color of dye?
         node.param2 = dye * 8 + rot
-        minetest.swap_node(pos, node)
+        core.swap_node(pos, node)
         return true
     end
     return false
 end
 
 
-minetest.register_node(
+core.register_node(
     ":ncrafting:dye_pot", {
         description = S("Dye Pot"),
         tiles = {
@@ -698,11 +698,11 @@ minetest.register_node(
         --sounds = nodes_nature.node_sound_stone_defaults(),
         on_punch = dyepot_punch,
         after_place_node = function(pos, _placer, itemstack, _pointed_thing)
-            local node = minetest.get_node(pos)
+            local node = core.get_node(pos)
             local color = tonumber(itemstack:get_meta():get_string(
                                        "palette_index")) or 31*8
             node.param2 = 2 + color
-            minetest.swap_node(pos, node)
+            core.swap_node(pos, node)
             clear_pot(pos)
         end,
         allow_metadata_inventory_put = function(
@@ -727,18 +727,18 @@ minetest.register_node(
                                              stack, _player)
             local def = stack:get_definition()
             if def._ncrafting_dye_color then
-                local inv = minetest.get_inventory({type="node", pos=pos})
+                local inv = core.get_inventory({type="node", pos=pos})
                 inv:remove_item(listname, stack)
             end
-            minetest.get_meta(pos):set_string("dye_soak", 1)
+            core.get_meta(pos):set_string("dye_soak", 1)
         end,
         on_receive_fields = function(pos, _formname, fields, sender)
             if fields.dump then -- pushed the "dump pot" button
                 local playername = sender:get_player_name()
-                if minetest.is_protected(pos, playername) then
+                if core.is_protected(pos, playername) then
                     return false
                 end
-                local meta = minetest.get_meta(pos)
+                local meta = core.get_meta(pos)
                 local inv = meta:get_inventory()
                 if ( inv:is_empty("craft") and
                      inv:is_empty("craftresult") ) then

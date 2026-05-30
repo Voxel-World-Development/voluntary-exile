@@ -16,7 +16,7 @@ local add_food_hooks = HEALTH.add_food_hooks
 local function rooted_place(itemstack, placer, pointed_thing, node_name,
                             substrate_name, height_min, height_max)
     -- Call on_rightclick if the pointed node defines it
-    if ( pointed_thing.type == "node" and minetest.is_player(placer)
+    if ( pointed_thing.type == "node" and core.is_player(placer)
          and not placer:get_player_control().sneak ) then
         local on_click = EXILE.on_rightclick(itemstack, placer, pointed_thing)
         if on_click ~= false then
@@ -25,7 +25,7 @@ local function rooted_place(itemstack, placer, pointed_thing, node_name,
     end
 
     local pos = pointed_thing.under
-    if minetest.get_node(pos).name ~= substrate_name then
+    if core.get_node(pos).name ~= substrate_name then
         return itemstack
     end
 
@@ -33,22 +33,22 @@ local function rooted_place(itemstack, placer, pointed_thing, node_name,
     local pos_top = {x = pos.x, y = pos.y + height, z = pos.z}
     local def_top = EXILE.get_nodedef(pos_top)
     local player_name = ""
-    if minetest.is_player(placer) then
+    if core.is_player(placer) then
         player_name = placer:get_player_name()
     end
 
     if (def_top and def_top.liquidtype == "source" and
         EXILE.is_group(def_top.name, "water") ) then
-        if not minetest.is_protected(pos, player_name) and
-            not minetest.is_protected(pos_top, player_name) then
-            minetest.swap_node(pos, {name = node_name,
-                                     param2 = height * 16})
+        if not core.is_protected(pos, player_name) and
+            not core.is_protected(pos_top, player_name) then
+            core.swap_node(pos, {name = node_name,
+                                 param2 = height * 16})
             if not (EXILE.player_in_creative(player_name)) then
                 itemstack:take_item()
             end
         else
-            minetest.chat_send_player(player_name, S("Node is protected"))
-            minetest.record_protection_violation(pos, player_name)
+            core.chat_send_player(player_name, S("Node is protected"))
+            core.record_protection_violation(pos, player_name)
         end
     end
 
@@ -87,7 +87,7 @@ for i in ipairs(searooted_list) do
     end
 
     if pillar then
-        minetest.register_node(
+        core.register_node(
             "nodes_nature:"..name, {
                 description = desc,
                 drawtype = "plantlike_rooted",
@@ -123,12 +123,12 @@ for i in ipairs(searooted_list) do
                 end,
 
                 after_destruct  = function(pos, _oldnode)
-                    minetest.swap_node(pos, {name = substrate})
+                    core.swap_node(pos, {name = substrate})
                 end
         })
 
     else
-        minetest.register_node(
+        core.register_node(
             "nodes_nature:"..name, {
                 description = desc,
                 drawtype = "plantlike_rooted",
@@ -163,7 +163,7 @@ for i in ipairs(searooted_list) do
                 end,
 
                 after_destruct  = function(pos, _oldnode)
-                    minetest.swap_node(pos, {name = substrate})
+                    core.swap_node(pos, {name = substrate})
                 end,
         })
     end
@@ -172,7 +172,7 @@ for i in ipairs(searooted_list) do
 end
 
 --a bit experimental, doesn't reproduce
-minetest.register_node(
+core.register_node(
     "nodes_nature:glow_worm", {
         description = S("Glow Worm"),
         drawtype = "plantlike",

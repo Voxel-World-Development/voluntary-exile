@@ -122,10 +122,10 @@ local on_scoop_change = {}
 -- NOTE: none is currently (2025-06-11) registered.
 -- Do we need to keep it for compatibility reasons ?
 function liquid_store.register_scoop_change(name, replacement)
-    if ( not minetest.registered_nodes[name] ) or
-        ( not minetest.registered_nodes[replacement] ) then
-        minetest.log("error", "liquid_store: tried to register invalid scoop"..
-                     "change: "..name.." vs "..replacement)
+    if ( not core.registered_nodes[name] ) or
+        ( not core.registered_nodes[replacement] ) then
+        core.log("error", "liquid_store: tried to register invalid scoop"..
+                 "change: "..name.." vs "..replacement)
         return
     end
     on_scoop_change[name] = replacement
@@ -198,14 +198,14 @@ function liquid_store.get_sl_def(nodename,producefake)
 end
 
 local function check_protection(pos, user, text)
-    local name = (minetest.is_player(user) and user:get_player_name()) or ""
-    if minetest.is_protected(pos, name) then
+    local name = (core.is_player(user) and user:get_player_name()) or ""
+    if core.is_protected(pos, name) then
         name = (name ~= "" and name or "A mod")
-        minetest.log("action", name.. " tried to " .. text
-                     .. " at protected position "
-                     .. minetest.pos_to_string(pos)
-                     .. " with a bucket")
-        minetest.record_protection_violation(pos, name)
+        core.log("action", name.. " tried to " .. text
+                 .. " at protected position "
+                 .. core.pos_to_string(pos)
+                 .. " with a bucket")
+        core.record_protection_violation(pos, name)
         return true
     end
     return false
@@ -253,7 +253,7 @@ liquid_store.find_stored = find_stored
 -- pos, oldnode, transferred_stack
 -- store metadata into a provided stack (grab liquid)
 local function liquid_metadata(pos, oldnode, t_stack)
-    local nodedata = minetest.registered_nodes[oldnode.name]
+    local nodedata = core.registered_nodes[oldnode.name]
     if type(t_stack) ~= "userdata" then
         core.log("in liquid_store liquid_metadata, t_stack needs to be an ItemStack to have metadat transferred to it")
         return
@@ -265,7 +265,7 @@ local function liquid_metadata(pos, oldnode, t_stack)
 
     -- custom metadata function I created for certain nodes
     if (type(nodedata._preserve_metadata) == "function") then
-        local oldmeta = minetest.get_meta(pos)
+        local oldmeta = core.get_meta(pos)
 
         -- I removed the return, since called functions (fermentation) don't return anything, it was confusing...
         nodedata._preserve_metadata(pos, oldnode, oldmeta, t_stack)
@@ -339,7 +339,7 @@ function liquid_store.on_use_empty_bucket(itemstack, user, pointed_thing)
         return
     end
     -- get node and name
-    local node = minetest.get_node(pointed_thing.under)
+    local node = core.get_node(pointed_thing.under)
     local name = node.name
     -- check protection
     if check_protection(pointed_thing.under, user,
@@ -347,9 +347,9 @@ function liquid_store.on_use_empty_bucket(itemstack, user, pointed_thing)
         return
     end
 
-    minetest.check_for_falling(pointed_thing.under) -- install gravity
+    core.check_for_falling(pointed_thing.under) -- install gravity
     -- get nodedef of pointed_thing
-    local nodedef = minetest.registered_nodes[name]
+    local nodedef = core.registered_nodes[name]
     if not nodedef then return end -- wasn't anything we could anyways
 
     -- prioritize any liquid_store_fillup function
@@ -383,11 +383,11 @@ function liquid_store.on_use_empty_bucket(itemstack, user, pointed_thing)
         -- takes liquid and renew it (or not)
         -- force_renew requires a source neighbour
         local source_neighbor = liquiddef.force_renew
-            and minetest.find_node_near(pointed_thing.under, 1,
-                                        liquiddef.source)
+            and core.find_node_near(pointed_thing.under, 1,
+                                    liquiddef.source)
         -- no renewing
         if not source_neighbor then
-            minetest.add_node(pointed_thing.under, {name = "air"})
+            core.add_node(pointed_thing.under, {name = "air"})
         end
 
         --[[only remove source liqui if in creative
@@ -448,15 +448,15 @@ function liquid_store.on_use_filled_bucket(itemstack, user, pointed_thing, dump,
     dump = type(dump) ~= "boolean" and true or dump
 
     -- get liquid source definition
-    local sourcedef = minetest.registered_nodes[source]
+    local sourcedef = core.registered_nodes[source]
     -- do not dump an unregistered source! set to false
     if not sourcedef then dump = false end
 
     local ppos = pointed_thing.under -- place_pos
     local buildable_to = true -- allow for replacing nil nodes
 
-    local node = minetest.get_node_or_nil(pointed_thing.under)
-    local ndef = node and minetest.registered_nodes[node.name]
+    local node = core.get_node_or_nil(pointed_thing.under)
+    local ndef = node and core.registered_nodes[node.name]
     -- prioritize liquid_store_pourin function
     if ndef and ndef.ls_pourin then
         local new_wield = ndef.ls_pourin(itemstack, user, ppos, source, ndef)
@@ -468,7 +468,7 @@ function liquid_store.on_use_filled_bucket(itemstack, user, pointed_thing, dump,
     local function can_rightclick()
         -- if node definition and if player and not sneaking
         --   then do rightclick function
-        if ndef and not (minetest.is_player(user)
+        if ndef and not (core.is_player(user)
                          and user:get_player_control().sneak) then
             -- Call on_rightclick if the pointed node defines it
             --   (do not on_rightclick for liquids or liquid_storage)
@@ -548,11 +548,11 @@ function liquid_store.on_use_filled_bucket(itemstack, user, pointed_thing, dump,
             and sourcedef.sounds.place.name ~= "" then
 
             local place_sound = sourcedef.sounds.place
-            minetest.sound_play(place_sound.name,
-                                EXILE.merge_tables(place_sound,{pos = ppos}))
+            core.sound_play(place_sound.name,
+                            EXILE.merge_tables(place_sound,{pos = ppos}))
         end
         EXILE.switch_node(ppos, source, {user, itemstack, pointed_thing})
-        minetest.check_for_falling(ppos)
+        core.check_for_falling(ppos)
 
         if (EXILE.player_in_creative(user)) then
             return itemstack
@@ -573,20 +573,20 @@ function liquid_store.on_place(itemstack, placer, pointed_thing)
 
     local place_name = itemstack:get_name()
     -- no, no nils allowed
-    if not minetest.registered_nodes[place_name] then return end
+    if not core.registered_nodes[place_name] then return end
 
-    local node = minetest.get_node(pos) -- grab a possible liquid if correct
-    local ndef = minetest.registered_nodes[node.name] -- node definition
+    local node = core.get_node(pos) -- grab a possible liquid if correct
+    local ndef = core.registered_nodes[node.name] -- node definition
     local stored = find_stored(place_name, node)
     -- prevent placement of itemstack if following is a liquid or stored liquid (prevents if true)
     local isliquid = ndef.drawtype == "liquid" or stored and true or false
 
     -- locals can be listed like this :D
-    local protected, top_protected = minetest.is_protected(pos, placer), minetest.is_protected(pos_top, placer)
+    local protected, top_protected = core.is_protected(pos, placer), core.is_protected(pos_top, placer)
     -- if player, check rightclick functionality (if not a liquid)
-    if minetest.is_player(placer) then
+    if core.is_player(placer) then
         if type(ndef) == "table" and not placer:get_player_control().sneak
-            and minetest.get_item_group(node.name,"liquid_storage") == 0
+            and core.get_item_group(node.name,"liquid_storage") == 0
             and not isliquid then
             if ndef.on_rightclick then
                 return ndef.on_rightclick(pos, node, placer, itemstack,
@@ -616,7 +616,7 @@ function liquid_store.on_place(itemstack, placer, pointed_thing)
         end
         -- place the bucket
         EXILE.switch_node(pos, place_name, {placer, itemstack, pointed_thing})
-        minetest.check_for_falling(pos)
+        core.check_for_falling(pos)
     end
 
     return itemstack
@@ -647,9 +647,9 @@ function liquid_store.register_stored_liquid(name,def)
 
     -- add mod_origin to name
     if name:sub(1,1) == ":" then
-        name = minetest.get_current_modname()..name
+        name = core.get_current_modname()..name
     elseif not name:match(":") then
-        name = minetest.get_current_modname()..":"..name
+        name = core.get_current_modname()..":"..name
     end
 
     -- Container ------------------------------------------------------
@@ -663,7 +663,7 @@ function liquid_store.register_stored_liquid(name,def)
         .. "It will NOT be registered")
         return
     end
-    local container_def = minetest.registered_nodes[def.empty]
+    local container_def = core.registered_nodes[def.empty]
     -- stop if no node's def for container
     assert(type(container_def) == "table",
         "liquid_store.register_stored_liquid: expected nodedef"
@@ -674,7 +674,7 @@ function liquid_store.register_stored_liquid(name,def)
 
     -- Liquid  ------------------------------------------------------
     if def.source == "" or not def.source then
-        minetest.log("error", name
+        core.log("error", name
         ..": does not have a proper source to transfer, "
         .." will not be able to transfer liquids properly!")
     end
@@ -815,8 +815,8 @@ function liquid_store.register_stored_liquid(name,def)
     def.empty = nil
     def.dumpable = nil
 
-    minetest.register_node(name,def)
-    return minetest.registered_nodes[name]
+    core.register_node(name,def)
+    return core.registered_nodes[name]
 end
 
 

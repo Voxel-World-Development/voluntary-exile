@@ -22,11 +22,11 @@ climate = {
 }
 
 -- Server language setting, for sending date string to log or beerchat
-local lang = minetest.settings:get("language") ~= ""
-    and minetest.settings:get("language") or "en"
+local lang = core.settings:get("language") ~= ""
+    and core.settings:get("language") or "en"
 
-local modpath = minetest.get_modpath("climate")
-local store = minetest.get_mod_storage()
+local modpath = core.get_modpath("climate")
+local store = core.get_mod_storage()
 
 
 -- Adds weather to register_weathers table
@@ -47,7 +47,7 @@ dofile(modpath .. "/particles.lua")
 dofile(modpath .. "/temperature.lua")
 dofile(modpath .. "/history.lua")
 --weathers
-local weathers_folder = minetest.get_dir_list(modpath.."/weathers")
+local weathers_folder = core.get_dir_list(modpath.."/weathers")
 -- runs each lua file in the weathers folder
 for _,file in pairs(weathers_folder) do
     if file:sub(#file-3,#file) == ".lua" then
@@ -113,7 +113,7 @@ end
 
 local function get_seasonal_waves()
     --get seasonal wave
-    local dc = minetest.get_day_count() - 10
+    local dc = core.get_day_count() - 10
     --diff +/- from yearly mean (seasonal variation)
     local dc_amp = 17
     --~80 day year, 20 day seasons
@@ -140,32 +140,32 @@ end
 local prev_sound = {}
 local function update_player_sounds(p_name, pos)
     if not pos then
-        pos = minetest.get_player_by_name(p_name):get_pos()
+        pos = core.get_player_by_name(p_name):get_pos()
     end
     local active_weather = climate.get_player_weather(p_name)
     local sound = sound_handlers[p_name]
     if sound and prev_sound[p_name]
         and prev_sound[p_name] ~= active_weather.name then
-        minetest.sound_stop(sound)
+        core.sound_stop(sound)
         sound_handlers[p_name] = nil
     end
     if pos.y > -12 then -- run weather sounds
         if sound == nil and active_weather.sound_loop then
-            sound_handlers[p_name] = minetest.sound_play(
+            sound_handlers[p_name] = core.sound_play(
                 active_weather.sound_loop, {to_player = p_name, loop = true})
         end
     elseif pos.y < -11 and sound then
         local x = 1-(-1*pos.y-12)/5
         if x < 0 then
-            minetest.sound_stop(sound)
+            core.sound_stop(sound)
             sound_handlers[p_name] = nil
         else
-            minetest.sound_fade(sound, 0.5, x)
+            core.sound_fade(sound, 0.5, x)
         end
     elseif pos.y > -17 and active_weather.sound_loop and not sound then
         sound_handlers[p_name] =
-            minetest.sound_play(climate.active_weather.sound_loop,
-                                {to_player = p_name, loop = true, gain = 0.1})
+            core.sound_play(climate.active_weather.sound_loop,
+                            {to_player = p_name, loop = true, gain = 0.1})
     end
     prev_sound[p_name] = active_weather.name
 end
@@ -175,7 +175,7 @@ local function get_moon_phase()
     local bounds = {x = 37, y = 37}
     local phscount = 12 -- there are 12 base phases
 
-    local days = minetest.get_day_count() % 80 -- get current year's date
+    local days = core.get_day_count() % 80 -- get current year's date
 
     days = days % 40 + 1 -- refresh phases every 40th day (2 times per year)
     -- (add 1 to get an accurate date)
@@ -254,7 +254,7 @@ local function set_sky_clouds(player,...)
     actmp = actmp - 15 -- move centerpoint
     wth.moon_data.scale = wth.moon_data.scale + (-actmp / 50 + 0.3)
     wth.sun_data.scale = wth.sun_data.scale + (actmp / 50 + 0.3)
-    local t = minetest.get_day_count() - 10
+    local t = core.get_day_count() - 10
     local p = (2*math.pi)/80
     wth.sky_data.body_orbit_tilt = -30*math.sin(p*t)+30
 
@@ -279,7 +279,7 @@ end
 
 -- update sky for moon phases (accessible to climate depends)
 function climate.update_sky(player,...)
-    if not (minetest.is_player(player)) then
+    if not (core.is_player(player)) then
         return
     end
 
@@ -288,7 +288,7 @@ end
 
 -- updates sky boxes for all players (accessible to climate depends)
 function climate.update_skies(...)
-    for _,player in ipairs(minetest.get_connected_players()) do
+    for _,player in ipairs(core.get_connected_players()) do
         climate.update_sky(player,...)
     end
 end
@@ -302,14 +302,14 @@ local function get_weather_table(name)
     end
     --error, got a name it can't find
     --currently will likely make it crash
-    minetest.log("error", "Climate: "..name.." not found")
+    core.log("error", "Climate: "..name.." not found")
     return
 
 end
 
 function climate.set_weather_override(p_name, p_obj, w_name)
     if p_name and not p_obj then
-        p_obj = minetest.get_player_by_name(p_name)
+        p_obj = core.get_player_by_name(p_name)
     end
     if p_obj and not p_name then
         p_name = p_obj:get_player_name()
@@ -338,7 +338,7 @@ end
 local mphl_interval = (5*60)
 -- moon_phase_loop_interval (25% an Exile day or 8 minutes)
 local function moon_phase_loop()
-    --local tod = minetest.get_timeofday() or 0
+    --local tod = core.get_timeofday() or 0
 
     -- only set skies while the moon is not up
     -- (nvm lol, keeping the old code lines just in case though)
@@ -346,10 +346,10 @@ local function moon_phase_loop()
     climate.update_skies()
     --end
 
-    minetest.after(mphl_interval,moon_phase_loop)
+    core.after(mphl_interval,moon_phase_loop)
 end
 
-minetest.after(mphl_interval,moon_phase_loop)
+core.after(mphl_interval,moon_phase_loop)
 -- sky is set on player join, check again after interval
 
 
@@ -367,7 +367,7 @@ local function save_weather()
 end
 
 -- this works, register_on_leaveplayer doesn't
-minetest.register_on_shutdown(function()
+core.register_on_shutdown(function()
         save_weather()
 end)
 
@@ -389,18 +389,18 @@ local function restore_override(player)
     end
     set_sky_clouds(player)
     --set weather effects for this player
-    minetest.chat_send_player(p_name, climate.datestring())
+    core.chat_send_player(p_name, climate.datestring())
 end
-minetest.register_on_joinplayer(restore_override)
+core.register_on_joinplayer(restore_override)
 
 --get weather from storage, override random start values
 local function load_saved_weather()
-    local datestr = minetest.get_translated_string(lang, climate.datestring())
-    minetest.log("action", datestr.." : Loading weather")
+    local datestr = core.get_translated_string(lang, climate.datestring())
+    core.log("action", datestr.." : Loading weather")
 
     local storetable = store:to_table()
     if not storetable then
-        minetest.log("action", "New weather generated")
+        core.log("action", "New weather generated")
        return
     end
     local stored = storetable.fields or {}
@@ -411,12 +411,12 @@ local function load_saved_weather()
         local weather = get_weather_table(w_name)
         if weather then
             climate.active_weather = weather
-            minetest.log("action", "Loaded a valid weather: "..w_name)
+            core.log("action", "Loaded a valid weather: "..w_name)
         else
-            minetest.log("action", "Invalid weather loaded: "..w_name)
+            core.log("action", "Invalid weather loaded: "..w_name)
         end
     else
-        minetest.log("warning", "Previous weather could not be loaded")
+        core.log("warning", "Previous weather could not be loaded")
         save_weather() -- save initial random data
         return
     end
@@ -477,7 +477,7 @@ local function select_new_active_weather()
         store:set_string("weather", climate.active_weather.name)
     end
     --do for each player
-    for _,player in ipairs(minetest.get_connected_players()) do
+    for _,player in ipairs(core.get_connected_players()) do
         --set sky and clouds for new state using the new active_weather
         set_sky_clouds(player)
         update_player_sounds(player:get_player_name())
@@ -491,7 +491,7 @@ local function set_world_temperature()
     if climate.lock_temp then return end
 
     --get day night wave
-    local tod = minetest.get_timeofday()
+    local tod = core.get_timeofday()
     --diff between day and night is this x2
     local dn_amp = -8
     local dn_period = (2*math.pi)/1 ---match day length
@@ -527,17 +527,17 @@ local timer_s = 0 -- sound updates
 local timer_r = 0 -- record climate history
 
 -- Overwrite random start values if the world is not brand new
-minetest.register_on_mods_loaded(function()
-        minetest.after(0.1, load_saved_weather)
+core.register_on_mods_loaded(function()
+        core.after(0.1, load_saved_weather)
 end)
 
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
         timer = timer + dtime
         timer_r = timer_r + dtime
         timer_s = timer_s + dtime
         --update weather state
         if timer > active_weather_interval then
-            dolighting = minetest.settings:get_bool(
+            dolighting = core.settings:get_bool(
                 "exile_weather_lighting", false)
             --timer has expired, switch to a new weather state
             --reset timer and interval
@@ -553,7 +553,7 @@ minetest.register_globalstep(function(dtime)
             timer_r = 0
         end
         if timer_s >= 0.1 then -- update sound levels for underground transition
-            for _,player in ipairs(minetest.get_connected_players()) do
+            for _,player in ipairs(core.get_connected_players()) do
                 local ppos = player:get_pos()
                 update_player_sounds(player:get_player_name(), ppos)
             end
@@ -592,7 +592,7 @@ local temp_priv = {
     description = "Set the Climate active temperature",
     give_to_singleplayer = false
 }
-minetest.register_privilege("set_temp", temp_priv)
+core.register_privilege("set_temp", temp_priv)
 
 
 local cmd_set_t = {
@@ -607,7 +607,7 @@ local cmd_set_t = {
         if newtemp < -100 or newtemp > 100 then
             return false, "Invalid temperature"
         end
-        if minetest.check_player_privs(name, {set_temp = true}) then
+        if core.check_player_privs(name, {set_temp = true}) then
             climate.active_temp = newtemp
 
             --only actually needed on log out,... but that doesn't work
@@ -620,7 +620,7 @@ local cmd_set_t = {
         end
     end,
 }
-minetest.register_chatcommand("set_temp", cmd_set_t)
+core.register_chatcommand("set_temp", cmd_set_t)
 
 
 local cmd_lock_t = {
@@ -632,7 +632,7 @@ local cmd_lock_t = {
         return true, "Temperature is now locked."
     end,
 }
-minetest.register_chatcommand("lock_temp", cmd_lock_t)
+core.register_chatcommand("lock_temp", cmd_lock_t)
 
 
 local cmd_unlock_t = {
@@ -644,7 +644,7 @@ local cmd_unlock_t = {
         return true, "Temperature is now unlocked."
     end,
 }
-minetest.register_chatcommand("unlock_temp", cmd_unlock_t)
+core.register_chatcommand("unlock_temp", cmd_unlock_t)
 
 
 -------------
@@ -653,7 +653,7 @@ local weather_priv = {
     description = "Set the Climate active weather",
     give_to_singleplayer = false
 }
-minetest.register_privilege("set_weather", weather_priv)
+core.register_privilege("set_weather", weather_priv)
 
 
 local cmd_set_w = {
@@ -661,7 +661,7 @@ local cmd_set_w = {
     description = "Set the Climate active weather",
     privs = {set_weather=true},
     func = function(name, param)
-        if minetest.check_player_privs(name, {set_weather = true}) then
+        if core.check_player_privs(name, {set_weather = true}) then
             --check valid
             if param == "help" then
                 local wlist = "Available weather states:\n"
@@ -679,7 +679,7 @@ local cmd_set_w = {
             if weather then
                 climate.active_weather = weather
                 --do for each player
-                for _,player in ipairs(minetest.get_connected_players()) do
+                for _,player in ipairs(core.get_connected_players()) do
                     --set sky and clouds for new state using the new active_weather
 
                     set_sky_clouds(player)
@@ -696,7 +696,7 @@ local cmd_set_w = {
         end
     end,
 }
-minetest.register_chatcommand("set_weather", cmd_set_w)
+core.register_chatcommand("set_weather", cmd_set_w)
 
 local cmd_lock_w = {
     description = "Disable automatic weather changes",
@@ -707,7 +707,7 @@ local cmd_lock_w = {
         return true, "Weather is now locked."
     end,
 }
-minetest.register_chatcommand("lock_weather", cmd_lock_w)
+core.register_chatcommand("lock_weather", cmd_lock_w)
 
 
 local cmd_unlock_w = {
@@ -719,7 +719,7 @@ local cmd_unlock_w = {
         return true, "Weather is now unlocked."
     end,
 }
-minetest.register_chatcommand("unlock_weather", cmd_unlock_w)
+core.register_chatcommand("unlock_weather", cmd_unlock_w)
 
 -------------
 
@@ -728,7 +728,7 @@ local cmd_wover = {
     description = "Sets your weather override",
     privs = {set_weather=true},
     func = function(name, param)
-        if minetest.check_player_privs(name, {set_weather = false}) == false then
+        if core.check_player_privs(name, {set_weather = false}) == false then
             return false, "You lack the set_weather permission"
         end
         if param == "" or param == "help" then
@@ -746,15 +746,15 @@ local cmd_wover = {
         end
     end
 }
-minetest.register_chatcommand("set_woverride", cmd_wover)
+core.register_chatcommand("set_woverride", cmd_wover)
 
-if minetest.get_modpath('beerchat') then -- we have beerchat installed
+if core.get_modpath('beerchat') then -- we have beerchat installed
     beerchat = beerchat
-    minetest.register_on_mods_loaded(function()
+    core.register_on_mods_loaded(function()
             beerchat.register_relaycommand(
                 "date", function(_uname, _text, _protocol)
                     local date = climate.datestring()
-                    return minetest.get_translated_string(lang, date)
+                    return core.get_translated_string(lang, date)
             end)
     end)
 end

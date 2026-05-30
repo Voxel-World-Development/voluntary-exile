@@ -35,7 +35,7 @@ local revertsky = function()
     end
 
     for playername, sky in pairs(ps) do
-        local player = minetest.get_player_by_name(playername)
+        local player = core.get_player_by_name(playername)
         -- check if the player is still online
         if player then
             player:set_sky({type = "regular", sky_color = {sky.sky_color}})
@@ -48,12 +48,12 @@ end
 
 
 
-minetest.register_globalstep(revertsky)
+core.register_globalstep(revertsky)
 
 -- select a random strike point, midpoint
 local function choose_pos(pos)
     if not pos then
-        local playerlist = minetest.get_connected_players()
+        local playerlist = core.get_connected_players()
         local playercount = table.getn(playerlist)
 
         -- nobody on
@@ -77,16 +77,16 @@ local function choose_pos(pos)
             pos.z - (lightning.range_h / 2) + rng:next(1, lightning.range_h))
     end
 
-    local b, pos2 = minetest.line_of_sight(pos, {x = pos.x,
-                                                 y = pos.y - lightning.range_v,
-                                                 z = pos.z}, 1)
+    local b, pos2 = core.line_of_sight(pos, {x = pos.x,
+                                             y = pos.y - lightning.range_v,
+                                             z = pos.z}, 1)
 
     -- nothing but air found
     if b then
         return nil, nil
     end
 
-    local n = minetest.get_node({x = pos2.x, y = pos2.y - 1/2, z = pos2.z})
+    local n = core.get_node({x = pos2.x, y = pos2.y - 1/2, z = pos2.z})
     if n.name == "air" or n.name == "ignore" then
         return nil, nil
     end
@@ -99,9 +99,9 @@ end
 -- * returns: bool - success if a strike happened
 lightning.strike = function(pos, cosmetic)
     if lightning.auto then
-        minetest.after(rng:next(lightning.interval_low,
-                                lightning.interval_high),
-                       lightning.strike)
+        core.after(rng:next(lightning.interval_low,
+                            lightning.interval_high),
+                   lightning.strike)
     end
 
     local pos2
@@ -111,7 +111,7 @@ lightning.strike = function(pos, cosmetic)
         return false
     end
 
-    minetest.add_particlespawner({
+    core.add_particlespawner({
             amount = 1,
             time = 0.2,
             -- make it hit the top of a block exactly with the bottom
@@ -139,12 +139,12 @@ lightning.strike = function(pos, cosmetic)
             glow = 14,
     })
 
-    minetest.sound_play({ pos = pos, name = "lightning_thunder", gain = 10,
-                          max_hear_distance = 500 })
+    core.sound_play({ pos = pos, name = "lightning_thunder", gain = 10,
+                      max_hear_distance = 500 })
 
     -- damage nearby objects, player or not
     if not cosmetic then
-        for _, obj in ipairs(minetest.get_objects_inside_radius(pos, 5)) do
+        for _, obj in ipairs(core.get_objects_inside_radius(pos, 5)) do
             -- nil as param#1 is supposed to work, but core can't handle it.
             obj:punch(obj, 1.0, {full_punch_interval = 1.0,
                                  damage_groups = {fleshy=8}}, nil)
@@ -152,7 +152,7 @@ lightning.strike = function(pos, cosmetic)
     end
 
 
-    local playerlist = minetest.get_connected_players()
+    local playerlist = core.get_connected_players()
     for i = 1, #playerlist do
         local player = playerlist[i]
         local distance = vector.distance(player:get_pos(), pos)
@@ -179,18 +179,18 @@ lightning.strike = function(pos, cosmetic)
 
     -- set the air node above it on fire
     pos2.y = pos2.y + 1/2
-    if minetest.get_item_group(minetest.get_node(
-                                   {x = pos2.x,
-                                    y = pos2.y - 1,
-                                    z = pos2.z}).name, "liquid") < 1 then
-        if minetest.get_node(pos2).name == "air" then
+    if core.get_item_group(core.get_node(
+                               {x = pos2.x,
+                                y = pos2.y - 1,
+                                z = pos2.z}).name, "liquid") < 1 then
+        if core.get_node(pos2).name == "air" then
             -- only 1/4 of the time, something is changed
             if rng:next(1,4) > 1 then
                 return
             end
             -- very rarely, potentially cause a fire
             if rng:next(1,200) == 1 then
-                minetest.set_node(pos2, {name = "inferno:hungry_flame"})
+                core.set_node(pos2, {name = "inferno:hungry_flame"})
             end
         end
     end
@@ -200,12 +200,12 @@ lightning.strike = function(pos, cosmetic)
         return
     end
     pos2.y = pos2.y - 1
-    local n = minetest.get_node(pos2)
-    if minetest.get_item_group(n.name, "tree") > 0 then
-        minetest.swap_node(pos2, { name = "tech:large_wood_fire_smoldering"})
-        --elseif minetest.get_item_group(n.name, "sand") > 0 then
-        --minetest.set_node(pos2, { name = "default:glass"})
-        --elseif minetest.get_item_group(n.name, "soil") > 0 then
-        --        minetest.set_node(pos2, { name = "default:gravel"})
+    local n = core.get_node(pos2)
+    if core.get_item_group(n.name, "tree") > 0 then
+        core.swap_node(pos2, { name = "tech:large_wood_fire_smoldering"})
+        --elseif core.get_item_group(n.name, "sand") > 0 then
+        --core.set_node(pos2, { name = "default:glass"})
+        --elseif core.get_item_group(n.name, "soil") > 0 then
+        --        core.set_node(pos2, { name = "default:gravel"})
     end
 end

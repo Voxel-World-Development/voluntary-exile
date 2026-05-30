@@ -25,8 +25,8 @@ end
 --
 --Consummable items
 function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_table
-    if (not minetest.is_player(user)
-        or not minetest.settings:get_bool("enable_damage")) then
+    if (not core.is_player(user)
+        or not core.settings:get_bool("enable_damage")) then
         return
     end
     f_table = type(f_table) == "table" and f_table
@@ -59,8 +59,8 @@ function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_tabl
     sfinv.set_player_inventory_formspec(user)
 
     --[[
-        minetest.chat_send_player(
-        name, minetest.registered_items[item].description ..
+        core.chat_send_player(
+        name, core.registered_items[item].description ..
         " effect = Health: "..hp_change..", Thirst: "..thirst_change..
         ", Hunger: "..hunger_change.. ", Energy: "..energy_change..
         ", Body Temperature: "..temp_change )
@@ -72,7 +72,7 @@ function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_tabl
         local pos = user:get_pos()
         local sound = f_table.sound
         if sound.name ~= "" then
-            minetest.sound_play(sound.name, EXILE.merge_tables(sound,{pos=pos}))
+            core.sound_play(sound.name, EXILE.merge_tables(sound,{pos=pos}))
         end
         local replace_item = f_table.rwi
         --replace/take (non-creative)
@@ -85,7 +85,7 @@ function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_tabl
                 if inv:room_for_item("main", replace_item) then
                     inv:add_item("main", replace_item)
                 else
-                    minetest.add_item(pos, replace_item)
+                    core.add_item(pos, replace_item)
                 end
             end
         end
@@ -107,7 +107,7 @@ end
 --Environmental based, bed rest ...
 
 
-if minetest.settings:get_bool("enable_damage") == false then return end
+if core.settings:get_bool("enable_damage") == false then return end
 
 local timer = 0   local interval = 4
 
@@ -116,7 +116,7 @@ local function fast_interval(dtime)
 
     --run
     if timer > interval then
-        for _,player in ipairs(minetest.get_connected_players()) do
+        for _,player in ipairs(core.get_connected_players()) do
             local name = player:get_player_name()
             local meta = player:get_meta()
 
@@ -225,7 +225,7 @@ local function fast_interval(dtime)
 
 
                 ------------------
-                local light = minetest.get_node_light(player_pos, 0.5)
+                local light = core.get_node_light(player_pos, 0.5)
                 local rain = climate.get_rain(player_pos, light)
                 local snow = climate.get_snow(player_pos, light)
                 local exh_weather = climate.get_exhausting_weather(player_pos, light)
@@ -396,4 +396,4 @@ local function fast_interval(dtime)
         timer = 0
     end
 end
-minetest.register_globalstep(fast_interval)
+core.register_globalstep(fast_interval)

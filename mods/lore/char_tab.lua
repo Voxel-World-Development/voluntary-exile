@@ -18,68 +18,68 @@ local function update_playtime(player, meta)
     end
     if not meta:get("playtime_suspended") then
         local last = tonumber(meta:get_int("char_time_stamp"))
-        local difference = minetest.get_gametime() - last
+        local difference = core.get_gametime() - last
         local time = tonumber(meta:get_int("char_time_survived"))
         meta:set_int("char_time_survived", time + difference)
     end
-    meta:set_int("char_time_stamp", minetest.get_gametime())
+    meta:set_int("char_time_stamp", core.get_gametime())
 end
 
-minetest.register_on_newplayer(function(player)
+core.register_on_newplayer(function(player)
         local meta = player:get_meta()
         meta:set_string("char_name", lore.generate_name(3))
-        meta:set_int("char_time_stamp", minetest.get_gametime())
+        meta:set_int("char_time_stamp", core.get_gametime())
         meta:set_int("char_time_survived", 0)
         meta:set_string("bio", lore.generate_bio(player))
         meta:set_int("lives", 1)
 end)
 
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         local meta = player:get_meta()
         local lives = ( meta:get_int("lives") or 1 )
         local old = tonumber(meta:get_string("char_start_date"))
         if old then -- Character used the old busted "days lived" setup, migrate
-            if minetest.is_singleplayer() then
+            if core.is_singleplayer() then
                 -- It was really only valid for singleplayer
-                local dayslived = minetest.get_day_count() - old
+                local dayslived = core.get_day_count() - old
                 meta:set_int("char_time_survived", dayslived * 1200) -- seconds
             else -- Just clear it and start over for multiplayer
                 meta:set_int("char_time_survived", 0)
             end
             meta:set_string("char_start_date", "") -- Migration over
         end
-        meta:set_int("char_time_stamp", minetest.get_gametime())
+        meta:set_int("char_time_stamp", core.get_gametime())
         if lives == 0 then lives = 1 end
         meta:set_int("lives", lives)
 end)
 
-minetest.register_on_respawnplayer(function(player)
+core.register_on_respawnplayer(function(player)
         local meta = player:get_meta()
         if meta:get("playtime_suspended") then return end
         meta:set_string("char_name", lore.generate_name(3))
-        meta:set_int("char_time_stamp", minetest.get_gametime())
+        meta:set_int("char_time_stamp", core.get_gametime())
         meta:set_int("char_time_survived", 0)
         meta:set_string("bio", lore.generate_bio(player))
         local lives = meta:get_int("lives") or 1
         meta:set_int("lives", lives + 1)
 end)
 
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
         local meta = player:get_meta()
         if meta:get("playtime_suspended") then return end
         local last = tonumber(meta:get_int("char_time_stamp"))
-        local difference = minetest.get_gametime() - last
+        local difference = core.get_gametime() - last
         local time = tonumber(meta:get_int("char_time_survived"))
         meta:set_int("char_time_survived", time + difference)
-        meta:set_int("char_time_stamp", minetest.get_gametime())
+        meta:set_int("char_time_stamp", core.get_gametime())
 end)
 
 local time = 0
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
         time = time + dtime
         if time > 60 then
             -- update all players
-            for _, player in pairs(minetest.get_connected_players()) do
+            for _, player in pairs(core.get_connected_players()) do
                 update_playtime(player)
             end
             time = 0
@@ -126,7 +126,7 @@ local function sfinv_get(_self, player, _context)
         bio = lore.generate_bio(player)
     end
 
-    local basetex = minetest.formspec_escape(
+    local basetex = core.formspec_escape(
         player_api.get_current_texture(player) )
 
     local formspec = {

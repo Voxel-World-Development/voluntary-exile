@@ -24,9 +24,9 @@ local c_alpha = EXILE.compat_alpha
 
 -- This is very risky bc. nothing indicates to artifacts, that their locale is used here
 -- In case more translation strings are added, this mod should get it's own textdomain
-local artifacts_S = minetest.get_translator("artifacts")
+local artifacts_S = core.get_translator("artifacts")
 
-minetest.register_node("rings:antiquorium", {
+core.register_node("rings:antiquorium", {
     description = artifacts_S("Antiquorium"),
     tiles = {"artifacts_antiquorium.png"},
     stack_max = EXILE.stack_max_bulky *4,
@@ -36,7 +36,7 @@ minetest.register_node("rings:antiquorium", {
     drop = "artifacts:antiquorium"
 })
 
-minetest.register_node("rings:moon_glass", {
+core.register_node("rings:moon_glass", {
     description = artifacts_S("Moon Glass"),
     drawtype = "glasslike",
     tiles = {"artifacts_moon_glass.png"},

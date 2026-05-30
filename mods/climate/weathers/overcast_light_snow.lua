@@ -67,7 +67,7 @@ overcast_light_snow.star_data = {
     visible = false,
     count = 2000,
     color = "#80FCFEFF",
-    star_seed = minetest.get_mapgen_setting("seed")
+    star_seed = core.get_mapgen_setting("seed")
 }
 
 

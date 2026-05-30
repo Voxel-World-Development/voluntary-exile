@@ -4,13 +4,13 @@
 --  Allows players to die and go back to the start of a stage, or exit/enter
 
 local stage = {} -- namespace
-local modpath = minetest.get_modpath("tutorial_exile")
+local modpath = core.get_modpath("tutorial_exile")
 
 stage.handlers = {} -- functions to handle a stage when server is restarted
 -- A list, each takes (stage, player, name, instance) arguments like entry/exit
 local stages = loadfile(modpath..'/data_stages.lua')(stage)
 
-local mstore = minetest.get_mod_storage()
+local mstore = core.get_mod_storage()
 
 local tutorial_version = 1
 
@@ -78,7 +78,7 @@ end
 
 local function loadschem(anchor, file)
     local filename = modpath.."/schematics/"..file..".ex_schm"
-    --minetest.log("action", "Loading schematic: "..filename)
+    --core.log("action", "Loading schematic: "..filename)
     EXILE.load_region(anchor,
                         io.open(filename, "rb"))
 end
@@ -121,7 +121,7 @@ local function add_stage(num, finish)
     inst.ready = current
     print("add_stage: Stage #",current," is ready")
     save_out(inst)
-    minetest.after(delay, add_stage, num, finish)
+    core.after(delay, add_stage, num, finish)
 end
 
 -- Begin reloading any visited stages
@@ -132,7 +132,7 @@ local function reload(num)
     end
     instance[num].in_use = false
     instance[num].ready = 0
-    minetest.after(delay, add_stage, num, instance[num].active)
+    core.after(delay, add_stage, num, instance[num].active)
 end
 
 local unload = {}
@@ -143,7 +143,7 @@ local unload = {}
     hosting: doesn't run for first player, treat him like single player
     multi:
 ]]--
-minetest.register_on_leaveplayer(function(player)
+core.register_on_leaveplayer(function(player)
         local pname = player:get_player_name()
         if not pname or pname == "" then return end
         local num = i_num[pname]
@@ -155,7 +155,7 @@ end)
 function stage.shutdown(player) -- For when a player quits the tutorial instance
     local pname = player:get_player_name()
     local num = i_num[pname]
-    if not num or minetest.is_singleplayer() then return end
+    if not num or core.is_singleplayer() then return end
     if instance[num].active == #stages + 1 then -- Finished, clear and reset
         reload(num)
         save_out(instance[num])
@@ -175,7 +175,7 @@ local function spawn_lz()
             mstore:set_string("tutorial_lz_spawned", "true")
 end
 
-minetest.after(1, function()
+core.after(1, function()
         if ( not LZ_spawned or reloading ) and enable_tutorial then
             print("TUTORIAL_EXILE: Landing Zone RELOAD")
             spawn_lz()
@@ -200,10 +200,10 @@ end
 
 -- Initialize a tutorial instance for this player, or find his existing one
 local function stage_init(pname, start_at_stage)
-    if not pname or not minetest.get_player_by_name(pname) then
-        minetest.log("error",
-                     "Tried to init a tutorial instance for non-existant "..
-                     " player: ",dump(pname))
+    if not pname or not core.get_player_by_name(pname) then
+        core.log("error",
+                 "Tried to init a tutorial instance for non-existant "..
+                 " player: ",dump(pname))
         return false
     end
     if i_num[pname] then -- we're already set up?
@@ -233,7 +233,7 @@ local function stage_init(pname, start_at_stage)
     i_num[pname] = selected
     save_out(instance[selected])
 
-    minetest.after(2, add_stage, selected, active)
+    core.after(2, add_stage, selected, active)
     return selected
 end
 
@@ -345,13 +345,13 @@ function stage.open(player) -- called when a player enters the tutorial
     if not LZ_spawned then
         spawn_lz()
         -- delay for loading LZ, to avoid slowing the subsequent stage loads
-        minetest.after(1, stage_go, player)
+        core.after(1, stage_go, player)
     else
         stage_go(player)
     end
 end
 
-minetest.register_on_respawnplayer(function(player)
+core.register_on_respawnplayer(function(player)
         local meta = player:get_meta()
         if meta:get_string("playtime_suspended") == "y" then
             stage.open(player) -- Jump back to the start of the current stage
@@ -400,7 +400,7 @@ function stage.distance_to_base(playername)
 end
 
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "tutr_next",{
         privs = "server",
         func = function(name,_param)
@@ -410,7 +410,7 @@ minetest.register_chatcommand(
         end
 })
 
-minetest.register_chatcommand(
+core.register_chatcommand(
     "tutr_dumpstage",{
         privs = "server",
         func = function(name,_param)

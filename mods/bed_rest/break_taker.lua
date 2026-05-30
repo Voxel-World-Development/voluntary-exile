@@ -1,4 +1,4 @@
-local S = minetest.get_translator("bed_rest")
+local S = core.get_translator("bed_rest")
 local NS = function(s) return s end
 
 ----------------------------------------------------
@@ -234,11 +234,11 @@ local function get_formspec()
         -- exit button
         "button_exit[15,0.2;0.8,0.75;exit_form;X]"..
         -- title
-        "label[7,1;", minetest.formspec_escape(title), "]",
+        "label[7,1;", core.formspec_escape(title), "]",
         -- general message
-        "label[2.375,2.5;", minetest.formspec_escape(message1), "]",
+        "label[2.375,2.5;", core.formspec_escape(message1), "]",
         -- random quote for fun
-        "label[2.375,5;", minetest.formspec_escape(quote), "]",
+        "label[2.375,5;", core.formspec_escape(quote), "]",
         -- disable breaktaker checkbox
         "checkbox[5.75,8.2;breaktaker;  "
         ..S("Disable Break-taker popup")..";"
@@ -249,7 +249,7 @@ local function get_formspec()
 end
 
 
-minetest.register_on_player_receive_fields(function(player, formname, fields)
+core.register_on_player_receive_fields(function(player, formname, fields)
 	if formname ~= "bed_rest:break_taker" then -- not our form
 		return false
 	else
@@ -271,17 +271,17 @@ function bed_rest.break_taker(name, enabled)
     local sess_l =  bed_rest.session_limit[name]
     local tn = os.time()
 
-    local nobreak = minetest.settings:get_bool('exile_nobreaktaker') or false
+    local nobreak = core.settings:get_bool('exile_nobreaktaker') or false
     if enabled == "false" or ( enabled == "" and nobreak == true ) then
         return
     end
 
     if os.difftime(tn, ts) > sess_l then
         --show form
-        minetest.show_formspec(name, "bed_rest:break_taker", get_formspec())
-        minetest.after(0.75, function()
-                           minetest.sound_play("bed_rest_breakbell",
-                                               {to_player = name, gain = 0.8})
+        core.show_formspec(name, "bed_rest:break_taker", get_formspec())
+        core.after(0.75, function()
+                           core.sound_play("bed_rest_breakbell",
+                                           {to_player = name, gain = 0.8})
         end)
         --reset clock, with a diminishing limit
         --if ignored too long it will eventually become a constant nag

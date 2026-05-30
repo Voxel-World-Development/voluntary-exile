@@ -2,7 +2,7 @@
 --BED REST FUNCTIONS
 --
 -----------------------------------------------------------------
-local S = minetest.get_translator("bed_rest")
+local S = core.get_translator("bed_rest")
 
 local pi = math.pi
 local store = bed_rest.store
@@ -15,7 +15,7 @@ local function blanket_find(inv,listName)
     local cinv = inv:get_list(listName)
     for stkidx,itemstk in pairs(cinv) do
         if not (itemstk:is_empty()) then
-            if minetest.get_item_group(itemstk:get_name(),"blanket") > 0 then
+            if core.get_item_group(itemstk:get_name(),"blanket") > 0 then
                 if itemstk:get_count() > 1 then
                     -- prevent the allowance of 2 blankets being transferred at once
                     local old_itemstk = itemstk
@@ -42,7 +42,7 @@ local function leave_blanket(player, bed_pos, leave_on_bed)
     -- get player's inv
     local p_inv = player:get_inventory()
     -- gets bed's meta and inv
-    local bed_meta = minetest.get_meta(bed_pos)
+    local bed_meta = core.get_meta(bed_pos)
     local bedInv = bed_meta:get_inventory()
     -- to fill meta.blanket for infotext
     local meta_blanket = ""
@@ -85,7 +85,7 @@ local function equip_blanket(player, bed_pos)
     -- get player's inv
     local p_inv = player:get_inventory()
     -- gets bed's meta and inv
-    local bed_meta = minetest.get_meta(bed_pos)
+    local bed_meta = core.get_meta(bed_pos)
     local bedInv = bed_meta:get_inventory()
 
     local blanket
@@ -129,7 +129,7 @@ local function wear_blanket(player, bed_pos, donning)
     if donning==false then
         -- checking if this is a sleeping spot for divergent behavior
         -- #TODO adjust code so that setting "leave_on_bed" is in node's def
-        local node = minetest.get_node(bed_pos)
+        local node = core.get_node(bed_pos)
         local is_sleeping_spot = string.find(node.name, "sleeping_spot")
         if is_sleeping_spot then
             leave_blanket(player, bed_pos, false)
@@ -147,7 +147,7 @@ end
 
 -----------------------------------------------------------------
 local function get_look_yaw(pos)
-    local rotation = minetest.get_node(pos).param2
+    local rotation = core.get_node(pos).param2
     if rotation > 3 then
         rotation = rotation % 4 -- Mask colorfacedir values
     end
@@ -196,12 +196,12 @@ local bedspot = {
         self.object:remove()
     end
 }
-minetest.register_entity("bed_rest:bedspot", bedspot)
+core.register_entity("bed_rest:bedspot", bedspot)
 
 local function stopmove(player, pos)
     if (not player) or (not player:is_player()) then return end
     local dropspot = vector.new(pos.x, pos.y + 0.6, pos.z)
-    player:set_attach(minetest.add_entity(dropspot, "bed_rest:bedspot"), "")
+    player:set_attach(core.add_entity(dropspot, "bed_rest:bedspot"), "")
 end
 
 -----------------------------------------------------------------
@@ -220,7 +220,7 @@ local function lay_down(player, level, pos, bed_pos, state, skip, seating)
         local p = bed_rest.pos[name] or nil
         local bedp = bed_rest.bed_position[name] or nil
         if bedp ~= nil then
-            local bed_meta = minetest.get_meta(bedp)
+            local bed_meta = core.get_meta(bedp)
             bed_meta:set_string('status','') -- remove status
             EXILE.infotext_clear(bedp, bed_meta)
         end
@@ -266,11 +266,11 @@ local function lay_down(player, level, pos, bed_pos, state, skip, seating)
             if vector.distance(bed_pos, other_pos) < 0.1
                 and nm ~= name then
                 if not seating then
-                    minetest.chat_send_player(name, S("This bed is already occupied!"))
+                    core.chat_send_player(name, S("This bed is already occupied!"))
                 else
-                    minetest.chat_send_player(name, S("This seat is already occupied!"))
+                    core.chat_send_player(name, S("This seat is already occupied!"))
                 end
-                local meta = minetest.get_meta(bed_pos)
+                local meta = core.get_meta(bed_pos)
                 EXILE.infotext_set_new(bed_pos, meta,
                                          {status=S('Status: Occupied by @1',nm)})
                 return false
@@ -282,11 +282,11 @@ local function lay_down(player, level, pos, bed_pos, state, skip, seating)
         bed_rest.level[name] = level
 
         st:add("resting")
-        if not minetest.is_singleplayer() then
+        if not core.is_singleplayer() then
             EXILE.infotext_set_new(bed_pos, nil,
                                      {status=S('Status: Occupied by @1', name)})
-            minetest.get_node_timer(bed_pos):start(60 * 60 * 24 *
-                                                   days_until_timeout)
+            core.get_node_timer(bed_pos):start(60 * 60 * 24 *
+                                               days_until_timeout)
         end
 
         --check with break taker
@@ -307,7 +307,7 @@ local function lay_down(player, level, pos, bed_pos, state, skip, seating)
 
         local yaw, param2 = get_look_yaw(bed_pos)
         player:set_look_horizontal(yaw)
-        local dir = minetest.facedir_to_dir(param2)
+        local dir = core.facedir_to_dir(param2)
 
         local p = bed_pos
         if not seating then
@@ -347,7 +347,7 @@ local function lay_down(player, level, pos, bed_pos, state, skip, seating)
     brtemp.pos = bed_rest.pos
     brtemp.bed_position = bed_rest.bed_position
 
-    store:set_string("bedrest", minetest.serialize(brtemp))
+    store:set_string("bedrest", core.serialize(brtemp))
     player:hud_set_flags(hud_flags)
 end
 
@@ -369,7 +369,7 @@ function bed_rest.can_dig(bed_pos, player)
     -- Check all players in bed which one is at the expected position
     for nm, player_bed_pos in pairs(bed_rest.bed_position) do
         if vector.equals(bed_pos, player_bed_pos) then
-            if minetest.check_player_privs(player, "protection_bypass") then
+            if core.check_player_privs(player, "protection_bypass") then
                 --admins can remove old beds
                 bed_rest.bed_position[nm] = nil
                 return true
@@ -382,11 +382,11 @@ end
 
 function bed_rest.on_timer(pos, elapsed)
     -- Called after configured timeout to clear bed ownership
-    local meta = minetest.get_meta(pos)
+    local meta = core.get_meta(pos)
     for nm, other_pos in pairs(bed_rest.bed_position) do
         if vector.distance(pos, other_pos) < 0.1 then
             bed_rest.bed_position[nm] = nil
-            if not minetest.is_singleplayer() then
+            if not core.is_singleplayer() then
                 EXILE.infotext_set_new(pos, meta,
                                          {status=S('Status: Occupied by @1 (old)',
                                                    nm)})
@@ -399,10 +399,10 @@ end
 --------------------------------------------
 --Jump out of bed
 local jtimer = 0
-minetest.register_globalstep(function(dtime)
+core.register_globalstep(function(dtime)
         jtimer = jtimer + dtime
         if jtimer > 0.2 then
-            for _, player in ipairs(minetest.get_connected_players()) do
+            for _, player in ipairs(core.get_connected_players()) do
                 local name = player:get_player_name()
                 if bed_rest.player[name] then
                     if math.floor(player:get_player_control_bits() / 16) % 2 == 1 then
@@ -414,7 +414,7 @@ minetest.register_globalstep(function(dtime)
         end
 end)
 
-minetest.register_on_dieplayer(function(player)
+core.register_on_dieplayer(function(player)
         local name = player:get_player_name()
         local hud_flags = player:hud_get_flags()
 
@@ -439,12 +439,12 @@ minetest.register_on_dieplayer(function(player)
 end)
 
 --get start time of session
-minetest.register_on_joinplayer(function(player)
+core.register_on_joinplayer(function(player)
         local name = player:get_player_name()
         bed_rest.session_start[name] = os.time()
         -- 30 minutes is 1800 ticks, so multiply by 60
         bed_rest.session_limit[name] =
-            minetest.settings:get('exile_breaktime') * 60
+            core.settings:get('exile_breaktime') * 60
         if bed_rest.player[name] then
             lay_down(player, bed_rest.level[name], bed_rest.pos[name],
                      bed_rest.bed_position[name], true, nil,

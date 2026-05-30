@@ -101,9 +101,9 @@ doors.register("door_glass_green", {
                    groups = {cracky = 3, oddly_breakable_by_hand = 1, flammable = 15},
                    sounds = tech.node_sound_glass_defaults(),
                    on_burn = function(pos)
-                        minetest.add_item(pos, ItemStack("tech:pane_green 2"))
-                        minetest.set_node(pos, {name = 'air'})
-                        minetest.check_for_falling(pos)
+                        core.add_item(pos, ItemStack("tech:pane_green 2"))
+                        core.set_node(pos, {name = 'air'})
+                        core.check_for_falling(pos)
                    end,
 })
 
@@ -119,9 +119,9 @@ doors.register_trapdoor("tech:trapdoor_glass_green", {
                             groups = {cracky = 3, oddly_breakable_by_hand = 1, flammable = 15},
                             sounds = tech.node_sound_glass_defaults(),
                             on_burn = function(pos)
-                                minetest.add_item(pos, ItemStack("tech:pane_green"))
-                                minetest.set_node(pos, {name = 'air'})
-                                minetest.check_for_falling(pos)
+                                core.add_item(pos, ItemStack("tech:pane_green"))
+                                core.set_node(pos, {name = 'air'})
+                                core.check_for_falling(pos)
                             end,
 })
 
@@ -135,9 +135,9 @@ doors.register("door_glass_clear", {
                    groups = {cracky = 3, oddly_breakable_by_hand = 1, flammable = 15},
                    sounds = tech.node_sound_glass_defaults(),
                    on_burn = function(pos)
-                        minetest.add_item(pos, ItemStack("tech:pane_clear 2"))
-                        minetest.set_node(pos, {name = 'air'})
-                        minetest.check_for_falling(pos)
+                        core.add_item(pos, ItemStack("tech:pane_clear 2"))
+                        core.set_node(pos, {name = 'air'})
+                        core.check_for_falling(pos)
                    end,
 })
 
@@ -153,9 +153,9 @@ doors.register_trapdoor("tech:trapdoor_glass_clear", {
                             groups = {cracky = 3, oddly_breakable_by_hand = 1, flammable = 15},
                             sounds = tech.node_sound_glass_defaults(),
                             on_burn = function(pos)
-                                minetest.add_item(pos, ItemStack("tech:pane_clear"))
-                                minetest.set_node(pos, {name = 'air'})
-                                minetest.check_for_falling(pos)
+                                core.add_item(pos, ItemStack("tech:pane_clear"))
+                                core.set_node(pos, {name = 'air'})
+                                core.check_for_falling(pos)
                             end,
 })
 ------------------------------------

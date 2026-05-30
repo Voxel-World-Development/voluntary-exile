@@ -1,27 +1,27 @@
 ropes.make_rope_on_timer = function(rope_node_name)
     return function(pos, _elapsed)
-        local currentend = minetest.get_node(pos)
-        local currentmeta = minetest.get_meta(pos)
+        local currentend = core.get_node(pos)
+        local currentmeta = core.get_meta(pos)
         local currentlength = currentmeta:get_int("length_remaining")
         local placer_name = currentmeta:get_string("placer")
         local newpos = {x=pos.x, y=pos.y-1, z=pos.z}
-        local newnode = minetest.get_node(newpos)
-        local oldnode = minetest.get_node(pos)
+        local newnode = core.get_node(newpos)
+        local oldnode = core.get_node(pos)
         if currentlength > 1
-            and (not minetest.is_protected(newpos, placer_name)
-                 or minetest.check_player_privs(placer_name,
-                                                "protection_bypass")) then
-            if minetest.get_item_group(newnode.name, "air") > 0 then
-                minetest.add_node(newpos, {name=currentend.name,
-                                           param2=oldnode.param2})
-                local newmeta = minetest.get_meta(newpos)
+            and (not core.is_protected(newpos, placer_name)
+                 or core.check_player_privs(placer_name,
+                                            "protection_bypass")) then
+            if core.get_item_group(newnode.name, "air") > 0 then
+                core.add_node(newpos, {name=currentend.name,
+                                       param2=oldnode.param2})
+                local newmeta = core.get_meta(newpos)
                 newmeta:set_int("length_remaining", currentlength-1)
                 newmeta:set_string("placer", placer_name)
-                minetest.set_node(pos, {name=rope_node_name,
-                                        param2=oldnode.param2})
+                core.set_node(pos, {name=rope_node_name,
+                                    param2=oldnode.param2})
                 ropes.move_players_down(pos, 1)
             else
-                local timer = minetest.get_node_timer( pos )
+                local timer = core.get_node_timer( pos )
                 timer:start( 1 )
             end
         end
@@ -29,13 +29,13 @@ ropes.make_rope_on_timer = function(rope_node_name)
 end
 
 local data = {}
-local c_air = minetest.get_content_id("air")
+local c_air = core.get_content_id("air")
 
 function wielded_light.get_unlit_vmid(idx)
-    local name = minetest.get_name_from_content_id(idx)
+    local name = core.get_name_from_content_id(idx)
     local unlit = wielded_light.get_lighting_node(name)
     if unlit then
-        return minetest.get_content_id(unlit)
+        return core.get_content_id(unlit)
     end
     return idx
 end
@@ -43,15 +43,15 @@ end
 ropes.destroy_rope = function(pos, nodes)
     local top = pos.y
     local bottom = pos.y-15
-    local voxel_manip = minetest.get_voxel_manip()
+    local voxel_manip = core.get_voxel_manip()
     local finished = false
     local ids_to_destroy = {}
     for _, node in pairs(nodes) do
-        ids_to_destroy[minetest.get_content_id(node)] = true
+        ids_to_destroy[core.get_content_id(node)] = true
         local litlist = wielded_light.get_lit_node_list(node)
         if litlist then
             for i = 1, #litlist do
-                ids_to_destroy[minetest.get_content_id(litlist[i])] = true
+                ids_to_destroy[core.get_content_id(litlist[i])] = true
             end
         end
     end
@@ -81,7 +81,7 @@ end
 
 
 ropes.hanging_after_destruct = function(pos, top_node, middle_node, bottom_node)
-    local node = minetest.get_node(pos)
+    local node = core.get_node(pos)
     local unlit = wielded_light.get_unlit_node(node)
     if unlit.name == top_node or unlit.name == middle_node
         or unlit.name == bottom_node then
@@ -91,26 +91,26 @@ ropes.hanging_after_destruct = function(pos, top_node, middle_node, bottom_node)
     end
 
     pos.y = pos.y + 1 -- one up
-    local node_above = minetest.get_node(pos)
+    local node_above = core.get_node(pos)
     unlit = wielded_light.get_unlit_node(node_above)
     if unlit.name == middle_node then
-        minetest.swap_node(pos, {name=bottom_node, param2=node_above.param2})
+        core.swap_node(pos, {name=bottom_node, param2=node_above.param2})
     end
 
     pos.y = pos.y - 2 -- one down
-    local node_below = minetest.get_node(pos)
+    local node_below = core.get_node(pos)
     unlit = wielded_light.get_unlit_node(node_below)
     if unlit.name == middle_node then
         ropes.destroy_rope(pos, {middle_node, bottom_node})
     elseif unlit.name == bottom_node then
-        minetest.swap_node(pos, {name="air"})
+        core.swap_node(pos, {name="air"})
     end
 end
 
 ropes.move_players_down = function(pos, radius)
     local all_objects =
-        minetest.get_objects_inside_radius({x=pos.x, y=pos.y+radius, z=pos.z},
-            radius)
+        core.get_objects_inside_radius({x=pos.x, y=pos.y+radius, z=pos.z},
+                                       radius)
     for _,obj in pairs(all_objects) do
         if obj:is_player() then
             local obj_pos = obj:get_pos()
