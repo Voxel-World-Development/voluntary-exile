@@ -16,7 +16,7 @@ if not do_mapscan -- No scans are set to run, add a command to reopen the form
     return
 end
 
-local _EXILE_DEBUG = minetest.settings:get("exile_debug") == "true"
+local _EXILE_DEBUG = core.settings:get("exile_debug") == "true"
 if not _EXILE_DEBUG then return end -- Following commands are only in debug mode
 
 local get_backend = {

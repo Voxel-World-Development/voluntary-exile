@@ -18,16 +18,16 @@
 function ncrafting.item_changes_node(change_table, pos, _, clicker, itemstack)
     if not clicker:is_player() then return end
     local name = clicker:get_player_name()
-    if minetest.is_protected(pos, name) then return end
+    if core.is_protected(pos, name) then return end
 
     local stack_name = itemstack:get_name() -- the item in question
     local function change_to(node_name)
         if not EXILE.player_in_creative(name) then
             itemstack:take_item()
         end
-        minetest.swap_node(pos, {name = node_name})
+        core.swap_node(pos, {name = node_name})
         -- run node's on_construct function (updates infotext properly)
-        local on_construct = minetest.registered_nodes[node_name]
+        local on_construct = core.registered_nodes[node_name]
         on_construct = on_construct and on_construct.on_construct
         if on_construct then on_construct(pos) end
         return itemstack

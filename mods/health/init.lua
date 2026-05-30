@@ -525,7 +525,7 @@ end
 
 
 --[[
-if minetest.settings:get_bool("exile_debug") then
+if core.settings:get_bool("exile_debug") then
 
     -----------------------------
     --Forms for sfinv
