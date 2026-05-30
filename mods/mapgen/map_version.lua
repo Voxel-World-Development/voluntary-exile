@@ -2,7 +2,8 @@ local wp = minetest.get_worldpath()
 
 local map_is_new = io.open(wp.."/env_meta.txt", "r") == nil
 local old_v4_map = core.get_mapgen_setting("use_exile_v4_biomes")
-local current_version = core.get_mapgen_setting("exile_map_version")
+local storage = core.get_mod_storage()
+local current_version = storage:get("exile_map_version")
 
 if current_version == nil then
     if map_is_new then
@@ -12,7 +13,7 @@ if current_version == nil then
     elseif old_v4_map == "false" or old_v4_map == nil then
         current_version = "v3"
     end
-    core.set_mapgen_setting("exile_map_version", current_version)
+    storage:set_string("exile_map_version", current_version)
     core.log("action","--------------------------------------------------")
     core.log("action","MAPGEN: Exile_map_version detected as "..current_version)
     core.log("action","--------------------------------------------------")
