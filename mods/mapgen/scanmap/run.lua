@@ -8,6 +8,13 @@ if not selected or selected ~= backend then
     return
 end
 
+if mapscan.storage:contains("interrupted") then -- We crashed or something
+    mapscan.readied_formspec = "failed" -- So alert the admin and
+    mapscan.storage:set_string("interrupted", "") -- don't stop the next try
+    return
+end
+mapscan.storage:set_string("interrupted", "true") -- set it and start
+
 local border = "------------------------------------------------------------"
 
 if backend == "lbm" then
@@ -37,6 +44,8 @@ mapscan.perform_scan()
 
 mapscan.total_time =
     math.floor((core.get_us_time() - mapscan.start) / 100000 ) / 10
+
+mapscan.storage:set_string("interrupted", "") -- we finished
 
 core.log("warning","MAP SCAN: Scanned "..tostring(mapscan.total_rows)..
          " map blocks in: " ..tostring(mapscan.total_time).." seconds" )

@@ -48,11 +48,12 @@ local function notice()
 end
 
 local lbm_fallback =
-    [[hypertext[0.5,0.25;8,5;mapscan_lbm;LBM Fallback -- Not recommended
+    [[hypertext[0.5,0.25;8,5;mapscan_lbm;LBM Fallback
 This does not scan the map data. Instead it enables Luanti LBMs that will scan each part of the map as you visit it.
- It has no outside requirements. It will have a small impact on performance during gameplay.
-It is not reliable! Particularly on slow devices, parts of the map may fail to scan.
-There is no way to know when it's finished, so it should not be turned off.
+ It is the easiest to use, and has no outside requirements other than pressing the button.
+It will have a very small impact on performance during gameplay.
+It is not 100% reliable. Particularly on slow devices, parts of the map may fail to scan.
+
 You can still run a full scan at a later date with the /mapscan command.
 ]
 button_exit[0.5,6;8,0.5;enablelbm;Enable the LBM fallback method]
@@ -100,6 +101,11 @@ local function luasql()
         return out .. "This backend currently only supports maps stored in SQlite or PostGRESQL.\n"..
             "Your map is stored as : " .. mapscan.needed_db .. "]".. back_button
     end
+    if mapscan.needed_db == "postgresql" then
+        out = out .. "Warning: lua-sql-postgres can require a lot of ram for "..
+            "large maps, and may cause Luanti to exit.\n"..
+            "Migrating the map to sqlite will reduce the ram requirements.\n"
+    end
     if not mapscan.backends.luasql then
         out = out .. "This method requires you to install the LuaSQL "..
             "library \n"..
@@ -141,6 +147,15 @@ local function finished()
         "button_exit[0.5,7.2;8,0.5;mapscan_done_close;OK]"
 end
 
+local function failed()
+    return "formspec_version[5]size[6,4]"..
+        "hypertext[0.5,0.5;8,5;mapscan_done;"..
+        "Map scanning was interrupted, or failed."..
+        "This can be caused by ram limits and very large maps.\n\n"..
+        "We suggest switching to the LBM fallback.]"..
+        "button[0.5,7.2;8,0.5;back;Select another backend]"
+end
+
 --------------------------------------------------------------------------
 -- Formspec code
 
@@ -166,6 +181,8 @@ local function formspec(display)
         table.insert(out, luasql() )
     elseif display == "finished" then
         table.insert(out, finished() )
+    elseif display == "failed" then
+        table.insert(out, failed() )
     end
     core.show_formspec(admin_name, "exile_mapscan", table.concat(out))
 end
