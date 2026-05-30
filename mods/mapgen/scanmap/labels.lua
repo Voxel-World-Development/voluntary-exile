@@ -93,10 +93,45 @@ function mapscan.clear_labels()
     group_to_labels = nil
 end
 
+local row_count = 0
+local onepercent
+
+local function progress() -- A progress display, appears every 25000 rows
+    row_count = row_count + 1
+    if row_count % 25000 ~= 0 then return end
+    if not onepercent then
+        onepercent = mapscan.total_rows and mapscan.total_rows / 100
+    end
+
+    local percent_remain = ""
+    if onepercent then -- We have a percentage, display it
+        local percent = math.floor(row_count / onepercent)
+        local elapsed =
+            math.floor((core.get_us_time() - mapscan.start) / 100000 ) / 10
+        local left = math.floor(elapsed * ( 100 / percent ))
+        local remains = " / estimated "
+        if left < 60 then
+            remains = remains .. tostring(left) ..
+                " seconds remaining"
+        else
+            remains = remains .. tostring(math.floor(left / 60)) ..
+                " minutes remaining"
+        end
+
+        percent_remain = " / ".. tostring(percent) .. "% progress".. remains
+    end
+
+    core.log("action", "Map scan: " ..
+             tostring(row_count).."/".. mapscan.total_rows..
+             " total rows".. percent_remain )
+end
+
 function mapscan.perform_scan()
+
     if not mapscan.iterator then return end
     if not prepped then prep_labels() end
-    for bpos, nodes in mapscan.iterator() do -- mapblock and node list
+
+    for bpos, nodes in mapscan.iterator() do -- mapblock and node list 
 
         local node_pos = vector.new(bpos.x * 16, bpos.y * 16, bpos.z * 16)
         for _, name in ipairs(nodes) do
@@ -115,6 +150,7 @@ function mapscan.perform_scan()
                 end
             end
         end
+        progress()
     end
     mapscan.clear_labels()
 end

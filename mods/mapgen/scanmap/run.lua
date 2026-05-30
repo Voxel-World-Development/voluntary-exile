@@ -31,16 +31,16 @@ core.log("warning",border)
 core.log("warning","MAP SCAN: Beginning full scan of map with backend " ..
          backend)
 core.log("warning","This may take several minutes for a large map!")
-local bench = core.get_us_time()
+mapscan.start = core.get_us_time()
 
 mapscan.perform_scan()
 
-local time = math.floor((core.get_us_time() - bench) / 100000 ) / 10
+mapscan.total_time =
+    math.floor((core.get_us_time() - mapscan.start) / 100000 ) / 10
 
-core.log("warning","MAP SCAN: Total time for scanning: " ..
-         tostring(time) .. " seconds" )
+core.log("warning","MAP SCAN: Scanned "..tostring(mapscan.total_rows)..
+         " map blocks in: " ..tostring(mapscan.total_time).." seconds" )
 core.log("warning",border)
 mapscan.storage:set_string("exile_do_mapscan", "completed")
 
-mapscan.total_time = time
 mapscan.readied_formspec = "finished"

@@ -168,6 +168,8 @@ if success and mapscan.needed_db == "sqlite3" then
             break
         end
     end
+    local nextrow, vm = db:rows("SELECT count(*) FROM blocks;")
+    mapscan.total_rows = nextrow(vm)[1]
     db:close()
 
     if schema == "invalid" then
@@ -178,7 +180,7 @@ if success and mapscan.needed_db == "sqlite3" then
             db = assert(sql.open(sqlite_filespec))
             core.log("Map scan: Opened map.sqlite via lsqlite3 backend")
         end
-        local nextrow, vm
+        nextrow, vm = nil, nil
         if schema == "old" then
             nextrow, vm = db:nrows("SELECT pos,data FROM blocks")
         elseif schema == "new" then
@@ -209,6 +211,8 @@ if env then
         local con = assert(env:connect(mapscan.pgsql_string))
         core.log("Map scan: Opened PostGreSQL map data via LuaSQL backend")
         local cur = con:execute("SELECT posx, posy, posz, data FROM blocks")
+        mapscan.total_rows = cur:numrows()
+
         local function sql_iterate()
             local x, y, z, data = cur:fetch()
             if not x then con:close() env:close() return end
@@ -237,7 +241,10 @@ if env and mapscan.needed_db == "sqlite3" then
     local _, colname = cur:fetch()
     if colname == "pos" then schema = "old"
     elseif colname == "x" then schema = "new" end
-    cur:close() con:close() cur = nil -- needed to make it reopen
+    cur:close()
+    cur = con:execute("SELECT count(*) FROM blocks;")
+    mapscan.total_rows = cur:fetch()
+    cur:close() con:close() ; cur = nil -- needed to make it reopen
 
     if schema == "invalid" then
         error("Map scan: database schema is invalid?")
