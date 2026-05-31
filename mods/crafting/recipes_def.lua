@@ -11,7 +11,11 @@
         * `recipes`   - table of possible recipes for that crafting type
         * `sound`
     ]]
-local craft_types = {}
+local craft_types = {
+    -- #FIXME: "none" is a workaround for how the stairs mod
+    -- always registers a recipe, even if we don't want one
+    ["none"] = { recipes = {} }
+}
 
 -- only here for tests/api_spec.lua
 function crafting.reset_craft_types()
