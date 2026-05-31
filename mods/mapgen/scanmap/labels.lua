@@ -108,7 +108,7 @@ local function progress() -- A progress display, appears every 25000 rows
         local percent = math.floor(row_count / onepercent)
         local elapsed =
             math.floor((core.get_us_time() - mapscan.start) / 100000 ) / 10
-        local left = math.floor(elapsed * ( 100 / percent ))
+        local left = math.floor(elapsed * ( 100 / percent ) - elapsed)
         local remains = " / estimated "
         if left < 60 then
             remains = remains .. tostring(left) ..
@@ -131,7 +131,7 @@ function mapscan.perform_scan()
     if not mapscan.iterator then return end
     if not prepped then prep_labels() end
 
-    for bpos, nodes in mapscan.iterator() do -- mapblock and node list 
+    for bpos, nodes in mapscan.iterator() do -- mapblock and node list
 
         local node_pos = vector.new(bpos.x * 16, bpos.y * 16, bpos.z * 16)
         for _, name in ipairs(nodes) do
