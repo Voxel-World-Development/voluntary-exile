@@ -6,11 +6,9 @@
 -- https://github.com/minetest/minetest/issues/7878
 -- https://github.com/minetest/minetest/issues/7864
 
-local modpath = core.get_modpath(core.get_current_modname())
-
 local ms = mapchunk_shepherd
 
-local volcano = volcano or {}
+volcano = {}
 
 --
 local water_level = tonumber(core.get_mapgen_setting("water_level"))
@@ -201,7 +199,7 @@ local p2data = {}
 
 
 -----------------------------------------------------------
-core.register_on_generated(function(vm, minp, maxp, seed)
+core.register_on_generated(function(vm, minp, maxp, _seed)
 	--outside range
 	if minp.y > max_height or maxp.y < depth_root then
 		return
@@ -433,18 +431,16 @@ core.register_on_generated(function(vm, minp, maxp, seed)
 
                     if data[vi + area.ystride] == c_air and c_dust ~= nil then
                         local die = math.random()
-                        if c_dust ~= c_boulder then -- #FIXME: No such thing?
-                            if die > 0.98 then
-                                c_dust = c_boulder_basalt
-                            elseif die > 0.95 then
-                                c_dust = c_cobble_basalt[math.random(1,3)]
-                                p2data[vi + area.ystride] = math.random(0,3)
-                            elseif die > 0.90 then
-                                c_dust = c_boulder_scoria
-                            elseif die > 0.85 then
-                                c_dust = c_cobble_scoria[math.random(1,3)]
-                                p2data[vi + area.ystride] = math.random(0,3)
-                            end
+                        if die > 0.98 then
+                            c_dust = c_boulder_basalt
+                        elseif die > 0.95 then
+                            c_dust = c_cobble_basalt[math.random(1,3)]
+                            p2data[vi + area.ystride] = math.random(0,3)
+                        elseif die > 0.90 then
+                            c_dust = c_boulder_scoria
+                        elseif die > 0.85 then
+                            c_dust = c_cobble_scoria[math.random(1,3)]
+                            p2data[vi + area.ystride] = math.random(0,3)
                         end
                         data[vi + area.ystride] = c_dust
                     end
