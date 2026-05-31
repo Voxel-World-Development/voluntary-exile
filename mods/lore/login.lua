@@ -384,7 +384,6 @@ core.register_chatcommand(
 })
 
 
-__DEBUG__ = __DEBUG__
 if not __DEBUG__ then return end
 
 core.register_chatcommand(

@@ -4,7 +4,7 @@ local _EXILE_DEBUG = core.settings:get("exile_debug") == "true"
 
 local S = core.get_translator("mapgen")
 
-loot_table = {
+local loot_table = {
     -- #TODO: break this out into a general treasure system, in prep for
     -- ruined huts and other sites; move it somewhere
 

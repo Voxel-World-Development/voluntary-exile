@@ -170,9 +170,9 @@ core.register_on_placenode(function(_pos, _newnode, placer,
     return EXILE.player_in_creative(placer)
 end)
 
+-- explicitly overriding core function
 -- Don't pick up if the item is already in the inventory
 local old_handle_node_drops = core.handle_node_drops
-core = core -- hack: quiet luacheck because we're writing to a read-only global
 function core.handle_node_drops(pos, drops, digger)
     -- not a player or not in creative
     if not core.is_player(digger) or not EXILE.player_in_creative(digger) then

@@ -3,7 +3,7 @@
 -- bells ring every hour
 -- they ring as many times as a bell ought to
 
-bell = {};
+local bell = {};
 
 local RING_INTERVAL = 3600; --60*60; -- ring each hour
 

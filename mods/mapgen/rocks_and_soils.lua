@@ -160,7 +160,7 @@ local gravel_cobble_on = {
 -- fill_ratio is the spawn frequency
 -- place_on is a list of nodes, if empty the procedure
 -- places cobbles only on their mother rock
-function generate_cobbles(name, fill_ratio, place_on)
+local function generate_cobbles(name, fill_ratio, place_on)
     local new_list = {}
     for i in ipairs(nodes_nature.rock_list) do
         local rock_name = nodes_nature.rock_list[i][1]

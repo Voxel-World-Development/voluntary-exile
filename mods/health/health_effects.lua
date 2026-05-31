@@ -1576,7 +1576,6 @@ end
 -------------------------------------------------------------------
 --TEST!!!!
 -------------------------------------------------------------------
-__DEBUG__ = __DEBUG__
 if __DEBUG__ then
 
     -- this table also indicates all effects to the translation script. do not remove it

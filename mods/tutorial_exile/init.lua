@@ -264,7 +264,6 @@ core.register_chatcommand(
         end
 })
 
-__DEBUG__ = __DEBUG__
 if not __DEBUG__ then return end
 
 --------------------------------------------------------------------------------
@@ -272,7 +271,6 @@ if not __DEBUG__ then return end
 
 
 if core.get_modpath("worldedit") then
-    worldedit = worldedit
     core.register_chatcommand(
         "save_tutr",{
             privs = "server",

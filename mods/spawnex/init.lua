@@ -16,7 +16,6 @@
 
 
 -- Dependencies
-__DEBUG__ = __DEBUG__
 local ms = mapchunk_shepherd
 
 local function pirnt(...) -- lol print
@@ -234,7 +233,7 @@ core.register_entity(
 local storage = core.get_mod_storage()
 
 region = {}
-rgns = core.deserialize(storage:get_string("regions")) or {}
+local rgns = core.deserialize(storage:get_string("regions")) or {}
 --[[
     { ["0:0"] = { [currentgate] = pos, ["nextgate"] = pos,
     ["open"] = true, ["gate"] = ObjRef, [..] = ... } }
@@ -289,7 +288,7 @@ local function save_jobs()
     storage:set_string("jobs", core.serialize(jobs))
 end
 
-function add_job(name, time, hex)
+local function add_job(name, time, hex)
     pirnt("Adding job: ",name," at ",hex2string(hex))
     jobs[name.."_"..hex2string(hex)] = {
         name = name, timer = 0, finish = time, target = hex }
@@ -338,7 +337,7 @@ local function setup_gate(hex) -- create potential gate
     return false
 end
 
-function queue_next_gate(hex) -- Set up next gate before closing current one
+local function queue_next_gate(hex) -- Set up next gate before closing current one
     local def = region.get(hex)
     if def.nextgate then return end -- already have one queued
     local candidate

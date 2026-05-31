@@ -4,8 +4,6 @@
 --is_protected
 --fall damage
 
-core = core
-
 local fall_damage_multiplier = 1.5
 
 core.override_item("air", { groups = { air = 1,
