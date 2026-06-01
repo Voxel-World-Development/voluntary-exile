@@ -537,8 +537,6 @@ core.register_globalstep(function(dtime)
         timer_s = timer_s + dtime
         --update weather state
         if timer > active_weather_interval then
-            dolighting = core.settings:get_bool(
-                "exile_weather_lighting", false)
             --timer has expired, switch to a new weather state
             --reset timer and interval
             timer = 0
