@@ -7,41 +7,28 @@ local bell = {};
 
 local RING_INTERVAL = 3600; --60*60; -- ring each hour
 
+local storage = core.get_mod_storage()
+
 local bell_SAVE_FILE = core.get_worldpath()..'/bell_positions.data';
 
 local bell_positions = {};
 
 local S = artifacts.S
 
-local save_bell_positions = function( player )
-
-    local str = core.serialize( ({ bell_data = bell_positions}) );
-
-    local file, err = io.open( bell_SAVE_FILE, 'wb');
-    if (err ~= nil) then
-        if( player ) then
-            core.chat_send_player(player:get_player_name(),
-                                  'Error: Could not save bell data');
-        end
-        return
-    end
-    file:write( str );
-    file:flush();
-    file:close();
-    --core.chat_send_all('Wrote data to savefile '..tostring( bell_SAVE_FILE ));
+local save_bell_positions = function()
+    storage:set_string("bell_positions", core.serialize(bell_positions))
 end
 
 
 local restore_bell_data = function()
 
-    local bell_position_table;
-
     local file, err = io.open(bell_SAVE_FILE, 'rb');
-    if (err ~= nil) then
-        print('Error: Could not open bell data savefile '..
-              '(ignore this message on first start)');
+    if (err ~= nil) then -- file does not exist, use mod storage
+        bell_positions =
+            core.deserialize(storage:get_string("bell_positions")) or {}
         return
     end
+    -- Legacy bell save handler  #TODO: Remove this eventually
     local str = file:read();
     file:close();
 
@@ -56,7 +43,7 @@ end
 -- actually ring the bell
 local ring_bell_once = function()
 
-    for i,v in ipairs( bell_positions ) do
+    for _,v in ipairs( bell_positions ) do
         -- print('Ringing bell at '..tostring( core.pos_to_string( v )));
         core.sound_play( 'artifacts_bell',
                          { pos = v, gain = 1.5, max_hear_distance = 300,});
@@ -72,14 +59,13 @@ bell.ring_bell = function()
     local minute  = tonumber( os.date( '%M'));
     local stunde  = tonumber( os.date( '%I'));
     -- in 12h-format (a bell that rings 24x at once would not survive long...)
-    local delay   = RING_INTERVAL;
 
     --print('[bells]It is now H:'..tostring( stunde )..' M:'..tostring(minute)..' S:'..tostring( sekunde ));
 
     --local datum = os.date( 'Stunde:%l Minute:%M Sekunde:%S');
     --print('[bells] ringing bells at '..tostring( datum ))
 
-    delay = RING_INTERVAL - sekunde - (minute*60);
+    local delay = RING_INTERVAL - sekunde - (minute*60);
 
     -- make sure the bell rings the next hour
     core.after( delay, bell.ring_bell );
@@ -104,9 +90,7 @@ end
 -- first call (after the server has been started)
 core.after( 10, bell.ring_bell );
 -- read data about bell positions
-restore_bell_data();
-
-
+restore_bell_data()
 
 
 local bell_def = {
@@ -163,16 +147,16 @@ local bell_def = {
     after_place_node = function(pos, placer, itemstack, pointed_thing, nmeta, imeta )
         -- Add protection to bell.
         EXILE.protection_after_place_node(pos,placer, itemstack, pointed_thing, nmeta, imeta )
-        if( placer ~= nil ) then
+        --if( placer ~= nil ) then
             -- core.chat_send_all(placer:get_player_name()..
             -- ' has placed a new bell at '..tostring( core.pos_to_string( pos )));
-        end
+        --end
         -- remember that there is a bell at that position
         table.insert( bell_positions, pos );
-        save_bell_positions( placer );
+        save_bell_positions();
     end,
 
-    after_dig_node = function(pos, _oldnode, _oldmetadata, digger)
+    after_dig_node = function(pos, _oldnode, _oldmetadata)
         --if( digger ~= nil ) then
         -- core.chat_send_all(digger:get_player_name()..
         --' has removed the bell at '..tostring( core.pos_to_string( pos )));
@@ -188,7 +172,7 @@ local bell_def = {
         -- actually remove the bell
         if( found > 0 ) then
             table.remove( bell_positions, found );
-            save_bell_positions( digger );
+            save_bell_positions();
         end
     end,
 }
