@@ -1020,7 +1020,7 @@ core.register_node("tech:pickaxe_iron_placed",
             craft_types = {"hammer", "hammer_mixing"},
             craft_level = 1,
             -- #FIXME: What the heck happened to this material feature?
-            material = suffix,
+            -- material = suffix,
             good_on = {
                 {"stone", 1}, {"masonry", 1},
                 {"boulder", 1}, {"soft_stone", 1},
