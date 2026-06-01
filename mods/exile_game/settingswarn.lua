@@ -15,12 +15,6 @@ if core.get_mapgen_setting("mg_name") ~= "valleys" and
              "are unsupported and can break the game!")
 end
 
-local HUS = tonumber(core.settings:get("exile_hud_update"))
-if HUS < 1 and not core.is_singleplayer() then
-    core.log("warning", "It is recommended to set hud update speed to "..
-             "1 second on multiplayer servers")
-end
-
 local mttempscale = core.settings:get('exile_temp_scale') or "Celsius"
 local tempindex = { ["Celsius"] = 1, ["Fahrenheit"] = 2, ["Kelvin"] = 3 }
 if not tempindex[mttempscale] then

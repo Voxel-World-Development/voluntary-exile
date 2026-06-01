@@ -4,6 +4,14 @@
 
 local hud = {}
 local hudupdateseconds = tonumber(core.settings:get("exile_hud_update"))
+if not hudupdateseconds then
+    if core.is_singleplayer()  then
+        hudupdateseconds = 0.2
+    else
+        hudupdateseconds = 1
+    end
+end
+
 -- global setting for whether to show stats
 local mtshowstats = core.settings:get_bool("exile_hud_show_stats") or true
 local mthudopacity = core.settings:get("exile_hud_icon_transparency") or 127
