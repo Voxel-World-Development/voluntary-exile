@@ -75,9 +75,9 @@ local bones_formspec = -- #TODO: get the bones mod to set this?
 
 local counts = { light = 0, dark = 0 }
 
-function replace(pos)
+local function replace(pos)
     local light = EXILE.get_daylight(pos)
-    if _EXILE_DEBUG then
+    if false and _EXILE_DEBUG then
         core.log("action", "EXILED BONES LOOT "..
                  core.pos_to_string(pos)..
                  " light: " .. tostring(light))
