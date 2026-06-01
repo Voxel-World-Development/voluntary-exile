@@ -2,7 +2,7 @@
 -- Spawn infrastructure
 
 -- A region's spawn gate is either missing, queued, potential, or open.
--- When a player spawns in, he is sent through a vald open gate first. If
+-- When a player spawns in, he is sent through a valid open gate first. If
 -- there is no open gate already, a potential gate is opened. If there is no
 -- potential gate (the missing state) then a gate must be created rapidly
 -- via the fast_gate() function.
@@ -27,6 +27,10 @@ local function pirnt(...) -- lol print
     core.log("action", out)
 end
 
+local function debug_pirnt(...)
+    if __DEBUG__ then pirnt(...) end
+end
+
 -- Config options
 local wide_spawn = core.settings:get_bool("exile_wide_spawn") or false
 local disabled = {} -- players the spawn is temporarily disabled for
@@ -42,7 +46,8 @@ local defhex = {0,0}
 
 local function fallback_spawn_pos(hex)
     -- Used if we have to fallback to the hex center for some reason, eg volcano
-    pirnt("fallback_spawn_pos")
+    pirnt("SPAWNEX: Failed to find suitable spot. ",
+          "Using a fallback spawn position")
     local pos = hex2map(hex)
     local vground = volcano.estimate_ground_level(pos)
     local vgl = vground or 20
@@ -114,9 +119,9 @@ local function spawn_offset(hex1, max_count)
     if tgt then
         tgt.y = sl
     end -- apply spawn level, or return nil
-    pirnt("spawn_offset ",hex2string(hex1),
-          (tgt == nil and " NOT" or "    ")," FOUND - ",
-          "tries/sl/biome: ", count,"/",slcount,"/",biomecount)
+    debug_pirnt("SPAWNEX: spawn_offset ",hex2string(hex1),
+                (tgt == nil and " NOT" or "    ")," FOUND - ",
+                "tries/sl/biome: ", count,"/",slcount,"/",biomecount)
     return tgt
 end
 
@@ -276,11 +281,11 @@ local function save_rgns(hex)
 end
 
 if rgns["0:0"] then -- Convert old regions storage format
-    pirnt("Converting old region storage")
+    debug_pirnt("SPAWNEX: Converting old region storage")
     save_rgns()
     storage:set_string("regions", nil)
 else
-    pirnt("Loading region storage (new format)")
+    debug_pirnt("SPAWNEX: Loading region storage (new format)")
     load_rgns()
 end
 
@@ -289,7 +294,7 @@ local function save_jobs()
 end
 
 local function add_job(name, time, hex)
-    pirnt("Adding job: ",name," at ",hex2string(hex))
+    debug_pirnt("SPAWNEX: Adding job: ",name," at ",hex2string(hex))
     jobs[name.."_"..hex2string(hex)] = {
         name = name, timer = 0, finish = time, target = hex }
 end
@@ -307,7 +312,7 @@ local function find_gate_pos(hex, tries) -- pick a spawn position in a hex
 end
 
 local function load_gate(hex) -- forceload a gate's location to prep for a spawn
-    pirnt("Load gate for ",hex2string(hex))
+    pirnt("SPAWNEX: Load gate for ",hex2string(hex))
     local def = region.get(hex)
     if def.forceloaded == true or not def.currentgate then return end
     local mb_min = vector.new(math.floor(def.currentgate.x / 16) * 16,
@@ -405,26 +410,24 @@ local function select_hex_from(hex) -- for wide spawn
             end
         end
     end
-    pirnt("select hex from ",hex2string(hex)," open: ",#open,
-          " ready: ",#potentials," missing: ",#missing, " full_list: ",#full_list)
+    debug_pirnt("SPAWNEX: Selecting hex from ",hex2string(hex)," open: ",#open,
+                " ready: ",#potentials," missing: ",#missing,
+                " full_list: ",#full_list)
     -- Corners can have as few as two neighbors, and if they're open, #missing = 0
     if #missing > 0 then -- pick out a new gate for this area
         local selhex = missing[math.random(1, #missing)]
-        pirnt("adding a new gate")
         setup_gate(selhex)
         table.insert(potentials, selhex)
     end
     if #open > 0 then
-        pirnt("Selected an opened gate")
         return open[math.random(1, #open)]
     end
     for i = 1, #potentials do -- 2x chance to get potential gate
         table.insert(full_list, potentials[i])
     end
     local newgate = full_list[math.random(1, #full_list)]
-    pirnt("Selected gate at ",hex2string(newgate))
+    pirnt("SPAWNEX: Selected gate at region ",hex2string(newgate))
     if not region.get(newgate).currentgate then -- we hit a missing gate anyway
-        pirnt("And scanning it:")
         setup_gate(newgate)
     end
     return newgate
@@ -435,7 +438,6 @@ function region.prespawn(player, centrhx) -- Ready a spawn gate for this player
     local pname = player:get_player_name()
     if disabled[pname] or core.settings:get_bool("disable_spawnex",
                                                  false) then return end
-    pirnt("region prespawn")
     local meta = player and player:get_meta()
     local home = centrhx or string2hex(meta:get("exile_spawnhome")) or defhex
     local tgt = home
@@ -474,7 +476,7 @@ end
 local function fixplayer(player, quiet)
     if not core.is_player(player) then return end
     if not quiet then
-        pirnt("Fixplayer needed for "..player:get_player_name() )
+        pirnt("SPAWNEX: Fixplayer needed for "..player:get_player_name() )
     end
     local pos = player:get_pos()
     local function go_up()
@@ -509,7 +511,6 @@ function region.spawn(player)
         return
     end
 
-    pirnt("region spawn for ",pname)
     local meta = player:get_meta()
     local spawning = meta:get_string("spawning")
     if core.settings:get_bool("disable_spawnex", false)
@@ -538,7 +539,7 @@ function region.spawn(player)
         load_gate(spawnat)
     end
     sadef.open = true
-    pirnt("spawn: ",hex2string(spawnat)," : ",
+    pirnt("SPAWNEX: Player spawned: ",hex2string(spawnat)," : ",
           core.pos_to_string(sadef.currentgate))
     core.add_entity(gate, "spawnex:gate")
     player:set_pos(gate)
@@ -589,7 +590,8 @@ local function player_moved_to_new_region(player, pname, ppos, home)
             shift[player] = newhex -- this is important if player teleported
         else -- wide spawn, and we have a shift region already; what do?
             if disthome > maxdist_wide then -- far out, move the player's home
-                pirnt(pname..": updated home to: ",hex2string(shift[player]))
+                pirnt("SPAWNEX: ",pname..": updated home region to: ",
+                      hex2string(shift[player]))
                 homecache[pname] = shift[player]
                 shift[player] = nil
                 saveout = true
@@ -629,7 +631,7 @@ local function handle_player(player, pname)
         if not meta then meta = player:get_meta() end
         meta:set_string("exile_spawnhome", hex2string(home))
         meta:set_string("exile_spawnat", "")
-        pirnt(pname..": home hex changed, selecting spawn pos")
+        --pirnt("SPAWNEX: ",pname..": home hex changed, selecting spawn pos")
         region.prespawn(player, home)
     end
 end
@@ -638,7 +640,7 @@ local function spawnex_global(dtime)
     for nm, dat in pairs(jobs) do -- run jobs
         dat.timer = dat.timer + dtime
         if dat.timer > dat.finish then
-            pirnt("Spawnex running job:",dat.name," at ",hex2string(dat.target))
+            --pirnt("SPAWNEX: running job:",dat.name," at ",hex2string(dat.target))
             func[dat.name](dat.target)
             jobs[nm] = nil
             savejobs = true
@@ -685,7 +687,7 @@ local function spawnex_startup()
         return
     end
     if wide_spawn then -- Check area, ensure there's a gate set up
-        pirnt("Wide spawn enabled, checking default spawn area for gates")
+        pirnt("SPAWNEX: Wide spawn enabled, checking default spawn area for gates")
         select_hex_from(defhex)
         return
     end
@@ -703,7 +705,7 @@ core.register_on_joinplayer(function(player)
         local meta = player:get_meta()
         local home = string2hex(meta:get_string("exile_spawnhome"))
         if not home then
-            pirnt("Player "..pname.." joined without a home region")
+            --pirnt("SPAWNEX: Player "..pname.." joined without a home region")
             home = defhex
             meta:set_string("exile_spawnhome", hex2string(home))
         end -- default for new players
@@ -714,8 +716,7 @@ core.register_on_dieplayer(function(player)
         local pname = player:get_player_name()
         if disabled[pname] then return end
 
-        pirnt("Player "..pname..
-              " died, calling region.prespawn")
+        --pirnt("SPAWNEX: Player "..pname.." died, calling region.prespawn")
         region.prespawn(player)
 end)
 
@@ -856,11 +857,10 @@ core.register_chatcommand(
                 core.pos_to_string(spos)
         end
 })
-
 core.register_chatcommand(
     "spawnlevel",{
         description = "Get results of get_spawn_level() at your position",
-        --privs = "server",
+        privs = "server",
         func = function(name,_param)
             pirnt("Checking SL")
             local player = core.get_player_by_name(name)
