@@ -306,34 +306,37 @@ core.register_abm({
             if #positions == 0 then
                 return
             end
-            local sed_nodedef = core.registered_nodes[node.name]
+            local grass_nodedef = core.registered_nodes[node.name]
             local light_above = EXILE.get_daylight(pos_above, 0.5)
             for i = 1, #positions do
                 local soil_pos = positions[i]
                 local soil_name = core.get_node(soil_pos).name
                 local soil_nodedef = core.registered_nodes[soil_name]
-                if light_above and light_above >= 13 then
-                    local replace_with
-                    if core.get_item_group(node.name,
-                                           "wet_sediment") == 1 then
-                        replace_with = soil_nodedef._wet_name
-                    else
-                        replace_with = soil_nodedef._dry_name
+                local drop = string.gsub(soil_nodedef.drop, "_wet", "")
+                if drop == string.gsub(grass_nodedef.drop, "_wet", "") then
+                    if light_above and light_above >= 13 then
+                        local replace_with
+                        if core.get_item_group(node.name,
+                                               "wet_sediment") == 1 then
+                            replace_with = soil_nodedef._wet_name
+                        else
+                            replace_with = soil_nodedef._dry_name
+                        end
+                        if grass_nodedef.groups.roots then
+                            replace_with = replace_with.."_roots"
+                        end
+                        local id = grass_nodedef.groups.natural_slope
+                        if id then -- We're a slope, preserve that
+                            replace_with = nsl.get_all_slopes(replace_with)[id]
+                        end
+                        core.set_node(pos, {name = replace_with,
+                                            param2 = node.param2})
+                        ms.labels_to_position(pos,
+                                              {"spring_soil"},
+                                              {"no_spring_soil", "no_soil",
+                                               "bare_soil"})
+                        break
                     end
-                    if sed_nodedef.groups.roots then
-                        replace_with = replace_with.."_roots"
-                    end
-                    local id = sed_nodedef.groups.natural_slope
-                    if id then -- We're a slope, preserve that
-                        replace_with = nsl.get_all_slopes(replace_with)[id]
-                    end
-                    core.set_node(pos, {name = replace_with,
-                                        param2 = node.param2})
-                    ms.labels_to_position(pos,
-                                          {"spring_soil"},
-                                          {"no_spring_soil", "no_soil",
-                                           "bare_soil"})
-                    break
                 end
             end
         end
