@@ -10,15 +10,17 @@ local RING_INTERVAL = 3600; --60*60; -- ring each hour
 local storage = core.get_mod_storage()
 
 local bell_SAVE_FILE = core.get_worldpath()..'/bell_positions.data';
+local file_exists = false
 
 local bell_positions = {};
 
 local S = artifacts.S
 
+
 local save_bell_positions = function()
     storage:set_string("bell_positions", core.serialize(bell_positions))
+    if file_exists then os.remove(bell_SAVE_FILE) end
 end
-
 
 local restore_bell_data = function()
 
@@ -29,6 +31,7 @@ local restore_bell_data = function()
         return
     end
     -- Legacy bell save handler  #TODO: Remove this eventually
+    file_exists = true
     local str = file:read();
     file:close();
 
