@@ -3906,9 +3906,10 @@ function animals.register_egg(def, animal)
         local egg_time = data.egg_time
         assert(egg_time,"animal egg couldn't get egg_time: "..(data.name))
         -- if custom egg_conditions_correct function then prioritize that
-        local hatch,new_time = (data.egg_conditions_correct
-                                and data.egg_conditions_correct(pos, data))
-                                or nil, nil
+        local hatch,new_time
+        if data.egg_conditions_correct then
+            hatch, new_time = data.egg_conditions_correct(pos, data)
+        end
         -- you tell the egg to never hatch
         if type(new_time) == true then return false end
         -- figure out whether we should hatch or not
