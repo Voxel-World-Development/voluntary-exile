@@ -217,6 +217,18 @@ local self_data = {
         animals.fight_or_flight(self, clicker)
     end,
     _on_death = function(self, pos)
+        -- emergency eggs, to avoid extinction during cold days (e.g. Hunger):
+        -- lay an egg unless too young and only if it is cold
+        -- NOTE: this also runs, if killed by a bird
+
+        -- Allow eggs if creature survived at least one day and one night.
+        -- In connection with temps required for hatching this can be expected
+        -- to not happen frequently enough to avoid extinction under trees or
+        -- in caves.
+        if self.age < 1200 then -- 1200 secs or 1 day in-game
+            return  -- too young
+        end
+        -- skip unless it is cold
         local good_temp,temp_status = animals.temp_comfy(self)
         if good_temp or temp_status ~= "cold" then
             return
@@ -233,11 +245,31 @@ local self_data = {
         egg_conditions_correct = function(pos,data)
             data = data or EXILE.get_nodedef(pos)
             if not data then return false,true end -- break egg
-            local egg_time = data.egg_time
+
+            -- no dependency on temperature if deep down -> just hatch
+            if pos.y <= -15 then
+                return true
+            end
+            -- otherwise check if temp is safely above min_temp or return
+            -- new timeout
             local temp = climate.get_point_temp(pos)
+            local egg_time = data.egg_time
+
             if temp < 16 then
                 -- too cold to hatch, wait again (with increased time)
                 return false,math.random(egg_time,egg_time*3)
+            end
+            -- In barrenland Kubwakubwa shal survive outside caves/forests
+            -- where nights are colder (sub-species for harder conditions :) ).
+            -- Otherwise it is okay if they do not survive outside dark places
+            -- (with moderate temperatures) during winter.
+            if pos.y > 0 and temp < 20 then -- check if not barren land
+                local posu = {x = pos.x, y = pos.y - 1, z = pos.z}
+                local under_name = core.get_node(posu).name
+                if under_name:find("barrenland_soil") then
+                    -- next night might be deadly -> try later
+                    return false, math.random(egg_time,egg_time*3)
+                end
             end
             return true
         end,
