@@ -227,6 +227,21 @@ self_data = {
         -- show some reaction
         animals.fight_or_flight(self, clicker)
     end,
+    -- TODO: egg_conditions_correct() allows hatching at 9+C near daylight.
+    --       The chance of only 0.05 may prevent this to happen mostly
+    --       at times of the year, where the nights are < 5C (min_temp).
+    --       However, if it happens before a cold night it results almost
+    --       certainly in an emergency egg (95% chance, in _on_death()) around
+    --       the opening of a cave. Hatching for such emergency eggs may happen
+    --       the next day, but has a chance of only 0.05, preventing cycles of
+    --       exponential growth like we had with Sneachans.
+    --       Only during warmer parts of the year, eggs at such locations
+    --       can result in Impethus living long enough to reach new areas/caves
+    --       where the species can survive.
+    --       But, would Impethus really leave the cave and reach another save
+    --       place - during next night, maybe? Does the case to allow
+    --       hatching at 9+C in light level > 6 make sense in any other way or
+    --       or should it be removed? Do they spread in dark forests?
     _on_death = function(self, pos)
         local good_temp,temp_status = animals.temp_comfy(self)
         if good_temp or temp_status ~= "cold" then
