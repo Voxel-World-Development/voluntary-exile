@@ -183,6 +183,7 @@ self_data = {
     emergency_egg_chance = 0.9,
     -- lifespan
     lifespan = "energy_max*2",
+    mature_age = "energy_max*0.24",
     -- interactions
     -- predators + rivals automatically defined in registration
     consume_predators = false,
@@ -227,6 +228,16 @@ self_data = {
         animals.fight_or_flight(self, clicker)
     end,
     _on_death = function(self, pos)
+        -- emergency eggs, to avoid extinction during cold days (e.g. Hunger):
+        -- lay an egg unless too young and only if it is cold
+
+        -- Allow eggs if creature survived at least one day and one night.
+        -- In connection with temps required for hatching this can be expected
+        -- to happen frequently enough to avoid extinction.
+        if self.age < self.mature_age then -- 1200 secs or 1 day in-game
+            return  -- too young
+        end
+        -- skip unless it is cold
         local good_temp,temp_status = animals.temp_comfy(self)
         if good_temp or temp_status ~= "cold" then
             return
@@ -243,11 +254,16 @@ self_data = {
             local temp = climate.get_point_temp(pos)
             local light = (core.get_node_light(pos) or 0)
             local comflight = light <= 10 -- comfortable light
-            -- comfortable temp ("day" more than 18C, more than 9C otherwise)
+            -- comfortable temp: if not bright daylight > 9C, > 18C otherwise
             local comftemp = comflight and temp > 9 or temp > 18
-            -- if temp comfy: hatch chance of 30% if "day" otherwise hatch or seek a new hatching time
-            -- double time for hatching again if uncomfortable temp
-            return (comftemp and (comflight or 0.3) or false), (not comftemp and random(egg_time*2, egg_time*4) or nil)
+            -- if temp comfy: chance for hatching of 30% if "day", 100 otherwise
+            -- if not temp comfy: try later -> return an increased timeout
+            local hatch = comftemp and (comflight or 0.3) or false
+            local new_egg_time
+            if not comftemp then
+                new_egg_time = random(egg_time*2, egg_time*4)
+            end
+            return hatch, new_egg_time
         end,
     },
     -- spawnegg (live animal) handled in animal registration
