@@ -2231,6 +2231,14 @@ function animals.prey_hunt(self, prty)
             --  and if meant to hunt prey that's in water
             tgtpos = tgtpos+vector.new(0,-(self.hunting_depth or 1),0)
             drawtype = node_drawtype(tgtpos)
+        elseif drawtype ~= "liquid" then
+            -- ignore prey if potentially in a cave (not just down the slope),
+            -- to avoid birds piling up over caves with Impethus
+            local pos = self.object:get_pos()
+            if tgtpos.y < pos.y - 4 then -- think of ceiling of cave + sediment
+                table.remove(targs,targ_index)
+                return
+            end
         end
         if (drawtype ~= "liquid") then
             animals.hq_attack_eat(self,prty,targ,true)
