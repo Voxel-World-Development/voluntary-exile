@@ -1286,15 +1286,15 @@ function animals.hatch_egg(pos, egg_data, medium, replace, spawn)
                 sound.pos = pos
                 core.sound_play(sound.name, sound)
             end
-            -- spawn entity, apply starting energy
+            -- spawn entity, apply starting energy + set age
             ent = ent:get_luaentity()
+            local start_age = 0
             if create_mature then
-                mobkit.remember(ent,'energy', ent.mature_age or 2000 )
-                mobkit.remember(ent,'age', ent.mature_age or 2000 )
-            else
-                mobkit.remember(ent,'energy', start_e)
-                mobkit.remember(ent,'age',0)
+                start_e = math.max(start_e, (ent.mature_age or 2000))
+                start_age = (ent.mature_age or 2000)
             end
+            mobkit.remember(ent,'energy', start_e)
+            mobkit.remember(ent,'age', start_age)
             objcount = objcount + 1
         -- let's not waste energy, give more energy to each new young (remove from young_per_egg)
         else
