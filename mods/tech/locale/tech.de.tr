@@ -270,7 +270,7 @@ Flowing Potash Solution=Fließende Pottaschelösung
 Clay Water Pot with Potash Solution=Tonwasserkrug mit Pottaschelösung
 Wooden Water Pot with Potash Solution=Holzwasserkrug mit Pottaschelösung
 Clay Water Pot With Potash=Tonwasserkrug mit Pottasche
-Burnt Wood with Potash=Verbranntes Holz mit Pottasche
+Pile of burnt Wood=Haufen angebrannten Holzes
 Clear Glass Sand Mix=Klarglassandmischung
 Clear Glass Ingot=Klasglasbarren
 Pane Casting Tray=Scheibengussschale
@@ -357,6 +357,7 @@ Wicker Storage Basket=Flechtvorratskorb
 Woven Storage Basket=Webvorratskorb
 Wooden Chest=Holztruhe
 Iron Chest=Eisentruhe
+Burnt Wood with Potash=Angebranntes Holz mit Pottasche
 
 # tools.lua
 Bare Hands=Bloße Hände

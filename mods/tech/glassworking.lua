@@ -396,20 +396,9 @@ core.override_item(
 
 })
 
--- replace a node at `pos` by a burnt pile with potash
+-- replace a node at `pos` by burnt wood with potash
 local function burn_wooden_potash_pot(pos)
-    -- create node meta with potash  in 1x1 inv
-    local meta = core.get_meta(pos)
-    meta:from_table({
-         inventory = {main = {[1] = "tech:potash"}}
-    })
-    -- add formspec params for burnt storage pile
-    meta:set_int("formspec_width", 8) -- looks odd with only 1 -> 8
-    meta:set_int("formspec_height", 1)
-    -- switch node, running on_construct
-    EXILE.switch_node(pos, {name = "minimal:burnt_storage_pile"})
-    -- replace default infotext
-    meta:set_string("infotext", S("Burnt Wood with Potash"))
+    EXILE.switch_node(pos, {name = "tech:burnt_wood_with_potash"})
 end
 
 core.override_item("tech:wooden_water_pot_potash",
@@ -429,6 +418,57 @@ core.override_item("tech:wooden_water_pot_potash",
         return true
     end,
 
+})
+
+-- Burnt Wood with Potash
+core.register_node(
+    "tech:burnt_wood_with_potash",{
+        description = S("Burnt Wood with Potash"),
+        tiles = {"tech_burnt_wood_with_potash.png"},
+
+        stack_max = EXILE.stack_max_bulky,
+        drawtype = "nodebox",
+        node_box = {
+            type = "fixed",
+            fixed = {
+                {-0.45 , -0.5, -0.45,   0.45, -0.3, 0.45}, -- first layer
+                {-0.35 , -0.3, -0.35,   0.35, -0.2, 0.35},
+                {-0.2 , -0.2, -0.2,   0.2, -0.15, 0.2},
+            },
+        },
+
+        paramtype = "light",
+        groups = {crumbly = 3, falling_node = 1},
+        sounds = {dig = "nodes_nature_dig_crumbly"},
+        -- drop potash on dig and keep pile of burnt wood
+        drop = "tech:potash",
+        after_dig_node = function(pos)
+            -- switch to pile of burnt wood
+            EXILE.switch_node(pos, {name = "tech:pile_of_burnt_wood"})
+        end,
+})
+
+-- remains from cooking potash solution to burnt wood and potash,
+-- then removing the potash - a mix of burnt wood and wood ash
+core.register_node(
+    "tech:pile_of_burnt_wood",{
+        description = S("Pile of burnt Wood"),
+        tiles = {"tech_pile_of_burnt_wood.png"},
+
+        stack_max = EXILE.stack_max_bulky,
+        drawtype = "nodebox",
+        node_box = {
+            type = "fixed",
+            -- collapsed version of tech:burnt_wood_with_potash
+            fixed = {
+                {-0.45 , -0.5, -0.45,   0.45, -0.4, 0.45}, -- first layer
+                {-0.35 , -0.4, -0.35,   0.35, -0.3, 0.35},
+                {-0.2 , -0.3, -0.2,   0.2, -0.25, 0.2},
+            },
+        },
+        paramtype = "light",
+        groups = {crumbly = 3, falling_node = 1, flammable = 1},
+        sounds = {dig = "nodes_nature_dig_crumbly"},
 })
 
 -- The actual glassmaking... finally

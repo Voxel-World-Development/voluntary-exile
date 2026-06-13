@@ -270,7 +270,7 @@ Flowing Potash Solution=
 Clay Water Pot with Potash Solution=
 Wooden Water Pot with Potash Solution=
 Clay Water Pot With Potash=
-Burnt Wood with Potash=
+Pile of burnt Wood=
 Clear Glass Sand Mix=
 Clear Glass Ingot=
 Pane Casting Tray=
@@ -357,6 +357,7 @@ Wicker Storage Basket=
 Woven Storage Basket=
 Wooden Chest=
 Iron Chest=
+Burnt Wood with Potash=
 
 # tools.lua
 Bare Hands=

@@ -270,7 +270,7 @@ Flowing Potash Solution=Solution de potasse coulante
 Clay Water Pot with Potash Solution=Cruche en argile avec solution de potasse
 Wooden Water Pot with Potash Solution=Cruche en bois avec solution de potasse
 Clay Water Pot With Potash=Cruche en argile avec potasse
-Burnt Wood with Potash=
+Pile of burnt Wood=
 Clear Glass Sand Mix=Mélange de sable pour verre transparent
 Clear Glass Ingot=Lingot de verre transparent
 Pane Casting Tray=Plateau de moulage de carreau
@@ -357,6 +357,7 @@ Wicker Storage Basket=Panier de stockage en osier
 Woven Storage Basket=Panier de stockage tissé
 Wooden Chest=Coffre en bois
 Iron Chest=Coffre en fer
+Burnt Wood with Potash=
 
 # tools.lua
 Bare Hands=Mains nues
