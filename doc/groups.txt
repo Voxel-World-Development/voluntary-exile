@@ -133,7 +133,6 @@ Food crafts groups
 Animals groups
 --------------
 `class`: 1 for "land-borne", 2 for "sea-borne", 3 for "amphibious", 4 for "flying" (not functional)
-`burnt`: false or true (true means it will try to find items with a "burned" or "burnt" suffix), should not be set manually
 
 Misc Animals groups/data
 --------------
