@@ -153,6 +153,10 @@ lever.handler = function(itemstack, user, pointed_thing, mode)
             core.check_for_falling(pos)
             if not (EXILE.player_in_creative(user)) then
                 itemstack:add_wear(65535 / ((ndef._uses or 200) - 1))
+                -- if that broke it, play sound explicitly
+                if itemstack:is_empty() then
+                    core.sound_play("tech_tool_breaks", {pos = pos})
+                end
             end
         end
     end
@@ -238,6 +242,10 @@ local function aligner(itemstack, user, pointed_thing, grab)
             core.swap_node(pos, node) -- and set it
             if not EXILE.player_in_creative(user) then
                 itemstack:add_wear(65535 / ((ndef._uses or 200) - 1))
+                -- if that broke it, play sound explicitly
+                if itemstack:is_empty() then
+                    core.sound_play("tech_tool_breaks", {pos = pos})
+                end
             end
         end
         return itemstack
