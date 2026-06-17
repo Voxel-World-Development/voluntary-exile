@@ -202,7 +202,9 @@ local function wellmaker(user,itemstack, pointed_thing)
     local soil = string.gsub(def.drop or def.name, def.mod_origin..":", "")
     local look = core.yaw_to_dir(user:get_look_horizontal())
     local p2 = core.dir_to_wallmounted(look)
-    core.set_node(pointed_thing.under, {name = bn..soil, param2 = p2})
+    local new_name = bn..soil
+    if not core.registered_nodes[new_name] then return end
+    core.set_node(pointed_thing.under, {name = new_name, param2 = p2})
     if EXILE.player_in_creative(user) then return end
     itemstack:take_item()
     return itemstack
