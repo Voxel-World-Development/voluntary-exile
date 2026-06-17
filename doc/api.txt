@@ -1,37 +1,37 @@
 [[[        functions        ]]]
 ----------- interface ---------
-minimal.send_message(playername, message, duration)
+EXILE.send_message(playername, message, duration)
                 - Displays 'message' above the hotbar
                 - duration is optional; # of seconds to display, defaults to 1
-minimal.warn_message(playername, message, duration)
+EXILE.warn_message(playername, message, duration)
                 - Play the failure sound and display 'message' above the hotbar
 
-minimal.warn_inv_full(player)
+EXILE.warn_inv_full(player)
 		- Blinks the hotbar and plays the failure sound
-minimal.stop_on_inv_full(player)
+EXILE.stop_on_inv_full(player)
 		- Runs warn_inv_full() and returns the player or global
 		   settings for whether to drop items or refuse to dig;
 		   true means don't drop items
 
-minimal.hotbar_blink(player, color)
+EXILE.hotbar_blink(player, color)
 		- Make the hotbar flash the `ColorString` for 0.5 seconds
 triggers.hud_splash(player, icon_name, text_line, <player_name>)
                 - Display icon and text on the center of the hud
 
 ----------- utility -----------
-minimal.concat_tables(numeric_t1, numeric_t2)
-+minimal.merge_tables(keyval_t1, ...)
+EXILE.concat_tables(numeric_t1, numeric_t2)
++EXILE.merge_tables(keyval_t1, ...)
 		- Splices table t1 and other specified tables together (...),
 			numeric or key/value indexed
-minimal.get_pointed_thing(player/playername, range, objects, liquids)
+EXILE.get_pointed_thing(player/playername, range, objects, liquids)
 		- Get pointed thing for player via player object, or player name
 		- range is 5 if nil, objects/liquids are not returned by default
 		- players have non-standard type of "player" instead of "object"
-minimal.invlists2string(lists)
-+minimal.string2invlists(string)
+EXILE.invlists2string(lists)
++EXILE.string2invlists(string)
 		- Convert inventory lists into a serialized string and back
         
-function minimal.is_group(name, group_name)
+function EXILE.is_group(name, group_name)
         - Custom alternative to core.get_item_group(name, group_name)
         -   * `name` is the name of the item to test, 
             * `group_name` the name of the group
@@ -42,18 +42,18 @@ function minimal.is_group(name, group_name)
             * the value even if negative (range is [-32767, 32767])
             * 0 if not in group
         
-minimal.item_pickup(clicker, pointed_thing)
+EXILE.item_pickup(clicker, pointed_thing)
 		- Used inside a custom on_use so held items don't block pickup
 		- See artifacts/tools.lua for examples
-minimal.math_clamp(number, min, max)
+EXILE.math_clamp(number, min, max)
 		- Clamps any input number to a value inbetween min and max
-minimal.sanitize_string(string)
+EXILE.sanitize_string(string)
 		- Removes dangerous/disallowed chars
-minimal.swap_tool(player, wielded_item, toolname)
+EXILE.swap_tool(player, wielded_item, toolname)
 		- Changes the wielded tool into toolname, preserves wear & meta
-minimal.yes_or_no(pname, question, function_call, attached_data_table)
+EXILE.yes_or_no(pname, question, function_call, attached_data_table)
 		- Sends yes/no formspec to the player, see utility.lua for more
-minimal.sound_play(target, spec)
+EXILE.sound_play(target, spec)
 		- adds more functionality to minetest's "sound_play",
                   inspired by mobkit's "make_sound" function
 		any table with numbers will be randomized (e.g. gain, fade,
@@ -69,28 +69,28 @@ minimal.sound_play(target, spec)
 		returns the first played sound's ID and a table of
 		sound IDs as so: sound1,soundIDs
 --------- utilitynode ---------
-minimal.dig_up(pos, node, digger)
+EXILE.dig_up(pos, node, digger)
 		- Digs identical nodes up, ignoring lit versions. Used in on_dig
-minimal.pointed_thing_on_rightclick(itemstack, placer, pointed_thing)
+EXILE.pointed_thing_on_rightclick(itemstack, placer, pointed_thing)
 		- Helper for custom on_place() callbacks and mintest.item_place() to
-		  check whether calling minimal.on_rightclick() takes precedence over
-		  placing an item. Returns the result of minimal.on_rightclick() or
+		  check whether calling EXILE.on_rightclick() takes precedence over
+		  placing an item. Returns the result of EXILE.on_rightclick() or
 		  false if it was not called.
-minimal.on_rightclick(itemstack, user, pointed_thing, aboveorunder)
+EXILE.on_rightclick(itemstack, user, pointed_thing, aboveorunder)
 		- looks for a rightclick function, runs it. Returns false
 		  if there is none, or passes the itemstack/etc of on_rightclick
-minimal.pos_group(pos, group) - returns group value (or nil) of the node at pos
-minimal.safe_landing_spot(pos)
+EXILE.pos_group(pos, group) - returns group value (or nil) of the node at pos
+EXILE.safe_landing_spot(pos)
 		- returns true if it's safe for a player to be placed here
-minimal.node_set_int(meta/pos, name, value)
-+minimal.node_get_int(meta/pos, name)
-+minimal.node_set_string(meta/pos, name, value)
-+minimal.node_get_string(meta/pos, name)
+EXILE.node_set_int(meta/pos, name, value)
++EXILE.node_get_int(meta/pos, name)
++EXILE.node_set_string(meta/pos, name, value)
++EXILE.node_get_string(meta/pos, name)
 		- Gets or sets a meta value on a node by meta or position
-minimal.slabs_combine(player, itemstack, pointed_thing, swap_node)
-+minimal.slabs_split_hand(player, pointed_node, pointed_thing, wielded_item)
+EXILE.slabs_combine(player, itemstack, pointed_thing, swap_node)
++EXILE.slabs_split_hand(player, pointed_node, pointed_thing, wielded_item)
 		- for slabs that can be split/joined by hand. example: see snow
-minimal.switch_node(pos, node, after_place_table)
+EXILE.switch_node(pos, node, after_place_table)
 		- Swap a node, preserves meta but runs on_construct.
 		- node argument can be string (node's name)
         - re-build description/short_description meta if we had some
@@ -98,30 +98,30 @@ minimal.switch_node(pos, node, after_place_table)
 			* player, itemstack, pointed_thing
 			itemstack will be derived from player if incorrectly provided
 ---------- utilityvm ----------
-minimal.vmanip_subregion(pos1,pos2, p1, p2)
+EXILE.vmanip_subregion(pos1,pos2, p1, p2)
 		- Create params to a for loop that covers a subregion of a VM
 		   pos1/2 define the subregion, p1/2 the full VoxelManip area
-		   See minimal/utility_vm.lua for full documentation
+		   See EXILE.utility_vm.lua for full documentation
 ----------- player -----------
-minimal.player_in_creative(player/playername)
+EXILE.player_in_creative(player/playername)
 		- Returns true if the player object or name is in creative
 
------------ inventory system (minimal/utility/general) -----------
-minimal.get_item_inventory(itemstack,metadata,inv_name)
+----------- inventory system (EXILE.utility/general) -----------
+EXILE.get_item_inventory(itemstack,metadata,inv_name)
 		- Returns custom table that behaves as a custom
                   inventory object
-minimal.set_item_inventory(itemstack,metadata,inv_name,inv)
+EXILE.set_item_inventory(itemstack,metadata,inv_name,inv)
 		- Sets an itemstack's inventory metadata with the
                   provided custom inventory object or table that has
                   only numbered indexes
-minimal.convert_node_inventory(metadata,inv_name)
+EXILE.convert_node_inventory(metadata,inv_name)
 		- Gets a node's meta inventory, checks for a list with
                   the corresponding inv_name or "main" if not
                   specified, then creates a custom inventory
                   object. "metadata" can be a pos, metadata, or
                   metadata:get_inventory()
 
------------ custom inventory object (minimal/utility/general) -----------
+----------- custom inventory object (EXILE.utility/general) -----------
 inv:get_list()
 		- Returns inventory's list of items in table form
 inv:get_size()
@@ -155,18 +155,18 @@ inv:remove_item(index,amount)
                   otherwise.
 
 ----------- infotext -----------
-minimal.infotext_purify_params(params)
+EXILE.infotext_purify_params(params)
 		- Always returns modified (or if params is not a
 		table, not modified) params Iterates through params
 		looking for empty values (equal to "") and removing
 		them
-minimal.infotext_update_params(meta, params)
+EXILE.infotext_update_params(meta, params)
 		- Returns params (modified or new if not provided)
 		Utilizes meta's "to_table()" function to either create
 		a new params or to merge provided params with meta
 		(meta.fields)
 		Provided params has priority over meta in merge
-minimal.infotext_get_base_params(stack, meta, params)
+EXILE.infotext_get_base_params(stack, meta, params)
 		- Handles description, owner, and label for infotext
                 with the provided params (or meta if not
 		provided).
@@ -177,15 +177,15 @@ minimal.infotext_get_base_params(stack, meta, params)
 		pos, any table with a name index, or string). This is
 		used to get a description via
 		ItemStack:get_short_description()
-minimal.infotext_get_base_string(stack, meta, params)
+EXILE.infotext_get_base_string(stack, meta, params)
 		- Returns formatted string for infotext setting
 		See infotext_get_base_params for how stack, meta, and params
                 are handled
-minimal.infotext_clear(pos, meta)
+EXILE.infotext_clear(pos, meta)
 		- Clears infotext
 		pos is optional if you have meta provided, otherwise meta is
                 optional if you have pos provided
-minimal.infotext_set(pos, meta, params, func, nodedef, stack)
+EXILE.infotext_set(pos, meta, params, func, nodedef, stack)
 		- Handles all infotext functionality for you, getting and setting it on success
 		Returns false on failure, formatted infotext string on success
 		Do NOT run in on_infotext callback (will cause recursion)
@@ -222,14 +222,14 @@ _on_use_item = function(player, wielded_item, pointed_thing)
 	^ functions for these should return false if the item/node isn't used.
 
 on_infotext = function(pos, nodedef, meta, params)
-	Called if minimal.infotext_set is called on the provided
+	Called if EXILE.infotext_set is called on the provided
 	position (usually by protection nails or internal functions)
 
         Params is a table sent by the caller for interpretation by the
         node, if not issued by caller then there will be one
         created. Do not expect params to contain all the information
         you need, you should call
-        `minimal.infotext_update_params(meta, params)` for this
+        `EXILE.infotext_update_params(meta, params)` for this
 
 	Expects string or boolean `false` return.
         `False` prevents infotext writing, otherwise if not given
@@ -237,7 +237,7 @@ on_infotext = function(pos, nodedef, meta, params)
 
 ------------ data ------------
 _till_speed = the rate at which this tool tills soil, higher is better
-_splits_by_hand = node can be split into this with minimal.slabs_split_hand
+_splits_by_hand = node can be split into this with EXILE.slabs_split_hand
 
  Item descriptions for tooltips:
       _orig_desc = the description as it was before tooltips were added
