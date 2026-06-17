@@ -287,7 +287,7 @@ local function fill_mortar_board(itemstack, user, pos, node)
         return itemstack
     elseif pos and node.name == "tech:lime_mortar" then
         mortar_board_change(itemstack, 8)
-        core.set_node(pos, "tech:lime_mortar_slab")
+        core.set_node(pos, {name = "tech:lime_mortar_slab"})
         return itemstack
     end
     local inv = user:get_inventory("main") -- Not pointing at mortar? Check inv
