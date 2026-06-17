@@ -200,47 +200,6 @@ core.register_node(
         end,
 })
 
--- Mortar placing effect
-local function place_mortar(itemstack, user, pointed_thing)
-    if pointed_thing.type ~= "node" then return end
-    local pos = pointed_thing.under
-    local node = core.get_node(pos)
-
-    -- For some reason carved bricks without mortar are natural, with are tech
-    node.name = string.gsub(node.name, "nodes_nature", "tech")
-
-    node.name = node.name.."_mortar" -- Does a mortared version exist?
-    local result = core.registered_nodes[node.name]
-    if not result then -- no such match, do standard on_place instead
-        return core.item_place_node(itemstack, user, pointed_thing)
-    end
-
-    core.set_node(pos, node) -- Matching node found, set it
-
-    local pname = user:get_player_name() -- Creative check
-    if core.is_player(pname)
-        and core.is_creative_enabled(pname)
-        or core.check_player_privs(pname, "creative") then
-        return -- don't modify creative inv
-    end
-
-    if itemstack:get_name() == "tech:lime_mortar" then -- full node, return half
-        itemstack:take_item()
-        local inv = user:get_inventory()
-
-        if itemstack:is_empty() then
-            itemstack = "tech:lime_mortar_slab"
-        elseif inv:room_for_item("main", "tech:lime_mortar_slab") then
-            inv:add_item("main", "tech:lime_mortar_slab")
-        else
-            core.add_item(pos + vector.new(0,1,0), "tech:lime_mortar_slab")
-        end
-    else
-        itemstack:take_item()
-    end
-    return itemstack
-end
-
 
 --Lime mortar
 --Hooray... the product we actually want. Slaked lime with sand
@@ -266,7 +225,6 @@ core.register_node(
             return EXILE.slabs_combine(player, wielded_item,
               EXILE.get_usable_position(pointed_thing))
         end,
-        on_place = place_mortar
 })
 
 
@@ -283,7 +241,139 @@ core.register_node(
         _place_tip = S("Place on bricks or blocks"),
         _splits_by_hand = "tech:lime_mortar_slab",
         _on_use_node = EXILE.slabs_split_hand,
-        on_place = place_mortar
+})
+
+
+-----------------------------------------------------
+-- Mortar board
+
+local mortar_max_uses = 8
+local mortar_use = 65536 / mortar_max_uses -- how much wear used per click
+
+local function mb_get_uses(itemstack)
+    local wear = 65536 - itemstack:get_wear()
+    if wear == 65536 then wear = 0 end -- handle empty mortar board
+    return math.round( wear / mortar_use)
+end
+
+-- Handles alterations to wear. Uses is uses remaining, IE reversed wear
+local function mortar_board_change(itemstack, alter)
+    local uses = mb_get_uses(itemstack)
+    uses = uses + alter
+
+    local new_wear = 65536 - uses * mortar_use
+    if new_wear == 0 then new_wear = 1 end -- Zero is no bar, 1 is full >:(
+    if new_wear == 65536 then new_wear = 0 end -- 65536 breaks it and deletes it
+    itemstack:set_wear(new_wear)
+
+    local imeta = itemstack:get_meta() -- Now for the item image
+    if uses == 0 then
+        imeta:set_string("inventory_image", "")
+    elseif not imeta:contains("inventory_image") then
+        imeta:set_string("inventory_image", "tech_mortar_board_loaded.png")
+    end
+    return itemstack
+end
+
+-- Returns a mortar board with 1 or more uses, or nil if it can't do so
+local function fill_mortar_board(itemstack, user, pos, node)
+    local uses = mb_get_uses(itemstack)
+    if uses > 0 then
+        return itemstack -- Don't fill it unless it's under 1 unit full
+    end
+    if pos and node.name == "tech:lime_mortar_slab" then
+        mortar_board_change(itemstack, 8)
+        core.remove_node(pos)
+        return itemstack
+    elseif pos and node.name == "tech:lime_mortar" then
+        mortar_board_change(itemstack, 8)
+        core.set_node(pos, "tech:lime_mortar_slab")
+        return itemstack
+    end
+    local inv = user:get_inventory("main") -- Not pointing at mortar? Check inv
+    local mslab = ItemStack("tech:lime_mortar_slab")
+    local mblock = ItemStack("tech:lime_mortar")
+    if inv:contains_item("main", mslab ) then
+        inv:remove_item("main", mslab)
+        mortar_board_change(itemstack, 8)
+        return itemstack
+    elseif inv:contains_item("main", mblock) then
+        inv:remove_item("main", mblock)
+        if inv:room_for_item("main", mslab) then
+            inv:add_item("main", mslab)
+        else
+            core.add_item(user:get_pos(), mslab)
+            EXILE.warn_inv_full(user)
+        end
+        mortar_board_change(itemstack, 8)
+        return itemstack
+    end
+    return nil -- Not enough mortar to use, couldn't find more
+end
+
+-- Mortar placing effect
+local function place_mortar(itemstack, user, pointed_thing)
+    if pointed_thing.type ~= "node" then return end
+    local pos = pointed_thing.under
+    local node = core.get_node(pos)
+
+    -- For some reason carved bricks without mortar are natural, with are tech
+    node.name = string.gsub(node.name, "nodes_nature", "tech")
+
+    node.name = node.name.."_mortar" -- Does a mortared version exist?
+    local result = core.registered_nodes[node.name]
+    if not result then -- no such match
+        return
+    end
+
+    local pname = user:get_player_name() -- Creative mode, infinite mortar
+    if core.is_player(pname)
+        and core.is_creative_enabled(pname)
+        or core.check_player_privs(pname, "creative") then
+        core.set_node(pos, node) -- Matching node found, set it
+        return -- don't modify creative inv
+    end
+
+    local newstack = fill_mortar_board(itemstack, user)
+    if not newstack then return end -- Not enough mortar for use
+    mortar_board_change(newstack, -1)
+
+    core.set_node(pos, node) -- Matching node found, set it
+
+    return newstack
+end
+
+core.register_tool(
+    "tech:mortar_board", {
+        description = S("Mortar board"),
+        inventory_image = "tech_mortar_board.png",
+        _dig_tip = "Fill with mortar",
+        _place_tip = "Place mortar",
+        node_dig_prediction = "",
+        -- sound = { punch_use = { name = "what?"} },
+        on_place = place_mortar,
+        on_use = function(itemstack, user, pointed_thing)
+            if not pointed_thing or pointed_thing.type ~= "node" then
+                return fill_mortar_board(itemstack, user)
+            end
+            local pos = pointed_thing.under
+            local node = core.get_node(pos)
+            return fill_mortar_board(itemstack, user, pos, node)
+        end,
+
+})
+
+
+-----------------------------------------------------
+--MORTAR RECIPES
+
+crafting.register_recipe({
+        type = "brick_makers_bench",
+        output = "tech:mortar_board",
+        items = {"tech:stick 5", "group:fibrous_plant 1"},
+        level = 1,
+        always_known = true,
+        sound = {name = "nodes_nature_wood_footstep", gain = 0.1}
 })
 
 crafting.register_recipe({
@@ -304,10 +394,6 @@ crafting.register_recipe({
         sound = {name = "nodes_nature_mud", gain = 0.1}
 })
 
-
-
------------------------------------------------------
---MORTAR RECIPES
 
 --crush lime
 crafting.register_recipe({
