@@ -102,9 +102,9 @@ core.register_node(
                 end
 
                 local node = core.get_node(pos)
-                node.param2 = node.param2 + random(2,6)
+                node.param2 = node.param2 + random(2,4)
 
-                if node.param2 > 99 then
+                if node.param2 > 120 then
                     EXILE.switch_node(pos, "tech:crushed_lime")
                     return false
                 else
