@@ -312,8 +312,18 @@ core.register_abm({
                 local soil_pos = positions[i]
                 local soil_name = core.get_node(soil_pos).name
                 local soil_nodedef = core.registered_nodes[soil_name]
-                local drop = string.gsub(soil_nodedef.drop, "_wet", "")
-                if drop == string.gsub(grass_nodedef.drop, "_wet", "") then
+                local our_soil = soil_nodedef.drop
+                if type(our_soil) == "table" then
+                    our_soil = our_soil.items[1].items[1]
+                    end
+                our_soil = string.gsub(our_soil, "_wet", "")
+                local grass_soil = grass_nodedef.drop
+                if type(grass_soil) == "table" then
+                    grass_soil = grass_soil.items[1].items[1]
+                    end
+                grass_soil = string.gsub(grass_soil, "_wet", "")
+
+                if our_soil == grass_soil then -- same type of soil, spread to it
                     if light_above and light_above >= 13 then
                         local replace_with
                         if core.get_item_group(node.name,
