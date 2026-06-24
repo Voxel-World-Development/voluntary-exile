@@ -1,5 +1,23 @@
 # Changelog:
 
+## [2026-07-24][2026-07-24__0.4.0]
+   - Widespread seasonal changes and effects, applied out to draw distance
+   - A tutorial to introduce new players to the game
+   - Many new biomes, trees, and plants
+   - More complex plant growth and soil tracking
+   - More intelligent animals, including the new Chichasa bird
+   - Harsh weather can be exhausting to travel in
+   - Dramatic new lava effects and behavior
+   - New food recipes including breads, vinegar, and more
+   - New crafting system based off rubenwardy's crafting mod
+   - Crafting "spots" replaced with surface requirements or placed tools
+   - More in-world construction and materials
+   - Fewer bottlenecks in the crafting tech tree
+   - Chairs to let you rest while sitting upright
+   - New spawn system designed for Exile's specific needs
+   - Three-button control scheme to reduce accidental clicks
+   - Player settings and UI themes
+
 ## [2025-03-12][2025-03-12__0.3.18h]
    - More graffiti on the stone etcher
    - Bug fixes

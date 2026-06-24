@@ -2,18 +2,18 @@
 
 Developed by the Exile Team
 
-for `Minetest 5.5.1+`
+for `Luanti 5.10+`
 
 CAUTION: _Some people may find parts of this game difficult or disturbing._
 
 ## Installation
-Installation from the Minetest `ContentDB` is preferred; just add _Exile_ from the in-game menu &gg; `Content` &gg; `Browse online content` &gg; search in the textbox &gg; click on the `Install` plus sign.
+Installation from the Luanti `ContentDB` is preferred; just add _Exile_ from the in-game menu &gg; `Content` &gg; `Browse online content` &gg; search in the textbox &gg; click on the `Install` plus sign.
 
-If extracting manually, _Exile_ should be placed in the `games` folder of your user’s Minetest settings, like so:
+If extracting manually, _Exile_ should be placed in the `games` folder of your user’s Luanti settings, like so:
 
-	Minetest > games > exile > mods/menu/.../etc.
+	Luanti > games > exile > mods/menu/.../etc.
 
-Where `Minetest` is `~/.minetest` in most Linux, and macOS configurations, `~/.var/app/net.minetest.Minetest/.minetest` in Linux Flatpak, and `%USERHOME%\Roaming\Minetest` in most Windows versions.
+Where `Luanti` is `~/.minetest` in most Linux, and macOS configurations, `~/.var/app/net.minetest.Minetest/.minetest` in Linux Flatpak, and `%USERHOME%\Roaming\Minetest` in most Windows versions.
 
 Since `0.2.3`, _Exile_ requires `naturalslopeslib` (`nsl`). If you’re installing the source from `git`, you’ll need to install `nsl` as well. Extract it into the `./Exile/mods/` folder.
 you can use `git submodule init` and `git submodule update` if you have cloned the repository.
@@ -23,8 +23,8 @@ Challenging, at times brutal, wilderness survival with simple technology.
 Use your wits to find food, water, and shelter before succumbing to the elements, while exploring the mysterious world, and developing your capacities to endure your exile.
 
 ### Features
-*Player health effects* — Hypothermia, exhaustion, disease, …  
-*Dynamic natural world* — Seasonal weather, erosion, water flows through soil, …  
+*Player health effects* — Hypothermia, exhaustion, disease, …
+*Dynamic natural world* — Seasonal weather, erosion, water flows through soil, …
 *Plausible building materials* — Make shelters from the rain, kilns, smelters, …
 And much more!
 
@@ -34,8 +34,6 @@ Valleys is the standard `mapgen` for _Exile_. `Carpathian` is also supported, fo
 `Flat` mostly works, many biomes are altitude dependent, therefore many plants will be unavailable. Enable it in `game.conf` if you’d like to try it anyway.
 
 ## Gameplay Guide
-Check out `doc > walkthrough` for a more detailed guide.
-
 Many different strategies might work, and part of the fun is figuring out what does, and catastrophically does not, work. &smile; &frown;
 
 Here are some early steps you might pass though:
@@ -101,30 +99,33 @@ The variable `time_speed` defaults to `72`, and at this rate a player who logs o
 
 Changing speed to `60` will make days last 24 minutes and a new season every real-world day, but he will see the seasons in reverse. At `time_speed` of `96`, days last only 15 minutes, but the player might see spring (year 1) on day 1, summer (year 2) on day 2, etc.
 
-It is recommended to set `exile_hud_update` to `1.0` second for multiplayer servers on the Internet; a LAN server can probably handle `0.2` seconds.
-
-If you're compiling your own Minetest, it may be useful to edit src/server/luaentity_sao.cpp to remove lines 347-351, removing the code from `actionstream << puncher->getDescription` through `") punched "` on down to ` << std::endl;` as that code will result in a great deal of unwanted log messages caused by animals attacking each other.
+If you're compiling your own Luanti, it may be useful to edit src/server/luaentity_sao.cpp to remove lines 367-370, removing the code from `actionstream << puncher->getDescription` through `") punched "` on down to ` << std::endl;` as that code will result in a great deal of unwanted log messages caused by animals attacking each other.
 
 The utilities folder contains a *nix startup script, named startexile.sh. Edit the file to customize the paths, and run it with "./startexile.sh" and "./startexile.sh close" to shut the server down.
 
 ## Mods for Multiplayer
 - [Wield3d](https://github.com/stujones11/wield3d) is recommended.
-- [`Alternode`](https://github.com/AntumMT/mod-alternode) was used to add the “infotext” popups in the spawn shelter on the [Land of Catastrophe](https://exile.planetofnix.com/wiki/pmwiki.php?n=Loc.LandOfCatastrophe) server.
 - [Visual Harm 1ndicators](https://codeberg.org/Mantar/vis_harm_1nd) will add hp bars over the heads of mobs and players
-- [Unicode Signs](https://content.minetest.net/packages/cora/ucsigns/) allows players to craft signs from logs (Minetest 5.6+ required)
+- [Unicode Signs](https://content.minetest.net/packages/cora/ucsigns/) allows players to craft signs from logs
 - [Dynamic Input Held Eating](https://content.minetest.net/packages/TPH/tph_eating/) alters eating to require holding the button down
+- [Hypertrace](https://codeberg.org/Mantar/hypertrace) was used in debugging and developing the tutorial
+
+v0.4.0 renamed the minimal mod to exile_game to avoid name collision with other games. Older mods that have not been updated to work with v0.4.0 may still depend on "minimal." If you need to, the utilities/ folder contains a minimal mod which
+can be installed to satisfy the dependency.
 
 ## Development
 _Exile_ is open-source software — that means the game is as good as you choose to make it. It also means development can be erratic and haphazard at times, so be patient!
 
 _Exile_ is technically in “Alpha,” as there are still a number of missing features planned. Despite this status, it is as stable and as bug-free as we can make it, and we take great care to ensure compatibilty with existing worlds is maintained between releases.
 
-See the [GitHub repository](https://codeberg.org/Mantar/Exile) for known bugs, and to report new ones.
+Worlds from versions prior to v0.4.0 will require scanning to import them. This can be done with an external library such as lua-sql, or can be done on-the-fly by activating LBMs. See the instructions included in the game.
+
+See the [Codeberg repository](https://codeberg.org/Mantar/Exile) for known bugs, and to report new ones.
 
 ## Credits
 Exile was originally created by Dokimi, and is now developed by the Exile Team.
 
 Gratitude is due to all those whose mods have been adapted for use in _Exile_ (see `./mod/` folders for details).
 
-Thanks also to all who have given feedback, fixes, etc.  
+Thanks also to all who have given feedback, fixes, etc.
 A full, up-to-date list of contributors can be found on the GitHub repository, under the `Insights` tab.
