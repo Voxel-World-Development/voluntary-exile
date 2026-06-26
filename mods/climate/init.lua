@@ -43,6 +43,11 @@ climate.register_weather = function(weather_obj)
     table.insert(climate.weather_index, weather_obj.name)
 end
 
+local change_notices = {}
+function climate.register_on_weather_change(func)
+    table.insert(change_notices, func)
+end
+
 dofile(modpath .. "/particles.lua")
 dofile(modpath .. "/temperature.lua")
 dofile(modpath .. "/history.lua")
@@ -463,24 +468,19 @@ local function fair_select_weather()
     return
 end
 
-local function select_new_active_weather()
-    --select a new active_weather from probabilities
-    --it will loop through and try to change the weather
-    if climate.lock_weather then return end
-
-    local new_weather_name = fair_select_weather()
-    --did it succeed in getting a new state?
-    if new_weather_name and new_weather_name ~= climate.active_weather.name then
-
-        --we need to update the sky and set the new
-        climate.active_weather = get_weather_table(new_weather_name)
-        store:set_string("weather", climate.active_weather.name)
-    end
+local function set_new_active_weather(name)
+    --we need to update the sky and set the new
+    climate.active_weather = get_weather_table(name)
+    store:set_string("weather", climate.active_weather.name)
     --do for each player
     for _,player in ipairs(core.get_connected_players()) do
         --set sky and clouds for new state using the new active_weather
         set_sky_clouds(player)
         update_player_sounds(player:get_player_name())
+    end
+
+    for i = 1, #change_notices do
+        change_notices[i](climate.active_weather)
     end
 end
 
@@ -515,7 +515,16 @@ end
 
 function climate.refresh()
     set_world_temperature()
-    select_new_active_weather()
+
+    if climate.lock_weather then return end
+    --select a new active_weather from probabilities
+    --it will loop through and try to change the weather
+    local new_weather_name = fair_select_weather()
+
+    --did it succeed in getting a new state?
+    if new_weather_name and new_weather_name ~= climate.active_weather.name then
+        set_new_active_weather(new_weather_name)
+    end
 end
 
 --------------------------
@@ -542,8 +551,7 @@ core.register_globalstep(function(dtime)
             timer = 0
             active_weather_interval = set_active_interval()
             --save interval
-            set_world_temperature()
-            select_new_active_weather()
+            climate.refresh()
         end
         if timer_r >= 60 then -- it's time to record changes
             climate.record_history(climate)
@@ -675,18 +683,7 @@ local cmd_set_w = {
 
             local weather = get_weather_table(param)
             if weather then
-                climate.active_weather = weather
-                --do for each player
-                for _,player in ipairs(core.get_connected_players()) do
-                    --set sky and clouds for new state using the new active_weather
-
-                    set_sky_clouds(player)
-                    update_player_sounds(player:get_player_name())
-
-                end
-                --only actually needed on log out,... but that doesn't work
-                store:set_string("weather", climate.active_weather.name)
-
+                set_new_active_weather(param)
                 return true, "Climate active weather set to: "..param
             end
         else

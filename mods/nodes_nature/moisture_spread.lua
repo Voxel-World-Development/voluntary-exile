@@ -767,9 +767,7 @@ local function start_moisture_spread()
     worker2:register()
 end
 
-local weather_loop_interval = 5
-
-local function weather_loop()
+local function weather_change()
     local weather = climate.active_weather.name
     local season = seasons.get_season_name()
     pick_rain_replacer(weather)
@@ -810,12 +808,12 @@ local function weather_loop()
         disable_icer()
     end
 
-    core.after(weather_loop_interval, weather_loop)
 end
+
+climate.register_on_weather_change(weather_change)
 
 -- Start the weather loop
 core.register_on_mods_loaded(function ()
-        core.after(2, weather_loop)
         buildable_to = get_buildable_to()
         start_moisture_spread()
 end)
