@@ -501,7 +501,8 @@ local function clear_pot(pos)
     local ndef = EXILE.get_nodedef(pos)
     if not ndef then return end -- can't do anything with a nil node
     local meta = core.get_meta(pos)
-    meta:from_table() -- clear out meta
+    local owner = meta:get("owner")
+    meta:from_table(owner and { fields = { owner = owner }} ) -- clear out meta
     EXILE.infotext_set_new(pos, meta, nil, nil, ndef)
     local inv = meta:get_inventory()
     inv:set_size("main", 8)
