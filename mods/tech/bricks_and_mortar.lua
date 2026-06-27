@@ -345,8 +345,8 @@ core.register_tool(
     "tech:mortar_board", {
         description = S("Mortar board"),
         inventory_image = "tech_mortar_board.png",
-        _dig_tip = "Fill with mortar",
-        _place_tip = "Place mortar",
+        _dig_tip = S("Fill with mortar"),
+        _place_tip = S("Place mortar"),
         node_dig_prediction = "",
         -- sound = { punch_use = { name = "what?"} },
         on_place = place_mortar,
