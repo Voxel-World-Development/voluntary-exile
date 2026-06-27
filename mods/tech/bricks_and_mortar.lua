@@ -219,7 +219,6 @@ core.register_node(
                 footstep = {name = "nodes_nature_mud", gain = 0.4},
                 dug = {name = "nodes_nature_mud", gain = 0.4}}),
         _use_tip = S("Combine with another slab"),
-        _place_tip = S("Place on bricks or blocks"),
         _combines_by_hand = "tech:lime_mortar",
         _on_use_item = function(player, wielded_item, pointed_thing)
             return EXILE.slabs_combine(player, wielded_item,
@@ -238,7 +237,6 @@ core.register_node(
                 footstep = {name = "nodes_nature_mud", gain = 0.4},
                 dug = {name = "nodes_nature_mud", gain = 0.4}
         }),
-        _place_tip = S("Place on bricks or blocks"),
         _splits_by_hand = "tech:lime_mortar_slab",
         _on_use_node = EXILE.slabs_split_hand,
 })
