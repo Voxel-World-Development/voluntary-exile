@@ -39,17 +39,17 @@ Make your changes and `commit`(s), then `push` them:
 Now you can go to your fork’s Codeberg page and submit a `PR` to `master`, via the handy web interface.
 
 # Some Simple PR Guidelines
-Try to keep your `PR`s focused. Don’t be a politician and bundle your “fund the schools” `PR` together with your “build a bridge to my summer home” `PR`. One `PR` per feature/bugfix, please: No omnibus.
+It's better to find out if a PR will be accepted before you do all the work than after. If you’re not sure about some change or whatever, open a discussion, or file an issue and we can talk it over. Or if the changes are simple enough, make a draft `PR` and we’ll figure it out.
 
-Avoid formatting changes to lines you haven't edited, see style guidelines below.
+Try to keep your `PR`s focused. Don’t be a politician and bundle your “fund the schools” `PR` together with your “build a bridge to my summer home” `PR`. One `PR` per feature/bugfix, please: No omnibus.
 
 Try to keep your `commit`s manageably small. The platonic ideal is to have them be atomic, i.e. as small as possible without leaving the code in a broken state. `Git` allows you to find the exact `commit` that introduced a bug, via `git bisect`, which is more useful the smaller that `commit` turns out to be.
 
 That said, don’t worry about it too much, as long as your individual `commit`s aren’t something like seven hundred lines long each, I can probably deal with it.
 
-If you’re not sure about some change or whatever, maybe open a discussion, or file an issue and we can talk it over. Or just make a draft `PR` and we’ll figure it out.
 
-The `v4` branch is where major development is going on right now, with the `master` branch receiving backports and bugfixes.
+Since the old v4 development branch has been merged, we've decided to forego an explicit "development" branch in the future. Instead, stable changes will be merged direct to the new master branch, and anything experimental or potentially unstable will live either on the submitter's PR, or if multiple developers are involved, in a feature branch, and from there they will be temporarily merged into the "Testing" branch, which can be loaded on our testing servers. The Testing branch can be wiped and recreated as needed for testing the features until they're ready to merge to mainline.
+
 
 # Rebasing Stale Branches
 “The primary reason for rebasing is to maintain a linear project history.”<sup>[[†]](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)</sup>
