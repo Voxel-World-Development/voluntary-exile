@@ -1,18 +1,34 @@
-local states = {} -- table of all defined or registered states
-local playerstates = {} -- holds all player state objects, indexed by pname
--- { playername = pstate }
-
--- Internationalization
-local S = player_api.S
-local health_S = core.get_translator("health")
-
+-- States.lua
 
 --[[
-    State definition table: {
-    mod = "health" -- #TODO: can be specified when called: add("health:fever")
-    name = "fever", -- but can just call "fever" for first match
+    Player states hold various player conditions.
+    In their simplest form, they're a binary true/false state that can be
+    set, queried, and displayed on the character tab.
+    As in clothing/compose_cloth.lua, where a player with no clothes gets:
+
+    local st = player_api.get_state(player)
+    if naked == true and blanket == false then
+        st:add_basic("naked", S("Naked"))
+    elseif st:is("naked") then
+        st:clear("naked")
+
+    More complex states have different severities like "Mild" or "Severe"
+    These can be set directly, or attached to a numeric progress counter,
+     which is fully configurable.
+     Callbacks can be run when the progress counter crosses the configured
+     thresholds.
+
+    States can also declare a timer function for conditions that act
+     continuously, for example, drunkenness causing erratic movement.
+
+]]--
+
+--[[
+    State definition table example: {
+    name = "fever", --
     priority = 3, -- def display priority: 1 = info, 2 = minor, 3 = major
     -- negative priority states will not be saved to meta
+
     -- optional entries below
     label = _S("Fever"), -- Text label (translation string) for non-invisible states, "-" for sev only
     id = 1 -- numeric id, unique count per mod
@@ -23,13 +39,29 @@ local health_S = core.get_translator("health")
 
     severity = 0 -- set one default severity for this state, or use progress:
 
-    threshold = {  -- progress counter's upper limit for each stage, from 0
-    [0] = 20, 40, 60, 80 -- need not be 0-100, but must be increasing values
+    threshold = {  -- The progress counter's upper limit for each stage
+
+    -- Threshold lists can start at 1, but usually begin at 0, like this:
+    [0] = 20, 40, 60, 80 -- ( need not be 0-100, but must be increasing values )
+
+    -- Threshold 0 is any value below 20, 1 is 21-40, 2 is 41-60, 3 is 61-80,
+    --   and a progress value of 81+ will return a severity of 4
     }
-    severity_txt = { -- text labels (translation strings), nil entries will just be blank
+
+    -- text labels (translation strings), nil entries will just be blank
+    severity_txt = {
     [0] = _S("(who cares)"), _S("(mild)"), _S("(moderate)"), _S("(severe)"), _S("(extreme)")
     } -- (Follows threshold levels, ie "who cares" is 0-20. "extreme" is 81+)
 ]]--
+
+
+local states = {} -- table of all defined or registered states
+local playerstates = {} -- holds all player state objects, indexed by pname
+-- { playername = pstate }
+
+-- Internationalization
+local S = player_api.S
+local health_S = core.get_translator("health")
 
 
 function player_api.register_state(state_table)
@@ -66,7 +98,7 @@ local function load_states(player, pname)
     blank_states(player, pname)
 end
 
-function player_api.get_state_by_name(playername, _modname)
+function player_api.get_state_by_name(playername)
     local state = playerstates[playername]
     if not state then
         core.log('error', "No state found for "..playername)
@@ -74,28 +106,29 @@ function player_api.get_state_by_name(playername, _modname)
     end
     return state
 end
-function player_api.get_state(player, modname)
+function player_api.get_state(player)
     local playername = player:get_player_name()
-    return player_api.get_state_by_name(playername, modname)
+    return player_api.get_state_by_name(playername)
 end
 
+-- Adds a new state, or clears / replaces existing (e.g. on player respawn)
 function pstate.add(self, state, progress)
     if not states[state] then
         error("Attempted to add unregistered state: "..tostring(state))
     end
     self.list[state] = { name = state, progress = progress }
 end
+-- Create a simple state on-the-spot without registering first
 function pstate.add_basic(self, state, label, priority, severity)
-    -- Create a simple state on-the-spot without registering first
     if type(priority) == "number" then
         priority = -1 * math.abs(priority)
+    else
+        error("State priority is not a number: "..dump(priority))
     end
-    if not self.list[state] then
-        states[state] = {
-            name = state, label = label, priority = priority or -1,
-            severity = severity
-        }
-    end
+    states[state] = {
+        name = state, label = label, priority = priority or -1,
+        severity = severity
+    }
     self.list[state] = table.copy(states[state]) -- just clone it, lol
 end
 
