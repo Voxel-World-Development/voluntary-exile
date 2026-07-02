@@ -171,6 +171,16 @@ core.register_on_player_receive_fields(function(player, formname, fields)
         end
 end)
 
+local function swap_compass(player, inv, stack, compass_slot)
+    local new_compass = get_compass_stack(player, stack)
+    local wi = player:get_wield_index()
+    if wi == compass_slot then
+        player:set_wielded_item(new_compass, true) -- no juggling on L 5.16+
+    else
+        inv:set_stack("main", compass_slot, new_compass)
+    end
+end
+
 -- update inventory
 local steplimit = 0
 core.register_globalstep(function(dtime)
@@ -180,11 +190,11 @@ core.register_globalstep(function(dtime)
         end
         steplimit = 0
         for _,player in ipairs(core.get_connected_players()) do
-            if player:get_inventory() then
-                for j,stack in ipairs(player:get_inventory():get_list("main")) do
+            local inv = player:get_inventory()
+            if inv then
+                for j,stack in ipairs(inv:get_list("main")) do
                     if string.sub(stack:get_name(), 0, 19) == "artifacts:wayfinder" then
-                        player:get_inventory():set_stack(
-                            "main", j, get_compass_stack(player, stack))
+                        swap_compass(player, inv, stack, j)
                     end
                 end
             end
