@@ -71,6 +71,8 @@ function airboat.on_rightclick(self, clicker)
         return
     end
     local name = clicker:get_player_name()
+    local st = player_api.get_state(clicker)
+    if st:is("resting") then return end -- Player's in bed, get out first or else
     local pos = clicker:get_pos()
     if self.driver and name == self.driver then
         local node local height = 0 local tgt = pos
