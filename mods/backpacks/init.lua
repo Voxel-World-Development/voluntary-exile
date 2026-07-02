@@ -273,6 +273,11 @@ local after_place_node = function(pos, placer, itemstack, pointed_thing, nmeta, 
     nmeta = nmeta or core.get_meta(pos)
     imeta = imeta or itemstack:get_meta()
 
+    -- Feature: Find what inventory slot the bag was in, so we can put it back
+    if core.is_player(placer) then
+        nmeta:set_string("inv_slot", placer:get_wield_index())
+    end
+
     -- Load inventory
     local inv_main = imeta:get_string('inv_main')
     local inv=nmeta:get_inventory()
@@ -308,7 +313,7 @@ end
 -- is called after EXILE overrides version
 -- it means that {'creator','label','short_description','description'}
 -- are already copied in drops[1] from oldnode
-local preserve_metadata = function(pos, oldnode, oldmeta, drops, imeta)
+local preserve_metadata = function(pos, oldnode, _oldmeta, drops, imeta)
     local item = drops[1]
     imeta = imeta or item:get_meta()
 
@@ -336,12 +341,25 @@ local on_dig = function(pos, node, digger, width, height)
     local player_inv = digger:get_inventory()
     -- See if it fits in inventory
     local new = ItemStack(node)
-    if player_inv:room_for_item("main", new) then
-        --Call default node_dig() to remove node and make item
-        --Causes preserve_metadata() to be called.
-        return core.node_dig(pos, node, digger)
+    if not player_inv:room_for_item("main", new) then return false end
+
+    local nmeta = core.get_meta(pos) -- Check if we can put it in previous slot
+    local slot = tonumber(nmeta:get_string("inv_slot"))
+    if slot and player_inv:get_stack("main", slot):is_empty() then
+        local imeta = new:get_meta()
+        local oldmeta = nmeta:to_table().fields
+
+        EXILE.metadata.preserve_metadata(imeta, oldmeta)
+        preserve_metadata(pos, node, nil, { new }, imeta)
+
+        player_inv:set_stack("main", slot, new)
+        core.remove_node(pos)
+        return new
     end
-    return false
+
+    --Call default node_dig() to remove node and make item
+    --Causes preserve_metadata() to be called.
+    return core.node_dig(pos, node, digger)
 end
 
 local wallmount_box = {
