@@ -7,6 +7,9 @@
 -- Internationalization
 local S = nodes_nature.S
 
+-- Localization, since it will be used a lot (24 times)
+local merge_tables = EXILE.merge_tables
+
 ---------------------------------------------------------
 
 local c_alpha = EXILE.compat_alpha
@@ -67,6 +70,7 @@ local sounds = {
     ["bamboo"] = nodes_nature.node_sound_wood_defaults(),
 }
 
+-- seems to be the groups for stages
 local base_groups = {
     base = {temp_pass = 1, attached_node = 1, flora = 1},
     mushroom = {
@@ -98,6 +102,7 @@ local base_groups = {
     },
 }
 
+-- seems to be the groups for plant_type
 local plant_groups = {
     ["moss"] = {
         crumbly = 3,
@@ -240,7 +245,7 @@ function plant.new(def)
         move_resistance
         climbable
         dry_fruit, only_dead_fruit
-        roots
+        roots -- a number
         climbable
         seed_type, seed_texture, seed_description
         fruit_description
@@ -267,7 +272,13 @@ end
 -- plant name, variant, number (for seedlings)
 function plant.get_name(basename, var, nr)
     -- nil or empty string is "base plant"
-    var = not var and "" or var
+    if not var or var == "" then
+        return basename
+    end
+
+    -- if we have a non base variant:
+    ----------------------------------
+    -- checks on params
     if type(basename) ~= "string" then
         error("plant.get_name: got non-string plant name for getting name, got '"..type(basename).."'")
     elseif type(var) ~= "string" then
@@ -276,14 +287,16 @@ function plant.get_name(basename, var, nr)
     end
     -- remove underscore from beginning if found (incase underscore is provided)
     -- underscore is used to check if we got a valid variant
-    var = var ~= "" and var:sub(1,1) == "_" and var:sub(2) or var
+    if var:sub(1,1) == "_" then
+        var = var:sub(2)
+    end
     -- seedling, get number
     if var == "seedling" then
         -- set number if not provided
-        nr = type(nr) == "number" and nr or 1
+        nr = (type(nr) == "number") and nr or 1
         var = "_"..var..nr
-    -- check if valid variant
-    elseif var ~= "" then
+    -- otherwise, check if valid variant
+    else
         -- variants list
         local vars = {
             "dead",
@@ -307,8 +320,8 @@ function plant.get_name(basename, var, nr)
         -- print valid variants out by concat'ing table
         if var:sub(1,1) ~= "_" then
             error("plant.get_name: invalid plant variant for "..basename
-                  ..", got '"..var.."', needs to be following:\n"..
-                table.concat(vars,", "))
+            ..", got '"..var.."', needs to be following:\n"
+            .. table.concat(vars,", "))
         end
     end
 
@@ -365,57 +378,68 @@ function plant.get_base_image(plant_def)
     end
 end
 
+-- define base groups for plants
+-- NOTE: merge_tables copies base each time
 function plant.get_groups(plant_def)
-    local plant_type = plant_def.plant_type
-    local groups = plant_groups[plant_type]
-    local base = base_groups.base
+    -- base plants groups table
+    local base = table.copy(base_groups.base)
+    -- adds mushroom groups if needed
     if plant_def.lifeform_type == "mushroom" then
         base = EXILE.merge_tables(base, base_groups.mushroom)
     end
+    -- adds bioluminescent group if needed
     if plant_def.bioluminescence then
-        base = EXILE.merge_tables(base, {bioluminescent = 1})
+        base.bioluminescent = 1
     end
+    -- adds plant_with_roots group if needed
     if plant_def.roots then
-        base = EXILE.merge_tables(base, {plant_with_roots = plant_def.roots})
+        base.plant_with_roots = plant_def.roots
     end
+    -- adds extra_groups group if needed
     if plant_def.extra_groups then
         base = EXILE.merge_tables(base, plant_def.extra_groups)
     end
+    -- adds seasonal group if needed
     if plant_def.seasons or plant_def.seasonal_type then
-        base = EXILE.merge_tables(base, {seasonal = 1})
+        base.seasonal = 1
     end
-    return table.copy(EXILE.merge_tables(groups, base))
+
+    local type_groups = plant_groups[plant_def.plant_type]
+    -- merges content of type_groups and base into a new table
+    -- if they contain identical keys, values from type_groups
+    -- are overwritten with values from base
+    return merge_tables(type_groups, base)
 end
 
 function plant.get_seedling_groups(plant_def)
     local base = plant.get_groups(plant_def)
     if plant_def.lifeform_type == "mushroom" then
-        base = EXILE.merge_tables(
+        base = merge_tables(
             plant_groups["mushroom"],
             base_groups.mushroom)
     end
     if plant_def.plant_type == "fibrous_plant" then
-        base = EXILE.merge_tables(base, {fibrous_plant = 1})
+        base = merge_tables(base, {fibrous_plant = 1})
     end
     if plant_def.seasons or plant_def.seasonal_type then
-        base = EXILE.merge_tables(base, {seasonal = 1})
+        base = merge_tables(base, {seasonal = 1})
     end
-    return table.copy(EXILE.merge_tables(base, base_groups.seedling))
+    return merge_tables(base, base_groups.seedling)
 end
 
 function plant.get_seed_groups(plant_def)
     local base
     if plant_def.lifeform_type == "mushroom" then
-        base = EXILE.merge_tables(
+        base = merge_tables(
             base_groups.spore,
             base_groups.mushroom)
     else
         base = base_groups.seed
     end
     if plant_def.seasons or plant_def.seasonal_type then
-        base = EXILE.merge_tables(base, {seasonal = 1})
+        base = merge_tables(base, {seasonal = 1})
     end
-    return table.copy(EXILE.merge_tables(base, base_groups.seed))
+    return merge_tables(base, base_groups.seed)
 end
 
 function plant.get_sounds(plant_def)
@@ -466,7 +490,6 @@ function plant.get_base_props(plant_def)
         },
         groups = plant.get_groups(plant_def),
         sounds = plant.get_sounds(plant_def),
-        _seed_name = get_name(plant_def.name,"seed"),
         -- ranges
         plant_temp_range = plant_def.temp_range,
         plant_light_range = plant_def.light_range,
@@ -481,6 +504,7 @@ function plant.get_base_props(plant_def)
             end
         end,
         -- custom parameters
+        _seed_name = get_name(plant_def.name,"seed"),
         _root_name = plant_def.roots and get_name(plant_def.name,"root") or nil,
         on_punch = plant_def.thorns and function(_pos, _node, puncher, _pt)
             local itemstack = puncher:get_wielded_item()
@@ -493,15 +517,15 @@ function plant.get_base_props(plant_def)
         end or plant_def.on_punch,
     }
     if plant_def.fruit and plant_def.winter_fruit then
-        props = EXILE.merge_tables(
-            props, {
-                _dead_fruitless_name =
-                    get_name(plant_def.name,"dead_fruitless"),
-        })
+        props._dead_fruitless_name = get_name(plant_def.name,"dead_fruitless")
     end
-    return EXILE.merge_tables(props, plant.get_seasonal_props(plant_def))
+    -- NOTE: this will override props by seasonal props in case of conflict
+    -- even if we don't have common index anyway, here (for now)
+    -- #TODO: maybe clean that to avoid future unintended behavior
+    return merge_tables(props, plant.get_seasonal_props(plant_def))
 end
 
+-- defines base node definition parameters for plants
 function plant.get_plantlike_props(plant_def)
     local props = {
         inventory_image = get_texture(plant_def.name),
@@ -510,16 +534,14 @@ function plant.get_plantlike_props(plant_def)
         paramtype2 = "meshoptions",
         place_param2 = plant_def.mesh_type,
         waving = plant_def.waving,
-        groups = plant.get_groups(plant_def)
     }
-    return table.copy(EXILE.merge_tables(plant.get_base_props(plant_def),
-                                           props))
+    return merge_tables(plant.get_base_props(plant_def), props)
 end
 
 function plant.get_plantlike_mature_props(plant_def)
     local base = plant.get_plantlike_props(plant_def)
     base.groups.mature_flora = 1
-    return table.copy(base)
+    return base
 end
 
 -- Mature cane plant, seedlings defined elsewhere
@@ -535,7 +557,7 @@ function plant.get_canelike_props(plant_def)
         return EXILE.dig_up(pos, node, digger)
     end
     base.floodable = false
-    local plant_name = get_name(plant_def.name)
+    local plant_name = plant_def.name
     if plant_def.dye_candidate then
         base.groups.ncrafting_dye_candidate = 1
     end
@@ -569,9 +591,9 @@ function plant.get_canelike_props(plant_def)
     return table.copy(base)
 end
 
+-- register cane plant
 function plant.register_canelike(plant_def)
-    core.register_node(
-        get_name(plant_def.name),
+    core.register_node(plant_def.name,
         plant.get_canelike_props(plant_def))
 end
 
@@ -584,12 +606,12 @@ end
 
 function plant.register_bamboolike(plant_def)
     core.register_node(
-        get_name(plant_def.name),
+        plant_def.name,
         plant.get_bamboolike_props(plant_def))
 end
 
 function plant.get_seedling_base_props(plant_def)
-    local plantname = get_name(plant_def.name)
+    local plantname = plant_def.name
     local props = {
         description = S("Young @1", plant_def.description),
         groups = plant.get_seedling_groups(plant_def),
@@ -604,12 +626,12 @@ function plant.get_seedling_base_props(plant_def)
             plant.start_growing_plant(pos)
         end,
     }
-    return table.copy(EXILE.merge_tables(plant.get_base_props(plant_def),
+    return table.copy(merge_tables(plant.get_base_props(plant_def),
                                            props))
 end
 
 function plant.get_plantlike_seedling_props(plant_def)
-    local base = EXILE.merge_tables(
+    local base = merge_tables(
         plant.get_plantlike_props(plant_def),
         plant.get_seedling_base_props(plant_def))
     local texture = get_texture(plant_def.name, "seedling")
@@ -618,7 +640,7 @@ function plant.get_plantlike_seedling_props(plant_def)
         inventory_image = texture,
         wield_image = texture,
     }
-    return table.copy(EXILE.merge_tables(base, props))
+    return table.copy(merge_tables(base, props))
 end
 
 function plant.register_plantlike_seedlings(plant_def)
@@ -645,8 +667,8 @@ function plant.register_plantlike_seedlings(plant_def)
         add_food_hooks(get_name(plant_def.name,"seedling", nr))
     end
     -- compatibility with old worlds
-    core.register_alias(get_name(plant_def.name).."_seedling",
-                        get_name(plant_def.name,"seedling", nr))
+    core.register_alias(plant_def.name.."_seedling",
+                            get_name(plant_def.name,"seedling", nr))
 end
 
 function plant.get_plantlike_flowering_props(plant_def)
@@ -657,7 +679,7 @@ function plant.get_plantlike_flowering_props(plant_def)
     base._next_life_stage = get_name(plant_def.name,"fruiting")
     base.inventory_image = texture
     base.wield_image = texture
-    base.groups = EXILE.merge_tables(base.groups, {flowering_plant = 1})
+    base.groups = merge_tables(base.groups, {flowering_plant = 1})
     base.on_timer = function(pos, elapsed)
         return plant.grow_plant(pos, elapsed)
     end
@@ -747,6 +769,7 @@ function plant.register_plantlike_dead_fruitless(plant_def)
     core.register_node(get_name(plant_def.name,"dead_fruitless"), props)
 end
 
+-- register dead plants
 function plant.get_plantlike_dead_props(plant_def)
     local base = plant.get_plantlike_props(plant_def)
     if plant_def.plant_type == "cane" then
@@ -859,7 +882,7 @@ function plant.get_3D_props(plant_def)
             fixed = plant_def.nodebox,
         },
     }
-    return EXILE.merge_tables(plant.get_base_props(plant_def), props)
+    return merge_tables(plant.get_base_props(plant_def), props)
 end
 
 function plant.register_3D(plant_def)
@@ -869,12 +892,12 @@ function plant.register_3D(plant_def)
         props._ncrafting_dye_dcolor = plant_def.dominant_color
     end
     props.groups.mature_flora = 1
-    core.register_node(get_name(plant_def.name),
-                       props)
+    core.register_node(plant_def.name,
+                           props)
 end
 
 function plant.get_3D_seedling_props(plant_def)
-    local base = EXILE.merge_tables(
+    local base = merge_tables(
         plant.get_3D_props(plant_def),
         plant.get_seedling_base_props(plant_def))
     local props = {
@@ -888,15 +911,15 @@ function plant.get_3D_seedling_props(plant_def)
             fixed = plant_def.seedling_nodebox,
         },
     }
-    return table.copy(EXILE.merge_tables(base, props))
+    return table.copy(merge_tables(base, props))
 end
 
 function plant.register_3D_seedling(plant_def)
     core.register_node(get_name(plant_def.name,"seedling", 1),
                        plant.get_3D_seedling_props(plant_def))
     -- compatibility with old worlds
-    core.register_alias(get_name(plant_def.name).."_seedling",
-                        get_name(plant_def.name,"seedling", 1))
+    core.register_alias(plant_def.name.."_seedling",
+                            get_name(plant_def.name,"seedling", 1))
 end
 
 -- A mature, non-seasonal plant. Grasses and such.
@@ -907,7 +930,7 @@ function plant.register_plantlike(plant_def)
         props.groups.ncrafting_dye_candidate = 1
         props._ncrafting_dye_dcolor = plant_def.dominant_color
     end
-    core.register_node(get_name(plant_def.name), props)
+    core.register_node(plant_def.name, props)
 end
 
 function plant.register_plantlike_seedling(plant_def)
@@ -1013,7 +1036,7 @@ function plant.get_seed_base_props(plant_def)
             plant.set_to_domesticated(pos)
         end,
     }
-    return EXILE.merge_tables(props, plant.get_seasonal_props(plant_def))
+    return merge_tables(props, plant.get_seasonal_props(plant_def))
 end
 
 function plant.register_seed(plant_def)
@@ -1044,7 +1067,7 @@ end
 function plant.register_fuel(plant_def)
     core.register_craft({
             type = "fuel",
-            recipe = get_name(plant_def.name),
+            recipe = plant_def.name,
             burntime = 1,
     })
 end
@@ -1097,7 +1120,7 @@ function plant.register_threshing_recipes(plant_def)
         reg_recipe(get_name(plant_def.name,"fruit"))
         reg_recipe(get_name(plant_def.name,"fruiting"))
     else
-        reg_recipe(get_name(plant_def.name))
+        reg_recipe(plant_def.name)
     end
     if plant_def.only_dead_fruit then
         reg_recipe(get_name(plant_def.name,"fruit"))
@@ -1106,7 +1129,7 @@ end
 
 function plant.add_food_hooks(plant_def)
     add_food_hooks(get_name(plant_def.name,"seed"))
-    add_food_hooks(get_name(plant_def.name))
+    add_food_hooks(plant_def.name)
 end
 
 function plant.register_all(plant_def_list)
@@ -1135,7 +1158,7 @@ function plant.register_all(plant_def_list)
                 plant.register_plantlike_fruiting(plant_def)
                 plant.register_plantlike_fruitless(plant_def)
                 -- compatibility with old worlds
-                core.register_alias(get_name(plant_def.name),
+                core.register_alias(plant_def.name,
                                     get_name(plant_def.name,"fruiting"))
             else
                 -- here only Zufani
