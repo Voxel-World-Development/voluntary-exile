@@ -33,6 +33,7 @@
 
     -- optional entries below
     label = _S("Fever"), -- Text label (translation string) for non-invisible states, "-" for sev only
+
     -- Callbacks for severity change. Can be a function or table of functions
     on_raise = func(pstate, prev_severity),
     on_lower = { func(pstate, prev_severity), func2, func3, ... },
@@ -65,6 +66,9 @@ local statedefs = {} -- table of all defined or registered states
 local playerstates = {} -- holds all player state objects, indexed by pname
 -- { playername = pstate }
 
+local storage = core.get_mod_storage()
+local time_until_save = 9 -- seconds between auto-saving a player's states
+
 -- Internationalization
 local S = player_api.S
 local health_S = core.get_translator("health")
@@ -80,7 +84,6 @@ end
 
 local pstate = { -- state query/control object, one per player
     playername = nil,
-    player = nil,
     time_since_saved = 0,
     list = { -- states currently active, stored values:
         -- ["name"] = { progress = 0/nil, severity = 0/nil,
@@ -96,17 +99,31 @@ local pstate = { -- state query/control object, one per player
 }
 
 -- Create an empty state for this player
-local function blank_states(player, pname)
+local function blank_states(pname, nosave)
     local st = table.copy(pstate)
-    st.player = player
     st.playername = pname
     playerstates[pname] = st
+    if not nosave then pstate:save_states(st) end
 end
 
 -- Load saved states on rejoin, or else create blank object
-local function load_states(player, pname)
-    -- #TODO: Load saved states
-    blank_states(player, pname)
+local function load_states(pname)
+    blank_states(pname, true)
+    if not storage:contains(pname) then return end
+    local load = core.deserialize(storage:get(pname.."_st"))
+    if load then
+        playerstates[pname].list = load
+    end
+end
+function pstate.save_states(self)
+    local saveout = {}
+    for sname, dat in pairs(self.list) do
+        if statedefs[sname].priority > 0 then
+            saveout[sname] = dat
+        end
+    end
+    storage:set_string(self.playername.."_st", core.serialize(saveout))
+    self.time_since_saved = 0
 end
 
 -- Used to get the state object for a player, by name or by player object
@@ -333,6 +350,7 @@ function pstate.lower_severity(self, state)
 end
 
 
+-- old effects are all counted as major priority
 local function get_old_effects_list(player, list)
     local label =
         { [0] = "", S("(mild)"), S("(moderate)"),
@@ -357,7 +375,7 @@ function pstate.read_labels(self)
     local list_minor = {}
     local list = {}
     local pri_order = { list_info, list_minor, list }
-    get_old_effects_list(self.player, list) -- old effects, all counted as major
+    get_old_effects_list(self.playername, list)
     for name, statetbl in pairs(self.list) do
         local stdef = statedefs[name]
         local label = statetbl.label or ( stdef and stdef.label )
@@ -392,17 +410,21 @@ end
 
 core.register_on_newplayer(function(player)
         local pname = player:get_player_name()
-        blank_states(player, pname)
+        blank_states(pname)
 end)
 
 core.register_on_joinplayer(function(player, _lastlogin)
         local pname = player:get_player_name()
-        load_states(player, pname)
+        load_states(pname)
 end)
 
 core.register_on_dieplayer(function(player)
         local pname = player:get_player_name()
-        blank_states(player, pname)
+        blank_states(pname)
+end)
+
+core.register_on_leaveplayer(function(player)
+        player_api.get_state(player):save_states()
 end)
 
 --------------------------------------------------------------------------
@@ -428,6 +450,10 @@ local function player_state_timer(dtime)
                 end
             end
         end
+        if state.time_since_saved >= time_until_save then
+            state:save_states()
+        end
+        state.time_since_saved = state.time_since_saved + 1
     end
 end
 core.register_globalstep(player_state_timer)
@@ -442,7 +468,7 @@ if core.settings:get_bool("exile_debug") ~= true then return end
     description = "Show your player states",
     privs = { debug = true },
     func = function(name, _param)
-    print(dump(player_api.get_state_by_name(name).list))
+        print(dump(player_api.get_state_by_name(name).list))
     end
     })
 
@@ -523,7 +549,7 @@ if not core.settings:has("exile_test_states") then return end
 
     player_api.register_state({
         name = "full_test",
-        priority = -2,
+        priority = 2,
         -- optional entries below
         threshold = { [0] =  33, 66 },
         label = ("Full Test"),
