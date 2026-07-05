@@ -24,24 +24,16 @@
 
 ]]--
 
+-- State definition table example:
 --[[
-    State definition table example: {
-    name = "fever", --
-    priority = 3, -- def display priority: 1 = info, 2 = minor, 3 = major
-    -- negative priority states will not be saved to meta
+    {
+    name = "fever",
+    priority = 5, -- Display priority, controls the arrangement on the char tab
+    -- 1 = Info, 5 = Minor, 10 = Major
+    -- Negative priority states will not be saved
     -- Priority will default to -1 if not set
 
-    -- optional entries below
-    label = _S("Fever"), -- Text label (translation string) for non-invisible states, "-" for sev only
-
-    -- Callbacks for severity change. Can be a function or table of functions
-    on_raise = func(pstate, prev_severity),
-    on_lower = { func(pstate, prev_severity), func2, func3, ... },
-    on_clear = func(pstate, prev_severity),
-    on_timer = func(),
-
-    timer_min = 1, -- Set number of seconds for timer func calls
-    timer_max = 1, -- Defaults to once every second if these are unset
+    -- Non-basic states should have either a severity or a threshold, or both:
 
     severity = 0, -- set one default severity for this state, or use progress:
 
@@ -54,10 +46,28 @@
     --   and a progress value of 81+ will return a severity of 4
     }
 
-    -- text labels (translation strings), nil entries will just be blank
+
+    -- All entries listed below are optional
+    label = _S("Fever"), -- Text label (translation string)
+    -- If set, this state will appear on the character tab
+    -- If label is set to "-", only the severity will be visible
+
+    -- Callbacks for severity change. Can be a function or table of functions
+    on_raise = func(pstate, prev_severity),
+    on_lower = { func(pstate, prev_severity), func2, func3, ... },
+    on_clear = func(pstate, prev_severity),
+    on_timer = func(),
+
+    timer_min = 1, -- Set number of seconds for timer func calls
+    timer_max = 1, -- Defaults to once every second if these are unset
+
+    -- Text labels (translation strings), nil entries will just be blank
     severity_txt = {
     [0] = _S("(who cares)"), _S("(mild)"), _S("(moderate)"), _S("(severe)"), _S("(extreme)")
     } -- (Follows threshold levels, ie "who cares" is 0-20. "extreme" is 81+)
+
+    -- See health/player_states.lua for further examples.
+
 ]]--
 
 local def_thr = { [0] = 20, 40, 60, 80 } -- Default threshold, 0-100%, 1-5 sev
@@ -67,7 +77,7 @@ local playerstates = {} -- holds all player state objects, indexed by pname
 -- { playername = pstate }
 
 local storage = core.get_mod_storage()
-local time_until_save = 9 -- seconds between auto-saving a player's states
+local time_until_save = 11 -- seconds between auto-saving a player's states
 
 -- Internationalization
 local S = player_api.S
@@ -158,6 +168,10 @@ function pstate.add_basic(self, state, label, priority, severity)
     if type(priority) == "number" then
         priority = -1 * math.abs(priority) -- Don't save anything yet
     end
+    if statedefs[state] then
+        log("Attempted to add an already existing state: "..state)
+        return
+    end
     statedefs[state] = {
         name = state, label = label, priority = priority or -1,
         severity = severity
@@ -167,6 +181,10 @@ end
 
 function pstate.is(self, state)
     if self.list and self.list[state] then return true else return false end
+end
+-- Change a state's current display priority
+function pstate.priority(self, state, priority)
+    self.list[state].priority = priority
 end
 
 -- Runs the function callback or callbacks
@@ -351,11 +369,11 @@ end
 
 
 -- old effects are all counted as major priority
-local function get_old_effects_list(player, list)
+local function get_old_effects_list(playername, list)
     local label =
         { [0] = "", S("(mild)"), S("(moderate)"),
             S("(severe)"), S("(extreme)") }
-    local meta = player:get_meta()
+    local meta = core.get_player_by_name(playername):get_meta()
     local effects_list_str = meta:get_string("effects_list")
     local effects_list = core.deserialize(effects_list_str) or {}
     for _, effect in ipairs(effects_list) do
@@ -553,7 +571,6 @@ if not core.settings:has("exile_test_states") then return end
         -- optional entries below
         threshold = { [0] =  33, 66 },
         label = ("Full Test"),
-        -- ^^ invisible state. Display uses basic states instead, as example
         severity_txt = {
             [0] = "1/3", "2/3", "3/3" },
         raise = test_raise, lower = test_lower, clear = test_clear,
