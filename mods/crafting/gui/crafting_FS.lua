@@ -503,19 +503,6 @@ function crafting.make_crafting_formspec(player, cache)
     -- display main inventory list
     output[#output + 1] = sfinv.make_main_inv_fs()
 
-    -- re-add worldedit gui button if that exists -----------------------------
-    local we_x = (mode == 2) and "3.5" or "9.75"
-
-    if core.global_exists("worldedit")
-        and core.get_modpath("worldedit_gui")
-        and core.check_player_privs(player, {worldedit=true}) then
-        output[#output + 1] = tofstring({
-            "image_button[" .. we_x .. ",0.5;0.75,0.75;",
-            "inventory_plus_worldedit_gui.png;worldedit_gui;]",
-            "tooltip[worldedit_gui;Edit your World!]"
-        })
-    end
-
     -- Trash ------------------------------------------------------------------
 
     if mode == 2 then

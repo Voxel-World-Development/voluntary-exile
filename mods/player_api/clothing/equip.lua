@@ -58,6 +58,21 @@ local clothing_page = {
         local basetex = core.formspec_escape(
             player_api.get_current_texture(player) )
 
+
+        -- add worldedit gui button if that exists ---------------------
+        local we_button = ""
+
+        if core.global_exists("worldedit")
+            and core.get_modpath("worldedit_gui")
+            and core.check_player_privs(player, {worldedit=true}) then
+
+            we_button = table.concat({
+                    "image_button[10,0.5;0.75,0.75;",
+                    "inventory_plus_worldedit_gui.png;worldedit_gui;]",
+                    "tooltip[worldedit_gui;Edit your World!]"
+                })
+        end
+
         local formspec = {
 
             -- clothing_model (right part)
@@ -89,6 +104,7 @@ local clothing_page = {
 
             -- enable equip with "shift" key.
             generate_shiftclick_ring(),
+            we_button,
 
             "container_end[]",
 
