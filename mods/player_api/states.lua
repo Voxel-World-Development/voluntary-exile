@@ -51,6 +51,7 @@
     label = _S("Fever"), -- Text label (translation string)
     -- If set, this state will appear on the character tab
     -- If label is set to "-", only the severity will be visible
+    -- When unset, the state is hidden from view
 
     -- Callbacks for severity change. Can be a function or table of functions
     on_raise = func(pstate, prev_severity),
@@ -65,6 +66,13 @@
     severity_txt = {
     [0] = _S("(who cares)"), _S("(mild)"), _S("(moderate)"), _S("(severe)"), _S("(extreme)")
     } -- (Follows threshold levels, ie "who cares" is 0-20. "extreme" is 81+)
+
+    groups = { -- These can be used in some functions via "group:name"
+    ["antifungal"] = 1, -- Numbers have no internal effect, but can be read
+    ["antibacterial" = 10, -- with st:group_value(statename, groupname)
+    ["antiviral"] = 5,
+    ["detoxifying"] = 0,
+    }
 
     -- See health/player_states.lua for further examples.
 
@@ -125,6 +133,7 @@ local function load_states(pname)
         playerstates[pname].list = load
     end
 end
+-- Save out immediately, for important changes that can't be lost on a crash
 function pstate.save_states(self)
     local saveout = {}
     for sname, dat in pairs(self.list) do
@@ -182,10 +191,46 @@ end
 function pstate.is(self, state)
     if self.list and self.list[state] then return true else return false end
 end
+
 -- Change a state's current display priority
 function pstate.priority(self, state, priority)
     self.list[state].priority = priority
 end
+
+--------------------------------------------------------------------------
+-- Groups
+
+-- Returns a list of all active states in the selected group name
+function pstate.get_states_in_group(self, groupname)
+    local out = {}
+    for name in pairs(self.list) do
+        local def = statedefs[name]
+        if def and def.groups and def.groups[groupname] then
+            table.insert(out, name)
+        end
+    end
+    return out
+end
+-- Returns a number for the group value of a state, or 0 if not in group
+function pstate.group_value(_self, statename, group)
+    local def = statedefs[statename]
+    if not def or not def.groups then return 0 end
+    return def.groups[group] or 0
+end
+-- Reads "group:foo" and runs the func on all active "foo" states
+-- "func" will be called with the state object, state names, and ... parameters)
+function pstate.run_on_group(self, func, state, ...)
+    if state:sub(1,6) ~= "group:" then return end
+    state = state:sub(7)
+    local active_state_names = self:get_states_in_group(state)
+    for i = 1, #active_state_names do
+        func(self, active_state_names[i], ...)
+    end
+    return true
+end
+
+--------------------------------------------------------------------------
+-- Progress and severity
 
 -- Runs the function callback or callbacks
 local function do_callbacks(self, funcs, old_value)
@@ -247,6 +292,8 @@ end
 
 -- Change severity to a new absolute value, run callbacks
 function pstate.set_severity(self, statename, new_value)
+    if self:run_on_group(pstate.set_severity, statename, new_value) then
+        return true end
     local stbl = self.list[statename]
     if stbl.severity == new_value then return end
 
@@ -262,12 +309,16 @@ function pstate.set_severity(self, statename, new_value)
     elseif stdef and new_value < old_value then -- Lower callbacks
         do_callbacks(self, stdef.on_lower, old_value)
     end
+    return true
 end
 
 function pstate.clear(self, state)
+    if self:run_on_group(pstate.clear, state) then
+        return true end
     if not self.list[state] then return end
     self:set_severity(state, nil)
     self.list[state] = nil
+    return true
 end
 
 
@@ -294,6 +345,8 @@ end
 
 -- +/- adjustment to progress. raises or lowers severity at thresholds
 function pstate.add_progress(self, state, adjustment)
+    if self:run_on_group(pstate.add_progress, state, adjustment) then
+        return true end
 
     local stbl = self.list[state]
     if not stbl then -- can't just add it, with no progress or severity
@@ -307,27 +360,35 @@ function pstate.add_progress(self, state, adjustment)
     if sev ~= newsev then
         self:set_severity(state, newsev)
     end
+    return true
 end
 function pstate.read_progress(self, state)
     local stbl = self.list[state]
     return tostring(stbl.progress)
 end
 function pstate.set_progress(self, state, new_pr)
+    if self:run_on_group(pstate.set_progress, state, new_pr) then
+        return true end
+
     local stbl = self.list[state]
     if not stbl then   self:add(state, new_pr)  return  end
     local old_pr = stbl.progress
     if not old_pr then
         stbl.progress = new_pr
-        return
+        return true
     end
     if old_pr == new_pr then return end -- nothing to do, else
     pstate.add_progress(self, state, new_pr - old_pr) -- change, do callbacks
+    return true
 end
 
 
 -- Raises progress immediately by one severity level
 -- Or just bumps severity up by one
 function pstate.raise_severity(self, state)
+    if self:run_on_group(pstate.raise_severity, state) then
+        return true end
+
     local stbl = self.list[state] -- current state table
     local stdef = statedefs[state]
     -- No definition/threshold? Just arbitrarily bump up severity 1 point, then
@@ -347,6 +408,9 @@ function pstate.raise_severity(self, state)
     return true
 end
 function pstate.lower_severity(self, state)
+    if self:run_on_group(pstate.lower_severity, state) then
+        return true end
+
     local stbl = self.list[state] -- current state table
     local stdef = statedefs[state]
     -- No definition/threshold? Just arbitrarily drop down severity 1 point, then
@@ -367,6 +431,8 @@ function pstate.lower_severity(self, state)
     return true
 end
 
+--------------------------------------------------------------------------
+-- Labels and display
 
 -- old effects are all counted as major priority
 local function get_old_effects_list(playername, list)
@@ -426,6 +492,9 @@ function pstate.read_labels(self)
     return list
 end
 
+--------------------------------------------------------------------------
+-- Game state events
+
 core.register_on_newplayer(function(player)
         local pname = player:get_player_name()
         blank_states(pname)
@@ -443,6 +512,12 @@ end)
 
 core.register_on_leaveplayer(function(player)
         player_api.get_state(player):save_states()
+end)
+
+core.register_on_shutdown(function()
+        for _, player in pairs(core.get_connected_players()) do
+            player_api.get_state(player):save_states()
+        end
 end)
 
 --------------------------------------------------------------------------
@@ -494,10 +569,15 @@ if core.settings:get_bool("exile_debug") ~= true then return end
     description = "Show state definition",
     privs = { debug = true },
     func = function(_name, param)
+        if param == "" then
+            print(dump(statedefs))
+            return true, "Dumping all"
+        end
         if not statedefs[param] then
             return false, "No such state: "..param
         end
         print(dump(statedefs[param]))
+        return true, "Dumped "..param
     end
     })
 
@@ -526,16 +606,18 @@ if core.settings:get_bool("exile_debug") ~= true then return end
     params = "<statename> <clear/lower>",
     func = function(name, param)
         local stname, lower = unpack(param:split(" ", false, 1))
-        if not statedefs[stname] then
+        local not_group = stname:sub(1,6) ~= "group:"
+        if not statedefs[stname] and not_group then
             return false, "No such state: "..param
-        end
+            end
         local st = player_api.get_state_by_name(name)
-        if not st:is(stname) then
+        if not st:is(stname) and not_group then
             return false, "That state is not active for you"
-        end
+            end
         local out ;  local text = "No effect"
         if lower == "clear" then
-            st:clear(stname)
+            out = st:clear(stname)
+            if out then text = "Cleared "..stname end
         elseif not lower then
             out = st:raise_severity(stname)
             if out then text = "Raised severity of "..stname end
@@ -575,6 +657,7 @@ if not core.settings:has("exile_test_states") then return end
             [0] = "1/3", "2/3", "3/3" },
         raise = test_raise, lower = test_lower, clear = test_clear,
         timer = test_timer,
+        groups = { ["test"] = 1 },
         --timer_min = 3, timer_max = 6
     })
 
