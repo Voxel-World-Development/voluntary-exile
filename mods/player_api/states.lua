@@ -153,9 +153,11 @@ function player_api.get_state(player)
     return player_api.get_state_by_name(playername)
 end
 
+local progress_to_severity -- forward declaration, see under Progress & Severity
+
 -- Adds a new state, or clears / replaces existing one
 --  Value is a progress or severity number, if one is needed
-function pstate.add(self, state, value)
+function pstate.add(self, state, prog, sev)
     local stdef = statedefs[state]
     if not stdef then
         error("Attempted to add unregistered state: "..tostring(state))
@@ -166,16 +168,17 @@ function pstate.add(self, state, value)
     end
     local progress, severity
     -- Load defaults if any
-    progress = stdef.progress
-    severity = stdef.severity
-    if stdef.threshold then  progress = value or progress -- default if nil
-    else  severity = value or severity  end
+    progress = prog or stdef.progress
+    severity = sev or stdef.severity
     if not progress and not severity then
         error("Added non-basic state with neither progress nor severity")
     end
-
     self.list[state] = { name = state, progress = progress, severity = severity,
                          timer = timer }
+    if not sev then
+        self.list[state].severity =
+            progress_to_severity(state, self.list[state], prog)
+    end
 end
 -- Create a simple state on-the-spot, without registering first
 function pstate.add_basic(self, state, label, priority, severity)
@@ -188,7 +191,7 @@ function pstate.add_basic(self, state, label, priority, severity)
     end
     statedefs[state] = {
         name = state, label = label, priority = priority or -1,
-        severity = severity
+        severity = severity or 0
     }
     self.list[state] = table.copy(statedefs[state]) -- just clone it, lol
 end
@@ -251,7 +254,7 @@ end
 
 -- Translates any number into a severity number
 -- If no number is specified, it checks the current progress
-local function progress_to_severity(name, statetable, number)
+progress_to_severity = function (name, statetable, number)
     local stdef = statedefs[name]
     if not statetable.progress then
         -- better have one or t'other, pardner
@@ -333,7 +336,6 @@ end
 function pstate.get_severity(self, state)
     local stdef = statedefs[state] -- definition
     local stbl = self.list[state] -- current state table
-    --if not stdef then print("No def found") return 0 end
 
     local out = stbl.severity
         or progress_to_severity(state, stbl)
@@ -728,3 +730,8 @@ if not core.settings:has("exile_test_states") then return end
         end
     end
     })
+
+--[[
+local modpath = core.get_modpath(core.get_current_modname())
+loadfile(modpath.."/statetest.lua")(statedefs)
+]]--
