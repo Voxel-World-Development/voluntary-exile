@@ -221,7 +221,7 @@ minetest.register_node("tech:clay_storage_pot_unfired", {
 			}
 		},
 	groups = {dig_immediate=3, temp_pass = 1, heatable = 20,
-		  timer = firing_int},
+		  timer = firing_int, craftedby = 1},
 	sounds = nodes_nature.node_sound_stone_defaults(),
 	on_construct = function(pos)
 		--length(i.e. difficulty of firing), interval for checks (speed)
@@ -628,7 +628,7 @@ crafting.register_recipe({
 --storage Pot from clay
 crafting.register_recipe({
 	type = "crafting_spot",
-	output = "tech:clay_storage_pot_unfired 1",
+	output = "tech:clay_storage_pot_unfired",
 	items = {"nodes_nature:clay_wet 6"},
 	level = 1,
 	always_known = true,
@@ -637,7 +637,7 @@ crafting.register_recipe({
 crafting.register_recipe({
 	type = "mixing_spot",
 	output = "nodes_nature:clay 6",
-	items = {"tech:clay_storage_pot_unfired 1"},
+	items = {"tech:clay_storage_pot_unfired"},
 	level = 1,
 	always_known = true,
 })
