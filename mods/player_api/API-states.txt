@@ -41,7 +41,7 @@ player_api.get_state(player) -- Get a state object for a player
 player_api.get_state_by_name(playername) -- or playername
 
 [State object]
-pstate:add(state, <progress, or severity number>)
+pstate:add(state, <progress>, <severity>)
     -- Add a new state (that was previously registered) to the player
 pstate:add_basic(state, <label>, <priority>, <severity)
     -- Add a state on-the-fly, without registration
