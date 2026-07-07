@@ -13,14 +13,6 @@
         st:clear("naked")
 
     More complex states require registration first.
-    They have different severities like "Mild" or "Severe" which can be set
-     directly, or attached to a numeric progress counter, which is fully
-     configurable.
-     Callbacks can be run when the progress counter crosses the configured
-     thresholds.
-
-    States can also declare a timer function for conditions that act
-     continuously, for example, drunkenness causing erratic movement.
 
 ]]--
 
@@ -35,7 +27,8 @@
 
     -- Non-basic states should have either a severity or a threshold, or both:
 
-    severity = 0, -- set one default severity for this state, or use progress:
+    severity = 0, -- set a default severity
+    progress = 0, -- or set a default progress
 
     threshold = {  -- The progress counter's upper limit for each stage
 
@@ -86,6 +79,7 @@ local playerstates = {} -- holds all player state objects, indexed by pname
 
 local storage = core.get_mod_storage()
 local time_until_save = 11 -- seconds between auto-saving a player's states
+local max_raise_count = 20 -- max steps a severity can go in one raise/lower
 
 -- Internationalization
 local S = player_api.S
@@ -97,6 +91,9 @@ local function log(text)
 end
 
 function player_api.register_state(state_table)
+    if not state_table.progress and not state_table.severity then
+        state_table.severity = 0
+    end
     statedefs[state_table.name] = state_table
 end
 
@@ -107,10 +104,7 @@ local pstate = { -- state query/control object, one per player
         -- ["name"] = { progress = 0/nil, severity = 0/nil,
         --              timer = 0/nil, priority = 0/nil, label = "" }
 
-        -- Must have either a progress meter or a severity
-        --
-        -- display will use the definition's priority as default, define it here
-        --  to override ; "label = " can also override definition's label
+        -- Non-basic states should have either a progress meter or a severity
 
         -- any custom fields from outside Exile should start with _
     }
@@ -160,7 +154,8 @@ function player_api.get_state(player)
 end
 
 -- Adds a new state, or clears / replaces existing one
-function pstate.add(self, state, progress)
+--  Value is a progress or severity number, if one is needed
+function pstate.add(self, state, value)
     local stdef = statedefs[state]
     if not stdef then
         error("Attempted to add unregistered state: "..tostring(state))
@@ -169,8 +164,18 @@ function pstate.add(self, state, progress)
     if stdef.timer_min and stdef.timer_max then
         timer = math.random(stdef.timer_min, stdef.timer_max)
     end
+    local progress, severity
+    -- Load defaults if any
+    progress = stdef.progress
+    severity = stdef.severity
+    if stdef.threshold then  progress = value or progress -- default if nil
+    else  severity = value or severity  end
+    if not progress and not severity then
+        error("Added non-basic state with neither progress nor severity")
+    end
 
-    self.list[state] = { name = state, progress = progress, timer = timer }
+    self.list[state] = { name = state, progress = progress, severity = severity,
+                         timer = timer }
 end
 -- Create a simple state on-the-spot, without registering first
 function pstate.add_basic(self, state, label, priority, severity)
@@ -195,6 +200,10 @@ end
 -- Change a state's current display priority
 function pstate.priority(self, state, priority)
     self.list[state].priority = priority
+end
+-- Change the state's current label
+function pstate.label(self, state, label)
+    self.list[state].label = label or statedefs[state].label
 end
 
 --------------------------------------------------------------------------
@@ -240,19 +249,18 @@ local function do_callbacks(self, funcs, old_value)
     end
 end
 
-
 -- Translates any number into a severity number
 -- If no number is specified, it checks the current progress
-local function progress_to_severity(statetable, number)
+local function progress_to_severity(name, statetable, number)
+    local stdef = statedefs[name]
     if not statetable.progress then
         -- better have one or t'other, pardner
-        return statetable.severity or statedefs[statetable.name].severity
+        return statetable.severity or stdef.severity
     end
     if not number then
         number = statetable.progress
     end
 
-    local stdef = statedefs[statetable.name]
     local threshold = stdef and stdef.threshold or def_thr
     local i = 0
     if not threshold[0] then i = 1 end -- technically optional to start at 0
@@ -265,15 +273,15 @@ end
 -- Gives a range for the current progress stage, from threshold to threshold
 --  If at one end, takes the range of this step to the next for the missing edge
 --  Returns nil for states without definitions or progress thresholds
-local function progress_range(statetable, sev)
+local function progress_range(name, statetable, sev)
     if not sev then sev = statetable.severity end
-    if not sev then sev = progress_to_severity(statetable) end
+    if not sev then sev = progress_to_severity(name, statetable) end
     if not sev then
         log("Attempted to get a progress range for a player state with "..
-            "neither a progress nor a severity value: "..statetable.name)
+            "neither a progress nor a severity value: "..name)
         return 0, 0
     end
-    local stdef = statedefs[statetable.name] -- definition
+    local stdef = statedefs[name] -- definition
     local threshold = stdef and stdef.threshold or def_thr
 
     local top = threshold[sev]
@@ -290,17 +298,17 @@ local function progress_range(statetable, sev)
     return range, top, bottom
 end
 
+
+
 -- Change severity to a new absolute value, run callbacks
-function pstate.set_severity(self, statename, new_value)
-    if self:run_on_group(pstate.set_severity, statename, new_value) then
-        return true end
+local function change_severity(self, statename, new_value)
     local stbl = self.list[statename]
+    local stdef = statedefs[statename] -- definition
     if stbl.severity == new_value then return end
 
-    local old_value = stbl.severity or progress_to_severity(stbl)
+    local old_value = stbl.severity or progress_to_severity(statename, stbl)
+        or stdef.severity
     stbl.severity = new_value
-
-    local stdef = statedefs[statename] -- definition
 
     if stdef and new_value == nil then -- Clear callbacks
         do_callbacks(self, stdef.on_clear, old_value)
@@ -316,7 +324,7 @@ function pstate.clear(self, state)
     if self:run_on_group(pstate.clear, state) then
         return true end
     if not self.list[state] then return end
-    self:set_severity(state, nil)
+    change_severity(self, state, nil)
     self.list[state] = nil
     return true
 end
@@ -325,9 +333,13 @@ end
 function pstate.get_severity(self, state)
     local stdef = statedefs[state] -- definition
     local stbl = self.list[state] -- current state table
-    if not stdef then return 0 end
+    --if not stdef then print("No def found") return 0 end
 
-    return stbl.severity or progress_to_severity(stbl) or 0
+    local out = stbl.severity
+        or progress_to_severity(state, stbl)
+        or stdef.severity
+        or 0
+    return out
 end
 
 -- Returns a text label version of severity
@@ -338,7 +350,7 @@ function pstate.read_severity(self, state)
     local stdef = statedefs[state]
     local stbl = self.list[state]
     if stdef and stdef.severity_txt then label = stdef.severity_txt end
-    local sev = stbl.severity or progress_to_severity(stbl)
+    local sev = stbl.severity or progress_to_severity(state, stbl)
     if label[sev] then return label[sev] end
     return ""
 end
@@ -349,22 +361,22 @@ function pstate.add_progress(self, state, adjustment)
         return true end
 
     local stbl = self.list[state]
-    if not stbl then -- can't just add it, with no progress or severity
+    if not stbl.progress then -- can't just add it, with no progress or severity
         core.log("error",
-                 "Tried to alter progress on non-existant state:"..state)
+                 "Tried to alter progress on a severity-only state:"..state)
         return
     end
-    local sev = progress_to_severity(stbl)
+    local sev = progress_to_severity(state, stbl)
     stbl.progress = stbl.progress + adjustment
-    local newsev = progress_to_severity(stbl)
+    local newsev = progress_to_severity(state, stbl)
     if sev ~= newsev then
-        self:set_severity(state, newsev)
+        change_severity(self, state, newsev)
     end
     return true
 end
-function pstate.read_progress(self, state)
+function pstate.get_progress(self, state)
     local stbl = self.list[state]
-    return tostring(stbl.progress)
+    return stbl.progress
 end
 function pstate.set_progress(self, state, new_pr)
     if self:run_on_group(pstate.set_progress, state, new_pr) then
@@ -397,13 +409,14 @@ function pstate.raise_severity(self, state)
         stbl.severity = stbl.severity + 1
         return true end
 
-    local old_sev = stbl.severity or progress_to_severity(stbl)
+    local old_sev = stbl.severity or stdef.severity
+        or progress_to_severity(state, stbl)
     if not old_sev then return end
     local new_sev = old_sev + 1
 
     if new_sev > ( #stdef.threshold + 1 ) then return end -- Max, no change
 
-    local diff = progress_range(stbl, old_sev)
+    local diff = progress_range(state, stbl, old_sev)
     self:add_progress(state, diff)
     return true
 end
@@ -413,21 +426,49 @@ function pstate.lower_severity(self, state)
 
     local stbl = self.list[state] -- current state table
     local stdef = statedefs[state]
+
     -- No definition/threshold? Just arbitrarily drop down severity 1 point, then
     if not stdef or not stdef.threshold then
         if not stbl.severity then return end
-        stbl.severity = stbl.severity + 1
+        stbl.severity = stbl.severity - 1
         return true end
 
-    local old_sev = stbl.severity or progress_to_severity(stbl)
+    local old_sev = stbl.severity or progress_to_severity(state, stbl)
     if not old_sev then return end
     local new_sev = old_sev - 1
 
     if new_sev < 1 and not stdef.threshold[0] then return end -- Min, no change
     if new_sev < 0 then return end
 
-    local diff = progress_range(stbl, old_sev)
+    local diff = progress_range(state, stbl, old_sev)
     self:add_progress(state, diff * -1 )
+    return true
+end
+
+function pstate.set_severity(self, state, new_value)
+    local stbl = self.list[state] -- current state table
+    local stdef = statedefs[state]
+    if not stdef or not stbl.severity and not stdef.threshold then
+        change_severity(self, state, new_value)
+        return true
+    end
+    local severity = stbl.severity or stdef.severity
+        or progress_to_severity(state, stbl)
+    if not severity then return false end
+    -- #FIXME: Setting severity to nil clears the state, do we want this?
+    -- Or do we want to require explicit use of pstate:clear(state) ?
+    if not new_value then change_severity(self, state) return true end
+
+    stbl.severity = severity -- load defaults into the pstate table
+    local count = 0 -- sanity check
+    while count < max_raise_count and new_value > stbl.severity do
+        self:raise_severity(state)
+        count = count + 1
+    end
+    while count < max_raise_count and new_value < stbl.severity do
+        self:lower_severity(state)
+        count = count + 1
+    end
     return true
 end
 
@@ -466,7 +507,7 @@ function pstate.read_labels(self)
         if label and label ~= "" then
             if label == "-" then label = "" end
             local sev = statetbl.severity
-                or progress_to_severity(statetbl)
+                or progress_to_severity(name, statetbl)
                 or 0
             local pri = math.abs(statetbl.priority
                                  or statedefs[name].priority)
@@ -594,7 +635,7 @@ if core.settings:get_bool("exile_debug") ~= true then return end
         end
         local sev = st:get_severity(param)
         local sevname = st:read_severity(param)
-        local hi,lo = progress_range(st.list[param])
+        local hi,lo = progress_range(param, st.list[param])
         return true, "Progress for severity "..tostring(sev).." : "..sevname..
             "\n Current range: "..tostring(lo).." to "..tostring(hi)
     end
@@ -671,3 +712,19 @@ if not core.settings:has("exile_test_states") then return end
     end
     })
 
+    core.register_chatcommand("state_sev", {
+    description = "set severity of a state",
+    privs = { debug = true },
+    func = function(name, param)
+        local st = player_api.get_state_by_name(name)
+        local stname, val = unpack(param:split(" ", false, 1))
+        if not st:is(stname) then return false, "No such state: "..stname end
+        val = tonumber(val)
+        if not val then return false, "Not a valid severity number" end
+        local retval = st:set_severity(stname, val)
+        if retval == false then return retval, "Failed"
+        else return retval, "Success. "..
+                stname.." is now "..st:get_severity(stname)
+        end
+    end
+    })
