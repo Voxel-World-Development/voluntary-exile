@@ -1,0 +1,86 @@
+-- Introduction to Exile's Player States
+
+ Player states are a middle layer between low-level functions like player
+monoids and the game as a whole. It tracks status effects, illnesses,
+and miscellaneous player characteristics. Almost anything can be a state.
+
+ A state can be a detailed set of effects that apply with a timer and progress
+or regress, or it can be a simple on/off label for something, which can
+then be read elsewhere in the code.
+ States can be seen on the character tab if they have a label, or can be
+invisible and only seen from within the code.
+
+ States have a display priority, and for non-basic states, either a severity
+or a progress meter, or both. States with a negative display priority will
+not be saved.
+
+States can have different severities with their own display labels like
+"Mild" or "Severe" which can be set directly, or attached to a numeric
+progress counter, which is fully configurable.
+
+ Callbacks can be set to run when the severity/progress counter crosses the
+configured thresholds. States can also declare a timer function, for
+conditions that act continuously, for example, drunkenness causing
+erratic movement.
+
+ Access to states is done through a player state object, which holds instances
+of the states that are applied.
+
+ To set up a state, you need to decide how complex it will be; a basic state
+can be added on the spot with player_api.add_basic_state; more complex states
+must be registered before use.
+
+
+See state.lua for an examples of basic and complex state registration.
+
+API overview: ------------------------------------------------------------
+[Base API]
+player_api.register_state(state_table)
+
+player_api.get_state(player) -- Get a state object for a player
+player_api.get_state_by_name(playername) -- or playername
+
+[State object]
+pstate:add(state, <progress, or severity number>)
+    -- Add a new state (that was previously registered) to the player
+pstate:add_basic(state, <label>, <priority>, <severity)
+    -- Add a state on-the-fly, without registration
+pstate:clear(state)
+    -- Remove a state from a player
+pstate:save_states()
+    -- Saves all states immediately, use if you've made an important change
+    --  and want to ensure it's not lost in the event of a crash
+
+pstate:is(state)
+    -- Returns true if the state is active on the player
+pstate.get_progress(state)
+    -- Returns the current progress value
+pstate:get_severity(state)
+    -- Returns the severity value of a state
+pstate:read_severity(state)
+    -- Gets the text name of the current severity level, or ""
+pstate:read_labels()
+    -- Returns the formatted labels of all states, as in the character tab
+
+pstate:get_states_in_group(group)
+    -- Returns a numbered list of active states
+pstate:group_value(state, group)
+    -- Returns the group value or 0
+pstate:run_on_group(func, group, ...)
+    -- Runs the function on all states in group, as pstate:func(self, state, ...)
+
+pstate:priority(state, priority)
+    -- Set the display priority of a state, -3 to +3
+pstate:label(state, label)
+    -- Set the display label for the state, or nil to restore its default
+
+pstate:add_progress(state, adjustment)
+    -- Add/subtract from current progress; adjusts severity automatically
+pstate:set_progress(state, new_value)
+    -- Set progress to an absolute value, changes severity
+pstate:set_severity(state, severity)
+    -- Set the severity of state to the given value
+pstate:raise_severity(state)
+    -- Raise severity by one; increases progress by one step
+pstate:lower_severity(state)
+    -- Lower severity by one; decreases progress by one step
