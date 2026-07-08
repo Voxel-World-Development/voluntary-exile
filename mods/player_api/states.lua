@@ -27,8 +27,11 @@
 
     -- Non-basic states should have either a severity or a threshold, or both:
 
-    severity = 0, -- set a default severity
+    severity = 0, -- set a default severity for a newly added state
     progress = 0, -- or set a default progress
+
+    min_progress = 0, -- Sets a min/max progress cap
+    max_progress = 1, -- If unset, progress stretches indefinitely both ways
 
     threshold = {  -- The progress counter's upper limit for each stage
 
@@ -357,19 +360,36 @@ function pstate.read_severity(self, state)
     return ""
 end
 
+local function cap_progress(self, state)
+    local def = statedefs[state]
+    local stbl = self.list[state]
+    if def.min_progress and stbl.progress < def.min_progress then
+        stbl.progress = def.min_progress
+    end
+    if def.max_progress and stbl.progress > def.max_progress then
+        stbl.progress = def.max_progress
+    end
+end
+
 -- +/- adjustment to progress. raises or lowers severity at thresholds
+-- For convenience, this will add the state to the player if he doesn't have it
 function pstate.add_progress(self, state, adjustment)
     if self:run_on_group(pstate.add_progress, state, adjustment) then
         return true end
 
     local stbl = self.list[state]
-    if not stbl.progress then -- can't just add it, with no progress or severity
+    if not stbl then
+        self:add(state)
+        stbl = self.list[state]
+    end
+    if not stbl.progress then
         core.log("error",
                  "Tried to alter progress on a severity-only state:"..state)
         return
     end
     local sev = progress_to_severity(state, stbl)
     stbl.progress = stbl.progress + adjustment
+    cap_progress(self, state)
     local newsev = progress_to_severity(state, stbl)
     if sev ~= newsev then
         change_severity(self, state, newsev)
@@ -380,6 +400,7 @@ function pstate.get_progress(self, state)
     local stbl = self.list[state]
     return stbl.progress
 end
+
 function pstate.set_progress(self, state, new_pr)
     if self:run_on_group(pstate.set_progress, state, new_pr) then
         return true end

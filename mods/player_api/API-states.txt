@@ -76,6 +76,7 @@ pstate:label(state, label)
 
 pstate:add_progress(state, adjustment)
     -- Add/subtract from current progress; adjusts severity automatically
+    -- Runs state:add() if not on player yet; be sure to set base progress in def
 pstate:set_progress(state, new_value)
     -- Set progress to an absolute value, changes severity
 pstate:set_severity(state, severity)
