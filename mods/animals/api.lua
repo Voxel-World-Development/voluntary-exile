@@ -572,7 +572,7 @@ end
 
 ----------------------------------------------------
 -- drop on death what is defined in the entity table
-function animals.handle_drops(self,despawn_time)
+function animals.handle_drops(self,despawn_time, fall_offset)
     on_die(self)
 
     if not self.drops then
@@ -584,6 +584,9 @@ function animals.handle_drops(self,despawn_time)
     if not dsp_pos then
         return
     end
+
+    -- lateral compensation for models with high position (Pegasun)
+    if fall_offset then dsp_pos = dsp_pos - fall_offset end
 
     local function drops()
         for _,item in ipairs(self.drops) do
@@ -613,6 +616,9 @@ function animals.handle_drops(self,despawn_time)
         end
     end
 
+    -- Dying animals may still have momentum or could be falling;
+    -- therefore the drop position needs to be updated, otherwise players
+    -- cannot find carcasses where the body despawns.
     -- sometimes the function isn't ended properly for if condition before
     -- object removal, do not put any critical functions inside
     -- update_pos(). Function can end early before the if check can do the else
@@ -622,6 +628,8 @@ function animals.handle_drops(self,despawn_time)
         local pos = mobkit.get_stand_pos(self)
         if pos and timer > 0 then
             dsp_pos = pos
+            -- lateral compensation for models with high position (Pegasun)
+            if fall_offset then dsp_pos = dsp_pos - fall_offset end
         else
             return true
         end
@@ -636,28 +644,14 @@ end
 -- our version of mobkit.fallover() on death to be applied when an animal is
 -- not in liquid. Purpose: avoid visual issues with animations when
 -- collisionbox[2] has significant deviation from 0.
-function animals.lq_fallover(self)
+function animals.lq_fallover(self, fall_offset, fall_height)
     local zrot = 0
     local init = true
-    local fall_height  -- controls whether position needs correction
     local func = function()
         if init then
             local vel = self.object:get_velocity()
             self.object:set_velocity(mobkit.pos_shift(vel, {y = 1}))
             mobkit.animate(self, 'dead')
-
-            -- determin fall_height, if any
-            local props = self.object:get_properties()
-            local box = props and props.collisionbox
-            if box then
-                local height = - box[2]
-                -- final height: slighly less then the width;
-                --               not more than inital height
-                local height_final = math.min(height, 0.4 * (box[4] - box[1]))
-                if height_final ~= height then
-                    fall_height = height - height_final
-                end
-            end
             init = false
         end
 
@@ -666,7 +660,7 @@ function animals.lq_fallover(self)
         local rot = self.object:get_rotation()
         self.object:set_rotation({x = rot.x, y = rot.y, z = zrot})
 
-        -- Do we have a high pivot point? -> adjust position and collisionbox
+        -- Do we have a high pivot point? -> adjust collisionbox and position
         if fall_height then
             local props = self.object:get_properties()
             if props and props.collisionbox then
@@ -674,18 +668,43 @@ function animals.lq_fallover(self)
                 self.object:set_properties(props)
             end
             -- lateral compensation relative to the model
-            local dx_m = fall_height * (math.sin(zrot) - math.sin(zrot_old))
-            -- map dx_m to world coord sys according to yaw
-            local yaw_z = self.object:get_yaw() -- dir of the model's z(!) axis
-            local yaw_x = yaw_z - 0.5 * pi
-            local dir_vec = core.yaw_to_dir(yaw_x)
-            local d_w = dx_m * dir_vec
-            self.object:add_pos({x = d_w.x, y = 0, z = d_w.z})
+            local d = fall_offset * (math.sin(zrot) - math.sin(zrot_old))
+            self.object:add_pos({x = d.x, y = 0, z = d.z})
         end
         if zrot >= pi * 0.5 then return true end
     end
     mobkit.queue_low(self,func)
 end
+
+
+-- determine fall height and lateral offset for lq_fallover(), if any
+function animals.fallover_offsets(self)
+    local fall_offset -- lateral offset (vector in world coords)
+    local fall_height --
+
+    local props = self.object:get_properties()
+    local box = props and props.collisionbox
+    if box then
+        local height = - box[2]
+        -- final height: slightly less then the width;
+        --               not more than inital height
+        local height_final = math.min(height, 0.4 * (box[4] - box[1]))
+        if height_final ~= height then
+            fall_height = height - height_final
+        end
+    end
+
+    if fall_height then
+        -- lateral compensation relative to the model,
+        -- map fall_height to world coord sys according to yaw
+        local yaw_z = self.object:get_yaw() -- dir of the model's z(!) axis
+        local yaw_x = yaw_z - 0.5 * pi
+        local dir_vec = core.yaw_to_dir(yaw_x)
+        fall_offset = fall_height * dir_vec
+    end
+    return fall_offset, fall_height
+end
+
 
 -- animal death
 function animals.hq_die(self)
@@ -697,11 +716,15 @@ function animals.hq_die(self)
     self.about_to_go = true
     -- fallover
     self.logic = function() end      -- brain dead as well
-    animals.handle_drops(self,despawn_time)
+
+    -- compensations for models with high position (Pegasun)
+    local fall_offset, fall_height = animals.fallover_offsets(self)
+
+    animals.handle_drops(self,despawn_time, fall_offset)
     if self.isinliquid then
         mobkit.lq_fallover(self)
     else
-        animals.lq_fallover(self)
+        animals.lq_fallover(self, fall_offset, fall_height)
     end
     core.after(despawn_time,function()
                    self.object:remove()
