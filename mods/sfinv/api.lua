@@ -29,10 +29,10 @@
 --                 a different name, see `set_homepage_name()` or to override
 --                 elements of a registered page, see , `override_page()`.
 sfinv = {
-	pages = {},
-	pages_unordered = {},
-	contexts = {},
-	enabled = true
+    pages = {},
+    pages_unordered = {},
+    contexts = {},
+    enabled = true
 }
 
 local homepage_name = "sfinv:crafting"
@@ -115,25 +115,25 @@ end
 local tab_order = {}
 
 function sfinv.register_page(name, def)
-	assert(name, "Invalid sfinv page. Requires a name")
-	assert(def, "Invalid sfinv page. Requires a def[inition] table")
-	assert(def.get, "Invalid sfinv page. Def requires a get function.")
-	assert(not sfinv.pages[name], "Attempt to register already registered sfinv page " .. dump(name))
+    assert(name, "Invalid sfinv page. Requires a name")
+    assert(def, "Invalid sfinv page. Requires a def[inition] table")
+    assert(def.get, "Invalid sfinv page. Def requires a get function.")
+    assert(not sfinv.pages[name], "Attempt to register already registered sfinv page " .. dump(name))
 
-	sfinv.pages[name] = def
-	def.name = name
+    sfinv.pages[name] = def
+    def.name = name
     table.insert(tab_order, name)
-	table.insert(sfinv.pages_unordered, def)
+    table.insert(sfinv.pages_unordered, def)
 end
 
 function sfinv.override_page(name, def)
-	assert(name, "Invalid sfinv page override. Requires a name")
-	assert(def, "Invalid sfinv page override. Requires a def[inition] table")
-	local page = sfinv.pages[name]
-	assert(page, "Attempt to override sfinv page " .. dump(name) .. " which does not exist.")
-	for key, value in pairs(def) do
-		page[key] = value
-	end
+    assert(name, "Invalid sfinv page override. Requires a name")
+    assert(def, "Invalid sfinv page override. Requires a def[inition] table")
+    local page = sfinv.pages[name]
+    assert(page, "Attempt to override sfinv page " .. dump(name) .. " which does not exist.")
+    for key, value in pairs(def) do
+        page[key] = value
+    end
 end
 
 function sfinv.remove_page(pagename)
@@ -167,13 +167,13 @@ function sfinv.remove_page(pagename)
 end
 
 function sfinv.get_nav_fs(player, context, nav, current_idx)
-	-- Only show tabs if there is more than one page
-	if #nav > 1 then
-		return "tabheader[0,0;sfinv_nav_tabs;" .. table.concat(nav, ",") ..
-				";" .. current_idx .. ";true;false]"
-	else
-		return ""
-	end
+    -- Only show tabs if there is more than one page
+    if #nav > 1 then
+        return "tabheader[0,0;sfinv_nav_tabs;" .. table.concat(nav, ",") ..
+                ";" .. current_idx .. ";true;false]"
+    else
+        return ""
+    end
 end
 
 local theme_inv = [[
@@ -191,13 +191,13 @@ local theme_inv = [[
 
 
 function sfinv.make_formspec(player, context, content, show_inv, size)
-	local tmp = {
-		size or "size[8,9.1]",
-		sfinv.get_nav_fs(player, context, context.nav_titles, context.nav_idx),
-		show_inv and theme_inv or "",
-		content
-	}
-	return table.concat(tmp, "")
+    local tmp = {
+        size or "size[8,9.1]",
+        sfinv.get_nav_fs(player, context, context.nav_titles, context.nav_idx),
+        show_inv and theme_inv or "",
+        content
+    }
+    return table.concat(tmp, "")
 end
 
 -- Exile added part ------------------------------------------------------------
@@ -210,9 +210,9 @@ local function add_setting_button()
 
     -- without background
     return "style[player_settings;border=false; noclip =true]"..
-	-- on the right
+    -- on the right
     "image_button[11.5,-0.75;0.7,0.7;gear2.png;player_settings;]"
-	-- on the left
+    -- on the left
     --"image_button[-1,-0.7;0.7,0.7;gear2.png;player_settings;]"
 end
 
@@ -254,17 +254,17 @@ end
 --          the added settings button will get the focus, i.e. `enter` or
 --          `space` key will open the settings page.`
 function sfinv.make_formspec_for_exile(player, context, content, show_inv)
-	local tmp = {
+    local tmp = {
         "formspec_version[5]",
-		--"size[11.2,10.5]",
+        --"size[11.2,10.5]",
         "size[11.4,10]",
-		"position[0.5,0.5]",
-		sfinv.get_nav_fs(player, context, context.nav_titles, context.nav_idx),
+        "position[0.5,0.5]",
+        sfinv.get_nav_fs(player, context, context.nav_titles, context.nav_idx),
         show_inv and sfinv.make_main_inv_fs() or "",
         add_setting_button(), -- gets focus, if no suitable element follows!
-		content
-	}
-	return table.concat(tmp, "")
+        content
+    }
+    return table.concat(tmp, "")
 end
 
 --------------------------------------------------------------------------------
@@ -324,10 +324,10 @@ function sfinv.set_tabs(tab_list)
 end
 
 function sfinv.get_formspec(player, context)
-	-- Generate navigation tabs
-	local nav = {}
-	local nav_ids = {}
-	local current_idx = 1
+    -- Generate navigation tabs
+    local nav = {}
+    local nav_ids = {}
+    local current_idx = 1
     for i, p_name in ipairs (tab_order) do
         local pdef = sfinv.pages[p_name]
         if not pdef then
@@ -336,51 +336,51 @@ function sfinv.get_formspec(player, context)
             return ""
         end
         if not pdef.is_in_nav or pdef:is_in_nav(player, context) then
-			nav[#nav + 1] = pdef.title
-			nav_ids[#nav_ids + 1] = p_name
-			if p_name == context.page then
-				current_idx = #nav_ids
-			end
-		end
+            nav[#nav + 1] = pdef.title
+            nav_ids[#nav_ids + 1] = p_name
+            if p_name == context.page then
+                current_idx = #nav_ids
+            end
+        end
     end
-	context.nav = nav_ids
-	context.nav_titles = nav
-	context.nav_idx = current_idx
+    context.nav = nav_ids
+    context.nav_titles = nav
+    context.nav_idx = current_idx
 
-	-- Generate formspec
-	local page = sfinv.pages[context.page] or sfinv.pages["404"]
-	if page then
-		return page:get(player, context)
-	else
-		local old_page = context.page
-		local home_page = sfinv.get_homepage_name(player)
+    -- Generate formspec
+    local page = sfinv.pages[context.page] or sfinv.pages["404"]
+    if page then
+        return page:get(player, context)
+    else
+        local old_page = context.page
+        local home_page = sfinv.get_homepage_name(player)
 
-		if old_page == home_page then
-			core.log("error", "[sfinv] Couldn't find " .. dump(old_page) ..
-					", which is also the old page")
+        if old_page == home_page then
+            core.log("error", "[sfinv] Couldn't find " .. dump(old_page) ..
+                    ", which is also the old page")
 
-			return ""
-		end
+            return ""
+        end
 
-		context.page = home_page
-		assert(sfinv.pages[context.page], "[sfinv] Invalid homepage")
-		core.log("warning", "[sfinv] Couldn't find " .. dump(old_page) ..
-				" so switching to homepage")
+        context.page = home_page
+        assert(sfinv.pages[context.page], "[sfinv] Invalid homepage")
+        core.log("warning", "[sfinv] Couldn't find " .. dump(old_page) ..
+                " so switching to homepage")
 
-		return sfinv.get_formspec(player, context)
-	end
+        return sfinv.get_formspec(player, context)
+    end
 end
 
 function sfinv.get_or_create_context(player)
-	local name = player:get_player_name()
-	local context = sfinv.contexts[name]
-	if not context then
-		context = {
-			page = sfinv.get_homepage_name(player)
-		}
-		sfinv.contexts[name] = context
-	end
-	return context -- return reference to sfinv.contexts[name]
+    local name = player:get_player_name()
+    local context = sfinv.contexts[name]
+    if not context then
+        context = {
+            page = sfinv.get_homepage_name(player)
+        }
+        sfinv.contexts[name] = context
+    end
+    return context -- return reference to sfinv.contexts[name]
 end
 
 -- Sets the current context of `player` to `context`.
@@ -402,7 +402,7 @@ end
 --         providing the name of a registered page in `context.page`, otherwise
 --         a fallback will be used instead.
 function sfinv.set_context(player, context)
-	sfinv.contexts[player:get_player_name()] = context
+    sfinv.contexts[player:get_player_name()] = context
 end
 
 -- Sets context.page as the current inventory formspec or updates its content.
@@ -411,9 +411,9 @@ end
 -- If `context` is not nil, `context.page` must be the name of a registered
 -- page.
 function sfinv.set_player_inventory_formspec(player, context)
-	local fs = sfinv.get_formspec(player,
-			context or sfinv.get_or_create_context(player))
-	player:set_inventory_formspec(fs)
+    local fs = sfinv.get_formspec(player,
+            context or sfinv.get_or_create_context(player))
+    player:set_inventory_formspec(fs)
 end
 
 -- Sets the current inventory page by name or sets the player's homepage.
@@ -423,24 +423,24 @@ function sfinv.set_page(player, pagename)
     pagename = pagename or sfinv.get_homepage_name(player)
 
     -- get reference to sfinv.context[player name]
-	local context = sfinv.get_or_create_context(player)
-	local oldpage = sfinv.pages[context.page]
-	if oldpage and oldpage.on_leave then
-		oldpage:on_leave(player, context)
-	end
-	context.page = pagename -- updates sfinv.context[player name], YES THIS LINE!!!
-	local page = sfinv.pages[pagename]
-	if page.on_enter then
-		page:on_enter(player, context)
-	end
-	-- pass the reference to sfinv.context[player name] to actually set the page
-	sfinv.set_player_inventory_formspec(player, context)
+    local context = sfinv.get_or_create_context(player)
+    local oldpage = sfinv.pages[context.page]
+    if oldpage and oldpage.on_leave then
+        oldpage:on_leave(player, context)
+    end
+    context.page = pagename -- updates sfinv.context[player name], YES THIS LINE!!!
+    local page = sfinv.pages[pagename]
+    if page.on_enter then
+        page:on_enter(player, context)
+    end
+    -- pass the reference to sfinv.context[player name] to actually set the page
+    sfinv.set_player_inventory_formspec(player, context)
 end
 
 -- Returns the name of the page currently set for `player`.
 function sfinv.get_page(player)
-	local context = sfinv.contexts[player:get_player_name()]
-	return context and context.page or sfinv.get_homepage_name(player)
+    local context = sfinv.contexts[player:get_player_name()]
+    return context and context.page or sfinv.get_homepage_name(player)
 end
 
 -- Sets a default page for each player. (for demo, debugging, fallback)
@@ -463,33 +463,33 @@ core.register_on_leaveplayer(function(player)
 end)
 
 core.register_on_player_receive_fields(function(player, formname, fields)
-	if formname ~= "" or not sfinv.enabled then
-		return false
-	end
+    if formname ~= "" or not sfinv.enabled then
+        return false
+    end
 
-	-- Get Context
-	local name = player:get_player_name()
-	local context = sfinv.contexts[name]
-	if not context then
-		sfinv.set_player_inventory_formspec(player)
-		return false
-	end
+    -- Get Context
+    local name = player:get_player_name()
+    local context = sfinv.contexts[name]
+    if not context then
+        sfinv.set_player_inventory_formspec(player)
+        return false
+    end
 
-	-- Was a tab selected?
-	if fields.sfinv_nav_tabs and context.nav then
-		local tid = tonumber(fields.sfinv_nav_tabs)
-		if tid and tid > 0 then
-			local id = context.nav[tid]
-			local page = sfinv.pages[id]
-			if id and page then
-				sfinv.set_page(player, id)
-			end
-		end
-	else
-		-- Pass event to page
-		local page = sfinv.pages[context.page]
-		if page and page.on_player_receive_fields then
-			return page:on_player_receive_fields(player, context, fields)
-		end
-	end
+    -- Was a tab selected?
+    if fields.sfinv_nav_tabs and context.nav then
+        local tid = tonumber(fields.sfinv_nav_tabs)
+        if tid and tid > 0 then
+            local id = context.nav[tid]
+            local page = sfinv.pages[id]
+            if id and page then
+                sfinv.set_page(player, id)
+            end
+        end
+    else
+        -- Pass event to page
+        local page = sfinv.pages[context.page]
+        if page and page.on_player_receive_fields then
+            return page:on_player_receive_fields(player, context, fields)
+        end
+    end
 end)
