@@ -167,7 +167,7 @@ function(player, action, _inventory, inventory_info)
 end)
 
 local function ItemTweak()
-    if visible_wielditem then
+    if core.global_exists("visible_wielditem") then
         for i in pairs(player_api.skin_colors) do
             visible_wielditem.item_tweaks.names["player_api:hand_"..i] =
                 { scale = 0.000 }
