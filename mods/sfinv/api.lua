@@ -303,7 +303,8 @@ function sfinv.set_tabs(tab_list)
             table.insert(tab_order, page_name)
             pages_left[page_name] = nil
         else
-            core.log("in sfinv.set_tabs: we are trying to register a tab with undefined page")
+            core.log("warning", "in sfinv.set_tabs: we are trying to register"
+                     .. " a tab with undefined page: " .. tostring(page_name))
         end
     end
     local missed_pages = {}
