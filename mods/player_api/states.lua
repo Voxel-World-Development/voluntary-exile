@@ -50,9 +50,9 @@
     -- When unset, the state is hidden from view
 
     -- Callbacks for severity change. Can be a function or table of functions
-    on_raise = func(pstate, prev_severity),
-    on_lower = { func(pstate, prev_severity), func2, func3, ... },
-    on_clear = func(pstate, prev_severity),
+    on_raise = func(pstate, statename, prev_severity),
+    on_lower = { func(pstate, statename, prev_severity), func2, func3, ... },
+    on_clear = func(pstate, statename, prev_severity),
     on_timer = func(),
 
     timer_min = 1, -- Set number of seconds for timer func calls
@@ -100,6 +100,10 @@ function player_api.register_state(state_table)
     statedefs[state_table.name] = state_table
 end
 
+function player_api.is_valid_state(state)
+    if statedefs[state] then return true end
+end
+
 local pstate = { -- state query/control object, one per player
     playername = nil,
     time_since_saved = 0,
@@ -109,7 +113,7 @@ local pstate = { -- state query/control object, one per player
 
         -- Non-basic states should have either a progress meter or a severity
 
-        -- any custom fields from outside Exile should start with _
+        -- Any custom fields from outside Exile should start with _
     }
 }
 
@@ -248,10 +252,10 @@ end
 -- Progress and severity
 
 -- Runs the function callback or callbacks
-local function do_callbacks(self, funcs, old_value)
+local function do_callbacks(self, funcs, statename, old_value)
     if not funcs then return end
-    if type(funcs) == "function" then  funcs(self, old_value)
-    else for i = 1, #funcs do  funcs[i](self, old_value) end
+    if type(funcs) == "function" then  funcs(self, statename, old_value)
+    else for i = 1, #funcs do  funcs[i](self, statename, old_value) end
     end
 end
 
@@ -317,11 +321,11 @@ local function change_severity(self, statename, new_value)
     stbl.severity = new_value
 
     if stdef and new_value == nil then -- Clear callbacks
-        do_callbacks(self, stdef.on_clear, old_value)
+        do_callbacks(self, stdef.on_clear, statename, old_value)
     elseif stdef and new_value > old_value then -- Raise callbacks
-        do_callbacks(self, stdef.on_raise, old_value)
+        do_callbacks(self, stdef.on_raise, statename, old_value)
     elseif stdef and new_value < old_value then -- Lower callbacks
-        do_callbacks(self, stdef.on_lower, old_value)
+        do_callbacks(self, stdef.on_lower, statename, old_value)
     end
     return true
 end
@@ -596,10 +600,10 @@ local function player_state_timer(dtime)
     for _,state in pairs(playerstates) do
         for stname, data in pairs(state.list) do
             local stdef = statedefs[stname]
-            if data.timer and stdef and stdef.timer then
+            if data.timer and stdef and stdef.on_timer then
                 data.timer = data.timer - 1
                 if data.timer <= 0 then
-                    do_callbacks(state, stdef.timer)
+                    do_callbacks(state, stdef.on_timer, stname)
                     if stdef.timer_min and stdef.timer_max then
                         data.timer = math.random(stdef.timer_min,
                                                  stdef.timer_max)
@@ -719,10 +723,10 @@ if not core.settings:has("exile_test_states") then return end
         label = ("Full Test"),
         severity_txt = {
             [0] = "1/3", "2/3", "3/3" },
-        raise = test_raise, lower = test_lower, clear = test_clear,
-        timer = test_timer,
+        on_raise = test_raise, on_lower = test_lower, on_clear = test_clear,
+        on_timer = test_timer,
         groups = { ["test"] = 1 },
-        --timer_min = 3, timer_max = 6
+        timer_min = 3, timer_max = 6
     })
 
     core.register_chatcommand("teststate", {
