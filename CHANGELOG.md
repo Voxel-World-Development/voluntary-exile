@@ -1,6 +1,14 @@
 # Changelog:
 
-## [2026-07-24][2026-07-24__0.4.0]
+## [2026-07-10][2026-07-10__0.4.0a]
+   - A new font for Exile, inspired by ancient Greek inscriptions
+   - Backpacks remember their slot and return to it if possible
+   - No wayfinder juggling on Luanti 5.16+
+   - Animal carcasses drop a the correct spot
+   - Fix explosive cane plant growth
+   - Misc fixes and improvements
+
+## [2026-06-24][2026-06-24__0.4.0]
    - Widespread seasonal changes and effects, applied out to draw distance
    - A tutorial to introduce new players to the game
    - Many new biomes, trees, and plants
