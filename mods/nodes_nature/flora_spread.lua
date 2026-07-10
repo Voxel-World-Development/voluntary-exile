@@ -185,15 +185,24 @@ local function grow_cane(pos, node)
         -- kill if salty or not sediment
         return kill()
     end
+    -- no growing if not wet
+    if cgroups.wet_sediment ~= 1 then
+        -- dry so no growing
+        return
+    end
+
     -- check our current height
     local height = 0
-    while node.name == pdef.name and height < 6 do
+    local max_height = math.random(3,5)
+    while node.name == pdef.name and height < max_height do
         height = height + 1
         pos.y = pos.y + 1
         node = core.get_node(pos)
     end
+
     -- sufficiently grown, return
-    if height > 5 then return end
+    if height >= max_height then return end
+
     -- add to meta that we checked, return if first time checking
     local meta = core.get_meta(bottom_cane_pos)
     local last_time = meta:get_int("last_time")
@@ -203,12 +212,6 @@ local function grow_cane(pos, node)
         meta:set_int("last_time", last_time)
         return
     end
-    -- no growing if not wet
-    if cgroups.wet_sediment ~= 1 then
-        -- dry so no growing
-        return
-    end
-
     local bottom = core.get_node(bottom_cane_pos) -- bottom cane
     -- get temp and light ranges
     -- don't let it prevent growth checks if either or both are nil
@@ -231,8 +234,14 @@ local function grow_cane(pos, node)
     local elapsed = core.get_gametime() - last_time
 
     -- 1.05 margin because ABMs have a small delay
-    local nr_to_grow = math.floor((elapsed / (cane_interval * 1.05)) + 0.5)
-    if nr_to_grow == 0 then return end -- can't even grow yet
+    -- Divide by 7 because the ABM has a 1-in-3 chance, but only grows during
+    --  daytime, so double to six, and add a little more since even then
+    --  they may not grow on every 220s ABM tick if water has moved, or
+    --  temps have changed
+    local nr_to_grow = math.floor(
+        (elapsed / 7 / (cane_interval * 1.05)) + 0.5) + 1
+    -- and +1 because this is the ABM ticking and it should grow by one even
+    --  with no catch-up
 
     -- catch up and growing
     for _ = 1, nr_to_grow do
@@ -248,12 +257,8 @@ local function grow_cane(pos, node)
         end
     end
     -- erase last_time (or meta if otherwise empty) if tall enough, to prevent sudden regrowth on dig
-    if height > 5 then
-        local data = meta:to_table()
-        if data and data.fields then
-            data.fields.last_time = nil
-        end
-        meta:from_table(data)
+    if height >= 5 then
+        meta:set_string("last_time", "")
     else
         meta:set_int("last_time", core.get_gametime())
     end
