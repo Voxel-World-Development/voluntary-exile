@@ -595,6 +595,8 @@ if core.settings:get_bool("exile_debug") then
 end
 ]]--
 
+HEALTH.effect_stack = {} -- Modifications from the new state-based conditions
+
 -----------------------------
 --Applies Health Effects
 --called by malus_bonus
@@ -607,6 +609,7 @@ local function do_effects_list(player, meta, stats)
     effects_list = core.deserialize(effects_list) or {}
 
     if #effects_list > 0 then
+        local st = player_api.get_state(player)
         for key, effect in ipairs(effects_list) do
 
             local name = effect[1]
@@ -650,12 +653,6 @@ local function do_effects_list(player, meta, stats)
                 valid = true
             end
             ----------
-            if name == "Tiku High" then
-                stats = HEALTH.tiku_high(order, player, meta,
-                                         effects_list, stats)
-                valid = true
-            end
-            ----------
             if name == "Neurotoxicity" then
                 stats = HEALTH.neurotoxicity(order, player, meta,
                                              effects_list, stats)
@@ -683,6 +680,13 @@ local function do_effects_list(player, meta, stats)
             if valid == false then
                 table.remove(effects_list, key)
             end
+        end
+    end
+
+    -- Player states effect list
+    for _, eff in ipairs(HEALTH.effect_stack) do
+        for k, v in pairs(eff) do
+            stats[k] = stats[k] + v
         end
     end
 
