@@ -39,6 +39,7 @@ player_api.register_state(state_table)
 
 player_api.get_state(player) -- Get a state object for a player
 player_api.get_state_by_name(playername) -- or playername
+player_api.is_valid_state(statename) -- returns true if the state is registered
 
 [State object]
 pstate:add(state, <progress>, <severity>)
