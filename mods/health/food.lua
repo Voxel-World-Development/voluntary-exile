@@ -97,9 +97,14 @@ local function do_food_harm(user, name)
     local effects = get_health_effect_data(food_harm_table,name)
     if not effects then return end -- got nothin'
     -- iterate through effects and add upon chance
+    local st = player_api.get_state(user)
     for _,effect in pairs(effects) do
-        if math.random() <= effect.ch then
-            HEALTH.add_new_effect(user, {effect.tg, effect.sv})
+        if not effect.ch or math.random() <= effect.ch then
+            if player_api.is_valid_state(effect.tg) then -- do state illness 1st
+                st:add_progress(effect.tg, effect.sv)
+            else -- or fall back to the old system for what isn't replaced yet
+                HEALTH.add_new_effect(user, {effect.tg, effect.sv})
+            end
         end
     end
 end
