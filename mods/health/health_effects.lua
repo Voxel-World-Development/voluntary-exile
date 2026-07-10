@@ -840,7 +840,6 @@ end
 
 ]]--
 
-
 function HEALTH.intestinal_parasites(_order, player, meta, effects_list, stats)
     local r_rate = stats.recovery_rate
     local hun_rate = stats.hunger_rate
@@ -875,84 +874,70 @@ end
 ]]--
 
 
-function HEALTH.tiku_high(order, player, meta, effects_list, stats)
-    local r_rate = stats.recovery_rate
-    local hun_rate = stats.hunger_rate
-    local mov = stats.move
-    local jum = stats.jump
-    local temp = stats.temperature
+local function tiku_on_raise_lower(state, stname)
+    local player = core.get_player_by_name(state.playername)
+    if not player then return end
+    local tiku_effects = {
+        { ["r"] = 6, ["h"] = -2, ["m"] = 24, ["j"] = 12 },
+        { ["r"] = 12, ["h"] = -4, ["m"] = 36, ["j"] = 24 },
+        { ["r"] = 24, ["h"] = -8, ["m"] = 48, ["j"] = 45 },
+        { ["r"] = 24, ["h"] = -8, ["m"] = -5, ["j"] = -5 },
+    }
+    local sev = state:get_severity(stname)
+    if not sev or sev == 0 then HEALTH.effect_stack["tiku_high"] = nil return end
+    local effect = tiku_effects[sev]
 
+    local stats = {}
+    stats.recovery_rate =  effect.r
+    stats.hunger_rate = effect.h
+    stats.move = effect.m
+    stats.jump = effect.j
+    HEALTH.effect_stack["tiku_high"] = stats
+
+    local meta = player:get_meta()
     local max_drunk = meta:get_int("max_hangover") or 0
-    if not order then order = 0 end
-    --APPLY SYMPTOMS
-    if order == 1 then
-        if max_drunk < 1 then
-            max_drunk = 1
-            meta:set_int("max_hangover", max_drunk)
-        end
+    if max_drunk < sev then meta:set_int("max_hangover", sev) end
 
-        r_rate = r_rate + 6
-        hun_rate = hun_rate - 2
-        mov = mov + 24
-        jum = jum + 12
-        if random()<0.1 then
-            auditory_hallucination(player, 1, 3, 3, 10, 0.01, 0.02)
-        end
+end
+local function tiku_high_on_timer(state, stname)
+    local audio = {
+        [1] = {  1,  3, 3, 10, 0.01, 0.02, ["chance"] = 0.1 },
+        [2] = {  1 , 3, 3, 10, 0.01, 0.02, ["chance"] = 0.3 },
+        [3] = { 30, 60, 0.4, 1, 0.5, 4, ["chance"] = 1 },
+        [4] = { 30, 60, 0.5, 1, 1, 4, ["chance"] = 1 },
+    }
 
-    elseif order == 2 then
-        if max_drunk < 2 then
-            max_drunk = 2
-            meta:set_int("max_hangover", max_drunk)
-        end
-        r_rate = r_rate + 12
-        hun_rate = hun_rate - 4
-        mov = mov + 36
-        jum = jum + 24
-        -- mild fever
-        if temp < 38 and random()<0.3 then
-            temp = temp + random(2,3)
-        end
-        if random()<0.1 then
-            auditory_hallucination(player, 1, 4, 2, 10, 0.02, 0.08)
-        end
+    local player = core.get_player_by_name(state.playername)
+    if not player then return end
 
+    local sev = state:get_severity(stname)
+    -- small chance of getting worse, otherwise recover (-5 to +2 progress)
+    if random() > 0.5 then state:add_progress(stname, random(1, 5) - 4) end
 
-    elseif order == 3 then
-        if max_drunk < 3 then
-            max_drunk = 3
-            meta:set_int("max_hangover", max_drunk)
-        end
-        r_rate = r_rate + 24
-        hun_rate = hun_rate - 8
-        mov = mov + 48
-        jum = jum + 45
-        -- mild fever
-        if temp <= 38 and random()<0.6 then
-            temp = temp + random(2,3)
-        end
-        --time to go crazy
-        auditory_hallucination(player, 30, 60, 0.4, 1, 0.5, 4)
-        --mild staggering
+    if sev == 0 then
+        if state:get_progress(stname) == 0 then state:clear(stname) end
+        return
+    end
+
+    if random() < audio[sev].chance then
+        auditory_hallucination(player, unpack(audio[sev]))
+    end
+
+    local meta = player:get_meta()
+
+    local temp = tonumber(meta:get_string("temperature"))
+    if  ( sev == 2 and temp < 38 and random() < 0.3 ) or
+        ( sev == 3 and temp <= 38 and random() < 0.6 ) then
+
+        temp = temp + random(2,3)
+    elseif sev == 4 and temp <= 43 then
+        temp = temp + random(2,4)
+    end
+    meta:set_string("temperature", temp)
+
+    if sev == 3 then
         stagger(player, meta, 1, 5, 1, 5, 3)
-
-
-    elseif order == 4 then
-        if max_drunk < 4 then
-            max_drunk = 4
-            meta:set_int("max_hangover", max_drunk)
-        end
-        r_rate = r_rate - 24
-        hun_rate = hun_rate - 8
-        mov = mov - 5
-        jum = jum - 5
-
-        --  fever
-        if temp <= 43 then
-            temp = temp + random(2,4)
-        end
-        --time to go crazy
-        auditory_hallucination(player, 30, 60, 0.5, 1, 1, 4)
-        --major staggering
+    elseif sev == 4 then
         stagger(player, meta, 30, 60, 0.5, 1, 4)
         --vomit chance
         if random()<0.75 then
@@ -962,44 +947,34 @@ function HEALTH.tiku_high(order, player, meta, effects_list, stats)
         if random()<0.33 then
             organ_failure(player, 1, 5, 1, 8, 1, 2)
         end
-
     end
-
-
-    --PROGRESSION (timers, conditionals, chance)
-    if do_timer(meta, "Tiku High", 6, 12) == true then
-        --small chance of worsening, otherwise recover
-        if random()<0.1 then
-            local added_order = order + 1
-            if added_order > 4 then
-                added_order = 4
-            end
-            default_timer_progress(player, "Tiku High", 3, 6, 3, 0.2, meta,
-                                   effects_list, order, added_order, true)
-        else
-            order = order - 1
-            -- recover with a hangover that matches most extreme point achieved
-            default_timer_regress(player, "Tiku High", 3, 6, meta,
-                                  effects_list, order, nil, {"Hangover",
-                                                             max_drunk}, true)
-
-            --reset to zero
-            if order <= 0 then
-                meta:set_int("max_hangover", 0)
-            end
-        end
-    end
-
-    --send back modified values
-    stats.recovery_rate = r_rate
-    stats.hunger_rate = hun_rate
-    stats.move = mov
-    stats.jump = jum
-    stats.temperature = temp
-
-    return stats
-
 end
+
+player_api.register_state({
+    name = "tiku_high",
+    priority = 1,
+    severity = 0, progress = 0, min_progress = 0,
+    threshold = {  [0] = 10, 40, 60, 80 }, -- no effects on 0, tailing off
+    label = NS("Tiku High"),
+
+    on_raise = tiku_on_raise_lower,
+    on_lower = tiku_on_raise_lower,
+    on_clear = function(state)
+        local player = core.get_player_by_name(state.playername)
+        HEALTH.effect_stack["tiku_high"] = nil
+        local max_drunk = player:get_meta():get_int("max_hangover") or 0
+        HEALTH.add_new_effect(player, {"Hangover", max_drunk})
+    end,
+    on_timer = tiku_high_on_timer,
+
+    timer_min = 3, timer_max = 6,
+
+    -- Text labels (translation strings), nil entries will just be blank
+    severity_txt = {
+        NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
+    }, -- (Follows threshold levels, ie "who cares" is 0-20. "extreme" is 81+)
+
+})
 
 
 ----------------------------------
