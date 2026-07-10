@@ -1,4 +1,4 @@
--- he mod sfinv provides basic means to coordinate which  formspec is displayed
+-- The mod sfinv provides basic means to coordinate which formspec is displayed
 -- as inventory formspec at what time.
 -- `sfinv`: A global table to manage fromspecs used as inventory GUI, i.e.
 --          formspecs passed as parameter to set_inventoy_formspec() at certain

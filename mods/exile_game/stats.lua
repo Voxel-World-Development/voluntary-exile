@@ -31,7 +31,7 @@ function stats.running_mean:mean()
     return self.total / self.count;
 end
 
--- `running_mean:mean`: Constructs a new object to calculate the running mean
+-- `running_mean:new`: Constructs a new object to calculate the running mean
 --     of up to `base_count` included values.
 -- `base_count`: max. number of values to consider; must be a number or nil;
 --     default: 5

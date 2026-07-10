@@ -780,9 +780,11 @@ function mobkit.hq_aqua_roam(self,prty,speed)
         local pos = mobkit.get_stand_pos(self)
         local yaw = self.object:get_yaw()
         local scanpos = mobkit.get_node_pos(mobkit.pos_translate2d(pos,yaw,speed))
+        -- arrived on next node?
         if not vector.equals(prvscanpos,scanpos) then
             prvscanpos=scanpos
             local nyaw,height = aqua_radar_dumb(pos,yaw,speed,true)
+            -- do not swim against sth. (also in case of coast and ice! :()
             if height and height > pos.y then
                 local vel = self.object:get_velocity()
                 vel.y = vel.y+1
