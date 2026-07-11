@@ -595,8 +595,17 @@ if core.settings:get_bool("exile_debug") then
 end
 ]]--
 
-HEALTH.effect_stack = {} -- Modifications from the new state-based conditions
+-- Modifications from the new state-based conditions
+-- This will go away as we replace the old system
+HEALTH.effect_stack = {}
 
+function HEALTH.add_effect_stack(pname, ename, stack)
+    if not HEALTH.effect_stack[pname] then
+        HEALTH.effect_stack[pname] = { [ename] = stack }
+    else
+        HEALTH.effect_stack[pname][ename] = stack
+    end
+end
 -----------------------------
 --Applies Health Effects
 --called by malus_bonus
@@ -609,7 +618,6 @@ local function do_effects_list(player, meta, stats)
     effects_list = core.deserialize(effects_list) or {}
 
     if #effects_list > 0 then
-        local st = player_api.get_state(player)
         for key, effect in ipairs(effects_list) do
 
             local name = effect[1]
@@ -684,7 +692,8 @@ local function do_effects_list(player, meta, stats)
     end
 
     -- Player states effect list
-    for _, eff in ipairs(HEALTH.effect_stack) do
+    print("EFFECT STACK: ",dump(HEALTH.effect_stack[player:get_player_name()]))
+    for _, eff in ipairs(HEALTH.effect_stack[player:get_player_name()] or {}) do
         for k, v in pairs(eff) do
             stats[k] = stats[k] + v
         end

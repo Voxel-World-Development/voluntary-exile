@@ -1358,6 +1358,12 @@ function HEALTH.add_new_effect(player, name)
     if not core.is_player(player) then
         return -- we don't give effects to sneachans
     end
+    if player_api.is_valid_state(name[1]) then
+        local st = player_api.get_state(player)
+        st:add_progress(name[1], name[2])
+        return
+    end
+
     local meta = player:get_meta()
     local effects_list = meta:get_string("effects_list")
     effects_list = core.deserialize(effects_list) or {}
@@ -1426,6 +1432,14 @@ end
 --this is specific to each health effect so must call that function
 function HEALTH.remove_new_effect(player, name)
 
+    if not core.is_player(player) then return end
+
+    if player_api.is_valid_state(name[1]) then
+        local st = player_api.get_state(player)
+        st:remove_progress(name[1], name[2])
+        return
+    end
+
     local meta = player:get_meta()
     local effects_list = meta:get_string("effects_list")
     effects_list = core.deserialize(effects_list) or {}
@@ -1489,11 +1503,16 @@ end
 if __DEBUG__ then
 
     -- this table also indicates all effects to the translation script. do not remove it
-    local effects = {
+    local effect_names = {
         NS("Food Poisoning"), NS("Dust Fever"), NS("Intestinal Parasites"),
         NS("Tiku High"), NS("Neurotoxicity"), NS("Hepatotoxicity"),
         NS("Photosensitivity"), NS("Meta-Stim"), NS("Fungal Infection"),
         NS("Drunk"), NS("Hangover") }
+    local effects = {
+        "food_poisoning", "Dust Fever", "Intestinal Parasites",
+        "tiku_high", "Neurotoxicity", "Hepatotoxicity",
+        "Photosensitivity", "Meta-Stim", "Fungal Infection",
+        "Drunk", "Hangover" }
 
     -- #TODO: Replace the yes/no chain with a dropdown
     local function add_effect(clicked_yes, data_table, player, playername)
@@ -1505,7 +1524,7 @@ if __DEBUG__ then
             core.after(
                 0.1, function()
                     EXILE.yes_or_no(playername,
-                                      (" Do you want to add "..effects[i].."?"),
+                                      (" Do you want to add "..effect_names[i].."?"),
                                       add_effect,
                                       i)
             end)

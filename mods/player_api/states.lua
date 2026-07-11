@@ -52,6 +52,7 @@
     -- Callbacks for severity change. Can be a function or table of functions
     on_raise = func(pstate, statename, prev_severity),
     on_lower = { func(pstate, statename, prev_severity), func2, func3, ... },
+    on_add   = func(pstate, statename),
     on_clear = func(pstate, statename, prev_severity),
     on_timer = func(),
 
@@ -92,6 +93,15 @@ local health_S = core.get_translator("health")
 local function log(text)
     core.log("warning", "PLAYER_API: "..text)
 end
+
+-- Runs the function callback or callbacks
+local function do_callbacks(self, funcs, statename, old_value)
+    if not funcs then return end
+    if type(funcs) == "function" then  funcs(self, statename, old_value)
+    else for i = 1, #funcs do  funcs[i](self, statename, old_value) end
+    end
+end
+
 
 function player_api.register_state(state_table)
     if not state_table.progress and not state_table.severity then
@@ -186,6 +196,7 @@ function pstate.add(self, state, prog, sev)
         self.list[state].severity =
             progress_to_severity(state, self.list[state], prog)
     end
+    do_callbacks(self, stdef.on_add, state)
 end
 -- Create a simple state on-the-spot, without registering first
 function pstate.add_basic(self, state, label, priority, severity)
@@ -193,10 +204,10 @@ function pstate.add_basic(self, state, label, priority, severity)
         priority = -1 * math.abs(priority) -- Don't save anything yet
     end
     if statedefs[state] then
-        log("Attempted to add an already existing state: "..state)
+        self.list[state] = table.copy(statedefs[state]) -- just clone it, lol
         return
     end
-    statedefs[state] = {
+    statedefs[state] = { -- set up the basic state
         name = state, label = label, priority = priority or -1,
         severity = severity or 0
     }
@@ -250,14 +261,6 @@ end
 
 --------------------------------------------------------------------------
 -- Progress and severity
-
--- Runs the function callback or callbacks
-local function do_callbacks(self, funcs, statename, old_value)
-    if not funcs then return end
-    if type(funcs) == "function" then  funcs(self, statename, old_value)
-    else for i = 1, #funcs do  funcs[i](self, statename, old_value) end
-    end
-end
 
 -- Translates any number into a severity number
 -- If no number is specified, it checks the current progress
@@ -400,6 +403,10 @@ function pstate.add_progress(self, state, adjustment)
     end
     return true
 end
+function pstate.remove_progress(self, state, adjustment)
+    adjustment = adjustment * -1
+    pstate.add_progress(self, state, adjustment)
+end
 function pstate.get_progress(self, state)
     local stbl = self.list[state]
     return stbl.progress
@@ -429,6 +436,11 @@ function pstate.raise_severity(self, state)
         return true end
 
     local stbl = self.list[state] -- current state table
+    if not stbl then
+        self:add(state)
+        stbl = self.list[state]
+    end
+
     local stdef = statedefs[state]
     -- No definition/threshold? Just arbitrarily bump up severity 1 point, then
     if not stdef or not stdef.threshold then
@@ -441,7 +453,9 @@ function pstate.raise_severity(self, state)
     if not old_sev then return end
     local new_sev = old_sev + 1
 
-    if new_sev > ( #stdef.threshold + 1 ) then return end -- Max, no change
+    if new_sev > ( #stdef.threshold + 1 ) then
+        return -- Max, no change
+    end
 
     local diff = progress_range(state, stbl, old_sev)
     self:add_progress(state, diff)
@@ -452,6 +466,8 @@ function pstate.lower_severity(self, state)
         return true end
 
     local stbl = self.list[state] -- current state table
+    if not stbl then return end
+
     local stdef = statedefs[state]
 
     -- No definition/threshold? Just arbitrarily drop down severity 1 point, then
