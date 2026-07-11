@@ -740,12 +740,22 @@ function HEALTH.malus_bonus(player,meta)
     return stats
 end
 
+local path = core.get_modpath('health')
 -- load each lua file after most function definitions
-dofile(core.get_modpath('health')..'/health_states.lua')
-dofile(core.get_modpath('health')..'/health_effects.lua')
-dofile(core.get_modpath('health')..'/on_actions.lua')
-dofile(core.get_modpath('health')..'/hud.lua')
-dofile(core.get_modpath('health')..'/food.lua')
+dofile(path..'/health_states.lua')
+dofile(path..'/health_effects.lua')
+dofile(path..'/on_actions.lua')
+dofile(path..'/hud.lua')
+dofile(path..'/food.lua')
+
+local effects_folder = core.get_dir_list(path.."/effects")
+for _,file in pairs(effects_folder) do
+    -- run any lua file inside of "health/effects"
+    if file:sub(#file-3,#file) == ".lua" then
+        dofile(path.."/effects/"..file)
+    end
+end
+
 -----------------------------
 
 
