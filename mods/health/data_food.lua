@@ -245,7 +245,7 @@ HEALTH.harm_table = {
         {tags = 'Intestinal Parasites', ch = 0.01, sv = 1}
     },
     -- medicine/drugs
-    ["tech:tiku"] = {{tags = "tiku_high", sv = 25, ch = 1 }},
+    ["tech:tiku"] = {{tags = "tiku_high", prg = 25, ch = 1 }},
     ["tech:tang"] = {{tags = "Drunk", ch = 0.75, sv = 1}},
     ["tech:wooden_tang"] = {{tags = "Drunk", ch = 0.75, sv = 1}},
     -- cooked

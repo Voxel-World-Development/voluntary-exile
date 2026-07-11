@@ -20,7 +20,8 @@ local function tiku_on_raise_lower(state, stname)
         { ["r"] = 24, ["h"] = -8, ["m"] = -5, ["j"] = -5 },
     }
     local sev = state:get_severity(stname)
-    if not sev or sev == 0 then HEALTH.effect_stack["tiku_high"] = nil return end
+    if not sev or sev == 0 then
+        HEALTH.effect_stack[state.playername]["tiku_high"] = nil return end
     local effect = tiku_effects[sev]
 
     local stats = {}
@@ -28,8 +29,7 @@ local function tiku_on_raise_lower(state, stname)
     stats.hunger_rate = effect.h
     stats.move = effect.m
     stats.jump = effect.j
-    HEALTH.effect_stack["tiku_high"] = stats
-
+    HEALTH.add_effect_stack(state.playername, "tiku_high", stats)
     local meta = player:get_meta()
     local max_drunk = meta:get_int("max_hangover") or 0
     if max_drunk < sev then meta:set_int("max_hangover", sev) end
@@ -93,11 +93,12 @@ player_api.register_state({
     threshold = {  [0] = 10, 40, 60, 80 }, -- no effects on 0, tailing off
     label = NS("Tiku High"),
 
+    on_add = tiku_on_raise_lower,
     on_raise = tiku_on_raise_lower,
     on_lower = tiku_on_raise_lower,
     on_clear = function(state)
         local player = core.get_player_by_name(state.playername)
-        HEALTH.effect_stack["tiku_high"] = nil
+        HEALTH.effect_stack[state.playername]["tiku_high"] = nil
         local max_drunk = player:get_meta():get_int("max_hangover") or 0
         HEALTH.add_new_effect(player, {"Hangover", max_drunk})
     end,
@@ -112,3 +113,11 @@ player_api.register_state({
 
 })
 
+-- Restore HEALTH.effects_stack, until we're ready do away with it
+core.register_on_joinplayer(function(player)
+        local st = player_api.get_state(player)
+        local stname = "tiku_high"
+        if st:is(stname) then
+            tiku_on_raise_lower(st, stname)
+        end
+end)
