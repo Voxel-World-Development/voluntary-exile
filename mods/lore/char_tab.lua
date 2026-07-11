@@ -100,15 +100,17 @@ local function effects_fs(player)
     local y = 0.8
     local st = player_api.get_state(player)
     local labels = st:read_labels()
+    fs[#fs+1] =  "hypertext[0.85,0.8;5,3.5;statelist;"
+    local terminate = false
     for _, effect in ipairs(labels) do
-        y = y + 0.4
-        fs[#fs+1] = "label[0.8,"..y.."; "
-            .. effect[1]
-            .. (effect[1] ~= "" and " " or "") -- only add a space if effect[1] exists
-            .. (effect[2] or "").."]"
-    end
 
-    return table.concat(fs,"")
+        fs[#fs+1] = (terminate and "\n" or "" ) .. effect[1]
+            .. (effect[1] ~= "" and " " or "") -- only add a space if effect[1] exists
+            .. (effect[2] or "")
+        terminate = true
+    end
+    fs[#fs+1] = "]"
+    return table.concat(fs)
 end
 
 --get data and create form
