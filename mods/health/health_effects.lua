@@ -97,9 +97,27 @@ end
 --COMPONENT EFFECTS
 ------------------------------------------------------------------
 
-
+local vomit_presets = {
+    ["minor"]     = { 1, 3, 1, 10, 1, 5, 1, 5 },
+    ["worse"]     = { 1, 4, 1, 10, 1, 10, 1, 10 },
+    ["severe"]    = { 1, 5, 1, 10, 5, 10, 5, 10 },
+    ["crippling"] = { 5, 10, 1, 10, 5, 10, 5, 10 },
+}
 --throw up losing some food and water
-local function vomit(player, meta, repeat_min, repeat_max, delay_min, delay_max, t_min, t_max, h_min, h_max )
+function HEALTH.vomit(player, meta, param )
+    local repeat_min, repeat_max, delay_min, delay_max,
+        t_min, t_max, h_min, h_max
+    if type(param) == "string" then
+        if not vomit_presets[param] then
+            error("No such vomit preset: "..param)
+        end
+        repeat_min, repeat_max, delay_min, delay_max,
+            t_min, t_max, h_min, h_max = unpack(vomit_presets[param])
+    else
+        repeat_min, repeat_max, delay_min, delay_max,
+            t_min, t_max, h_min, h_max = unpack(param)
+    end
+
     --vomit repeatedly after time
     local life_num = get_life_num(meta)
 
@@ -130,10 +148,26 @@ local function vomit(player, meta, repeat_min, repeat_max, delay_min, delay_max,
     end
 end
 
+local stagger_presets = {
+    ["minor"]   = { 1, 1, 1, 5, 1 },     ["minor2x"] = { 1, 2, 1, 5, 1 },
+    ["minor3x"] = { 1, 3, 1, 5, 1 },     ["minor4x"] = { 1, 4, 1, 5, 1 },
+    ["worse"]   = { 1, 5, 1, 5, 3 },     ["severe"]   = { 5, 10, 0.5, 5, 4 },
+                ["crippling"]  = { 30, 60, 0.5, 1, 4},
+}
 
---stagger, make player hard to control
-local function stagger(player, meta, repeat_min, repeat_max,
-                       delay_min, delay_max, stag)
+-- Stagger, make player hard to control
+--  Takes a string name as above, or a custom table containing the values
+function HEALTH.stagger(player, meta, param)
+    local repeat_min, repeat_max, delay_min, delay_max, stag
+    if type(param) == "string" then
+        if not stagger_presets[param] then
+            error("No such stagger preset: "..param)
+        end
+        repeat_min, repeat_max, delay_min, delay_max, stag =
+            unpack(stagger_presets[param])
+    else
+        repeat_min, repeat_max, delay_min, delay_max, stag = unpack(param)
+    end
     local life_num = get_life_num(meta)
 
     local name = player:get_player_name()
@@ -160,10 +194,25 @@ local function stagger(player, meta, repeat_min, repeat_max,
     end
 end
 
+local organ_presets = {
+    ["minor"]   = { 1, 5, 1, 8, 1, 2 },  ["worse"]     = { 1, 3, 1, 8, 2, 3 },
+    ["severe"]  = { 1, 3, 1, 5, 1, 5 },  ["crippling"] = { 1, 2, 1, 5, 5, 8 }
+}
 
 --organ failure... time to die...
-local function organ_failure(player, repeat_min, repeat_max,
-                             delay_min, delay_max, dam_min, dam_max)
+function HEALTH.organ_failure(player, param)
+    local repeat_min, repeat_max, delay_min, delay_max, dam_min, dam_max
+    if type(param) == "string" then
+        if not organ_presets[param] then
+            error("No such organ failure preset: "..param)
+        end
+        repeat_min, repeat_max, delay_min, delay_max, dam_min, dam_max =
+            unpack(organ_presets[param])
+    else
+        repeat_min, repeat_max, delay_min, delay_max, dam_min, dam_max =
+            unpack(param)
+    end
+
     local life_num = get_life_num(player)
 
     local ranrep = random(repeat_min, repeat_max)
@@ -433,7 +482,7 @@ function HEALTH.food_poisoning(order, player, meta, effects_list, stats)
         jum = jum - 2
         --some vomiting
         if random()<0.3 then
-            vomit(player, meta, 1, 3, 1, 10, 1, 5, 1, 5 )
+            HEALTH.vomit(player, meta, "minor" )
         end
 
     elseif order == 2 then
@@ -443,7 +492,7 @@ function HEALTH.food_poisoning(order, player, meta, effects_list, stats)
         jum = jum - 4
         --some vomiting
         if random()<0.6 then
-            vomit(player, meta, 1, 4, 1, 10, 1, 10, 1, 10 )
+            HEALTH.vomit(player, meta, "worse" )
         end
 
     elseif order == 3 then
@@ -456,9 +505,9 @@ function HEALTH.food_poisoning(order, player, meta, effects_list, stats)
             temp = temp + random(2,3)
         end
         --vomiting
-        vomit(player, meta, 1, 5, 1, 10, 5, 10, 5, 10 )
+        HEALTH.vomit(player, meta, "severe" )
         --mild staggering
-        stagger(player, meta, 1, 5, 1, 5, 3)
+        HEALTH.stagger(player, meta, "worse")
 
     elseif order == 4 then
         --slow recovery, movement
@@ -470,9 +519,9 @@ function HEALTH.food_poisoning(order, player, meta, effects_list, stats)
             temp = temp + random(2,3)
         end
         --vomiting
-        vomit(player, meta, 5, 10, 1, 10, 5, 10, 5, 10 )
+        HEALTH.vomit(player, meta, "crippling")
         --mild staggering
-        stagger(player, meta, 1, 5, 1, 5, 3)
+        HEALTH.stagger(player, meta, "worse")
     end
 
 
@@ -697,7 +746,7 @@ function HEALTH.drunk(order, player, meta, effects_list, stats)
         mov = mov - 2
         jum = jum - 5
         --mild staggering
-        stagger(player, meta, 1, 5, 1, 5, 3)
+        HEALTH.stagger(player, meta, "worse")
 
     elseif order == 2 then
         if max_drunk < 2 then
@@ -709,7 +758,7 @@ function HEALTH.drunk(order, player, meta, effects_list, stats)
         mov = mov - 5
         jum = jum - 10
         --staggering
-        stagger(player, meta, 5, 10, 0.5, 5, 4)
+        HEALTH.stagger(player, meta, "severe")
 
     elseif order == 3 then
         if max_drunk < 3 then
@@ -722,10 +771,10 @@ function HEALTH.drunk(order, player, meta, effects_list, stats)
         jum = jum - 15
         --vomit chance
         if random()<0.5 then
-            vomit(player, meta, 1, 3, 1, 10, 1, 5, 1, 5 )
+            HEALTH.vomit(player, meta, "minor" )
         end
         --major staggering
-        stagger(player, meta, 30, 60, 0.5, 1, 4)
+        HEALTH.stagger(player, meta, "crippling")
 
     elseif order == 4 then
         if max_drunk < 4 then
@@ -739,16 +788,16 @@ function HEALTH.drunk(order, player, meta, effects_list, stats)
         jum = jum - 20
 
         --vomiting and hypothermia
-        vomit(player, meta, 1, 5, 1, 10, 5, 10, 5, 10 )
+        HEALTH.vomit(player, meta, "severe" )
         if temp >= 34 then
             temp = temp - random(1,3)
         end
         --damage
         if random()<0.25 then
-            organ_failure(player, 1, 3, 1, 8, 2, 3)
+            HEALTH.organ_failure(player, "worse")
         end
         --major staggering
-        stagger(player, meta, 30, 60, 0.5, 1, 4)
+        HEALTH.stagger(player, meta, "crippling")
 
     end
 
@@ -804,13 +853,13 @@ function HEALTH.hangover(order, player, meta, effects_list, stats)
         mov = mov - 6
         jum = jum - 6
         --mild staggering
-        stagger(player, meta, 1, 5, 1, 5, 3)
+        HEALTH.stagger(player, meta, "worse")
 
     elseif order == 4 then
         mov = mov - 8
         jum = jum - 8
         --mild staggering
-        stagger(player, meta, 1, 5, 1, 5, 3)
+        HEALTH.stagger(player, meta, "worse")
 
     end
 
@@ -936,16 +985,16 @@ local function tiku_high_on_timer(state, stname)
     meta:set_string("temperature", temp)
 
     if sev == 3 then
-        stagger(player, meta, 1, 5, 1, 5, 3)
+        HEALTH.stagger(player, meta, "worse")
     elseif sev == 4 then
-        stagger(player, meta, 30, 60, 0.5, 1, 4)
+        HEALTH.stagger(player, meta, "crippling")
         --vomit chance
         if random()<0.75 then
-            vomit(player, meta, 1, 3, 1, 10, 1, 5, 1, 5 )
+            HEALTH.vomit(player, meta, "minor" )
         end
         --damage
         if random()<0.33 then
-            organ_failure(player, 1, 5, 1, 8, 1, 2)
+            HEALTH.organ_failure(player, "minor")
         end
     end
 end
@@ -996,17 +1045,17 @@ function HEALTH.neurotoxicity(order, player, meta, effects_list, stats)
         mov = mov - 7
         jum = jum - 7
         --major staggering
-        stagger(player, meta, 10, 15, 0.3, 1, 4)
+        HEALTH.stagger(player, meta, {10, 15, 0.3, 1, 4})
 
     elseif order == 2 then
         --restrict movement
         mov = mov - 15
         jum = jum - 15
         --major staggering
-        stagger(player, meta, 20, 30, 0.3, 1, 4)
+        HEALTH.stagger(player, meta, {20, 30, 0.3, 1, 4})
         --damage
         if random()<0.05 then
-            organ_failure(player, 1, 3, 1, 5, 1, 5)
+            HEALTH.organ_failure(player, "severe")
         end
 
     elseif order == 3 then
@@ -1014,10 +1063,10 @@ function HEALTH.neurotoxicity(order, player, meta, effects_list, stats)
         mov = mov - 30
         jum = jum - 30
         --major staggering
-        stagger(player, meta, 50, 60, 0.3, 1, 4)
+        HEALTH.stagger(player, meta, {50, 60, 0.3, 1, 4})
         --damage
         if random()<0.25 then
-            organ_failure(player, 1, 3, 1, 5, 1, 5)
+            HEALTH.organ_failure(player, "severe")
         end
 
     elseif order == 4 then
@@ -1025,9 +1074,9 @@ function HEALTH.neurotoxicity(order, player, meta, effects_list, stats)
         mov = mov - 30
         jum = jum - 30
         --major staggering
-        stagger(player, meta, 50, 60, 0.3, 1, 4)
+        HEALTH.stagger(player, meta, {50, 60, 0.3, 1, 4})
         --damage
-        organ_failure(player, 1, 3, 1, 5, 1, 5)
+        HEALTH.organ_failure(player, "severe")
 
     end
 
@@ -1069,46 +1118,46 @@ function HEALTH.hepatotoxicity(order, player, meta, effects_list, stats)
     if random()<0.3 then
 
         if order == 1 then
-            vomit(player, meta, 2, 6, 0.75, 3, 1, 2, 5, 10 )
+            HEALTH.vomit(player, meta, { 2, 6, 0.75, 3, 1, 2, 5, 10 })
             mov = mov - 7
             jum = jum - 7
             r_rate = r_rate - 7
             h_rate = h_rate - 1
             --damage
             if random()<0.05 then
-                organ_failure(player, 1, 2, 1, 5, 5, 8)
+                HEALTH.organ_failure(player, "crippling")
             end
 
         elseif order == 2 then
-            vomit(player, meta, 5, 10, 0.75, 3, 1, 5, 10, 20 )
+            HEALTH.vomit(player, meta, { 5, 10, 0.75, 3, 1, 5, 10, 20 })
             mov = mov - 15
             jum = jum - 15
             r_rate = r_rate - 15
             h_rate = h_rate - 3
             --damage
             if random()<0.25 then
-                organ_failure(player, 1, 2, 1, 5, 5, 8)
+                HEALTH.organ_failure(player, "crippling")
             end
 
         elseif order == 3 then
-            vomit(player, meta, 10, 20, 0.75, 3, 1, 5, 20, 40 )
+            HEALTH.vomit(player, meta, { 10, 20, 0.75, 3, 1, 5, 20, 40 })
             mov = mov - 30
             jum = jum - 30
             r_rate = r_rate - 30
             h_rate = h_rate - 6
             --damage
             if random()<0.5 then
-                organ_failure(player, 1, 2, 1, 5, 5, 8)
+                HEALTH.organ_failure(player, "crippling")
             end
 
         elseif order == 4 then
-            vomit(player, meta, 10, 20, 0.75, 3, 2, 10, 40, 60 )
+            HEALTH.vomit(player, meta, { 10, 20, 0.75, 3, 2, 10, 40, 60 })
             mov = mov - 30
             jum = jum - 30
             r_rate = r_rate - 60
             h_rate = h_rate - 6
             --damage
-            organ_failure(player, 1, 2, 1, 5, 5, 8)
+            HEALTH.organ_failure(player, "crippling")
 
         end
 
@@ -1157,22 +1206,22 @@ function HEALTH.photosensitivity(order, player, meta, effects_list, stats)
         if order == 1 then
             h_rate = h_rate - 3
             r_rate = r_rate - 8
-            stagger(player, meta, 1, 2, 1, 5, 1)
+            HEALTH.stagger(player, meta, "minor")
 
         elseif order == 2 then
             h_rate = h_rate - 6
             r_rate = r_rate - 12
-            stagger(player, meta, 1, 3, 1, 5, 1)
+            HEALTH.stagger(player, meta, "minor2x")
 
         elseif order == 3 then
             h_rate = h_rate - 12
             r_rate = r_rate - 24
-            stagger(player, meta, 1, 2, 1, 5, 1)
+            HEALTH.stagger(player, meta, "minor3x")
 
         elseif order == 4 then
             h_rate = h_rate - 9
             r_rate = r_rate - 48
-            stagger(player, meta, 1, 4, 1, 5, 1)
+            HEALTH.stagger(player, meta, "minor4x")
         end
 
     end
