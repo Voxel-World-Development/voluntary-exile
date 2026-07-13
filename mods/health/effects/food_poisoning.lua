@@ -72,9 +72,6 @@ player_api.register_state({
     on_timer = food_poison_on_timer,
 
     timer_min = 3, timer_max = 6,
-
-    -- Text labels (translation strings), nil entries will just be blank
-
 })
 
 -- Restore HEALTH.effects_stack, until we're ready do away with it
