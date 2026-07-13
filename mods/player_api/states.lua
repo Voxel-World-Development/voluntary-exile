@@ -497,9 +497,10 @@ function pstate.set_severity(self, state, new_value)
     end
     local severity = stbl.severity or stdef.severity
         or progress_to_severity(state, stbl)
-    if not severity then return false end
-    -- #FIXME: Setting severity to nil clears the state, do we want this?
-    -- Or do we want to require explicit use of pstate:clear(state) ?
+    if not severity then
+        log("Attempted to set severity of "..state.." to nil")
+        return false
+    end
     if not new_value then change_severity(self, state) return true end
 
     stbl.severity = severity -- load defaults into the pstate table
