@@ -299,11 +299,13 @@ local function progress_range(name, statetable, sev)
 
     local top = threshold[sev]
     local bottom = threshold[sev-1]
-    if not top then -- We're at the top, invent an upper cap
+    if not top then top = stdef.progress_max end -- We're at the top?
+    if not top then -- No progress_max, so invent an upper cap
         local lower = threshold[sev - 2]
         top = bottom + (bottom - lower)
     end
-    if not bottom then -- We're at the 1 or 0 stage, no lower cap this time
+    if not bottom then bottom = stdef.progress_min end -- At stage 0 or 1
+    if not bottom then -- Without progress min & there's no lower end this time
         local higher = threshold[sev + 1]
         bottom = top - (higher - top)
     end
