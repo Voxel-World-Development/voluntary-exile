@@ -256,8 +256,9 @@ core.override_item(
                 end
 
                 --food poisoning
+                local st = player_api.get_state(clicker)
                 if ran() < c then
-                    HEALTH.add_new_effect(clicker, {"Food Poisoning", 1})
+                    st:raise_severity("food_poisoning")
                 end
 
                 --parasites
