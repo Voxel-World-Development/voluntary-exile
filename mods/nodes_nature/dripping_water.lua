@@ -165,9 +165,10 @@ local drop_entity = {
             end
             self.object:remove()
 
+            local st = player_api.get_state(puncher)
             --food poisoning
-            if random() < 0.005 then
-                HEALTH.add_new_effect(puncher, {"Food Poisoning", 1})
+            if st and random() < 0.05 then
+                st:add_progress("food_poisoning", 2)
             end
 
             --parasites
