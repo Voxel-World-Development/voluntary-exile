@@ -47,7 +47,7 @@ local function tiku_high_on_timer(state, stname)
     if not player then return end
 
     local sev = state:get_severity(stname)
-    -- small chance of getting worse, otherwise recover (-5 to +2 progress)
+    -- small chance of getting worse, otherwise recover (-3 to +1 progress)
     if random() > 0.5 then state:add_progress(stname, random(1, 5) - 4) end
 
     if sev == 0 then

@@ -93,8 +93,9 @@ local function get_health_effect_data(datat,name)
     return effects
 end
 
+-- Here goes how the food do
 local function food_do(user, name, st, fooddo_table, which)
-    local effects = get_health_effect_data(fooddo_table,name)
+    local effects = get_health_effect_data(fooddo_table, name)
     if not effects then return end -- got nothin'
     -- iterate through effects and add upon chance
     for _,effect in pairs(effects) do
