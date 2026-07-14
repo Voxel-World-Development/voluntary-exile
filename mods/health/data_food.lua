@@ -246,8 +246,8 @@ HEALTH.harm_table = {
     },
     -- medicine/drugs
     ["tech:tiku"] = {{tags = "tiku_high", prg = 25, ch = 1 }},
-    ["tech:tang"] = {{tags = "Drunk", ch = 0.75, sv = 1}},
-    ["tech:wooden_tang"] = {{tags = "Drunk", ch = 0.75, sv = 1}},
+    ["tech:tang"] = {{tags = "drunk", prg = {10,25}, ch = 1 }},
+    ["tech:wooden_tang"] = {{tags = "drunk", prg = {10,25}, ch = 1 }},
     -- cooked
     ["nodes_nature:sea_lettuce_cooked"] = {
         {tags = "food_poisoning", ch = 0.002, sv = 1}
@@ -287,7 +287,7 @@ HEALTH.harm_table = {
     ["nodes_nature:sasaran_fruit"] = {
         {tags = "food_poisoning", ch = 0.08, sv = 1}
     },
-    ["nodes_nature:tangkal_fruit"] = {bm_fp, {"Drunk", ch = 0.005, sv = 1}},
+    ["nodes_nature:tangkal_fruit"] = {bm_fp, {"drunk", ch = 0.5, prg = 4}},
     ["nodes_nature:panasee_fruit"] = {bm_fp},
     -- #TODO: add mild stimulant for Amma (like coffee)?
     ["nodes_nature:amma_fruit"] = {bm_fp},

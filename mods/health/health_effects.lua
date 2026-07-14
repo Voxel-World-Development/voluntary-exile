@@ -1509,10 +1509,10 @@ if __DEBUG__ then
         NS("Photosensitivity"), NS("Meta-Stim"), NS("Fungal Infection"),
         NS("Drunk"), NS("Hangover") }
     local effects = {
-        "food_poisoning", "Dust Fever", "Intestinal Parasites",
+        "food_poisoning", "dust_fever", "Intestinal Parasites",
         "tiku_high", "Neurotoxicity", "Hepatotoxicity",
-        "Photosensitivity", "Meta-Stim", "Fungal Infection",
-        "Drunk", "Hangover" }
+        "Photosensitivity", "Meta-Stim", "fungal_infection",
+        "drunk", "Hangover" }
 
     -- #TODO: Replace the yes/no chain with a dropdown
     local function add_effect(clicked_yes, data_table, player, playername)

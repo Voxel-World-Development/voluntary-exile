@@ -647,8 +647,15 @@ if core.settings:get_bool("exile_debug") ~= true then return end
     core.register_chatcommand("states", {
     description = "Show your player states",
     privs = { debug = true },
-    func = function(name, _param)
-        print(dump(player_api.get_state_by_name(name).list))
+    func = function(name, param)
+        local st = player_api.get_state_by_name(name)
+        if param ~= "" and st:is(param) then
+            print(dump(st.list[param]))
+            return true, "Dumped values for "..param
+        elseif param ~= "" then
+            return false, "State "..param.." is not applied to you"
+        end
+        print(dump(st.list))
     end
     })
 
@@ -693,7 +700,7 @@ if core.settings:get_bool("exile_debug") ~= true then return end
     params = "<statename> <clear/lower>",
     func = function(name, param)
         local stname, lower = unpack(param:split(" ", false, 1))
-        local not_group = stname:sub(1,6) ~= "group:"
+        local not_group = ( stname and stname:sub(1,6) ) ~= "group:"
         if not statedefs[stname] and not_group then
             return false, "No such state: "..param
             end
@@ -777,5 +784,5 @@ if not core.settings:has("exile_test_states") then return end
 
 --[[
 local modpath = core.get_modpath(core.get_current_modname())
-loadfile(modpath.."/statetest.lua")(statedefs)
+loadfile(modpath.."/test-states.lua")(statedefs)
 ]]--
