@@ -173,7 +173,7 @@ local drop_entity = {
 
             --parasites
             if random() < 0.001 then
-                HEALTH.add_new_effect(puncher, {"Intestinal Parasites"})
+                HEALTH.add_new_effect(puncher, {"intestinal_parasites"})
             end
 
         end

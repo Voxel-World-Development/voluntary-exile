@@ -51,8 +51,7 @@ local function tiku_high_on_timer(state, stname)
     if random() > 0.5 then state:add_progress(stname, random(1, 5) - 4) end
 
     if sev == 0 then
-        if state:get_progress(stname) == 0 then state:clear(stname) end
-        return
+        if state:get_progress(stname) == 0 then state:clear(stname) return end
     end
 
     if random() < audio[sev].chance then
@@ -100,7 +99,7 @@ player_api.register_state({
         local player = core.get_player_by_name(state.playername)
         HEALTH.effect_stack[state.playername]["tiku_high"] = nil
         local max_drunk = player:get_meta():get_int("max_hangover") or 0
-        HEALTH.add_new_effect(player, {"Hangover", max_drunk})
+        HEALTH.add_new_effect(player, {"hangover", max_drunk * 20 })
     end,
     on_timer = tiku_high_on_timer,
 

@@ -38,8 +38,7 @@ local function drunk_on_timer(state, stname)
     if random() > 0.5 then state:remove_progress(stname, random(1, 3)) end
 
     if sev == 0 then
-        if state:get_progress(stname) == 0 then state:clear(stname) end
-        return
+        if state:get_progress(stname) == 0 then state:clear(stname) return end
     end
 
     local meta = player:get_meta()
@@ -82,7 +81,7 @@ player_api.register_state({
         local player = core.get_player_by_name(state.playername)
         HEALTH.effect_stack[state.playername]["drunk"] = nil
         local max_drunk = player:get_meta():get_int("max_hangover") or 0
-        HEALTH.add_new_effect(player, {"Hangover", max_drunk})
+        HEALTH.add_new_effect(player, {"hangover", max_drunk * 20 })
     end,
     on_timer = drunk_on_timer,
 

@@ -1,0 +1,40 @@
+local NS = function (s) return s end
+local random = math.random
+
+local function iparasites_on_add(state, stname, _previous_severity)
+    local stats = { recover_rate = -2, heal_rate = -6 }
+    HEALTH.add_effect_stack(state.playername, stname, stats)
+end
+local function iparasites_on_timer(state, stname)
+    if random() < 0.05 then -- chance to reveal it, avg 1 day to spot symptoms
+        state.list[stname].label = NS("Intestinal Parasites")
+    end
+    if random() < 0.001 then -- and the chance to recover on your own w/o meds
+        state:clear(stname) -- .001 averages to 50 days, hope you got medicine
+    end
+end
+
+player_api.register_state({
+    name = "intestinal_parasites",
+    priority = 1,
+    severity = 0,
+    --label = NS("Intestinal Parasites"),
+    severity_txt = { "", "", "", "" }, -- blank #TODO: remove default sev_txt?
+
+    on_add = iparasites_on_add,
+    on_clear = function(state)
+        HEALTH.effect_stack[state.playername][state] = nil
+    end,
+    on_timer = iparasites_on_timer,
+
+    timer = 60,
+})
+
+-- Restore HEALTH.effects_stack, until we're ready do away with it
+core.register_on_joinplayer(function(player)
+        local st = player_api.get_state(player)
+        local stname = "intestinal_parasites"
+        if st:is(stname) then
+            iparasites_on_add(st, stname)
+        end
+end)

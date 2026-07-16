@@ -263,7 +263,7 @@ core.override_item(
 
                 --parasites
                 if ran() < c2 then
-                    HEALTH.add_new_effect(clicker, {"Intestinal Parasites"})
+                    HEALTH.add_new_effect(clicker, {"intestinal_parasites"})
                 end
             end
         end
