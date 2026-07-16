@@ -56,8 +56,9 @@
     on_clear = func(pstate, statename, prev_severity),
     on_timer = func(),
 
-    timer_min = 1, -- Set number of seconds for timer func calls
-    timer_max = 1, -- Defaults to once every second if these are unset
+    timer = 1, -- Set number of seconds for timer func calls
+    timer_min = 1, -- Alternately, set a lower and upper bound for the timer
+    timer_max = 1, -- Actual timer is rolled randomly between these, each time
 
     -- Text labels (translation strings), nil entries will just be blank
     severity_txt = {
@@ -567,6 +568,8 @@ function pstate.read_labels(self)
                 else
                     table.insert(pri_order[pri], { label.." ", sevname })
                 end
+            else
+                table.insert(pri_order[pri], { label })
             end
         end
     end
@@ -623,7 +626,8 @@ local function player_state_timer(dtime)
                 data.timer = data.timer - 1
                 if data.timer <= 0 then
                     do_callbacks(state, stdef.on_timer, stname)
-                    if stdef.timer_min and stdef.timer_max then
+                    if stdef.timer then data.timer = stdef.timer
+                    elseif stdef.timer_min and stdef.timer_max then
                         data.timer = math.random(stdef.timer_min,
                                                  stdef.timer_max)
                     else data.timer = 1 end
@@ -694,27 +698,30 @@ if core.settings:get_bool("exile_debug") ~= true then return end
     end
     })
 
-    core.register_chatcommand("state_change", {
+    core.register_chatcommand("statechange", {
     description = "Raise/lower/clear a state's current level.",
     privs = { debug = true },
-    params = "<statename> <clear/lower>",
+    params = "<statename> <raise/clear/lower>",
     func = function(name, param)
-        local stname, lower = unpack(param:split(" ", false, 1))
+        local stname, change = unpack(param:split(" ", false, 1))
         local not_group = ( stname and stname:sub(1,6) ) ~= "group:"
         if not statedefs[stname] and not_group then
-            return false, "No such state: "..param
+            return false, "No such state: "..stname
             end
         local st = player_api.get_state_by_name(name)
-        if not st:is(stname) and not_group then
-            return false, "That state is not active for you"
-            end
         local out ;  local text = "No effect"
-        if lower == "clear" then
-            out = st:clear(stname)
-            if out then text = "Cleared "..stname end
-        elseif not lower then
+
+        if change == "raise" then
             out = st:raise_severity(stname)
             if out then text = "Raised severity of "..stname end
+
+        elseif not st:is(stname) and not_group then
+            return false, "That state is not active for you"
+
+        elseif change == "clear" then
+            out = st:clear(stname)
+            if out then text = "Cleared "..stname end
+
         else
             out = st:lower_severity(stname)
             if out then text = "Lowered severity of "..stname end

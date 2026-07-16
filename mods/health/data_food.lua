@@ -242,7 +242,7 @@ HEALTH.harm_table = {
 
     ["tech:yolk_and_albumen"] = {
         {tags = 'food_poisoning', ch = 0.5, sv = 1},
-        {tags = 'Intestinal Parasites', ch = 0.01, sv = 1}
+        {tags = 'intestinal_parasites', ch = 0.01, sv = 1}
     },
     -- medicine/drugs
     ["tech:tiku"] = {{tags = "tiku_high", prg = 25, ch = 1 }},
@@ -422,12 +422,12 @@ HEALTH.harm_table = {
     -- sea plants
     ["nodes_nature:sea_lettuce"] = {
         {tags = "food_poisoning", ch = 0.050, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.010}
+        {tags = "intestinal_parasites", ch = 0.010}
     },
     -- meats
     ["animals:carcass_invert_small"] = {
         {tags = "food_poisoning", ch = 0.1, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.01, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.01, sv = 1}
     },
     ["animals:carcass_invert_small_cooked"] = {
         {tags = "food_poisoning", ch = 0.002, sv = 1}
@@ -435,7 +435,7 @@ HEALTH.harm_table = {
     ["animals:carcass_invert_small_burned"] = {bm_fp},
     ["animals:carcass_invert_large"] = {
         {tags = "food_poisoning", ch = 0.2, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.02, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.02, sv = 1}
     },
     ["animals:carcass_invert_large_cooked"] = {
         {tags = "food_poisoning", ch = 0.002, sv = 1}
@@ -443,7 +443,7 @@ HEALTH.harm_table = {
     ["animals:carcass_invert_large_burned"] = {bm_fp},
     ["animals:carcass_bird_small"] = {
         {tags = "food_poisoning", ch = 0.05, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.02, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.02, sv = 1}
     },
     ["animals:carcass_bird_small_cooked"] = {
         {tags = "food_poisoning", 0.002, sv = 1}
@@ -451,7 +451,7 @@ HEALTH.harm_table = {
     ["animals:carcass_bird_small_burned"] = {bm_fp},
     ["animals:carcass_fish_small"] = {
         {tags = "food_poisoning", ch = 0.05, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.02, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.02, sv = 1}
     },
     ["animals:carcass_fish_small_cooked"] = {
         {tags = "food_poisoning", ch = 0.002, sv = 1}
@@ -459,7 +459,7 @@ HEALTH.harm_table = {
     ["animals:carcass_fish_small_burned"] = {bm_fp},
     ["animals:carcass_fish_large"] = {
         {tags = "food_poisoning", ch = 0.1, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.04, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.04, sv = 1}
     },
     ["animals:carcass_fish_large_cooked"] = {
         {tags = "food_poisoning", ch = 0.004, sv = 1}
@@ -470,35 +470,35 @@ HEALTH.harm_table = {
     -- eggs
     ["animals:darkasthaan_eggs"] = {
         {tags = "food_poisoning", ch = 0.1, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.01, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.01, sv = 1}
     },
     ["animals:gundu_eggs"] = {
         {tags = "food_poisoning", ch = 0.05, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.1, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.1, sv = 1}
     },
     ["animals:impethu_eggs"] = {
         {tags = "food_poisoning", ch = 0.1, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.1, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.1, sv = 1}
     },
     ["animals:kubwakubwa_eggs"] = {
         {tags = "food_poisoning", ch = 0.1, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.01, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.01, sv = 1}
     },
     ["animals:pegasun_eggs"] = {
         {tags = "food_poisoning", ch = 0.02, sv = {1, 2}},
-        {tags = "Intestinal Parasites", ch = 0.005, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.005, sv = 1}
     },
     ["animals:chichasa_eggs"] = {
         {tags = "food_poisoning", ch = 0.02, sv = {1, 2}},
-        {tags = "Intestinal Parasites", ch = 0.005, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.005, sv = 1}
     },
     ["animals:sarkamos_eggs"] = {
         {tags = "food_poisoning", ch = 0.3, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.05, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.05, sv = 1}
     },
     ["animals:sneachan_eggs"] = {
         {tags = "food_poisoning", ch = 0.5, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.5, sv = 1}
+        {tags = "intestinal_parasites", ch = 0.5, sv = 1}
     }
 }
 
@@ -512,7 +512,7 @@ HEALTH.cure_table = {
     },
     -- merki is anti-parasitic
     ["nodes_nature:merki"] =
-        {{tags = "Intestinal Parasites", ch = 0.15, sv = 1}},
+        {{tags = "intestinal_parasites", ch = 0.15, sv = 1}},
     -- medicine/drugs
     -- cure/reduce food poisoning and infections
     ["tech:herbal_medicine"] = {
@@ -532,6 +532,6 @@ HEALTH.cure_table = {
                 -- only cure if chance is less than 75%, sv is 1 base (mild cure)
                 return cure
             end
-        end, {tags = "Intestinal Parasites", ch = 0.33, sv = 1}
+        end, {tags = "intestinal_parasites", ch = 0.33, sv = 1}
     }
 }
