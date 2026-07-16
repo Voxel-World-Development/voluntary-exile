@@ -255,34 +255,34 @@ HEALTH.harm_table = {
     -- fruits (not fruting)
     ["nodes_nature:obesa_fruit"] = {bm_fp},
     ["nodes_nature:muhle_fruit"] = {
-        {tags = "Photosensitivity", ch = 0.001, sv = 1}
+        {tags = "photosensitivity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:salia_fruit"] =
-        {{tags = "Neurotoxicity", ch = 0.001, sv = 1}},
+        {{tags = "neurotoxicity", ch = 0.001, sv = 1}},
     ["nodes_nature:ziarnoplon_fruit"] = {
         {tags = "food_poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:srebroplon_fruit"] = {
         {tags = "food_poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:wrotycz_fruit"] = {
         {tags = "food_poisoning", ch = 0.1, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.005, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.005, sv = 1}
     },
     ["nodes_nature:momo_fruit"] = {bm_fp},
     ["nodes_nature:barszcz_fruit"] = {
         {tags = "food_poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = {1, 2}}
+        {tags = "hepatotoxicity", ch = 0.1, sv = {1, 2}}
     },
     ["nodes_nature:malina_fruit"] = {bm_fp},
     ["nodes_nature:yellow_malina_fruit"] = {bm_fp},
     ["nodes_nature:malinka_fruit"] = {bm_fp},
     -- tree fruits
     ["nodes_nature:maraka_fruit"] = {
-        bm_fp, {tags = "Hepatotoxicity", ch = 0.005, sv = {1, 4}},
-        {tags = "Photosensitivity", ch = 0.3, sv = 1}
+        bm_fp, {tags = "hepatotoxicity", ch = 0.005, sv = {1, 4}},
+        {tags = "photosensitivity", ch = 0.3, sv = 1}
     },
     ["nodes_nature:sasaran_fruit"] = {
         {tags = "food_poisoning", ch = 0.08, sv = 1}
@@ -294,51 +294,51 @@ HEALTH.harm_table = {
     -- #TODO: add medicinal effect to tulatula?
     ["nodes_nature:tulatula_fruit"] = {bm_fp},
     ["nodes_nature:daoja_fruit"] = {
-        bm_fp, {tags = "Hepatotoxicity", ch = 0.2, sv = 1}
+        bm_fp, {tags = "hepatotoxicity", ch = 0.2, sv = 1}
     },
     -- seeds
     ["nodes_nature:vansano_seed"] = {bm_fp},
     ["nodes_nature:tikusati_seed"] = {bm_fp},
     -- mushrooms
     ["nodes_nature:nebiyi"] = {
-        bm_fp, {tags = "Hepatotoxicity", ch = 0.75, sv = {1, 4}}
+        bm_fp, {tags = "hepatotoxicity", ch = 0.75, sv = {1, 4}}
     },
     ["nodes_nature:marbhan"] = {
-        bm_fp, {tags = "Neurotoxicity", ch = 0.75, sv = {1, 4}}
+        bm_fp, {tags = "neurotoxicity", ch = 0.75, sv = {1, 4}}
     },
     ["nodes_nature:merki"] = {bm_fp},
     ["nodes_nature:zufani"] = {{tags = "food_poisoning", ch = 0.01, sv = 1}},
     -- plants
     ["nodes_nature:tikusati"] = {bm_fp},
-    ["nodes_nature:gevaari"] = {bm_fp, {tags = "Hepatotoxicity", ch = 1, sv = 1}},
+    ["nodes_nature:gevaari"] = {bm_fp, {tags = "hepatotoxicity", ch = 1, sv = 1}},
     ["nodes_nature:obesa"] = {
         {tags = "food_poisoning", ch = 0.5, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.001, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:obesa_flowering"] = {
         {tags = "food_poisoning", ch = 0.5, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.001, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:obesa_fruitless"] = {
         {tags = "food_poisoning", ch = 0.5, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.001, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:ziarnoplon_flowering"] = {
         {tags = "food_poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:ziarnoplon_fruiting"] = {
         {tags = "food_poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:ziarnoplon_fruitless"] = {bm_fp},
     ["nodes_nature:srebroplon_flowering"] = {
         {tags = "food_poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:srebroplon_fruiting"] = {
         {tags = "food_poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:srebroplon_fruitless"] = {bm_fp},
     ["nodes_nature:hakimi_flowering"] = {bm_fp},
@@ -363,42 +363,42 @@ HEALTH.harm_table = {
     ["nodes_nature:damo_seedling5"] = {bm_fp},
 
     ["nodes_nature:fretin_seedling1"] = {
-        {tags = "Photosensitivity", ch = 0.001, sv = 1}
+        {tags = "photosensitivity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:fretin_seedling2"] = {
-        {tags = "Photosensitivity", ch = 0.002, sv = 1}
+        {tags = "photosensitivity", ch = 0.002, sv = 1}
     },
     ["nodes_nature:fretin_seedling3"] = {
-        {tags = "Photosensitivity", ch = 0.003, sv = 1}
+        {tags = "photosensitivity", ch = 0.003, sv = 1}
     },
     ["nodes_nature:fretin_seedling4"] = {
-        {tags = "Photosensitivity", ch = 0.004, sv = 1}
+        {tags = "photosensitivity", ch = 0.004, sv = 1}
     },
     ["nodes_nature:fretin_seedling5"] = {
-        {tags = "Photosensitivity", ch = 0.005, sv = 1}
+        {tags = "photosensitivity", ch = 0.005, sv = 1}
     },
 
     ["nodes_nature:momo_fruiting"] = {bm_fp},
     ["nodes_nature:momo_fruitless"] = {bm_fp},
     ["nodes_nature:momo_flowering"] = {
         {tags = "food_poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.3, sv = {1, 2}}
+        {tags = "hepatotoxicity", ch = 0.3, sv = {1, 2}}
     },
     ["nodes_nature:barszcz_fruiting"] = {
         {tags = "food_poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = {1, 2}}
+        {tags = "hepatotoxicity", ch = 0.1, sv = {1, 2}}
     },
     ["nodes_nature:barszcz_fruitless"] = {
         {tags = "food_poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = {1, 2}}
+        {tags = "hepatotoxicity", ch = 0.1, sv = {1, 2}}
     },
     ["nodes_nature:barszcz_flowering"] = {
         {tags = "food_poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = {1, 2}}
+        {tags = "hepatotoxicity", ch = 0.1, sv = {1, 2}}
     },
     ["nodes_nature:barszcz_root"] = {
         {tags = "food_poisoning", ch = 0.01, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.01, sv = {1, 2}}
+        {tags = "hepatotoxicity", ch = 0.01, sv = {1, 2}}
     },
     ["nodes_nature:rzepicha_fruitless"] = {
         {tags = "food_poisoning", ch = 0.35, sv = {1,2}}
@@ -407,16 +407,16 @@ HEALTH.harm_table = {
         {tags = "food_poisoning", ch = 0.35, sv = {1,2}}
     },
     ["nodes_nature:rhuya_fruit"] = {
-        {tags = "Neurotoxicity", ch = 0.6, sv = {1,2}},
-        {tags = "Hepatotoxicity", ch = 0.35, sv = {1,3}},
+        {tags = "neurotoxicity", ch = 0.6, sv = {1,2}},
+        {tags = "hepatotoxicity", ch = 0.35, sv = {1,3}},
         {tags = "food_poisoning", ch = 0.4, sv = {1,2}}
     },
     ["nodes_nature:rhuya_seed"] = {
-        {tags = {"Neurotoxicity","Hepatotoxicity"}, ch = 0.06, sv = {1,2}},
+        {tags = {"neurotoxicity","hepatotoxicity"}, ch = 0.06, sv = {1,2}},
         {tags = "food_poisoning", ch = 0.1, sv = 1}
     },
     ["nodes_nature:rhuya_wintery_seed"] = {
-        {tags = {"Neurotoxicity","Hepatotoxicity"}, ch = 0.1, sv = {1,2}},
+        {tags = {"neurotoxicity","hepatotoxicity"}, ch = 0.1, sv = {1,2}},
         {tags = "food_poisoning", ch = 0.1, sv = 1}
     },
     -- sea plants
@@ -508,7 +508,7 @@ HEALTH.cure_table = {
     ["nodes_nature:hakimi_flowering"] = {
         ch = 0.75,
         sv = 1,
-        {tags = "food_poisoning", "Fungal Infection", "Dust Fever"}
+        {tags = "food_poisoning", "Fungal Infection", "dust_fever"}
     },
     -- merki is anti-parasitic
     ["nodes_nature:merki"] =
@@ -520,7 +520,7 @@ HEALTH.cure_table = {
             local cure = {
                 ch = 1,
                 sv = 1,
-                tags = {"food_poisoning", "Fungal Infection", "Dust Fever"}
+                tags = {"food_poisoning", "fungal_infection", "dust_fever"}
             }
             local c = math.random()
             if c <= 0.25 then -- cure severe

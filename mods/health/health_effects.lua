@@ -1510,8 +1510,8 @@ if __DEBUG__ then
         NS("Drunk"), NS("Hangover") }
     local effects = {
         "food_poisoning", "dust_fever", "intestinal_parasites",
-        "tiku_high", "Neurotoxicity", "Hepatotoxicity",
-        "Photosensitivity", "Meta-Stim", "fungal_infection",
+        "tiku_high", "neurotoxicity", "hepatotoxicity",
+        "photosensitivity", "Meta-Stim", "fungal_infection",
         "drunk", "hangover" }
 
     -- #TODO: Replace the yes/no chain with a dropdown
