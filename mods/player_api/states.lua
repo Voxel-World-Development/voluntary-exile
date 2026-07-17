@@ -647,76 +647,45 @@ core.register_globalstep(player_state_timer)
 
 if core.settings:get_bool("exile_debug") ~= true then return end
 
-
-    core.register_chatcommand("states", {
-    description = "Show your player states",
+    core.register_chatcommand("state", {
+    description = "Show/Raise/lower/clear a state's current level.",
     privs = { debug = true },
+    params = "<statename> <raise/clear/lower/def/range/show>",
     func = function(name, param)
         local st = player_api.get_state_by_name(name)
-        if param ~= "" and st:is(param) then
-            print(dump(st.list[param]))
-            return true, "Dumped values for "..param
-        elseif param ~= "" then
-            return false, "State "..param.." is not applied to you"
-        end
-        print(dump(st.list))
-    end
-    })
-
-    core.register_chatcommand("statedef", {
-    description = "Show state definition",
-    privs = { debug = true },
-    func = function(_name, param)
         if param == "" then
-            print(dump(statedefs))
-            return true, "Dumping all"
+            print(dump(st.list))
+            return true, "Dumped all your states to stdout"
         end
-        if not statedefs[param] then
-            return false, "No such state: "..param
-        end
-        print(dump(statedefs[param]))
-        return true, "Dumped "..param
-    end
-    })
-
-    core.register_chatcommand("progress_range", {
-    description = "Show the range of a state's current level",
-    privs = { debug = true },
-    func = function(name, param)
-        if not statedefs[param] then
-            return false, "No such state: "..param
-        end
-        local st = player_api.get_state_by_name(name)
-        if not st:is(param) then
-            return false, "That state is not active for you"
-        end
-        local sev = st:get_severity(param)
-        local sevname = st:read_severity(param)
-        local hi,lo = progress_range(param, st.list[param])
-        return true, "Progress for severity "..tostring(sev).." : "..sevname..
-            "\n Current range: "..tostring(lo).." to "..tostring(hi)
-    end
-    })
-
-    core.register_chatcommand("statechange", {
-    description = "Raise/lower/clear a state's current level.",
-    privs = { debug = true },
-    params = "<statename> <raise/clear/lower>",
-    func = function(name, param)
         local stname, change = unpack(param:split(" ", false, 1))
         local not_group = ( stname and stname:sub(1,6) ) ~= "group:"
         if not statedefs[stname] and not_group then
             return false, "No such state: "..stname
             end
-        local st = player_api.get_state_by_name(name)
         local out ;  local text = "No effect"
 
-        if change == "raise" then
+        if change == "def" then
+            print(dump(statedefs[stname]))
+            return true, "Dumped "..stname.." definition to stdout"
+
+        elseif change == "raise" then
             out = st:raise_severity(stname)
             if out then text = "Raised severity of "..stname end
 
         elseif not st:is(stname) and not_group then
             return false, "That state is not active for you"
+
+        elseif not change or change == "" or change == "show" then
+            print(dump(st.list[stname]))
+            return true, "State "..stname.." contents dumped to stdout"
+
+        elseif change == "range" then
+            local sev = st:get_severity(param)
+            local sevname = st:read_severity(param)
+            local hi,lo = progress_range(param, st.list[param])
+            return true, "Progress range for severity "..tostring(sev)..
+                " : "..sevname..
+                "\n Current range: "..tostring(lo).." to "..tostring(hi)
 
         elseif change == "clear" then
             out = st:clear(stname)
