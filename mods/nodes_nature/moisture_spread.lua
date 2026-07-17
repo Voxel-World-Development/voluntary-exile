@@ -399,6 +399,23 @@ local thaw_pairs = {
     ["nodes_nature:ice"] = "nodes_nature:freshwater_source",
     ["nodes_nature:snow_block"] = "nodes_nature:freshwater_source",
 }
+-- Checks point temp of nearby snow blocks, so they melt indoors/near fires/etc
+local function thaw_frozen(pos, node)
+    if climate.can_thaw(pos) then
+        core.set_node(pos, thaw_pairs[node.name])
+    end
+end
+
+core.register_abm({
+	label = "Thaw Ice and snow",
+	nodenames = {"nodes_nature:ice", "nodes_nature:snow_block", "nodes_nature:snow", "nodes_nature:sea_ice"},
+	interval = 103,
+	chance = 5,
+	action = function(...)
+		thaw_frozen(...)
+	end
+})
+
 
 local light_thawer =
     ms.create_simple_replacer(
