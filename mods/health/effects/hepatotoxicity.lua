@@ -7,10 +7,10 @@ local function hepatox_on_change(state, stname)
     local player = core.get_player_by_name(state.playername)
     if not player then return end
     local hepatox_effects = {
-        { ["m"] = -7,  ["j"] = -7,  ["r"] = -7,  ["h"] = -1 },
-        { ["m"] = -15, ["j"] = -15, ["r"] = -15, ["h"] = -3 },
-        { ["m"] = -30, ["j"] = -30, ["r"] = -30, ["h"] = -6 },
-        { ["m"] = -30, ["j"] = -60, ["r"] = -60, ["h"] = -6 },
+        { ["m"] = -7,  ["j"] = -7,  ["r"] = -7,  ["l"] = -1 },
+        { ["m"] = -15, ["j"] = -15, ["r"] = -15, ["l"] = -3 },
+        { ["m"] = -30, ["j"] = -30, ["r"] = -30, ["l"] = -6 },
+        { ["m"] = -30, ["j"] = -60, ["r"] = -60, ["l"] = -6 },
     }
     local sev = state:get_severity(stname)
     if not sev or sev == 0 then
@@ -19,7 +19,7 @@ local function hepatox_on_change(state, stname)
 
     local stats = {}
     stats.recovery_rate =  effect.r
-    stats.hunger_rate = effect.h
+    stats.heal_rate = effect.l
     stats.move = effect.m
     stats.jump = effect.j
     HEALTH.add_effect_stack(state.playername, "hepatotoxicity", stats)
