@@ -17,10 +17,10 @@ local function photosens_sun_effect(state, stname)
     end
 
     local photosens_effects = {
-        { ["r"] = -9,  ["h"] = -3 },
-        { ["r"] = -12, ["h"] = -6 },
-        { ["r"] = -24, ["h"] = -9 },
-        { ["r"] = -48, ["h"] = -12 },
+        { ["r"] = -9,  ["l"] = -3 },
+        { ["r"] = -12, ["l"] = -6 },
+        { ["r"] = -24, ["l"] = -9 },
+        { ["r"] = -48, ["l"] = -12 },
     }
     local sev = state:get_severity(stname)
     if not sev or sev == 0 then
@@ -29,9 +29,7 @@ local function photosens_sun_effect(state, stname)
 
     local stats = {}
     stats.recovery_rate =  effect.r
-    stats.hunger_rate = effect.h
-    stats.move = effect.m
-    stats.jump = effect.j
+    stats.heal_rate = effect.l
     HEALTH.add_effect_stack(state.playername, "photosensitivity", stats)
     return true
 end
