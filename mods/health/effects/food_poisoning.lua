@@ -34,7 +34,7 @@ local function food_poison_on_timer(state, stname)
         HEALTH.effect_stack[state.playername]["food_poisoning"] = nil return
     end
     -- small chance of getting worse, otherwise recover (-5 to +2 progress)
-    if random() > 0.5 then state:add_progress(stname, random(1, 5) - 4) end
+    if random() > 0.33 then state:add_progress(stname, random(1, 5) - 4) end
 
     local meta = player:get_meta()
     if sev == 1 and random() < .33 then HEALTH.vomit(player, meta, "minor")
@@ -62,6 +62,7 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
     label = NS("Food poisoning"),
+    groups = { ["meta-stim"] = 1 },
 
     on_add = food_poison_on_change,
     on_raise = food_poison_on_change,

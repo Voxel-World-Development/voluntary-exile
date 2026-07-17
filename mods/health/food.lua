@@ -125,9 +125,11 @@ local function food_do(user, name, st, fooddo_table, which)
                 end
             else -- or fall back to the old system for what isn't replaced yet
                 if which == "harm" then
-                    HEALTH.add_new_effect(user, {effect.tg, effect.sv})
+                    HEALTH.add_new_effect(user, {effect.tg, effect.sv},
+                                          effect.prg)
                 else
-                    HEALTH.remove_new_effect(user, {effect.tg, effect.sv})
+                    HEALTH.remove_new_effect(user, {effect.tg, effect.sv},
+                                             effect.prg)
                 end
             end
         end

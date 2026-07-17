@@ -30,7 +30,7 @@ local function hepatox_on_timer(state, stname)
 
     local sev = state:get_severity(stname)
     -- only progresses downward
-    if random() > 0.5 then state:remove_progress(stname, random(1, 3)) end
+    if random() > 0.25 then state:remove_progress(stname, random(1, 3)) end
 
     if sev == 0 then
         if state:get_progress(stname) == 0 then state:clear(stname) return end

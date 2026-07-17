@@ -48,7 +48,7 @@ local function tiku_high_on_timer(state, stname)
 
     local sev = state:get_severity(stname)
     -- small chance of getting worse, otherwise recover (-3 to +1 progress)
-    if random() > 0.5 then state:add_progress(stname, random(1, 5) - 4) end
+    if random() > 0.25 then state:add_progress(stname, random(1, 5) - 4) end
 
     if sev == 0 then
         if state:get_progress(stname) == 0 then state:clear(stname) return end
@@ -99,7 +99,7 @@ player_api.register_state({
         local player = core.get_player_by_name(state.playername)
         HEALTH.effect_stack[state.playername]["tiku_high"] = nil
         local max_drunk = player:get_meta():get_int("max_hangover") or 0
-        HEALTH.add_new_effect(player, {"hangover", max_drunk * 20 })
+        HEALTH.add_new_effect(player, {"hangover", max_drunk })
     end,
     on_timer = tiku_high_on_timer,
 

@@ -133,7 +133,7 @@ local function blank_states(pname, nosave)
     local st = table.copy(pstate)
     st.playername = pname
     playerstates[pname] = st
-    if not nosave then pstate:save_states(st) end
+    if not nosave then pstate.save_states(st) end
 end
 
 -- Load saved states on rejoin, or else create blank object

@@ -18,7 +18,7 @@ local function inject_metastim(itemstack, player, _pointed_thing)
     player:set_hp(1)
     local pos = player:get_pos()
 
-    HEALTH.add_new_effect(player, {"Meta-Stim", 1})
+    HEALTH.add_new_effect(player, {"metastim", 1})
     --I am a GOD!
     core.sound_play( {name="health_superpower", gain=1},
         {pos=pos, max_hear_distance=20})
