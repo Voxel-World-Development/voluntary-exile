@@ -34,7 +34,7 @@ local function fungal_on_timer(state, stname)
         HEALTH.effect_stack[state.playername]["fungal_infection"] = nil return
     end
     -- small chance of getting worse, otherwise recover (-3 to +1 progress)
-    if random() > 0.5 then state:add_progress(stname, random(1, 5) - 4) end
+    if random() > 0.125 then state:add_progress(stname, random(1, 5) - 4) end
 
     local body_temp = state:get_severity("int_temp")
     if body_temp < 4 then -- Lowered body temp gives fungus an easy time
@@ -57,6 +57,7 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
     label = NS("Fungal Infection"),
+    groups = { ["meta-stim"] = 1 },
 
     on_add = fungal_change_stats,
     on_raise = fungal_change_stats,

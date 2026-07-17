@@ -81,7 +81,7 @@ player_api.register_state({
         local player = core.get_player_by_name(state.playername)
         HEALTH.effect_stack[state.playername]["drunk"] = nil
         local max_drunk = player:get_meta():get_int("max_hangover") or 0
-        HEALTH.add_new_effect(player, {"hangover", max_drunk * 20 })
+        HEALTH.add_new_effect(player, {"hangover", max_drunk })
     end,
     on_timer = drunk_on_timer,
 

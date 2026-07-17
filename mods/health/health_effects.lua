@@ -1353,14 +1353,18 @@ end
 --add a new effect
 --if it finds the effect currently in place, it must know how to progress it.
 --this is specific to each health effect so must call that function
-function HEALTH.add_new_effect(player, name)
+function HEALTH.add_new_effect(player, name, progress)
 
     if not core.is_player(player) then
         return -- we don't give effects to sneachans
     end
     if player_api.is_valid_state(name[1]) then
         local st = player_api.get_state(player)
-        st:add_progress(name[1], name[2])
+        if progress then
+            st:add_progress(name[1], progress)
+        else
+            st:raise_severity(name[1], name[2])
+        end
         return
     end
 
@@ -1430,13 +1434,26 @@ end
 --(new in the sense that we don't know if it is actually on or not)
 --if it finds the effect currently in place, it must know how to regress it.
 --this is specific to each health effect so must call that function
-function HEALTH.remove_new_effect(player, name)
+function HEALTH.remove_new_effect(player, name, progress)
 
     if not core.is_player(player) then return end
 
     if player_api.is_valid_state(name[1]) then
         local st = player_api.get_state(player)
-        st:remove_progress(name[1], name[2])
+        if progress then
+            st:add_progress(name[1], progress)
+        else
+            st:raise_severity(name[1], name[2])
+        end
+        return
+    end
+    if player_api.is_valid_state(name[1]) then
+        local st = player_api.get_state(player)
+        if progress then
+            st:remove_progress(name[1], progress)
+        elseif st:get_severity(name[1]) < name[2] then
+            st:lower_severity(name[1])
+        end
         return
     end
 

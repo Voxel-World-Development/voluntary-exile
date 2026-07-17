@@ -53,6 +53,7 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
     label = NS("Hangover"),
+    groups = { ["meta-stim"] = 1 },
 
     on_add = hangover_on_add,
     on_raise = hangover_on_change,

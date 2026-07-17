@@ -40,7 +40,7 @@ local function photosens_on_timer(state, stname)
     if not player then return end
 
     -- only progresses downward
-    if random() > 0.5 then state:remove_progress(stname, random(1, 3)) end
+    if random() > 0.25 then state:remove_progress(stname, random(1, 3)) end
 
     if not photosens_sun_effect(state, stname) then return end
 

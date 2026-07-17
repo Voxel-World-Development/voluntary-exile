@@ -20,6 +20,7 @@ player_api.register_state({
     severity = 0,
     --label = NS("Intestinal Parasites"),
     severity_txt = { "", "", "", "" }, -- blank #TODO: remove default sev_txt?
+    groups = { ["meta-stim"] = 1 },
 
     on_add = iparasites_on_add,
     on_clear = function(state)
