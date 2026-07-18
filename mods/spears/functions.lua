@@ -91,7 +91,7 @@ function spears_set_entity(spear_type, base_damage, toughness)
             collisionbox = {-0.5, -0.5, -0.5, 0.5, 0.5, 0.5},
         },
 
-        on_activate = function (self, staticdata, dtime_s)
+        on_activate = function (self)
             self.object:set_armor_groups({immortal = 1})
         end,
 
@@ -116,7 +116,7 @@ function spears_set_entity(spear_type, base_damage, toughness)
             end
         end,
 
-        on_step = function(self, dtime)
+        on_step = function(self)
             local wear = self._wear
             if wear == nil then
                 self.object:remove()
