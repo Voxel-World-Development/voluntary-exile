@@ -336,12 +336,12 @@ for i in ipairs(list) do
     local hardness = list[i][5]
 
     local sound = nodes_nature.node_sound_stone_defaults()
-    local sun = false
+    local sunlight_propagates = false
     local light = 0
     local alpha = c_alpha.clip
     if material == "Moon Glass" then
         sound = nodes_nature.node_sound_glass_defaults()
-        sun = true
+        sunlight_propagates = true
         light = 5
         alpha = c_alpha.blend
     elseif material == "Gold" then
@@ -361,7 +361,7 @@ for i in ipairs(list) do
                     fixed = box
             },
             use_texture_alpha = alpha,
-            sunlight_propagates = true,
+            sunlight_propagates = sunlight_propagates,
             sounds = sound,
             groups = {oddly_breakable_by_hand = hardness, attached_node = 1, temp_pass = 1},
             after_place_node = EXILE.protection_after_place_node,
