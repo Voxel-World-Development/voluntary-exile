@@ -114,7 +114,7 @@ function spears_set_entity(spear_type, base_damage, toughness)
                 local yaw = core.dir_to_yaw(direction)
                 local pitch = math.acos(velocity.y/speed) - math.pi/3
                 local spearhead_pos = vector.add(pos, vector.multiply(direction, 0.8))
-                local spearbutt_pos = vector.add(pos, vector.multiply(direction, -0.8))                         
+                local spearbutt_pos = vector.add(pos, vector.multiply(direction, -0.8))
                 self.object:set_rotation({x = 0, y = yaw + math.pi/2, z = pitch})
                 -- Hit someone?
                 local objects_in_radius = core.get_objects_inside_radius(spearhead_pos, 0.6)
