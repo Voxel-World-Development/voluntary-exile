@@ -60,7 +60,7 @@ end)
 
 --noise parameters
 -- base terrain height
-np_2d_base = {
+local np_2d_base = {
     offset = 0,
     scale = 7,
     spread = {x = 80, y = 80, z = 80},
@@ -71,7 +71,7 @@ np_2d_base = {
     -- flags = "noeased",
 }
 -- cracks in the shells of the great rings
-np_3d_ring = {
+local np_3d_ring = {
     offset = 0,
     scale = 1,
     spread = {x = 8, y = 8, z = 8},

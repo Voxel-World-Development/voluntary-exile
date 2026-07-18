@@ -1,3 +1,27 @@
+
+local function spears_check_node(node_name)
+    local node = core.registered_nodes[node_name]
+    if node == nil then
+        return SPEARS_NODE_UNKNOWN
+    elseif node.groups.cracky ~= nil and node.groups.cracky < SPEARS_NODE_CRACKY_LIMIT then
+        return SPEARS_NODE_CRACKY
+    elseif node.walkable and not node.buildable then
+        return SPEARS_NODE_STICKY
+    else
+        return SPEARS_NODE_THROUGH
+    end
+end
+
+local function spears_wear(initial_wear, toughness)
+    if not core.settings:get_bool("creative_mode") then
+        local wear = initial_wear + 65535/toughness
+        return wear
+    else
+        local wear = initial_wear
+        return wear
+    end
+end
+
 function spears_throw (itemstack, player, pointed_thing)
     local pointed_a = pointed_thing.above
     local pointed_b = pointed_thing.under
@@ -175,27 +199,4 @@ function spears_set_entity(spear_type, base_damage, toughness)
         end,
     }
     return SPEAR_ENTITY
-end
-
-function spears_check_node(node_name)
-    local node = core.registered_nodes[node_name]
-    if node == nil then
-        return SPEARS_NODE_UNKNOWN
-    elseif node.groups.cracky ~= nil and node.groups.cracky < SPEARS_NODE_CRACKY_LIMIT then
-        return SPEARS_NODE_CRACKY
-    elseif node.walkable and not node.buildable then
-        return SPEARS_NODE_STICKY
-    else
-        return SPEARS_NODE_THROUGH
-    end
-end
-
-function spears_wear(initial_wear, toughness)
-    if not core.settings:get_bool("creative_mode") then
-        local wear = initial_wear + 65535/toughness
-        return wear
-    else
-        local wear = initial_wear
-        return wear
-    end
 end
