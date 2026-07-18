@@ -1,4 +1,4 @@
--- .luacheckrc for 'mapgen'
+-- .luacheckrc for 'exile_mapgen'
 
 return {
     ignore = {"581"},
@@ -14,8 +14,8 @@ return {
         "math.round",
 
         -- dependencies in mod.conf
-        "nodes_nature", "stairs", "tech", "animals", "sfinv", "EXILE",
-        "mapchunk_shepherd"
+        "nodes_nature", "stairs", "tech", "animals", "sfinv", "mapchunk_shepherd",
+        "EXILE", "lore"
 
         -- runtime dependencies
 
