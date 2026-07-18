@@ -1,5 +1,9 @@
 # Changelog:
 
+## [2026-07-17][2026-07-17__0.4.0b]
+   - Add the ability to graft logs and leaves onto living trees
+   - Fixes for the font, fish, ice/snow melted by players, & health effect list
+
 ## [2026-07-10][2026-07-10__0.4.0a]
    - A new font for Exile, inspired by ancient Greek inscriptions
    - Backpacks remember their slot and return to it if possible
