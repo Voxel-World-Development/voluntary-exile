@@ -1916,7 +1916,7 @@ end
 
 ---------------------------------------------------
 -- chase tgtob until somewhat out of sight
-function mobkit.hq_chaseafter(self,prty,tgtobj)
+function animals.hq_chaseafter(self,prty,tgtobj)
     local timer = time() + 3
 
     local func = function()
@@ -3014,7 +3014,7 @@ function animals.territorial(self, eat, chance_multiplier)
                     animals.animate(self,'fast')
                     if self.class ~= 2 then
                         animals.make_sound(self,'warn')
-                        mobkit.hq_chaseafter(self,25,rival)
+                        animals.hq_chaseafter(self,25,rival)
                     else
                         animals.hq_swimafter(self, 15, rival, self.max_speed)
                     end
