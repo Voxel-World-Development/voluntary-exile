@@ -1,7 +1,5 @@
 
 
-local modpath = core.get_modpath(core.get_current_modname())
-
 local colors = {
     white = "FFFFFF",
     red = "FF0000",

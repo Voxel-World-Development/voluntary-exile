@@ -2,8 +2,6 @@
 
 local S=EXILE.S
 
-local __nail_use_count = 3
-
 function EXILE.protection_is_ownable(pos)
     if not pos then return end -- no pos
     local node = core.get_node(pos)

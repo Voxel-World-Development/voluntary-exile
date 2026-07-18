@@ -97,7 +97,6 @@ local function effects_fs(player)
         "label[0.8,0.35; "..S("Health Effects")..":]"
     }
 
-    local y = 0.8
     local st = player_api.get_state(player)
     local labels = st:read_labels()
     fs[#fs+1] =  "hypertext[0.85,0.8;5,3.5;statelist;"

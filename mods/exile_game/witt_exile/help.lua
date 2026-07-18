@@ -209,7 +209,7 @@ local function format_strings(strings, lang_code)
 end
 
 local function update_size(...)
-    local player, whud, fm_view, descriptions, _, item_type, lang_code = ...
+    local player, whud, fm_view, descriptions, _, lang_code = ...
     local sizex, sizey = calculate_size(descriptions, lang_code)
     local y_scale = sizey
     local y_off = 33 + 2 * sizey
