@@ -376,15 +376,30 @@ function trees.register_leaves(name, def, tree)
     def.sounds = def.sounds or nodes_nature.node_sound_leaves_defaults()
 
     -- functions
+    def.on_place = def.on_place or function(itemstack, placer, pt)
+        -- core.rotate_node prevents after_place_node from being called!
+        core.rotate_and_place(itemstack, placer, pt,
+                              EXILE.player_in_creative(placer))
+    end
     def.after_place_node = def.after_place_node or function(pos, placer,
-                                                            _itemstack)
+                                                            _is, pt)
         if EXILE.player_in_creative(placer)
             or not core.is_player(placer) then
+            return true
+        end
+        local under = pt.type == "node" and pt.under or nil
+        if under then
+            local unode = core.get_node(under)
+            if core.get_item_group(unode.name, "tree") > 0
+                or core.get_item_group(unode.name, "drops_leaves") > 0
+                and core.find_node_near(pos, 3, {"group:tree"}) then
 
-            return
+                return false -- Grafted to tree or leaves, within 3 of a tree
+            end
         end
         EXILE.switch_node(pos, {name=def.name,
-                                  param2 = def.place_param2 + 128})
+                                param2 = def.place_param2 + 128})
+
     end
 
     def.after_destruct = def.after_destruct or function(pos, node)
@@ -665,7 +680,32 @@ function trees.register_tree(name,def)
     log_def.is_ground_content = false
     log_def.sounds = log_def.sounds or def.sounds
     -- functions
-    log_def.on_place = log_def.on_place or core.rotate_node
+    log_def.on_place = log_def.on_place or function(itemstack, placer, pt)
+        -- core.rotate_node prevents after_place_node from being called!
+        core.rotate_and_place(itemstack, placer, pt,
+                              EXILE.player_in_creative(placer))
+    end
+    log_def.on_timer = function(pos)
+        if core.find_node_near(pos, 1, {"group:tree"}) then
+            local node = core.get_node(pos)
+            node.name = def.name
+            EXILE.switch_node(pos, node)
+        end
+    end
+    log_def.after_place_node = log_def.after_place_node or function(pos, placer,
+                                                                    _is, pt)
+        local under = pt.type == "node" and pt.under or nil
+        if under then
+            local unode = core.get_node(under)
+            if core.get_item_group(unode.name, "tree") > 0 then
+                core.get_node_timer(pos):start(2400) -- Attempt a graft
+            end
+        end
+        if ( not EXILE.player_in_creative(placer) )
+            or core.is_player(placer) then
+            return true
+        end
+    end
     -- register log
     core.register_node(log_def.name,log_def)
 
