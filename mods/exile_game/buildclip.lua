@@ -9,7 +9,6 @@ end
 --  so you can still end up inside nodes that you've placed
 -- This applies a workaround for that by pushing the player out of the node
 
-local round = math.round
 local abs = math.abs
 
 local function set_force(dir, adjust)

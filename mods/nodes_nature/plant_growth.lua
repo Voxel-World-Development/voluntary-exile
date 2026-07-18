@@ -1,9 +1,6 @@
 ---------------------------------------------------------
 --Plant growth for Plant API
 
--- Internationalization
-local S = nodes_nature.S
-
 ---------------------------------------------------------
 
 local nn = nodes_nature
