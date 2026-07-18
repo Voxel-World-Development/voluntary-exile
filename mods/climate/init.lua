@@ -744,7 +744,6 @@ local cmd_wover = {
 core.register_chatcommand("set_woverride", cmd_wover)
 
 if core.get_modpath('beerchat') then -- we have beerchat installed
-    beerchat = beerchat
     core.register_on_mods_loaded(function()
             beerchat.register_relaycommand(
                 "date", function(_uname, _text, _protocol)

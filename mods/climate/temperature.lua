@@ -4,7 +4,6 @@
 --also for getting weather status
 -- for use by other mods (e.g. health)
 
-climate = climate
 local c_alpha = EXILE.compat_alpha
 local S = core.get_translator("climate")
 

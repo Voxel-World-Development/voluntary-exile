@@ -3,8 +3,6 @@
 
 -- Internationalization
 local S = nodes_nature.S
-nodes_nature = nodes_nature
-
 ---------------------------------------------------------
 nodes_nature.seasonal_types = {}
 -- permit registering custom seasonal types

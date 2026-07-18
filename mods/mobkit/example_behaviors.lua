@@ -12,8 +12,6 @@ local dbg = core.chat_send_all
 
 local abr = tonumber(core.get_mapgen_setting('active_block_range')) or 3
 
-mobkit = mobkit
-
 local neighbors ={
     {x=1,z=0},
     {x=1,z=1},

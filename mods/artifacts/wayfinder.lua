@@ -1,5 +1,4 @@
 
-artifacts = artifacts
 local S = artifacts.S
 
 -- compass configuration interface - adjustable from other mods or minetest.conf settings

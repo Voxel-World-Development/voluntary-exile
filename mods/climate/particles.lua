@@ -2,8 +2,6 @@
 -- Particles helpers
 ---------------------------------------
 
-climate = climate
-
 local particle_idx = {} -- a list of weathers currently active for particles
 local particle_table = {}
 

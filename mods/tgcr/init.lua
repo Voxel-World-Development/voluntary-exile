@@ -1,7 +1,5 @@
 
 tgcr = {}
--- this mod object
-local tgcr = tgcr
 
 local function ensure_sub_table(var, key, prototype)
     if type(var[key]) ~= "table" then

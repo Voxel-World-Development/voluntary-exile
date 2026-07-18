@@ -2,8 +2,6 @@
 -- Tech Sounds
 --
 
-tech = tech
-
 -- earthenware/ceramics
 function tech.node_sound_earthenware_defaults(table)
     table = table or {}

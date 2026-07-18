@@ -2,7 +2,6 @@
 
 local DEBUG
 
-megamorph = megamorph
 local mod = megamorph
 local megamorph_depth = megamorph.morph_depth
 
