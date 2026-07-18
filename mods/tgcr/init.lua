@@ -24,7 +24,8 @@ local naturalslopeslib = _G.naturalslopeslib or {
 -- example:
 --   register_replacement("mod1:dirt_wet", "mod1.dirt_grassy_wet", "spreading:", "mod1:dirt_grassy_dry")
 --   -- cause "dirt_wet be" replaced with "dirt_grassy_wet" when triggered by "dirt_grassy_dry" that is "spreading:"
--- register_replacement :: SourceNodeName -> TargetNodeName -> ReplacementKind -> Maybe[TriggerNodeName] -> Map[SourceNodeNameWithSlopeShape, TargetNodeNameWithSlopeShape]
+-- register_replacement :: SourceNodeName -> TargetNodeName -> ReplacementKind -> Maybe[TriggerNodeName]
+--                                        -> Map[SourceNodeNameWithSlopeShape, TargetNodeNameWithSlopeShape]
 function tgcr.register_replacement(source_node_name, target_node_name,
                                    replacement_kind, activation_source_name)
     activation_source_name = activation_source_name

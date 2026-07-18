@@ -241,7 +241,6 @@ local function redirect(player, inventory, from_list, from_index, fromslot)
         inventory:add_item(from_list,in_dest)
     else
         core.item_drop(in_dest, player, player:get_pos())
-        --EXILE.send_message(player:get_player_name(), ("Inventory is full : the clothing you wore was thrown on the floor."),2)
         EXILE.warn_inv_full(player)
     end
     -- empty cloths slot
@@ -328,7 +327,6 @@ function player_api._on_use_item(itemstack, user, _pointed_thing)
             return itemstack
         else
             core.item_drop(in_dest, user, user:get_pos())
-            --EXILE.send_message(user:get_player_name(), ("Inventory is full : the clothing you wore was thrown on the floor."))
             EXILE.warn_inv_full(user)
             return itemstack
         end

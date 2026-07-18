@@ -171,7 +171,8 @@ end
 core.register_chatcommand(
     "findvolcanoes", {
         params = "pos", -- Short parameter description
-        description = "find the volcanoes near the player's map region, or in the map region containing pos if provided",
+        description = "find the volcanoes near the player's map region, or"
+                      .. " in the map region containing pos if provided",
         privs = {findvolcano = true},
         func = function(name, param)
             local pos = {}

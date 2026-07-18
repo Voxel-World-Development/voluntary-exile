@@ -67,8 +67,8 @@ function mobkit.is_neighbor_node_reachable(self,neighbor)
         if tpos.y+self.height-pos.y > 1 then
             -- if head in next node above, else no point checking headroom
             local snpos = mobkit.get_node_pos(pos)
-            local pos1 = {x=pos.x,y=snpos.y+1,z=pos.z}                                             -- current pos plus node up
-            local pos2 = {x=tpos.x,y=tpos.y+self.height,z=tpos.z}                  -- target head pos
+            local pos1 = {x=pos.x,y=snpos.y+1,z=pos.z}            -- current pos plus node up
+            local pos2 = {x=tpos.x,y=tpos.y+self.height,z=tpos.z} -- target head pos
 
             local nodes = mobkit.get_nodes_in_area(pos1,pos2,true)
 

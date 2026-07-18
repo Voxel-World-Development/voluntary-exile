@@ -30,7 +30,11 @@ function spears_throw (itemstack, player, pointed_thing)
             core.sound_play("default_metal_footstep", {pos = pointed_a}, true)
             return false
         elseif check_node == SPEARS_NODE_STICKY then
-            local spear_object = core.add_entity(vector.divide(vector.add(vector.multiply(pointed_a, 2), pointed_b), 3), spear)
+            -- pos = (a + a + b) / 3
+            local pos = vector.multiply(pointed_a, 2)
+            pos = vector.add(pos, pointed_b)
+            pos = vector.divide(pos, 3)
+            local spear_object = core.add_entity(pos, spear)
             spear_object:set_rotation(rotation)
             spear_object:get_luaentity()._wear = wear
             spear_object:get_luaentity()._stickpos = pointed_b
@@ -117,7 +121,10 @@ function spears_set_entity(spear_type, base_damage, toughness)
                 for _,object in ipairs(objects_in_radius) do
                     if object:get_luaentity() ~= self and object:get_armor_groups().fleshy then
                         local damage = (speed + base_damage)^1.15 - 20
-                        object:punch(self.object, 1.0, {full_punch_interval = 1.0, damage_groups = {fleshy=damage},}, direction)
+                        object:punch(self.object, 1.0, {
+                                                           full_punch_interval = 1.0,
+                                                           damage_groups = {fleshy=damage},
+                                                       }, direction)
                         self.object:remove()
                         core.sound_play("spears_hit", {pos = pos}, true)
                         wear = spears_wear(wear, toughness)

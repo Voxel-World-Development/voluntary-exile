@@ -28,7 +28,9 @@ function mod.save_map(params)
         end
         end
         if screwed_up then
-        print(mod_name .. ': Correcting for core voxelmanip bug at around (' .. screwed_up.x .. ',' .. screwed_up.y .. ',' .. screwed_up.z .. '). Biome data has been replaced with default nodes.')
+        print(mod_name .. ': Correcting for core voxelmanip bug at around ('
+              .. screwed_up.x .. ',' .. screwed_up.y .. ',' .. screwed_up.z
+              .. '). Biome data has been replaced with default nodes.')
         end
         end
     ]]
