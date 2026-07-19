@@ -402,7 +402,7 @@ local thaw_pairs = {
 -- Checks point temp of nearby snow blocks, so they melt indoors/near fires/etc
 local function thaw_frozen(pos, node)
     if climate.can_thaw(pos) then
-        core.set_node(pos, thaw_pairs[node.name])
+        core.set_node(pos, { name = thaw_pairs[node.name] })
     end
 end
 
