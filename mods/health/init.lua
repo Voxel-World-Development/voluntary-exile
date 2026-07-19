@@ -607,109 +607,47 @@ function HEALTH.add_effect_stack(pname, ename, stack)
     end
 end
 -----------------------------
---Applies Health Effects
---called by malus_bonus
---runs through player's current effects, runs the function for that effect
---takes all the same variables, and outputs as any effect may use them.
---adjusted outputs feed back into malus_bonus
-local function do_effects_list(player, meta, stats)
+-- Transfers old health effects over to new states
 
+local converter = { ["Food Poisoning"] = "food_poisoning",
+    ["Fungal Infection"] = "fungal_infection", ["Dust Fever"] = "dust_fever",
+    ["Drunk"] = "drunk", ["Hangover"] = "hangover",
+    ["Intestinal Parasites"] = "intestinal_parasites",
+    ["Tiku High"] = "tiku_high",  ["Neurotoxicity"] = "neurotoxicity",
+    ["Hepatotoxicity"] = "hepatotoxicity",
+    ["Photosensitivity"] = "photosensitivity", ["Meta-Stim"] = "metastim"  }
+
+local function convert_effects_list(player, meta)
     local effects_list = meta:get_string("effects_list")
-    effects_list = core.deserialize(effects_list) or {}
+    effects_list = core.deserialize(effects_list)
+    if not effects_list then return end
 
+    local st = player_api.get_state(player)
+    local count = 0
     if #effects_list > 0 then
-        for key, effect in ipairs(effects_list) do
+        repeat
+            count = count + 1
+            local effect = effects_list[count]
 
             local name = effect[1]
             local order = effect[2]
-            local valid = false
-
-            ----------
-            if name == "Food Poisoning" then
-                stats = HEALTH.food_poisoning(order, player, meta,
-                                              effects_list, stats)
-                valid = true
+            local stname = converter[name]
+            if player_api.is_valid_state(stname) then
+                st:add(stname)
+                st:set_severity(stname, order)
+                table.remove(effects_list, count)
+                count = count - 1
+            else
+                core.log("warning", "Not deleting unrecognized effect: ",name)
             end
-            ----------
-            if name == "Fungal Infection" then
-                stats = HEALTH.fungal_infection(order, player, meta,
-                                                effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Dust Fever" then
-                stats = HEALTH.dust_fever(order, player, meta,
-                                          effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Drunk" then
-                stats = HEALTH.drunk(order, player, meta,
-                                     effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Hangover" then
-                stats = HEALTH.hangover(order, player, meta,
-                                        effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Intestinal Parasites" then
-                stats = HEALTH.intestinal_parasites(order, player, meta,
-                                                    effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Neurotoxicity" then
-                stats = HEALTH.neurotoxicity(order, player, meta,
-                                             effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Hepatotoxicity" then
-                stats = HEALTH.hepatotoxicity(order, player, meta,
-                                              effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Photosensitivity" then
-                stats = HEALTH.photosensitivity(order, player, meta,
-                                                effects_list, stats)
-                valid = true
-            end
-            ---------
-            if name == "Meta-Stim" then
-                stats = HEALTH.meta_stim(order, player, meta,
-                                         effects_list, stats)
-                valid = true
-            end
-
-            if valid == false then
-                table.remove(effects_list, key)
-            end
-        end
+        until count >= #effects_list
     end
-
-    -- Player states effect list
-    print("EFFECT STACK: ",dump(HEALTH.effect_stack[player:get_player_name()]))
-    for _, eff in ipairs(HEALTH.effect_stack[player:get_player_name()] or {}) do
-        for k, v in pairs(eff) do
-            stats[k] = stats[k] + v
-        end
-    end
-
     -- update effects_list
     meta:set_string("effects_list",
-                    core.serialize(effects_list))
+                    #effects_list > 0 and core.serialize(effects_list)
+                    or "")
     HEALTH.set_int(player, meta, "effects_num", #effects_list)
-
-    return stats
 end
-
-
-
-
 
 -----------------------------
 --Bonus Malus... so can be called whenever player status is changed
@@ -725,7 +663,13 @@ function HEALTH.malus_bonus(player,meta)
     local mov = stats.move
     local jum = stats.jump
 
-    stats = do_effects_list(player,meta,stats) -- update for health effects
+    -- Player states effect list
+    for _, eff in ipairs(HEALTH.effect_stack[player:get_player_name()] or {}) do
+        for k, v in pairs(eff) do
+            stats[k] = stats[k] + v
+        end
+    end
+
     -- set player's meta to diseased
     for name,value in pairs(stats) do
         if (type(value) == "number" and name ~= "move" or name ~= "jump") then
@@ -793,6 +737,8 @@ core.register_on_joinplayer(function(player)
         st:add("energy", energy)
         st:add("hunger", hunger)
         st:add("thirst", thirst)
+
+        convert_effects_list(player, meta)
 
         local velo = meta:get_string("player_velocity")
         if velo ~= nil then
