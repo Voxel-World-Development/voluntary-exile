@@ -682,8 +682,8 @@ function trees.register_tree(name,def)
     -- functions
     log_def.on_place = log_def.on_place or function(itemstack, placer, pt)
         -- core.rotate_node prevents after_place_node from being called!
-        core.rotate_and_place(itemstack, placer, pt,
-                              EXILE.player_in_creative(placer))
+        return core.rotate_and_place(itemstack, placer, pt,
+                                     EXILE.player_in_creative(placer))
     end
     log_def.on_timer = function(pos)
         if core.find_node_near(pos, 1, {"group:tree"}) then
@@ -701,8 +701,8 @@ function trees.register_tree(name,def)
                 core.get_node_timer(pos):start(2400) -- Attempt a graft
             end
         end
-        if ( not EXILE.player_in_creative(placer) )
-            or core.is_player(placer) then
+        if EXILE.player_in_creative(placer)
+            or not core.is_player(placer) then
             return true
         end
     end
