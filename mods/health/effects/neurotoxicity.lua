@@ -39,26 +39,26 @@ local function neurotox_on_timer(state, stname)
 
     local meta = player:get_meta()
 
-    if sev == 1 then HEALTH.stagger(player, meta, {10, 15, 0.3, 1, 4})
+    if sev == 1 then HEALTH.stagger(player, stname, {10, 15, 0.3, 1, 4})
     elseif sev == 2 then
         --major staggering
-        HEALTH.stagger(player, meta, {20, 30, 0.3, 1, 4})
+        HEALTH.stagger(player, stname, {20, 30, 0.3, 1, 4})
         --damage
         if random()<0.05 then
-            HEALTH.organ_failure(player, "severe")
+            HEALTH.organ_failure(player, stname, "severe")
         end
     elseif sev == 3 then
         --major staggering
-        HEALTH.stagger(player, meta, {50, 60, 0.3, 1, 4})
+        HEALTH.stagger(player, stname, {50, 60, 0.3, 1, 4})
         --damage
         if random()<0.25 then
-            HEALTH.organ_failure(player, "severe")
+            HEALTH.organ_failure(player, stname, "severe")
         end
     elseif sev == 4 then
         --major staggering
-        HEALTH.stagger(player, meta, {50, 60, 0.3, 1, 4})
+        HEALTH.stagger(player, stname, {50, 60, 0.3, 1, 4})
         --damage
-        HEALTH.organ_failure(player, "severe")
+        HEALTH.organ_failure(player, stname, "severe")
     end
 end
 

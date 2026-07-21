@@ -55,7 +55,7 @@ local function tiku_high_on_timer(state, stname)
     end
 
     if random() < audio[sev].chance then
-        HEALTH.auditory_hallucination(player, unpack(audio[sev]))
+        HEALTH.auditory_hallucination(player, stname, unpack(audio[sev]))
     end
 
     local meta = player:get_meta()
@@ -71,16 +71,16 @@ local function tiku_high_on_timer(state, stname)
     meta:set_string("temperature", temp)
 
     if sev == 3 then
-        HEALTH.stagger(player, meta, "worse")
+        HEALTH.stagger(player, stname, "worse")
     elseif sev == 4 then
-        HEALTH.stagger(player, meta, "crippling")
+        HEALTH.stagger(player, stname, "crippling")
         --vomit chance
         if random()<0.75 then
-            HEALTH.vomit(player, meta, "minor" )
+            HEALTH.vomit(player, stname, "minor" )
         end
         --damage
         if random()<0.33 then
-            HEALTH.organ_failure(player, "minor")
+            HEALTH.organ_failure(player, stname, "minor")
         end
     end
 end

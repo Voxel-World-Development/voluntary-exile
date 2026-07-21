@@ -44,9 +44,8 @@ local function hangover_on_timer(state, stname)
     -- Slow downward progress
     if random() > 0.5 then state:add_progress(stname, random(1, 3) * -1) end
 
-    local meta = player:get_meta()
-    if sev == 3 then HEALTH.stagger(player, meta, "worse")
-    elseif sev == 4 then HEALTH.stagger(player, meta, "worse")
+    if sev == 3 then HEALTH.stagger(player, stname, "worse")
+    elseif sev == 4 then HEALTH.stagger(player, stname, "worse")
     end
 end
 

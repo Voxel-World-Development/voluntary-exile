@@ -53,12 +53,10 @@ local function photosens_on_timer(state, stname)
         state:clear(stname) return
     end
 
-    local meta = player:get_meta()
-
-    if     sev == 1 then HEALTH.stagger(player, meta, "minor")
-    elseif sev == 2 then HEALTH.stagger(player, meta, "minor2x")
-    elseif sev == 3 then HEALTH.stagger(player, meta, "minor3x")
-    elseif sev == 4 then HEALTH.stagger(player, meta, "minor4x")
+    if     sev == 1 then HEALTH.stagger(player, stname, "minor")
+    elseif sev == 2 then HEALTH.stagger(player, stname, "minor2x")
+    elseif sev == 3 then HEALTH.stagger(player, stname, "minor3x")
+    elseif sev == 4 then HEALTH.stagger(player, stname, "minor4x")
     end
 end
 

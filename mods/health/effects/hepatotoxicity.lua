@@ -38,24 +38,22 @@ local function hepatox_on_timer(state, stname)
 
     if random() >= 0.3 then return end -- a chance to do nothing this tick
 
-    local meta = player:get_meta()
-
     if sev == 1 then
-        HEALTH.vomit(player, meta, { 2, 6, 0.75, 3, 1, 2, 5, 10 })
+        HEALTH.vomit(player, stname, { 2, 6, 0.75, 3, 1, 2, 5, 10 })
         --damage
-        if random()<0.05 then HEALTH.organ_failure(player, "crippling") end
+        if random()<0.05 then HEALTH.organ_failure(player, stname, "crippling") end
     elseif sev == 2 then
-        HEALTH.vomit(player, meta, { 5, 10, 0.75, 3, 1, 5, 10, 20 })
+        HEALTH.vomit(player, stname, { 5, 10, 0.75, 3, 1, 5, 10, 20 })
         --damage
-        if random()<0.25 then HEALTH.organ_failure(player, "crippling") end
+        if random()<0.25 then HEALTH.organ_failure(player, stname, "crippling") end
     elseif sev == 3 then
-        HEALTH.vomit(player, meta, { 10, 20, 0.75, 3, 1, 5, 20, 40 })
+        HEALTH.vomit(player, stname, { 10, 20, 0.75, 3, 1, 5, 20, 40 })
         --damage
-        if random()<0.5 then HEALTH.organ_failure(player, "crippling") end
+        if random()<0.5 then HEALTH.organ_failure(player, stname, "crippling") end
     elseif sev == 4 then
-        HEALTH.vomit(player, meta, { 10, 20, 0.75, 3, 2, 10, 40, 60 })
+        HEALTH.vomit(player, stname, { 10, 20, 0.75, 3, 2, 10, 40, 60 })
         --damage
-        HEALTH.organ_failure(player, "crippling")
+        HEALTH.organ_failure(player, stname, "crippling")
     end
 end
 

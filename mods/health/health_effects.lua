@@ -62,35 +62,11 @@ local random = math.random
 ------------------------------------------------------------------
 
 -- health/init.lua
-local function get_life_num(...) -- player/meta
-    return HEALTH.get_life_num(...)
-end
 local function modify_hp(...) -- player, hp_amt
     return HEALTH.modify_hp(...)
 end
 local function append_sound(...)
     return HEALTH.append_sound(...)
-end
-
-------------------------------------------------------------------
--- VERIFYING FUNCTIONS
-------------------------------------------------------------------
-
-local function is_illness_valid(player,meta,life_num)
-    -- general function that will decide whether a sickness
-    -- should continue or not
-    -- not a player
-    if not core.is_player(player) then return false end
-    -- we ded
-    if player:get_hp() <= 0 then return false end
-    -- now check
-    meta = meta or player:get_meta()
-    if (life_num == get_life_num(meta)) then
-        -- if assigned life_num to effect was the current player then say illness
-        --  is valid and good to go :D (poor player lol)
-        return true
-    end
-    return false
 end
 
 ------------------------------------------------------------------
@@ -104,7 +80,7 @@ local vomit_presets = {
     ["crippling"] = { 5, 10, 1, 10, 5, 10, 5, 10 },
 }
 --throw up losing some food and water
-function HEALTH.vomit(player, meta, param )
+function HEALTH.vomit(player, stname, param )
     local repeat_min, repeat_max, delay_min, delay_max,
         t_min, t_max, h_min, h_max
     if type(param) == "string" then
@@ -118,8 +94,9 @@ function HEALTH.vomit(player, meta, param )
             t_min, t_max, h_min, h_max = unpack(param)
     end
 
+    local st = player_api.get_state(player)
+    local meta = player:get_meta()
     --vomit repeatedly after time
-    local life_num = get_life_num(meta)
 
     local ranrep = random(repeat_min, repeat_max)
 
@@ -129,7 +106,7 @@ function HEALTH.vomit(player, meta, param )
         randel = randel + random(delay_min, delay_max)
         core.after(
             randel, function()
-                if not is_illness_valid(player,meta,life_num) then
+                if not st:is(stname) then
                     return
                 end
 
@@ -157,7 +134,7 @@ local stagger_presets = {
 
 -- Stagger, make player hard to control
 --  Takes a string name as above, or a custom table containing the values
-function HEALTH.stagger(player, meta, param)
+function HEALTH.stagger(player, stname, param)
     local repeat_min, repeat_max, delay_min, delay_max, stag
     if type(param) == "string" then
         if not stagger_presets[param] then
@@ -168,9 +145,9 @@ function HEALTH.stagger(player, meta, param)
     else
         repeat_min, repeat_max, delay_min, delay_max, stag = unpack(param)
     end
-    local life_num = get_life_num(meta)
 
     local name = player:get_player_name()
+    local st = player_api.get_state(player)
 
     --move erraticly repeatedly after time
     local ranrep = random(repeat_min, repeat_max)
@@ -180,7 +157,7 @@ function HEALTH.stagger(player, meta, param)
         randel = randel + random(delay_min, delay_max)
         core.after(
             randel, function()
-                if not is_illness_valid(player,meta,life_num) then
+                if not st:is(stname) then
                     return
                 end
 
@@ -200,7 +177,7 @@ local organ_presets = {
 }
 
 --organ failure... time to die...
-function HEALTH.organ_failure(player, param)
+function HEALTH.organ_failure(player, stname, param)
     local repeat_min, repeat_max, delay_min, delay_max, dam_min, dam_max
     if type(param) == "string" then
         if not organ_presets[param] then
@@ -213,7 +190,7 @@ function HEALTH.organ_failure(player, param)
             unpack(param)
     end
 
-    local life_num = get_life_num(player)
+    local st = player_api.get_state(player)
 
     local ranrep = random(repeat_min, repeat_max)
     local name = player:get_player_name()
@@ -225,7 +202,7 @@ function HEALTH.organ_failure(player, param)
     for _=1, ranrep do
         randel = randel + random(delay_min, delay_max)
         core.after(randel, function()
-                           if not is_illness_valid(player,nil,life_num) then
+                           if not st:is(stname) then
                                return
                            end
 
@@ -238,13 +215,12 @@ end
 
 
 --hallucinate
-function HEALTH.auditory_hallucination(player, repeat_min, repeat_max,
+function HEALTH.auditory_hallucination(player, stname, repeat_min, repeat_max,
                                        delay_min, delay_max, min_gain, max_gain)
     --hear things repeatedly after time
-    local life_num = get_life_num(player)
-
     local ranrep = random(repeat_min, repeat_max)
     local name = player:get_player_name()
+    local st = player_api.get_state(player)
 
     local randel = 0
 
@@ -252,7 +228,7 @@ function HEALTH.auditory_hallucination(player, repeat_min, repeat_max,
         randel = randel + random(delay_min, delay_max)
         core.after(
             randel, function()
-                if not is_illness_valid(player,nil,life_num) then
+                if not st:is(stname) then
                     return
                 end
 
