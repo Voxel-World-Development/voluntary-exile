@@ -130,17 +130,47 @@ function crafting.is_group_desc_registered(name)
 end
 
 -- registering groups description from outside (hello TPH ^^)
+
+-- `crafting.register_group_desc(name, desc)`: Registers group names
+-- (translated texts) and unit names for tooltips of recipes aka descriptions.
+-- `name`: group name, e.g. '"bread_flour"' if group:bread_four
+-- `descr`: name to be displayed in a tooptip (should be translated, already)
+-- If a recipe requires a group 'group:bread_flour' one would want to have a
+-- proper, ideally a translated name to appear in the tooltip of the recipe.
+-- Exile also supports special group notations containing units. In the
+-- following example "pot" is used as a 'unit': "group:freshwater/pot".
+-- Handling of units for selecting inputs as well as for descriptions in
+-- tooltips is based on mechanisms for groups, too. So, units also require a
+-- (separate) registration, but with the same function. Registering it
+-- separately helps to get translations right.
+-- example: Assuming a mod would define a group `wooden_plank and a recipe
+--     that requires `group:wooden_plank`. By default - as a fallback
+--     mechanism Exile would display the group as `wooden plank` (underscore
+--     removed)`. To adapt this to Exile's usual style one could call
+--     crafting.register_group_desc("wooden_plank", "Wooden Plank").
+--     If the mod also provides translations one would call
+--     crafting.register_group_desc("wooden_plank", S("Wooden Plank")).
+-- Exile comes with some pre-registered groups and units, including support for
+-- its translations. Duplicate registrations log a warning und overwrite
+-- existing registrations. To check if a group already has registered
+--  descriptions see `crafting.is_group_desc_registered(name)`.
 function crafting.register_group_desc(name, desc)
+    -- 1) name or desc invalid?
     if not name or type(name) ~= "string" then
-        core.log ("invalid name in crafting.register_group_desc")
+        core.log ("error", "crafting.register_group_desc(): 'name' must be"
+                             .. " a string")
     elseif not desc or type(desc) ~= "string" then
-        core.log ("invalid desc in crafting.register_group_desc")
+        core.log ("error", "crafting.register_group_desc(): 'desc' must be"
+                             .. " a string")
     else
+        -- 2) overwriting?
         if groups_desc[name] then
-            core.log("warning", "description for " .. name
-        .. " already exists and is " .. groups_desc[name]
-        .. ". You will erase it with: ".. desc)
+            core.log("warning", "crafting.register_group_desc(): Description"
+                                .. " for " .. name .. " already exists: "
+                                .. groups_desc[name]
+                                .. ". New description: " .. desc)
         end
+        -- 3) set
         groups_desc[name] = desc
     end
 end
