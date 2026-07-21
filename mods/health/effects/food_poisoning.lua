@@ -36,16 +36,17 @@ local function food_poison_on_timer(state, stname)
     -- small chance of getting worse, otherwise recover (-5 to +2 progress)
     if random() > 0.33 then state:add_progress(stname, random(1, 5) - 4) end
 
-    local meta = player:get_meta()
-    if sev == 1 and random() < .33 then HEALTH.vomit(player, meta, "minor")
-    elseif sev == 2 and random() < .66 then HEALTH.vomit(player, meta, "worse")
+    if sev == 1 and random() < .33 then HEALTH.vomit(player, stname, "minor")
+    elseif sev == 2 and random() < .66 then HEALTH.vomit(player, stname, "worse")
     elseif sev == 3 then
-        HEALTH.vomit(player, meta, "severe")
-        HEALTH.stagger(player, meta, "worse")
+        HEALTH.vomit(player, stname, "severe")
+        HEALTH.stagger(player, stname, "worse")
     elseif sev == 4 then
-        HEALTH.vomit(player, meta, "crippling")
-        HEALTH.stagger(player, meta, "worse")
+        HEALTH.vomit(player, stname, "crippling")
+        HEALTH.stagger(player, stname, "worse")
     end
+
+    local meta = player:get_meta()
     local temp = tonumber(meta:get_string("temperature"))
     if  ( sev == 2 and temp < 42  )or
         ( sev == 3 and temp <= 42) then

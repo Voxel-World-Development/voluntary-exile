@@ -105,7 +105,9 @@ local function do_callbacks(self, funcs, statename, old_value)
     if type(funcs) == "function" then  funcs(self, statename, old_value)
     else for i = 1, #funcs do  funcs[i](self, statename, old_value) end
     end
-    if self:get_label(statename) then
+    if self:get_severity(statename) ~= old_value
+        and self:get_label(statename) then -- Update the character tab
+
         local player = core.get_player_by_name(self.playername)
         player_api.refresh_formspec_states(player)
     end
