@@ -37,8 +37,8 @@ local function drunk_on_timer(state, stname)
     -- only progresses downward
     if random() > 0.5 then state:remove_progress(stname, random(1, 3)) end
 
-    if sev == 0 then
-        if state:get_progress(stname) == 0 then state:clear(stname) return end
+    if not sev or state:get_progress(stname) <= 0 then
+        state:clear(stname) return
     end
 
     local meta = player:get_meta()
@@ -73,13 +73,14 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0,
     threshold = { [0] = 15, 35, 75, 85 },
     label = NS("Drunk"),
+    warn = true,
 
     on_add = drunk_on_change,
     on_raise = drunk_on_change,
     on_lower = drunk_on_change,
     on_clear = function(state)
         local player = core.get_player_by_name(state.playername)
-        HEALTH.effect_stack[state.playername]["drunk"] = nil
+        HEALTH.add_effect_stack(state.playername, "drunk", nil)
         local max_drunk = player:get_meta():get_int("max_hangover") or 0
         HEALTH.add_new_effect(player, {"hangover", max_drunk })
     end,

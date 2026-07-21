@@ -476,10 +476,10 @@ local stat_funcs = {
             player:hud_change(data.text, "text", "")
         end
     end,
-    effects = function(player, hud_data, meta, v)
+    effects = function(player, hud_data, _meta, v)
         -- calculate stat color
         local stat_col = stat_color.fine
-        v = v or meta:get_int("effects_num")
+        v = player_api.get_warn_count(player)
         local t = concat_text("x", v)
         if v > 4 then
             stat_col = stat_color.extreme
@@ -685,6 +685,7 @@ core.register_globalstep(function(dtime)
             for _, player in ipairs(core.get_connected_players()) do
 
                 local name = player:get_player_name()
+
                 local hud_data = hud[name]
                 if not hud_data then
                     return
@@ -711,6 +712,7 @@ core.register_globalstep(function(dtime)
                     stat_funcs["health"](player, hud_data)
                     stat_funcs["oxygen"](player, hud_data)
                     stat_funcs["enviro_temp"](player, hud_data)
+                    stat_funcs["effects"](player, hud_data)
                 end
                 local wi = player:get_wielded_item():get_name()
                 if hud_data.wh ~= wi then -- changed, remove it

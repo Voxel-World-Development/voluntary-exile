@@ -6,7 +6,7 @@ local function food_poison_on_change(state, stname, _previous_severity)
     if not player then return end
     local sev = state:get_severity(stname)
     if not sev or sev == 0 then
-        HEALTH.effect_stack[state.playername]["food_poisoning"] = nil return
+        HEALTH.add_effect_stack(state.playername,"food_poisoning", nil) return
     end
 
     local fpois_effects = {
@@ -30,8 +30,8 @@ local function food_poison_on_timer(state, stname)
     local player = core.get_player_by_name(state.playername)
     if not player then return end
     local sev = state:get_severity(stname)
-    if not sev or sev == 0 then
-        HEALTH.effect_stack[state.playername]["food_poisoning"] = nil return
+    if not sev or state:get_progress(stname) <= 0 then
+        state:clear(stname) return
     end
     -- small chance of getting worse, otherwise recover (-5 to +2 progress)
     if random() > 0.33 then state:add_progress(stname, random(1, 5) - 4) end
@@ -62,13 +62,14 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
     label = NS("Food poisoning"),
+    warn = true,
     groups = { ["meta-stim"] = 1 },
 
     on_add = food_poison_on_change,
     on_raise = food_poison_on_change,
     on_lower = food_poison_on_change,
     on_clear = function(state)
-        HEALTH.effect_stack[state.playername]["food_poisoning"] = nil
+        HEALTH.add_effect_stack(state.playername, "food_poisoning", nil)
     end,
     on_timer = food_poison_on_timer,
 

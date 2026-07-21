@@ -33,8 +33,8 @@ local function neurotox_on_timer(state, stname)
     -- only progresses downward
     if random() > 0.25 then state:remove_progress(stname, random(1, 3)) end
 
-    if sev == 0 then
-        if state:get_progress(stname) == 0 then state:clear(stname) return end
+    if not sev or state:get_progress(stname) <= 0 then
+        state:clear(stname) return
     end
 
     local meta = player:get_meta()
@@ -67,13 +67,14 @@ player_api.register_state({
     priority = 2,
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = { [0] = 0, 25, 50, 75 },
+    warn = true,
     label = NS("Neurotoxicity"),
 
     on_add = neurotox_on_change,
     on_raise = neurotox_on_change,
     on_lower = neurotox_on_change,
     on_clear = function(state)
-        HEALTH.effect_stack[state.playername]["neurotoxicity"] = nil
+        HEALTH.add_effect_stack(state.playername,"neurotoxicity", nil)
     end,
     on_timer = neurotox_on_timer,
 

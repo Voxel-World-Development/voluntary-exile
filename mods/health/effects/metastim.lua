@@ -161,6 +161,7 @@ player_api.register_state({
     priority = 2,
     severity = 0, progress = 0, min_progress = 0,
     threshold = { [0] = 0, 25, 50, 75 },
+    warn = true,
     label = NS("Meta-stim"),
 
     on_add = metastim_on_change,
