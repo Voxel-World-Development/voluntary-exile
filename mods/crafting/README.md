@@ -41,7 +41,10 @@ be used twice: `default:wood, group:wood`.
     >* `g_name` is the group's name
 
 * crafting.**register_group_desc**(`name`, `desc`)
-    > Registers groups description
+    > Registers groups description, to be used in tooltips
+
+* crafting.**is_group_desc_registered**(`name`)
+    > Returns whether a description is already registerd for the given group.
 
 * crafting.**get_group_stats**(`grouptag`)
 

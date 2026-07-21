@@ -117,6 +117,18 @@ local groups_desc = {
     -- pot = S("Pot") -- used in units
 }
 
+-- `crafting.is_group_desc_registered(name)`: checks whether an item group has
+-- a registered description for use in tooltips of recipes.
+-- `name`: group_name, e.g. `"bread_four"`, must be a string
+function crafting.is_group_desc_registered(name)
+    if not name or type(name) ~= "string" then
+        core.log("error", "crafting.is_group_desc_registered(): 'name' must be"
+                          .. " a string")
+        return
+    end
+    return groups_desc[name] ~= nil
+end
+
 -- registering groups description from outside (hello TPH ^^)
 function crafting.register_group_desc(name, desc)
     if not name or type(name) ~= "string" then
