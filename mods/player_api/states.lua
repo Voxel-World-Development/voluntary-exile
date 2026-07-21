@@ -30,9 +30,6 @@
     severity = 0, -- set a default severity for a newly added state
     progress = 0, -- or set a default progress
 
-    min_progress = 0, -- Sets a min/max progress cap
-    max_progress = 1, -- If unset, progress stretches indefinitely both ways
-
     threshold = {  -- The progress counter's upper limit for each stage
 
     -- Threshold lists can start at 1, but usually begin at 0, like this:
@@ -44,10 +41,17 @@
 
 
     -- All entries listed below are optional
+    min_progress = 0, -- Sets a min/max progress cap
+    max_progress = 1, -- If unset, progress stretches indefinitely both ways
+
     label = _S("Fever"), -- Text label (translation string)
     -- If set, this state will appear on the character tab
     -- If label is set to "-", only the severity will be visible
     -- When unset, the state is hidden from view
+
+    warn = false, -- Whether the state counts towards the HUD effects number
+                  -- May also be changed with pstate:warn(name, true/false)
+                  -- Anything important, positive or negative, should be true
 
     -- Callbacks for severity change. Can be a function or table of functions
     on_raise = func(pstate, statename, prev_severity),
@@ -101,8 +105,11 @@ local function do_callbacks(self, funcs, statename, old_value)
     if type(funcs) == "function" then  funcs(self, statename, old_value)
     else for i = 1, #funcs do  funcs[i](self, statename, old_value) end
     end
+    if self:get_label(statename) then
+        local player = core.get_player_by_name(self.playername)
+        player_api.refresh_formspec_states(player)
+    end
 end
-
 
 function player_api.register_state(state_table)
     if not state_table.progress and not state_table.severity then
@@ -171,6 +178,38 @@ function player_api.get_state(player)
     return player_api.get_state_by_name(playername)
 end
 
+-- Used internally to determine the effects number displayed on the HUD icon
+function player_api.get_warn_count(player)
+    local state = playerstates[player:get_player_name()]
+    if not state then return 0 end
+    local count = 0
+    for name, data in pairs(state.list) do
+        local stdef = statedefs[name]
+        if data.warn == true or (data.warn ~= false and stdef.warn == true) then
+            count = count + 1
+        end
+    end
+    return count
+end
+
+
+--[[ -- Needs a way to run only on non-timer callbacks, IE add/clear/raise/lower
+function player_api.register_on_group_change(groupname, func)
+    for i = 1, #statedefs do
+        if statedefs[i].groups and statedefs[i].groups[groupname] then
+            goto found_group
+        end
+    end
+    core.log("warning", "Registered a group function for non-existent group:"..
+             groupname)
+    ::found_group::
+    if not group_callbacks[groupname] then
+        group_callbacks[groupname] = {}
+    end
+    table.insert(group_callbacks[groupname], func)
+end
+]]--
+
 local progress_to_severity -- forward declaration, see under Progress & Severity
 
 -- Adds a new state, or clears / replaces existing one
@@ -226,6 +265,14 @@ end
 -- Change the state's current label
 function pstate.label(self, state, label)
     self.list[state].label = label or statedefs[state].label
+end
+
+function pstate.warn(self, state, value)
+    if value ~= true and value ~= false and value ~= nil then
+        error("Tried to set a player state warn setting to an invalid value:"..
+              value)
+    end
+    self.list[state].warn = value
 end
 
 --------------------------------------------------------------------------
@@ -357,7 +404,7 @@ function pstate.get_severity(self, state)
     return out
 end
 
--- Returns a text label version of severity
+-- Returns a text label version of severity, will always return a string
 function pstate.read_severity(self, state)
 
     local label =
@@ -522,57 +569,40 @@ end
 --------------------------------------------------------------------------
 -- Labels and display
 
--- old effects are all counted as major priority
-local function get_old_effects_list(playername, list)
-    local label =
-        { [0] = "", S("(mild)"), S("(moderate)"),
-            S("(severe)"), S("(extreme)") }
-    local meta = core.get_player_by_name(playername):get_meta()
-    local effects_list_str = meta:get_string("effects_list")
-    local effects_list = core.deserialize(effects_list_str) or {}
-    for _, effect in ipairs(effects_list) do
-        -- effect_list is only modified in health/health_effects.lua and
-        -- health/init.lua and texts there are marked for translation
-        -- (see NS("Food Poisoning"), ...), so this translator should be fine
-        effect[1] = health_S(effect[1])
-        effect[2] = label[tonumber(effect[2])] or ""
-        table.insert(list, effect)
+-- Retrieve the label out for a string, can return nil if no label should show!
+-- Also returns label priority as a second return value
+function pstate.get_label(self, name)
+    local stdef = statedefs[name]
+    local statetbl = self.list[name]
+    local sev = statetbl.severity
+        or progress_to_severity(name, statetbl)
+        or 0
+    local pri = math.abs(statetbl.priority or statedefs[name].priority) or -1
+
+    local label = statetbl.label or ( stdef and stdef.label )
+    local sevname = self:read_severity(name, sev)
+    if not label then return nil end
+    if label ~= "-" and label ~= "" then return label.." "..sevname, pri end
+    if (label == "-" or label == "") and sevname ~= "" then
+        return sevname, pri
     end
 end
 
+-- Reads out labels of all states, sorted so major before minor before info
+-- Used for final display on character tab
+-- Returns a list of strings
 function pstate.read_labels(self)
-    -- Reads out labels of all states, sorted so major before minor before info
-    -- Used for final display on character tab
     local list_info = {}
     local list_minor = {}
     local list = {}
     local pri_order = { list_info, list_minor, list }
-    get_old_effects_list(self.playername, list)
-    for name, statetbl in pairs(self.list) do
-        local stdef = statedefs[name]
-        local label = statetbl.label or ( stdef and stdef.label )
-        if label and label ~= "" then
-            if label == "-" then label = "" end
-            local sev = statetbl.severity
-                or progress_to_severity(name, statetbl)
-                or 0
-            local pri = math.abs(statetbl.priority
-                                 or statedefs[name].priority)
-                or -1
-            local sevname = self:read_severity(name, sev)
-            if sevname ~= "" then
-                --^^ in case of "-" sev-only label and there's no severity name
-                if label == "" then
-                    -- if no label, only displays the severity name
-                    table.insert(pri_order[pri], { sevname })
-                else
-                    table.insert(pri_order[pri], { label.." ", sevname })
-                end
-            else
-                table.insert(pri_order[pri], { label })
-            end
+
+    for name in pairs(self.list) do
+        local label, pri = self:get_label(name)
+        if label then table.insert(pri_order[pri], label)
         end
     end
+
     for i = 1, #list_minor do
         table.insert(list, list_minor[i])
     end

@@ -13,6 +13,7 @@ local function photosens_sun_effect(state, stname)
     local light = core.get_node_light(pos) or 0
     if light < 13 then -- No effect unless you're in sunlight
         HEALTH.add_effect_stack(state.playername,"photosensitivity", nil)
+        state:warn(stname, false) -- Don't display on HUD icon, 'cause who cares?
         return
     end
 
@@ -25,6 +26,11 @@ local function photosens_sun_effect(state, stname)
     local sev = state:get_severity(stname)
     if not sev or sev == 0 then
         HEALTH.add_effect_stack(state.playername,"photosensitivity") return end
+    if sev > 1 then state:warn(stname, true) else
+        state:warn(stname, false)
+    end
+
+
     local effect = photosens_effects[sev]
 
     local stats = {}
@@ -43,8 +49,8 @@ local function photosens_on_timer(state, stname)
     if not photosens_sun_effect(state, stname) then return end
 
     local sev = state:get_severity(stname)
-    if sev == 0 then
-        if state:get_progress(stname) == 0 then state:clear(stname) return end
+    if not sev or state:get_progress(stname) <= 0 then
+        state:clear(stname) return
     end
 
     local meta = player:get_meta()
@@ -67,7 +73,7 @@ player_api.register_state({
     on_raise = photosens_sun_effect,
     on_lower = photosens_sun_effect,
     on_clear = function(state)
-        HEALTH.effect_stack[state.playername]["photosensitivity"] = nil
+        HEALTH.add_effect_stack(state.playername,"photosensitivity", nil)
     end,
     on_timer = photosens_on_timer,
 

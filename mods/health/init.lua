@@ -220,7 +220,7 @@ end
 
 -- DOES NOT GET CALLED FOR HP CHANGES SEE (insert)
 -- register a function to be called when a stat changes (hunger, thirst, energy, bodytemp)
-HEALTH.register_on_stat_change = function(func)
+function HEALTH.register_on_stat_change(func)
     if type(func) ~= "function" then
         error("HEALTH.register_on_stat_change: expected function, got type '"..type(func).."'")
     end
@@ -618,8 +618,7 @@ local converter = { ["Food Poisoning"] = "food_poisoning",
     ["Photosensitivity"] = "photosensitivity", ["Meta-Stim"] = "metastim"  }
 
 local function convert_effects_list(player, meta)
-    local effects_list = meta:get_string("effects_list")
-    effects_list = core.deserialize(effects_list)
+    local effects_list = core.deserialize(meta:get_string("effects_list"))
     if not effects_list then return end
 
     local st = player_api.get_state(player)
@@ -637,16 +636,15 @@ local function convert_effects_list(player, meta)
                 st:set_severity(stname, order)
                 table.remove(effects_list, count)
                 count = count - 1
-            else
-                core.log("warning", "Not deleting unrecognized effect: ",name)
             end
         until count >= #effects_list
     end
-    -- update effects_list
-    meta:set_string("effects_list",
-                    #effects_list > 0 and core.serialize(effects_list)
-                    or "")
-    HEALTH.set_int(player, meta, "effects_num", #effects_list)
+    for k in pairs(converter) do
+        meta:set_string(k, "") -- Old effect timers are stored in separate keys
+    end
+    -- clear effects_list
+    meta:set_string("effects_list", "")
+    HEALTH.set_int(player, meta, "effects_num", "")
 end
 
 -----------------------------
@@ -664,7 +662,8 @@ function HEALTH.malus_bonus(player,meta)
     local jum = stats.jump
 
     -- Player states effect list
-    for _, eff in ipairs(HEALTH.effect_stack[player:get_player_name()] or {}) do
+    local stack = HEALTH.effect_stack[player:get_player_name()] or {}
+    for _, eff in ipairs(stack) do
         for k, v in pairs(eff) do
             stats[k] = stats[k] + v
         end

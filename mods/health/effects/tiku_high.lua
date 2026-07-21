@@ -21,7 +21,7 @@ local function tiku_on_raise_lower(state, stname)
     }
     local sev = state:get_severity(stname)
     if not sev or sev == 0 then
-        HEALTH.effect_stack[state.playername]["tiku_high"] = nil return end
+        HEALTH.add_effect_stack(state.playername, "tiku_high") return end
     local effect = tiku_effects[sev]
 
     local stats = {}
@@ -50,8 +50,8 @@ local function tiku_high_on_timer(state, stname)
     -- small chance of getting worse, otherwise recover (-3 to +1 progress)
     if random() > 0.25 then state:add_progress(stname, random(1, 5) - 4) end
 
-    if sev == 0 then
-        if state:get_progress(stname) == 0 then state:clear(stname) return end
+    if not sev or state:get_progress(stname) <= 0 then
+        state:clear(stname) return
     end
 
     if random() < audio[sev].chance then
@@ -90,6 +90,7 @@ player_api.register_state({
     priority = 1,
     severity = 0, progress = 0, min_progress = 0,
     threshold = {  [0] = 10, 40, 60, 80 }, -- no effects on 0, tailing off
+    warn = true,
     label = NS("Tiku High"),
 
     on_add = tiku_on_raise_lower,
@@ -97,7 +98,7 @@ player_api.register_state({
     on_lower = tiku_on_raise_lower,
     on_clear = function(state)
         local player = core.get_player_by_name(state.playername)
-        HEALTH.effect_stack[state.playername]["tiku_high"] = nil
+        HEALTH.add_effect_stack(state.playername,"tiku_high", nil)
         local max_drunk = player:get_meta():get_int("max_hangover") or 0
         HEALTH.add_new_effect(player, {"hangover", max_drunk })
     end,

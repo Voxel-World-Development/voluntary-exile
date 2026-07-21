@@ -6,7 +6,7 @@ local function fungal_change_stats(state, stname, _previous_severity)
     if not player then return end
     local sev = state:get_severity(stname)
     if not sev or sev == 0 then
-        HEALTH.effect_stack[state.playername]["fungal_infection"] = nil return
+        HEALTH.add_effect_stack(state.playername,"fungal_infection", nil) return
     end
 
     local fungal_effects = {
@@ -16,6 +16,9 @@ local function fungal_change_stats(state, stname, _previous_severity)
         [4] = { ["r"] = -8, ["m"] = -16, ["j"] = -16 },
     }
     local effect = fungal_effects[sev]
+    if sev > 1 then state:warn(stname, true) else
+        state:warn(stname, false)
+    end
 
     local stats = {}
     stats.recovery_rate =  effect.r
@@ -30,8 +33,8 @@ local function fungal_on_timer(state, stname)
     local player = core.get_player_by_name(state.playername)
     if not player then return end
     local sev = state:get_severity(stname)
-    if not sev or sev == 0 then
-        HEALTH.effect_stack[state.playername]["fungal_infection"] = nil return
+    if not sev or state:get_progress(stname) <= 0 then
+        state:clear(stname) return
     end
     -- small chance of getting worse, otherwise recover (-3 to +1 progress)
     if random() > 0.125 then state:add_progress(stname, random(1, 5) - 4) end
@@ -63,7 +66,7 @@ player_api.register_state({
     on_raise = fungal_change_stats,
     on_lower = fungal_change_stats,
     on_clear = function(state)
-        HEALTH.effect_stack[state.playername]["fungal_infection"] = nil
+        HEALTH.add_effect_stack(state.playername,"fungal_infection", nil)
     end,
     on_timer = fungal_on_timer,
 

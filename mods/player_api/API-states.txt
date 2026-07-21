@@ -74,6 +74,9 @@ pstate:priority(state, priority)
     -- Set the display priority of a state, -3 to +3
 pstate:label(state, label)
     -- Set the display label for the state, or nil to restore its default
+pstate:warn(state, true/false/nil)
+    -- Changes whether the state should count towards the HUD "effects" number
+    -- Nil will reset to the default that is set in the definition
 
 pstate:add_progress(state, adjustment)
     -- Add/subtract from current progress; adjusts severity automatically

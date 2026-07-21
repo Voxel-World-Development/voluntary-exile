@@ -1437,22 +1437,13 @@ end
 function HEALTH.remove_new_effect(player, name, progress)
 
     if not core.is_player(player) then return end
+    local st = player_api.get_state(player)
 
-    if player_api.is_valid_state(name[1]) then
-        local st = player_api.get_state(player)
-        if progress then
-            st:add_progress(name[1], progress)
-        else
-            st:raise_severity(name[1], name[2])
-        end
-        return
-    end
-    if player_api.is_valid_state(name[1]) then
-        local st = player_api.get_state(player)
+    if player_api.is_valid_state(name[1]) and st:is(name[1]) then
         if progress then
             st:remove_progress(name[1], progress)
         elseif st:get_severity(name[1]) < name[2] then
-            st:lower_severity(name[1])
+            st:clear(name[1])
         end
         return
     end
@@ -1574,10 +1565,10 @@ if __DEBUG__ then
 
 
             on_use = function(_itemstack, user, _pointed_thing)
-
-                local meta = user:get_meta()
-                meta:set_int("effects_num", 0 )
-                meta:set_string("effects_list", core.serialize({}))
+                if not core.is_player(user) then return end
+                for _,name in ipairs(effects) do
+                    HEALTH.remove_new_effect(user, {name, 4})
+                end
             end,
     })
 

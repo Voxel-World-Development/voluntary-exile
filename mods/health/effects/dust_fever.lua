@@ -6,7 +6,7 @@ local function dustfever_change_stats(state, stname, _previous_severity)
     if not player then return end
     local sev = state:get_severity(stname)
     if not sev or sev == 0 then
-        HEALTH.effect_stack[state.playername]["dust_fever"] = nil return
+        HEALTH.add_effect_stack(state.playername,"dust_fever", nil) return
     end
 
     local dustfever_effects = {
@@ -30,8 +30,8 @@ local function dustfever_on_timer(state, stname)
     local player = core.get_player_by_name(state.playername)
     if not player then return end
     local sev = state:get_severity(stname)
-    if not sev or sev == 0 then
-        HEALTH.effect_stack[state.playername]["dust_fever"] = nil return
+    if not sev or state:get_progress(stname) <= 0 then
+        state:clear(stname) return
     end
     -- small chance of getting worse, otherwise recover (-3 to +1 progress)
     if random() > 0.25 then state:add_progress(stname, random(1, 5) - 4) end
@@ -53,13 +53,14 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
     label = NS("Dust Fever"),
+    warn = true,
     groups = { ["meta-stim"] = 1 },
 
     on_add = dustfever_change_stats,
     on_raise = dustfever_change_stats,
     on_lower = dustfever_change_stats,
     on_clear = function(state)
-        HEALTH.effect_stack[state.playername]["dust_fever"] = nil
+        HEALTH.add_effect_stack(state.playername, "dust_fever", nil)
     end,
     on_timer = dustfever_on_timer,
 

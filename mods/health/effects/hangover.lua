@@ -16,6 +16,9 @@ local function hangover_on_change(state, stname, _previous_severity)
         [4] = { ["m"] = -8, ["j"] = -8 },
     }
     local effect = hangover_effects[sev]
+    if sev > 2 then state:warn(stname, true) else
+        state:warn(stname, false)
+    end
 
     local stats = {}
     stats.move = effect.m
@@ -35,8 +38,8 @@ local function hangover_on_timer(state, stname)
     local player = core.get_player_by_name(state.playername)
     if not player then return end
     local sev = state:get_severity(stname)
-    if not sev or sev == 0 then
-        HEALTH.effect_stack[state.playername]["hangover"] = nil return
+    if not sev or state:get_progress(stname) <= 0 then
+        state:clear(stname) return
     end
     -- Slow downward progress
     if random() > 0.5 then state:add_progress(stname, random(1, 3) * -1) end
@@ -59,7 +62,7 @@ player_api.register_state({
     on_raise = hangover_on_change,
     on_lower = hangover_on_change,
     on_clear = function(state)
-        HEALTH.effect_stack[state.playername]["hangover"] = nil
+        HEALTH.add_effect_stack(state.playername,"hangover", nil)
     end,
     on_timer = hangover_on_timer,
 

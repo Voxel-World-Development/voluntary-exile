@@ -8,6 +8,7 @@ end
 local function iparasites_on_timer(state, stname)
     if random() < 0.05 then -- chance to reveal it, avg 1 day to spot symptoms
         state.list[stname].label = NS("Intestinal Parasites")
+        state:warn(stname, true)
     end
     if random() < 0.001 then -- and the chance to recover on your own w/o meds
         state:clear(stname) -- .001 averages to 50 days, hope you got medicine
@@ -24,7 +25,7 @@ player_api.register_state({
 
     on_add = iparasites_on_add,
     on_clear = function(state)
-        HEALTH.effect_stack[state.playername][state] = nil
+        HEALTH.add_effect_stack(state.playername,state, nil)
     end,
     on_timer = iparasites_on_timer,
 
