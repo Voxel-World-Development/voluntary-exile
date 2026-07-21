@@ -107,8 +107,8 @@ end
 -- recipes.
 -- Some descriptions are pre-defined here (all lowercase) for historical
 -- reasons.
--- For missing descriptions the group name with `_` replaced by a space will be
--- used as fallback.
+-- Missing descriptions will emit a warning in get_desc() during start-up and
+-- the group name with `_` replaced by a space will be used as fallback.
 local groups_desc = {
     log = S("log"),
     fibrous_plant = S("fibrous plant"),
@@ -224,7 +224,14 @@ local function get_desc(name)
         return ""
     end
     -- get registered one or generates it
-    return groups_desc[name] or S(name:gsub("%_", " ") or "")
+    local desc = groups_desc[name]
+    if not desc then
+        core.log("warning", "groups.lua:get_desc(): no desciption for groups"
+                            .. " in tooltips registered for " .. name)
+        -- fallback, e.g. "bread flour" for "bread_flour"
+        desc = S(name:gsub("%_", " ") or "")
+    end
+    return desc
 end
 
 -- returns table of details relating to information/parameters noted in a string
