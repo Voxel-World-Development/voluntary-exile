@@ -93,26 +93,40 @@ local function sort_by_group()
     end
 end
 
+
+
 -- Group names from recipes for the translation script
--- The translation will be performed when descriptions are generated
 --[[ Note : cobble's group could be passed as nodes_nature:xxx-cobble1
     item instead of group since we only can drop cobble1 type]]
--- This is for us as human to know what to put in template.
---  by default, desc is group name in code but _ is replaced by " "
-local groupNameForTranslations = {
-    S("log"), S("fibrous plant"), S("sand"), S("compostable"),
-    S("hard wood"), S("cana"), S("woody plant"), S("woodslab"),
-    S("bioluminescent"),  S("pottery"),
-    S("gravel"),  S("bundleable fiber"),
-    S("limestone cobble"), S("basalt cobble"), S("granite cobble"),
-    S("ironstone cobble"), S("jade cobble")
-}
+
 -- TODO I passed them all first letter uppercase... translation to update
 
--- groups description
---[[if nil, it will be generated in crafting.get_group_stats,
-    changing name_suffix to "name suffix"]]
+-- group descriptions - text / translations for tooltips;
+-- Most of Exile's groups, used in recipes have pre-defined descriptions here.
+-- External mods should register descriptions, if they use addtional groups in
+-- recipes.
+-- Some descriptions are pre-defined here (all lowercase) for historical
+-- reasons.
+-- For missing descriptions the group name with `_` replaced by a space will be
+-- used as fallback.
 local groups_desc = {
+    log = S("log"),
+    fibrous_plant = S("fibrous plant"),
+    sand = S("sand"),
+    compostable = S("compostable"),
+    hard_wood = S("hard wood"),
+    cana = S("cana"),
+    woody_plant = S("woody plant"),
+    woodslab = S("woodslab"),
+    bioluminescent = S("bioluminescent"),
+    pottery = S("pottery"),
+    gravel = S("gravel"),
+    bundleable_fiber = S("bundleable fiber"),
+    limestone_cobble = S("limestone cobble"),
+    basalt_cobble = S("basalt cobble"),
+    granite_cobble = S("granite cobble"),
+    ironstone_cobble = S("ironstone cobble"),
+    jade_cobble = S("jade cobble")
     -- example, commented because I felt it was better to register it in tech :
     -- pot = S("Pot") -- used in units
 }
