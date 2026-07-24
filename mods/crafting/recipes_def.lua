@@ -310,18 +310,29 @@ end
     * `id`           - ID of recipe, in order of registration'
     * `type`         - one of the registered types.
     * `output`       - the result of the craft, eg: `default:stone 3`.
+    * `output_func`  - optional function evaluated during crafting to replace
+                       `output`; no parameters provided; mainly useful to
+                       disable `output`, when `replace` is also provided
+                       (or time-based output, based on moon phases?)
+                       NOTE: 'player', could be provided, so that privileges,
+                        health states, position, ... could influence the output
     * `items`        - A list of ingredients, eg: `{"stone", "wood 3"}`.
     * `tool`         - An item used as tool (not consumed)
                        eg: `"nodes__nature:sand"`.
                        WARNING: we curently can use only one tool
     * `level`        - level of station required.
     * `always_known` - If true, this recipe will never need to be unlocked.
-    * `replace`      - to deal with replacement
-                       accepts 3 formats:
-                          * `string`: then it gives it as additionnal outpur
+    * `replace`      - Supports additional outputs or replacements of inventory
+                       items. Accepts 3 formats:
+                          * `string`: then it gives it as additionnal output
                           * `table`: {[item_to_replace] = replacement_item}
                           * `function`: apply the function to generate the table
-    * `sound`
+                       TODO: improve readability of recipes:
+                                 'additional' is not 'replacing'
+    * `sound`        - specific sound spec to be played at crafting position,
+                       unless a sound has been registered with
+                       register.craft_type().
+                       TODO: the recipe's sound should have precedence
     * `_display`     - string of image to display in recipe panel
     Register def in recipes_by_id[def.id]
     Returns id of recipe
@@ -447,6 +458,8 @@ local function check_recipe_def(def)
                 core.log (def.output.. "\'s recipe uses " .. name .. " twice")
                 return false
             end
+            -- NOTE: This runs > 2M times taking a few milli secs
+            --       (with exile_meals present).
         end
     end
     return true -- recipe is ok
@@ -492,7 +505,7 @@ recipe_funcs.find_max_craftable = function(recipe, item_hash)
     if not item_hash then
         core.log("in find_max_craftable for recipe ".. recipe.output
         .. ": item_hash is missing")
-        return 0 --#TODO or nil to trhow errors ?
+        return 0 --#TODO or nil to throw errors ?
     end
 
     -- final results

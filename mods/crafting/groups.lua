@@ -2,7 +2,7 @@ local S = core.get_translator("crafting")
 
 -- initiate groups_table -------------------------------------------------------
 
--- list og items by crafing group
+-- list of items by crafting group
 local groups_table = {}
 
 -- gives access to group_table from outside
@@ -79,9 +79,11 @@ local groups_func = {}
 groups_func.__index = groups_func
 
 
+-- check if the `groupnumcondition` of a `grouptag` stored in gstats is met by
+-- `g_num`
 local function correct_groupnum(gstats, g_num)
     local num = gstats.num
-    if not num then return true end -- no stats.num value, can be crafted
+    if not num then return true end -- no stats.num value -> crafting possible
     local cmd = gstats.num_cmd
     if num == g_num and not cmd then
         return true -- no "cmd", can be crafted
@@ -115,13 +117,19 @@ Ex: "group:freshwater&1/pot>"
 
 * Following fields are created:
     * `name` the name of the group (groupname)
-    * `tag` is "group:" .. name
-    * `num_cmd` (can be nil !) condition ">" or "<". if no command, defautl condition is "="
+    * `tag` is "group:" .. name, the original grouptag
+    * `num_cmd` (can be nil !) condition ">" or "<". if no command, default condition is "="
     * `num` (can be nil !) required group number
+    * `unit` if present;
+             - The description for tooltips works the same way as with the
+               groupname, see crafting.register_group_desc().
+             - For crafting item candidates are looked up from groups_table and
+               then checked for a second group `unit`, i.e. `unit` must be a
+               group (see `does_match()`).
     * `does_match`  is a function taking that gstats and an item as parameter
     (+ its groups as optional param, else we go get them)
     and returning `true` if item matches that grouptag, `false` else.
-    * `unit` if present
+    See `groups_func.does_match`.
     ]]
 --[[ unlike core default recipe behaviour, multiple groups like
     group:g1,g2
@@ -203,6 +211,7 @@ function crafting.get_group_stats(grouptag)
 
     -- generated tooltip description (name + unit)
     if stats.unit then
+        -- no main group , i.e. empty pot, bowl, ..., like in "group:/pot"?
         if stats.name_desc == "" then
             stats.desc = S("Any Empty @1", stats.unit_desc)
         else
@@ -236,7 +245,7 @@ end
 -- if groups = nil, will be get from item_name's def.groups
 -- if item_name is nil, groups is mandatory
 groups_func.does_match = function(self, item_name, groups)
-    -- parameter checks
+    -- 1) parameter checks
     if not item_name and not groups then
         core.log ("warning", "no groups or item to test in groups_func.does_match. Returning nil")
         return
@@ -257,14 +266,20 @@ groups_func.does_match = function(self, item_name, groups)
         core.log ("invalid groups table in groups_func.does_match. Returning nil")
     end
 -- at this point, groups is not nil and a table
+
+    -- 2) check main group
     local g_num = groups[self.name]
     -- if not in groups, stop
     if not g_num or g_num <1 then
         return false
+
+        -- 3)
         -- else check correct num if there is a num condition
     elseif not correct_groupnum(self, g_num) then
         return false
     end
+
+    -- 4)
     -- check if correct unit is needed
     if self.unit then
         if not groups[self.unit] or groups[self.unit]<1 then

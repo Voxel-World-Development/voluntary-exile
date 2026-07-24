@@ -51,7 +51,7 @@ end
 -- Global shared datas ---------------------------------------------------------
 
 -- gives matching string for parameters
--- used to avoir translation string looking like "@1 @2"
+-- used to avoid translation string looking like "@1 @2"
 -- So we can keep using the full string in translation
 local to_s = {
     clay = "Clay",

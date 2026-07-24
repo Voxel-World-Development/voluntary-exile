@@ -229,7 +229,7 @@ end
     Both of them have a 1 size ItemStack string as param/index
     and an ItemStack as result/value
     if `took` has a count > 1,
-    the replacement count will me multiplied accordinglyy
+    the replacement count will me multiplied accordingly
 ]]
 local function get_replacement(replace, took)
     -- if no replacement to make, end

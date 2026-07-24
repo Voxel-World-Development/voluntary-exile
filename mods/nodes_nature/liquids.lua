@@ -193,8 +193,9 @@ for _, water in pairs(list) do
             sounds = nodes_nature.node_sound_water_defaults(),
     })
 
-    -- water.name will be used as group name
-    crafting.register_group_desc(name, desc)
+    -- water.name will be used as group name in recipes
+    -- -> use this mod's translations
+    crafting.register_group_desc(name, desc) -- "freshwater", "salt_water"
 end
 
 

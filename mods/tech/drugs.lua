@@ -358,7 +358,9 @@ crafting.register_recipe({
 --make tang_unfermented
 crafting.register_recipe({
         type = "mortar_and_pestle",
-        output = "tech:tang_unfermented",
+        -- `output` is only used for the description, while the actual output
+        -- is overridden by combining `output_func` and `replace`, below.
+        output = "tech:tang_unfermented", --
         items = {'nodes_nature:tangkal_fruit 12',
                  "group:freshwater/pot"},
         replace = function(item_name)

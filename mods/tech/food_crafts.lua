@@ -835,7 +835,7 @@ crafting.register_recipe({
         type = "mortar_and_pestle",
         output = "tech:maraka_flour_bitter",
         items = {'nodes_nature:maraka_fruit 12'},
-        replace = "tech:vegetable_oil",
+        replace = "tech:vegetable_oil", -- additional output
         level = 1,
         always_known = true,
         sound = {name = "mortar_and_pestle_craft_seed", gain = {1, 2}, pitch = {0.88, 1.1}}

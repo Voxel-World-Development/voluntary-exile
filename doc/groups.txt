@@ -50,14 +50,18 @@ Fire:
 Liquids:
 --------
 `water`: 1 = fresh, 2 = salt
+`freshwater`: added to containers with freshwater, so that recipes can require any such container
+`salt_water`: added to containers with salt water, so that recipes can require any such container
 `liquid_storage`: indicates whether or not a node (bucket) stores liquid
 `empty`: indicates an empty container
 `potash`
 
 Containers:
 --------
-`pot`
-`bowl`
+`pot`: used for inputs of recipes like this "group:freshwater/pot"
+`bowl`: empty food bowls (clay, wooden), provided for external mods like exile_meals, to allow to combine
+        recipes that require any empty bowl
+`food_bowl`:
 
 stone
 ------
@@ -153,7 +157,7 @@ construction material groups
 
 Tool groups:
 --------------
-`club`: 1= blunt weapon. can stun catch mobs on right click
+`club`: 1 = blunt weapon. can stun catch mobs on right click
 
 Bed groups:
 -------------
