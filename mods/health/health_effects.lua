@@ -2,55 +2,9 @@
 --HEALTH EFFECTS
 ------------------------------------
 --[[
-    Persistent changes e.g. disease, drug trips, venom, parasites
-
-    Names
-    A string name is used both for checks and is displayed on Char Tab (Lore)
-    This string has an associated function.
-
-    Effects List:
-    Stored as string in the player meta. {{name, order},{name2, order},... }
-
-    Run health function:
-    Applies the health effect. Returns modifiers to main helath loop, runs
-    other health processes (e.g. vomiting, staggering). Checks for internal means
-    of progression or ending (timers, chance).
-    Called by malus_bonus (i.e. the players internal metabolism)
-
-
-    Triggers for adding:
-    e.g. from eating, getting bitten, ...
-    update_list_add_new,
-
-    Triggers for swapping or removal
-    -Internal:
-    - on_timer:
-    - chance:
-    - conditional:
-    -external: something outside the disease process itself e.g eat item.
-
-
-    each health effect has its three functions:
-    - one for adding symptoms and calls for internal adding, swapping, removing
-        (e.g. due to timers)
-    - progression: for adding, worsening effects. Called internally and can be called externally
-        (e.g.  when eating items).
-    - regression: for removing, lessening effects. Ditto
-        (can use defaults for progress and regress)
-
-    Any new effect must be listed in:
-    - do_effects_list (so it can be run at all)
-    - HEALTH.remove_new_effect
-    (so it can be removed externally - not everything will need this)
-    - HEALTH.add_new_effect (so it can be added)
-
-
-    component effects:
-    various minor effects (symptoms) shared by many diseases (e.g. vomiting).
-    Called by the health effects internal function
-
-
-
+    Contains functions for vomiting, staggering, heart attacks, and
+    auditory hallucinations, as well as an interface to add/remove
+    state-based effects, which accepts the food data effect tables.
 ]]
 
 local NS = function (s) return s end
@@ -93,6 +47,8 @@ function HEALTH.vomit(player, stname, param )
         repeat_min, repeat_max, delay_min, delay_max,
             t_min, t_max, h_min, h_max = unpack(param)
     end
+
+    if player:get_armor_groups().immortal == 1 then return end
 
     local st = player_api.get_state(player)
     local meta = player:get_meta()
@@ -146,6 +102,8 @@ function HEALTH.stagger(player, stname, param)
         repeat_min, repeat_max, delay_min, delay_max, stag = unpack(param)
     end
 
+    if player:get_armor_groups().immortal == 1 then return end
+
     local name = player:get_player_name()
     local st = player_api.get_state(player)
 
@@ -190,6 +148,8 @@ function HEALTH.organ_failure(player, stname, param)
             unpack(param)
     end
 
+    if player:get_armor_groups().immortal == 1 then return end
+
     local st = player_api.get_state(player)
 
     local ranrep = random(repeat_min, repeat_max)
@@ -217,6 +177,8 @@ end
 --hallucinate
 function HEALTH.auditory_hallucination(player, stname, repeat_min, repeat_max,
                                        delay_min, delay_max, min_gain, max_gain)
+    if player:get_armor_groups().immortal == 1 then return end
+
     --hear things repeatedly after time
     local ranrep = random(repeat_min, repeat_max)
     local name = player:get_player_name()

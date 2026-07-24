@@ -492,6 +492,7 @@ function HEALTH.health_calc(player,meta,dontset)
     stats.recovery_rate = r_rate
     stats.move = mov
     stats.jump = jum
+
     -- return adjust rates so can be applied if necessary
     if dontset then return stats end -- just return stats without meta modification
     -- set player's meta otherwise and return stats
@@ -595,17 +596,42 @@ if core.settings:get_bool("exile_debug") then
 end
 ]]--
 
--- Modifications from the new state-based conditions
--- This will go away as we replace the old system
-HEALTH.effect_stack = {}
+local effect_stack = {}
+-- An effect stack applies modifications to player variables
+--  Each stack contains an alteration table keyed to the names below
+--  Ename is the handle for your effects. Sending a nil stack will clear it.
 
-function HEALTH.add_effect_stack(pname, ename, stack)
-    if not HEALTH.effect_stack[pname] then
-        HEALTH.effect_stack[pname] = { [ename] = stack }
-    else
-        HEALTH.effect_stack[pname][ename] = stack
+-- For example: HEALTH.set_effect_stack(player, "Diabeetus", { ["t"] = 8 })
+
+-- Abbreviations to compact large tables in player state defs
+local es_names = {
+    ["h"] = "hunger_rate", -- Speed of hunger, parasites cause 6
+    ["j"] = "jump", -- Jump height adjustment, base effects run -45 to +30
+    ["l"] = "heal_rate", -- Healing, base effects do -1 to -12
+    ["m"] = "move", -- Move speed adjust, our effects go from -60 to +48
+    ["r"] = "recovery_rate", -- Resting speed, -48 to 0; meta-stim caps at +128
+    ["t"] = "thirst_rate", -- Speed of thirst, we have 0-20
+
+    ["cl"] = "clothing_temp_min", -- Normally sent by clothing items
+    ["ch"] = "clothing_temp_max"  -- +/- 1 degree is fairly powerful
+}
+
+function HEALTH.set_effect_stack(pname, ename, stack)
+    if type(ename) == "table" then
+        error("HEALTH.set_effect_stack: Stack name is a table")
     end
+    if stack then -- Translate abbreviations to their full names
+        local newstack = {}
+        for abb, full in pairs(es_names) do
+            newstack[full] = stack and ( stack[full] or stack[abb] )
+        end
+        stack = newstack
+    end
+    if not effect_stack[pname] then  effect_stack[pname] = {} end -- Init
+
+    effect_stack[pname][ename] = stack
 end
+
 -----------------------------
 -- Transfers old health effects over to new states
 
@@ -662,8 +688,9 @@ function HEALTH.malus_bonus(player,meta)
     local jum = stats.jump
 
     -- Player states effect list
-    local stack = HEALTH.effect_stack[player:get_player_name()] or {}
-    for _, eff in ipairs(stack) do
+    local pname = player:get_player_name()
+    local stack = effect_stack[pname] or {}
+    for _, eff in pairs(stack) do
         for k, v in pairs(eff) do
             stats[k] = stats[k] + v
         end
@@ -678,7 +705,6 @@ function HEALTH.malus_bonus(player,meta)
         end
     end
 
-    local pname = player:get_player_name()
     if not bed_rest.player[pname] then
         --split physics from hunger etc from that from health effects
         --  this means health_calc can fiddle with one half,

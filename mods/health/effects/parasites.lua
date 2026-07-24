@@ -1,9 +1,10 @@
 local NS = function (s) return s end
 local random = math.random
 
+-- Parasites manages its lone effect stack manually, in on_add/on_clear
 local function iparasites_on_add(state, stname, _previous_severity)
-    local stats = { recover_rate = -2, heal_rate = -6 }
-    HEALTH.add_effect_stack(state.playername, stname, stats)
+    local stats = { recover_rate = -2, hunger_rate = -6 }
+    HEALTH.set_effect_stack(state.playername, stname, stats)
 end
 local function iparasites_on_timer(state, stname)
     if random() < 0.05 then -- chance to reveal it, avg 1 day to spot symptoms
@@ -24,8 +25,8 @@ player_api.register_state({
     groups = { ["meta-stim"] = 1 },
 
     on_add = iparasites_on_add,
-    on_clear = function(state)
-        HEALTH.add_effect_stack(state.playername,state, nil)
+    on_clear = function(state, name)
+        HEALTH.set_effect_stack(state.playername, name, nil)
     end,
     on_timer = iparasites_on_timer,
 

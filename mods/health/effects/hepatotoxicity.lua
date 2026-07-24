@@ -3,27 +3,6 @@
 local NS = function (s) return s end
 local random = math.random
 
-local function hepatox_on_change(state, stname)
-    local player = core.get_player_by_name(state.playername)
-    if not player then return end
-    local hepatox_effects = {
-        { ["m"] = -7,  ["j"] = -7,  ["r"] = -7,  ["l"] = -1 },
-        { ["m"] = -15, ["j"] = -15, ["r"] = -15, ["l"] = -3 },
-        { ["m"] = -30, ["j"] = -30, ["r"] = -30, ["l"] = -6 },
-        { ["m"] = -30, ["j"] = -60, ["r"] = -60, ["l"] = -6 },
-    }
-    local sev = state:get_severity(stname)
-    if not sev or sev == 0 then
-        HEALTH.add_effect_stack(state.playername,"hepatotoxicity") return end
-    local effect = hepatox_effects[sev]
-
-    local stats = {}
-    stats.recovery_rate =  effect.r
-    stats.heal_rate = effect.l
-    stats.move = effect.m
-    stats.jump = effect.j
-    HEALTH.add_effect_stack(state.playername, "hepatotoxicity", stats)
-end
 local function hepatox_on_timer(state, stname)
     local player = core.get_player_by_name(state.playername)
     if not player then return end
@@ -65,27 +44,22 @@ player_api.register_state({
     warn = true,
     label = NS("Hepatotoxicity"),
 
-    on_add = hepatox_on_change,
-    on_raise = hepatox_on_change,
-    on_lower = hepatox_on_change,
     on_clear = function(state)
-        HEALTH.add_effect_stack(state.playername,"hepatotoxicity", nil)
+        HEALTH.set_effect_stack(state.playername,"hepatotoxicity", nil)
     end,
     on_timer = hepatox_on_timer,
 
     timer_min = 6, timer_max = 12,
+
+    effect_tables = {
+        { ["m"] = -7,  ["j"] = -7,  ["r"] = -7,  ["l"] = -1 },
+        { ["m"] = -15, ["j"] = -15, ["r"] = -15, ["l"] = -3 },
+        { ["m"] = -30, ["j"] = -30, ["r"] = -30, ["l"] = -6 },
+        { ["m"] = -30, ["j"] = -60, ["r"] = -60, ["l"] = -6 },
+    },
 
     severity_txt = {
         NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
     },
 
 })
-
--- Restore HEALTH.effects_stack, until we're ready do away with it
-core.register_on_joinplayer(function(player)
-        local st = player_api.get_state(player)
-        local stname = "hepatotoxicity"
-        if st:is(stname) then
-            hepatox_on_change(st, stname)
-        end
-end)

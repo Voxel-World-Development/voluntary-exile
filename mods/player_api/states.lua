@@ -12,71 +12,7 @@
     elseif st:is("naked") then
         st:clear("naked")
 
-    More complex states require registration first.
-
-]]--
-
--- State definition table example:
---[[
-    {
-    name = "fever",
-    priority = 5, -- Display priority, controls the arrangement on the char tab
-    -- 1 = Info, 5 = Minor, 10 = Major
-    -- Negative priority states will not be saved
-    -- Priority will default to -1 if not set
-
-    -- Non-basic states should have either a severity or a threshold, or both:
-
-    severity = 0, -- set a default severity for a newly added state
-    progress = 0, -- or set a default progress
-
-    threshold = {  -- The progress counter's upper limit for each stage
-
-    -- Threshold lists can start at 1, but usually begin at 0, like this:
-    [0] = 20, 40, 60, 80 -- ( need not be 0-100, but must be increasing values )
-
-    -- Threshold 0 is any value below 20, 1 is 21-40, 2 is 41-60, 3 is 61-80,
-    --   and a progress value of 81+ will return a severity of 4
-    }
-
-
-    -- All entries listed below are optional
-    min_progress = 0, -- Sets a min/max progress cap
-    max_progress = 1, -- If unset, progress stretches indefinitely both ways
-
-    label = _S("Fever"), -- Text label (translation string)
-    -- If set, this state will appear on the character tab
-    -- If label is set to "-", only the severity will be visible
-    -- When unset, the state is hidden from view
-
-    warn = false, -- Whether the state counts towards the HUD effects number
-                  -- May also be changed with pstate:warn(name, true/false)
-                  -- Anything important, positive or negative, should be true
-
-    -- Callbacks for severity change. Can be a function or table of functions
-    on_raise = func(pstate, statename, prev_severity),
-    on_lower = { func(pstate, statename, prev_severity), func2, func3, ... },
-    on_add   = func(pstate, statename),
-    on_clear = func(pstate, statename, prev_severity),
-    on_timer = func(),
-
-    timer = 1, -- Set number of seconds for timer func calls
-    timer_min = 1, -- Alternately, set a lower and upper bound for the timer
-    timer_max = 1, -- Actual timer is rolled randomly between these, each time
-
-    -- Text labels (translation strings), nil entries will just be blank
-    severity_txt = {
-    [0] = _S("(who cares)"), _S("(mild)"), _S("(moderate)"), _S("(severe)"), _S("(extreme)")
-    } -- (Follows threshold levels, ie "who cares" is 0-20. "extreme" is 81+)
-
-    groups = { -- These can be used in some functions via "group:name"
-    ["antifungal"] = 1, -- Numbers have no internal effect, but can be read
-    ["antibacterial" = 10, -- with st:group_value(statename, groupname)
-    ["antiviral"] = 5,
-    ["detoxifying"] = 0,
-    }
-
-    -- See health/player_states.lua for further examples.
+    More complex states require registration first. See API-states.txt for info
 
 ]]--
 
@@ -99,25 +35,53 @@ local function log(text)
     core.log("warning", "PLAYER_API: "..text)
 end
 
--- Runs the function callback or callbacks
-local function do_callbacks(self, funcs, statename, old_value)
-    if not funcs then return end
-    if type(funcs) == "function" then  funcs(self, statename, old_value)
-    else for i = 1, #funcs do  funcs[i](self, statename, old_value) end
+local function check_effect_stack(self, stname, sev)
+    local def = statedefs[stname]
+    local pname = self.playername
+    if not self:is(stname) then
+        HEALTH.set_effect_stack(pname, stname, nil)
+        return
     end
-    if self:get_severity(statename) ~= old_value
-        and self:get_label(statename) then -- Update the character tab
 
-        local player = core.get_player_by_name(self.playername)
-        player_api.refresh_formspec_states(player)
+    sev = sev or self:get_severity(stname)
+    local suppress = self.list[stname].suppress
+    if def and def.effect_tables then
+        if suppress ~= true then
+            HEALTH.set_effect_stack(pname, stname, def.effect_tables[sev])
+        else
+            HEALTH.set_effect_stack(pname, stname, nil)
+        end
     end
 end
+
+-- Runs the function callback or callbacks
+local function do_callbacks(self, funcs, statename, old_value)
+    -- Read sev before callbacks do their stuff, in case they clear the state
+    local sev = self:get_severity(statename)
+    if funcs then
+        if type(funcs) == "function" then  funcs(self, statename, old_value)
+        else for i = 1, #funcs do  funcs[i](self, statename, old_value) end
+        end
+    end
+    if sev ~= old_value then
+        local player = core.get_player_by_name(self.playername)
+        if self:get_label(statename) then -- Update the character tab
+            player_api.refresh_formspec_states(player)
+        end
+        check_effect_stack(self, statename, sev)
+    end
+end
+
+local startup_states = {}
 
 function player_api.register_state(state_table)
     if not state_table.progress and not state_table.severity then
         state_table.severity = 0
     end
     statedefs[state_table.name] = state_table
+    if state_table.startup == true then
+        table.insert(startup_states, state_table.name)
+    end
 end
 
 function player_api.is_valid_state(state)
@@ -139,10 +103,23 @@ local pstate = { -- state query/control object, one per player
 
 -- Create an empty state for this player
 local function blank_states(pname, nosave)
-    local st = table.copy(pstate)
-    st.playername = pname
-    playerstates[pname] = st
-    if not nosave then pstate.save_states(st) end
+    local st = playerstates[pname]
+    local newst = table.copy(pstate)
+    newst.playername = pname
+    if st then -- Old state exists, so copy "persistent" states over
+        for k, v in pairs(st.list) do
+            if statedefs[k] and statedefs[k].persistent == true then
+                newst.list[k] = v
+            end
+        end
+    end
+    if not nosave then -- nosave means we're about to load states from disk
+        for i = 1, #startup_states do -- So don't bother adding "startup" states
+            newst:add(startup_states[i])
+        end
+    end
+    playerstates[pname] = newst
+    if not nosave then pstate.save_states(newst) end
 end
 
 -- Load saved states on rejoin, or else create blank object
@@ -152,6 +129,9 @@ local function load_states(pname)
     local load = core.deserialize(storage:get(pname.."_st"))
     if load then
         playerstates[pname].list = load
+        for k in pairs(load) do -- Reload effect stacks
+            check_effect_stack(playerstates[pname], k)
+        end
     end
 end
 -- Save out immediately, for important changes that can't be lost on a crash
@@ -277,6 +257,25 @@ function pstate.warn(self, state, value)
     self.list[state].warn = value
 end
 
+-- This switches on/off player variable effects from the effects_table entry
+--  Handy if you want the table to only apply conditionally
+function pstate.suppress(self, stname, hide)
+    if hide == true then
+        self.list[stname].suppress = true
+        HEALTH.set_effect_stack(self.playername, stname, nil)
+    else
+        self.list[stname].suppress = nil
+        check_effect_stack(self, stname)
+    end
+    -- #TODO: Call HEALTH.update_player_physics here?
+    --        Maybe not desirable for slow metabolic changes?
+end
+function pstate.is_suppressed(self, stname) -- And read the current state
+    if self.list[stname] and self.list[stname].suppress == true then
+        return true
+    end
+end
+
 --------------------------------------------------------------------------
 -- Groups
 
@@ -389,6 +388,9 @@ function pstate.clear(self, state)
     if self:run_on_group(pstate.clear, state) then
         return true end
     if not self.list[state] then return end
+    if statedefs[state].effect_tables then
+        HEALTH.set_effect_stack(self.playername, state, nil)
+    end
     change_severity(self, state, nil)
     self.list[state] = nil
     return true
@@ -412,7 +414,7 @@ function pstate.read_severity(self, state)
     local label =
         { S("(mild)"), S("(moderate)"), S("(severe)"), S("(extreme)") }
     local stdef = statedefs[state]
-    local stbl = self.list[state]
+    local stbl = self.list[state] or {}
     if stdef and stdef.severity_txt then label = stdef.severity_txt end
     local sev = stbl.severity or progress_to_severity(state, stbl)
     if label[sev] then return label[sev] end
@@ -575,7 +577,7 @@ end
 -- Also returns label priority as a second return value
 function pstate.get_label(self, name)
     local stdef = statedefs[name]
-    local statetbl = self.list[name]
+    local statetbl = self.list[name] or {}
     local sev = statetbl.severity
         or progress_to_severity(name, statetbl)
         or 0
@@ -682,7 +684,7 @@ if core.settings:get_bool("exile_debug") ~= true then return end
     core.register_chatcommand("state", {
     description = "Show/Raise/lower/clear a state's current level.",
     privs = { debug = true },
-    params = "<statename> <raise/clear/lower/def/range/show>",
+    params = "<statename> <raise/clear/lower/add #/ sub #/def/range/[show]>",
     func = function(name, param)
         local st = player_api.get_state_by_name(name)
         if param == "" then
@@ -708,8 +710,27 @@ if core.settings:get_bool("exile_debug") ~= true then return end
             return false, "That state is not active for you"
 
         elseif not change or change == "" or change == "show" then
-            print(dump(st.list[stname]))
+            local stbl = st.list[stname]
+            local def = statedefs[stname]
+            print(dump(stbl))
+            if def.effect_tables and stbl.suppress ~= true then
+                local sev = st:get_severity(stname)
+                print("Effect stack for severity ", sev,":",
+                      dump(def.effect_tables[sev]))
+            end
             return true, "State "..stname.." contents dumped to stdout"
+
+        elseif change:sub(1,3) == "add" then
+            local amt = tonumber(change:sub(4))
+            if type(amt) ~= "number" then return false, "Must be a number" end
+            st:add_progress(stname, tonumber(amt))
+            return true, "Added "..tostring(amt).." progress to "..stname
+
+        elseif change:sub(1,3) == "sub" then
+            local amt = tonumber(change:sub(4))
+            if type(amt) ~= "number" then return false, "Must be a number" end
+            st:remove_progress(stname, tonumber(amt))
+            return true, "Removed "..tostring(amt).." progress from "..stname
 
         elseif change == "range" then
             local sev = st:get_severity(param)
@@ -745,22 +766,27 @@ if not core.settings:has("exile_test_states") then return end
     local function test_clear(_self)
         print("clear callback")
     end
-    local function test_timer(_self)
+    local function test_timer(self, state)
         print("timer callback")
+        local sup = self.list[state].suppress
+        self:suppress(state, sup ~= true )
+        if sup == true then print("JUMP GOOD") else print("Normal hop") end
+        HEALTH.update_player_physics(core.get_player_by_name(self.playername))
     end
 
     player_api.register_state({
         name = "full_test",
         priority = 2,
         -- optional entries below
-        threshold = { [0] =  33, 66 },
+        threshold = { [0] =  33, 66 }, progress = 0,
         label = ("Full Test"),
         severity_txt = {
             [0] = "1/3", "2/3", "3/3" },
         on_raise = test_raise, on_lower = test_lower, on_clear = test_clear,
         on_timer = test_timer,
         groups = { ["test"] = 1 },
-        timer_min = 3, timer_max = 6
+        timer_min = 10, timer_max = 20,
+        effect_tables = { [1] = { ["j"] = 100 } }
     })
 
     core.register_chatcommand("teststate", {

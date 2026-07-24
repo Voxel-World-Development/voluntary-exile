@@ -115,6 +115,10 @@ local function food_do(user, name, st, fooddo_table, which)
                     if type(sev) == "table" then
                         sev = math.random(sev[1], sev[2])
                     end
+                    if not sev then
+                        core.log("warning", name[1]..
+                            " has no progress or severity! Setting to 1")
+                    end
                     while sev > 0 do
                         if which == "harm" then
                             st:raise_severity(effect.tg)
