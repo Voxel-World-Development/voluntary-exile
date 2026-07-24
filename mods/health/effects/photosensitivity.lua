@@ -11,32 +11,27 @@ local function photosens_sun_effect(state, stname)
     pos.y = pos.y + 0.8
 
     local light = core.get_node_light(pos) or 0
-    if light < 13 then -- No effect unless you're in sunlight
-        HEALTH.add_effect_stack(state.playername,"photosensitivity", nil)
+    -- No effect unless you're in sunlight
+    if light < 13 and not state:is_suppressed(stname) then
         state:warn(stname, false) -- Don't display on HUD icon, 'cause who cares?
+        state:suppress(stname, true)
+        -- Take effect immediately. Ah, that's better!
+        HEALTH.update_player_physics(player)
         return
     end
 
-    local photosens_effects = {
-        { ["r"] = -9,  ["l"] = -3 },
-        { ["r"] = -12, ["l"] = -6 },
-        { ["r"] = -24, ["l"] = -9 },
-        { ["r"] = -48, ["l"] = -12 },
-    }
     local sev = state:get_severity(stname)
-    if not sev or sev == 0 then
-        HEALTH.add_effect_stack(state.playername,"photosensitivity") return end
+    if not sev or sev == 0 then return end
     if sev > 1 then state:warn(stname, true) else
         state:warn(stname, false)
+        if state:is_suppressed(stname) then
+            state:suppress(stname, false)
+            -- Take effect immediately. Ow, it burns!
+            HEALTH.update_player_physics(player)
+        end
     end
 
 
-    local effect = photosens_effects[sev]
-
-    local stats = {}
-    stats.recovery_rate =  effect.r
-    stats.heal_rate = effect.l
-    HEALTH.add_effect_stack(state.playername, "photosensitivity", stats)
     return true
 end
 local function photosens_on_timer(state, stname)
@@ -71,23 +66,21 @@ player_api.register_state({
     on_raise = photosens_sun_effect,
     on_lower = photosens_sun_effect,
     on_clear = function(state)
-        HEALTH.add_effect_stack(state.playername,"photosensitivity", nil)
+        HEALTH.set_effect_stack(state.playername,"photosensitivity", nil)
     end,
     on_timer = photosens_on_timer,
 
     timer_min = 12, timer_max = 24,
+
+    effect_tables = {
+        { ["r"] = -9,  ["l"] = -3 },
+        { ["r"] = -12, ["l"] = -6 },
+        { ["r"] = -24, ["l"] = -9 },
+        { ["r"] = -48, ["l"] = -12 },
+    },
 
     severity_txt = {
         NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
     },
 
 })
-
--- Restore HEALTH.effects_stack, until we're ready do away with it
-core.register_on_joinplayer(function(player)
-        local st = player_api.get_state(player)
-        local stname = "photosensitivity"
-        if st:is(stname) then
-            photosens_sun_effect(st, stname)
-        end
-end)

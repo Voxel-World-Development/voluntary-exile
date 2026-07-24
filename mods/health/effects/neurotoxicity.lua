@@ -3,28 +3,6 @@
 local NS = function (s) return s end
 local random = math.random
 
-local function neurotox_on_change(state, stname)
-    local player = core.get_player_by_name(state.playername)
-    if not player then return end
-    local neurotox_effects = {
-        { ["m"] = -7, ["j"] = -7 },
-        { ["m"] = -15, ["j"] = -15 },
-        { ["m"] = -30, ["j"] = -30 },
-        { ["m"] = -30, ["j"] = -30 },
-    }
-    local sev = state:get_severity(stname)
-    if not sev or sev == 0 then
-        HEALTH.add_effect_stack(state.playername,"neurotoxicity") return end
-    local effect = neurotox_effects[sev]
-
-    local stats = {}
-    stats.recovery_rate =  effect.r
-    stats.hunger_rate = effect.h
-    stats.move = effect.m
-    stats.jump = effect.j
-    HEALTH.add_effect_stack(state.playername, "neurotoxicity", stats)
-
-end
 local function neurotox_on_timer(state, stname)
     local player = core.get_player_by_name(state.playername)
     if not player then return end
@@ -70,15 +48,19 @@ player_api.register_state({
     warn = true,
     label = NS("Neurotoxicity"),
 
-    on_add = neurotox_on_change,
-    on_raise = neurotox_on_change,
-    on_lower = neurotox_on_change,
     on_clear = function(state)
-        HEALTH.add_effect_stack(state.playername,"neurotoxicity", nil)
+        HEALTH.set_effect_stack(state.playername,"neurotoxicity", nil)
     end,
     on_timer = neurotox_on_timer,
 
     timer_min = 6, timer_max = 12,
+
+    effect_tables = {
+        { ["m"] = -7, ["j"] = -7 },
+        { ["m"] = -15, ["j"] = -15 },
+        { ["m"] = -30, ["j"] = -30 },
+        { ["m"] = -30, ["j"] = -30 },
+    },
 
     severity_txt = {
         NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")

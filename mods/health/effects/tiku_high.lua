@@ -13,23 +13,9 @@ local random = math.random
 local function tiku_on_raise_lower(state, stname)
     local player = core.get_player_by_name(state.playername)
     if not player then return end
-    local tiku_effects = {
-        { ["r"] = 6, ["h"] = -2, ["m"] = 24, ["j"] = 12 },
-        { ["r"] = 12, ["h"] = -4, ["m"] = 36, ["j"] = 24 },
-        { ["r"] = 24, ["h"] = -8, ["m"] = 48, ["j"] = 45 },
-        { ["r"] = 24, ["h"] = -8, ["m"] = -5, ["j"] = -5 },
-    }
     local sev = state:get_severity(stname)
-    if not sev or sev == 0 then
-        HEALTH.add_effect_stack(state.playername, "tiku_high") return end
-    local effect = tiku_effects[sev]
+    if not sev or sev == 0 then return end
 
-    local stats = {}
-    stats.recovery_rate =  effect.r
-    stats.hunger_rate = effect.h
-    stats.move = effect.m
-    stats.jump = effect.j
-    HEALTH.add_effect_stack(state.playername, "tiku_high", stats)
     local meta = player:get_meta()
     local max_drunk = meta:get_int("max_hangover") or 0
     if max_drunk < sev then meta:set_int("max_hangover", sev) end
@@ -98,7 +84,6 @@ player_api.register_state({
     on_lower = tiku_on_raise_lower,
     on_clear = function(state)
         local player = core.get_player_by_name(state.playername)
-        HEALTH.add_effect_stack(state.playername,"tiku_high", nil)
         local max_drunk = player:get_meta():get_int("max_hangover") or 0
         HEALTH.add_new_effect(player, {"hangover", max_drunk })
     end,
@@ -106,18 +91,16 @@ player_api.register_state({
 
     timer_min = 3, timer_max = 6,
 
+    effect_tables = {
+        { ["r"] = 6, ["h"] = -2, ["m"] = 24, ["j"] = 12 },
+        { ["r"] = 12, ["h"] = -4, ["m"] = 36, ["j"] = 24 },
+        { ["r"] = 24, ["h"] = -8, ["m"] = 48, ["j"] = 45 },
+        { ["r"] = 24, ["h"] = -8, ["m"] = -5, ["j"] = -5 },
+    },
+
     -- Text labels (translation strings), nil entries will just be blank
     severity_txt = {
         NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
     }, -- (Follows threshold levels, ie "who cares" is 0-20. "extreme" is 81+)
 
 })
-
--- Restore HEALTH.effects_stack, until we're ready do away with it
-core.register_on_joinplayer(function(player)
-        local st = player_api.get_state(player)
-        local stname = "tiku_high"
-        if st:is(stname) then
-            tiku_on_raise_lower(st, stname)
-        end
-end)

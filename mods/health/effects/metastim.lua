@@ -1,4 +1,12 @@
 ----------------------------------
+-- Meta-Stim
+
+-- Acquired from an artifact. Super powers for a price.
+-- Increasing powers unlocked the more you inject.
+-- A slight bit of a techno-vampire vibe
+
+-- Doesn't work in sunlight, and the powers don't kick in unless you're
+--  down deep in the undercity
 
 local NS = function (s) return s end
 local random = math.random
@@ -40,6 +48,7 @@ local function metastim_cure(state, name)
     end
 end
 
+-- 
 local function toggle_powers(playername, sev)
     local player = core.get_player_by_name(playername)
     if sev < 4 or is.in_sun[playername] or not is.underground[playername] then
@@ -61,34 +70,11 @@ local function toggle_powers(playername, sev)
     player_monoids.gravity:add_change(player, 0.1, "health:metastim")
 end
 
--- #TODO: replace the sun check with player environment info we gather elsewhere
-local function metastim_set_effects(state, stname)
-    local metastim_effects = {
-        { ["h"] = 8,  ["r"] = 32,  ["f"] = 5,  ["t"] = 5  },
-        { ["h"] = 16, ["r"] = 64,  ["f"] = 10, ["t"] = 10 },
-        { ["h"] = 32, ["r"] = 128, ["f"] = 20, ["t"] = 20 },
-        { ["h"] = 32, ["r"] = 128, ["f"] = 20, ["t"] = 20 },
-    }
-    local sev = state:get_severity(stname)
-    toggle_powers(state.playername, sev)
-    if not sev or sev == 0 or is.in_sun[state.playername] then
-        HEALTH.add_effect_stack(state.playername,"metastim") return
-    end
-
-    local effect = metastim_effects[sev]     local stats = {}
-    stats.heal_rate = effect.f
-    stats.recovery_rate =  effect.r
-    stats.hunger_rate = effect.f
-    stats.thirst_rate = effect.t
-    stats.move = effect.m
-    stats.jump = effect.j
-    HEALTH.add_effect_stack(state.playername, "metastim", stats)
-    return true
-end
-
+-- #TODO: replace the sun check with player environment info we gather elsewhere?
 local function sun_check(state, stname, do_set)
     local pname = state.playername
-    local pos = core.get_player_by_name(pname):get_pos()
+    local player = core.get_player_by_name(pname)
+    local pos = player:get_pos()
     local deep = pos.y < -200
     is.pos[pname] = pos
     pos.y = pos.y + 0.8
@@ -101,7 +87,18 @@ local function sun_check(state, stname, do_set)
     is.in_sun[pname] = sunny
     is.underground[pname] = deep
 
-    if changed or do_set then metastim_set_effects(state, stname) end
+    if changed or do_set then -- suppress effects in sunlight
+        local sev = state:get_severity(stname)
+        state:suppress(stname, sunny)
+        toggle_powers(state.playername, sev)
+
+        if sunny and not state:is("photosensitivity") then
+            state:add("photosensitivity")
+            state:set_severity("photosensitivity", sev)
+        end
+
+        HEALTH.update_player_physics(player) -- Update effects immediately
+    end
 
     return sunny
 end
@@ -135,22 +132,11 @@ local function metastim_on_timer(state, stname)
 
     -- No effect when you're in sunlight
     if sun_check(state, stname)then
-        if not state:is("photosensitivity") then
-            state:add("photosensitivity")
-        end
-        state:set_severity("photosensitivity", sev)
         return
     end
 
-
-    if sev == 4 and is.underground[pname] and not is.in_sun[pname] then
+    if sev == 4 and is.powered[pname] and random() < 0.33 then
         sound_and_particles(pname)
-    end
-
-    if     sev == 1 then HEALTH.stagger(player, stname, "minor")
-    elseif sev == 2 then HEALTH.stagger(player, stname, "minor2x")
-    elseif sev == 3 then HEALTH.stagger(player, stname, "minor3x")
-    elseif sev == 4 then HEALTH.stagger(player, stname, "minor4x")
     end
 end
 
@@ -180,17 +166,15 @@ player_api.register_state({
 
     timer_min = 12, timer_max = 24,
 
+    effect_tables = {
+        { ["h"] = 8,  ["r"] = 32,  ["f"] = 5,  ["t"] = 5  },
+        { ["h"] = 16, ["r"] = 64,  ["f"] = 10, ["t"] = 10 },
+        { ["h"] = 32, ["r"] = 128, ["f"] = 20, ["t"] = 20 },
+        { ["h"] = 32, ["r"] = 128, ["f"] = 20, ["t"] = 20 },
+    },
+
     severity_txt = {
         NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
     },
 
 })
-
--- Restore HEALTH.effects_stack, until we're ready do away with it
-core.register_on_joinplayer(function(player)
-        local st = player_api.get_state(player)
-        local stname = "metastim"
-        if st:is(stname) then
-            metastim_on_change(st, stname)
-        end
-end)

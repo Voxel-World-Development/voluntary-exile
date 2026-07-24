@@ -6,23 +6,7 @@ local random = math.random
 local function drunk_on_change(state, stname)
     local player = core.get_player_by_name(state.playername)
     if not player then return end
-    local drunk_effects = {
-        { ["r"] = -1, ["m"] = -2, ["j"] = -5 },
-        { ["r"] = -2, ["m"] = -5, ["j"] = -10 },
-        { ["r"] = -4, ["m"] = -10, ["j"] = -15 },
-        { ["r"] = -4, ["m"] = -20, ["j"] = -20, ["h"] = -2 },
-    }
     local sev = state:get_severity(stname)
-    if not sev or sev == 0 then
-        HEALTH.add_effect_stack(state.playername,"drunk") return end
-    local effect = drunk_effects[sev]
-
-    local stats = {}
-    stats.recovery_rate =  effect.r
-    stats.hunger_rate = effect.h
-    stats.move = effect.m
-    stats.jump = effect.j
-    HEALTH.add_effect_stack(state.playername, "drunk", stats)
 
     local meta = player:get_meta()
     local max_drunk = meta:get_int("max_hangover") or 0
@@ -34,7 +18,8 @@ local function drunk_on_timer(state, stname)
     if not player then return end
 
     local sev = state:get_severity(stname)
-    -- only progresses downward
+    -- only progresses downward; 50% chance of 1-3 points, avg 2 per tick
+    -- At 3-6 seconds per tick, that's ~10 points per in-game hour/IRL minute
     if random() > 0.5 then state:remove_progress(stname, random(1, 3)) end
 
     if not sev or state:get_progress(stname) <= 0 then
@@ -71,7 +56,7 @@ player_api.register_state({
     name = "drunk",
     priority = 1,
     severity = 0, progress = 0, min_progress = 0,
-    threshold = { [0] = 15, 35, 75, 85 },
+    threshold = { 40, 60, 80 },
     label = NS("Drunk"),
     warn = true,
 
@@ -80,7 +65,6 @@ player_api.register_state({
     on_lower = drunk_on_change,
     on_clear = function(state)
         local player = core.get_player_by_name(state.playername)
-        HEALTH.add_effect_stack(state.playername, "drunk", nil)
         local max_drunk = player:get_meta():get_int("max_hangover") or 0
         HEALTH.add_new_effect(player, {"hangover", max_drunk })
     end,
@@ -92,13 +76,10 @@ player_api.register_state({
         NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
     },
 
+    effect_tables = { -- Severity 1-4
+        { ["r"] = -1, ["m"] = -2, ["j"] = -5 },
+        { ["r"] = -2, ["m"] = -5, ["j"] = -10 },
+        { ["r"] = -4, ["m"] = -10, ["j"] = -15 },
+        { ["r"] = -4, ["m"] = -20, ["j"] = -20, ["h"] = -2 },
+    }
 })
-
--- Restore HEALTH.effects_stack, until we're ready do away with it
-core.register_on_joinplayer(function(player)
-        local st = player_api.get_state(player)
-        local stname = "drunk"
-        if st:is(stname) then
-            drunk_on_change(st, stname)
-        end
-end)
