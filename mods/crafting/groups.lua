@@ -1,3 +1,68 @@
+
+----------------- Architecture - as of v.0.4.0b -------------------------------
+--
+-- (as far as Algor3 didn't fail to understand the code :) )
+-------------------------------------------------------------------------------
+
+-- Regarding groups and crafting Exile supports:
+--    - the use of groups to define groups of ingredients for recipes,
+--    - tooltips for recipes, describing the required inputs,
+--    - additional requirements regarding the level of a group,
+--    - combining recipes where the same type of ingredients (below just
+--      refered to as 'items' or input items) is only available in containers,
+--      while different containers are supported (e.g. wooden pot and clay pot,
+--      same for bowls). Instead of containers, the more abstract and shorter
+--      term 'units' is used in the code. Typically this makes sense for
+--      liquids and any forms of processed food (soup, stew, ...).
+--    - runs an overall check on all registered recipes on start-up on whether
+--      the same item fulfills the specification of two required input items
+--      at the same time, which would be an error and could cause undefined
+--      behaviour
+--    - supports searching for recipes based on a given input item
+--
+-- That means:
+--    1) for crafting: a mechanism is required to find items in inventories
+--       that match a given group, optionally an additional requirement for
+--       the group level and a unit
+--    2) for tooltips: groups used as input items require a description and
+--       translations should be supported
+--    3) checking all recipes and finding all recipes where a given item
+--       fulfills all requirements of one of its input specifications requires
+--       some optimization, e.g. caching relations among groups and items,
+--       since there are several hundred groups and groups with > 1000 items.
+--
+-- Implementation:
+-- for 1): A group-based specification of a required ingredient using all
+--    features may look like `group:water&2/pot`, meaning 'salty water in any
+--    pot', level 2 of water is salty water, while 'pot' is the unit.
+--    Such a group tag is parsed into a table referred to as `group_stats` or
+--    just `gstats`, see crafting.get_group_stats(). The table comes with a
+--    function `does_match()` to check a given item and its group table or just
+--    a group table against the parsed specification from the group tag.
+-- for 2): For groups that are used as input items a description should be
+--    registered via crafting.register_group_desc(). Translation is supported,
+--    simply by providing a translated description.
+--    Regarding tooltips, units are supported exactly the same way.
+--    Without a registered description the (lowercase) group name with '_'
+--    replaced by spaces is displayed, no translation.
+-- for 3): A large `group_table` table is set up after all mods
+--    registered their items. For any group of any registered items it
+--    contains a table listing all items in that group. This includes groups
+--    that are not (yet) used by Exile's recipes, but maybe used by external
+--    mods (though some groups will never make sense in any recipe).
+--    Some groups contain > 1000 items, others just 1.
+--    See crafting.get_group_items().
+--
+-- Not (yet) supported:
+--    - group level for the unit, like `group:water&2/pot&2`.
+--    - abstract amounts of sth. found in several Itemstacks,
+--           e.g. 0.5 kg of young Damo no matter what level of seedlings are
+--           in inventory, or 1.5 m^2 of gravel from slabs or full blocks,
+--           or 2.5 l of vegetable oil, that might only be available in pots
+--           of up to 100 l.
+--
+-------------------------------------------------------------------------------
+
 local S = core.get_translator("crafting")
 
 -- initiate groups_table -------------------------------------------------------
