@@ -119,6 +119,8 @@ local groups_desc = {
     bioluminescent = S("Bioluminescent"),
     pottery = S("Pottery"),
     bundleable_fiber = S("Bundleable Fiber"),
+    fruit = S("Fruit"),
+    seed = S("Seed")
 }
 
 -- `crafting.is_group_desc_registered(name)`: checks whether an item group has

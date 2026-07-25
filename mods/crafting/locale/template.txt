@@ -13,6 +13,8 @@ Woodslab=
 Bioluminescent=
 Pottery=
 Bundleable Fiber=
+Fruit=
+Seed=
 Any empty @1=
 # hint: unit of item like "Freshwater (Pot)":
 @1 (@2)=

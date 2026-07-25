@@ -13,6 +13,8 @@ Woodslab=деревянная плита
 Bioluminescent=биолюминесцентное растение
 Pottery=керамика
 Bundleable Fiber=растительные волокна
+Fruit=
+Seed=
 Any empty @1=
 # hint: unit of item like "Freshwater (Pot)":
 @1 (@2)=@1 (@2)

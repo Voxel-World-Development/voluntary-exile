@@ -13,6 +13,8 @@ Woodslab=Stammplatte
 Bioluminescent=Bioluminiszierendes
 Pottery=Getöpfertes
 Bundleable Fiber=Bündelbare Faser
+Fruit=Frucht
+Seed=Samen
 Any empty @1=@1, beliebig
 # hint: unit of item like "Freshwater (Pot)":
 @1 (@2)=@1 (@2)
