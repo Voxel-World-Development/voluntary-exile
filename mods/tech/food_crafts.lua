@@ -242,12 +242,12 @@ core.register_node(
 
 -- flour groups
 -- descriptions to have proper translations
-crafting.register_group_desc("flour", S("flour"))
-crafting.register_group_desc("bread_flour", S("bread flour"))
-crafting.register_group_desc("cake_flour", S("cake flour"))
-crafting.register_group_desc("dough", S("dough"))
-crafting.register_group_desc("bread_dough", S("bread dough"))
-crafting.register_group_desc("cake_dough", S("cake dough"))
+crafting.register_group_desc("flour", S("Flour"))
+crafting.register_group_desc("bread_flour", S("Bread Flour"))
+crafting.register_group_desc("cake_flour", S("Cake Flour"))
+crafting.register_group_desc("dough", S("Dough"))
+crafting.register_group_desc("bread_dough", S("Bread Dough"))
+crafting.register_group_desc("cake_dough", S("Cake Dough"))
 
 -- rhuya flour (RAW)
 -- needs to be cooked to purify toxins

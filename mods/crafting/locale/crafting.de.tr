@@ -4,15 +4,15 @@
 Missing required items!=Es fehlen benötigte Gegenstände!
 
 # groups.lua
-log=Holzstamm
-fibrous plant=faserige Pflanze
-compostable=kompostierbar
-hard wood=Hartholz
-woody plant=holzige Pflanze
-woodslab=Stammplatte
-bioluminescent=Bioluminiszierendes
-pottery=Getöpfertes
-bundleable fiber=bündelbare Faser
+Log=Holzstamm
+Fibrous Plant=Faserige Pflanze
+Compostable=Kompostierbares
+Hard Wood=Hartholz
+Woody Plant=Holzige Pflanze
+Woodslab=Stammplatte
+Bioluminescent=Bioluminiszierendes
+Pottery=Getöpfertes
+Bundleable Fiber=Bündelbare Faser
 Any empty @1=@1, beliebig
 # hint: unit of item like "Freshwater (Pot)":
 @1 (@2)=@1 (@2)

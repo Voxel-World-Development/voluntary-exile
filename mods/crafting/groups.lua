@@ -99,8 +99,6 @@ end
 --[[ Note : cobble's group could be passed as nodes_nature:xxx-cobble1
     item instead of group since we only can drop cobble1 type]]
 
--- TODO I passed them all first letter uppercase... translation to update
-
 -- group descriptions - text / translations for tooltips;
 -- Most of Exile's groups, used in recipes have pre-defined descriptions here.
 -- External mods should register descriptions, if they use addtional groups in
@@ -112,15 +110,15 @@ end
 -- Missing descriptions will emit a warning in get_desc() during start-up and
 -- the group name with `_` replaced by a space will be used as fallback.
 local groups_desc = {
-    log = S("log"),
-    fibrous_plant = S("fibrous plant"),
-    compostable = S("compostable"),
-    hard_wood = S("hard wood"),
-    woody_plant = S("woody plant"),
-    woodslab = S("woodslab"),
-    bioluminescent = S("bioluminescent"),
-    pottery = S("pottery"),
-    bundleable_fiber = S("bundleable fiber"),
+    log = S("Log"),
+    fibrous_plant = S("Fibrous Plant"),
+    compostable = S("Compostable"),
+    hard_wood = S("Hard Wood"),
+    woody_plant = S("Woody Plant"),
+    woodslab = S("Woodslab"),
+    bioluminescent = S("Bioluminescent"),
+    pottery = S("Pottery"),
+    bundleable_fiber = S("Bundleable Fiber"),
 }
 
 -- `crafting.is_group_desc_registered(name)`: checks whether an item group has
