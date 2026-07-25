@@ -465,6 +465,9 @@ local plant_list = {
 -- makes all plants in the game
 plant.register_all(plant_list)
 
+-- register translated name for `cane` group in recipes
+crafting.register_group_desc("cana", S("Cana"))
+
 ----------------------------------------------
 -- post-plant registration overrides
 

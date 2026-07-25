@@ -313,6 +313,9 @@ for i in ipairs(rock_list) do
     }
     cobble_groups[name.."_cobble"] = 1
 
+    -- register translated name for the cobble group in recipes
+    crafting.register_group_desc(name .. "_cobble",  S("@1 Cobble", desc))
+
     -- cobbles
     for cobble_nr = 1, 3 do
         core.register_node(

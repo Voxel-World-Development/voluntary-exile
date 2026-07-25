@@ -105,8 +105,10 @@ end
 -- Most of Exile's groups, used in recipes have pre-defined descriptions here.
 -- External mods should register descriptions, if they use addtional groups in
 -- recipes.
--- Some descriptions are pre-defined here (all lowercase) for historical
--- reasons.
+-- Most of Exile's pre-registered groups are registered in the mod, that
+-- already provides translations for the group name to avoid duplicate efforts
+-- for translators. Other widely used groups without a translation elsewhere
+-- are directly added and translated here.
 -- Missing descriptions will emit a warning in get_desc() during start-up and
 -- the group name with `_` replaced by a space will be used as fallback.
 local groups_desc = {
@@ -114,20 +116,11 @@ local groups_desc = {
     fibrous_plant = S("fibrous plant"),
     compostable = S("compostable"),
     hard_wood = S("hard wood"),
-    cana = S("cana"),
     woody_plant = S("woody plant"),
     woodslab = S("woodslab"),
     bioluminescent = S("bioluminescent"),
     pottery = S("pottery"),
-    gravel = S("gravel"),
     bundleable_fiber = S("bundleable fiber"),
-    limestone_cobble = S("limestone cobble"),
-    basalt_cobble = S("basalt cobble"),
-    granite_cobble = S("granite cobble"),
-    ironstone_cobble = S("ironstone cobble"),
-    jade_cobble = S("jade cobble")
-    -- example, commented because I felt it was better to register it in tech :
-    -- pot = S("Pot") -- used in units
 }
 
 -- `crafting.is_group_desc_registered(name)`: checks whether an item group has

@@ -216,6 +216,9 @@ crafting.register_recipe({
 sediment.register_all_sed_derivatives(sediment_list)
 sediment.register_soil_variants(soil_list)
 
+-- register translated name for `gravel` group in recipes
+crafting.register_group_desc("gravel", S("Gravel"))
+
 -- Soils with roots
 for i = 1, #registered_sediments do
     local name = registered_sediments[i]
