@@ -6,7 +6,6 @@ Missing required items!=
 # groups.lua
 log=
 fibrous plant=
-sand=
 compostable=
 hard wood=
 cana=

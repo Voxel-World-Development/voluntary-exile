@@ -112,7 +112,6 @@ end
 local groups_desc = {
     log = S("log"),
     fibrous_plant = S("fibrous plant"),
-    sand = S("sand"),
     compostable = S("compostable"),
     hard_wood = S("hard wood"),
     cana = S("cana"),
