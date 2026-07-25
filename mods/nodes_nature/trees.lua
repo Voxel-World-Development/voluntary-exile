@@ -378,8 +378,8 @@ function trees.register_leaves(name, def, tree)
     -- functions
     def.on_place = def.on_place or function(itemstack, placer, pt)
         -- core.rotate_node prevents after_place_node from being called!
-        core.rotate_and_place(itemstack, placer, pt,
-                              EXILE.player_in_creative(placer))
+        return core.rotate_and_place(itemstack, placer, pt,
+                                     EXILE.player_in_creative(placer))
     end
     def.after_place_node = def.after_place_node or function(pos, placer,
                                                             _is, pt)
