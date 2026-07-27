@@ -21,17 +21,14 @@ local function fungal_on_timer(state, stname)
     -- small chance of getting worse, otherwise recover (-3 to +1 progress)
     if random() > 0.125 then state:add_progress(stname, random(1, 5) - 4) end
 
-    local body_temp = state:get_severity("int_temp")
+    local body_temp = state:get_severity("body_temp")
     if body_temp < 4 then -- Lowered body temp gives fungus an easy time
         state:add_progress(stname, 8 - body_temp * 2) -- add 2, 4, 6 points
     end
 
-    local meta = player:get_meta()
-    local temp = tonumber(meta:get_string("temperature"))
-    if  ( sev == 4 and temp < 39  ) then
-
-        temp = temp + 1
-        meta:set_string("temperature", temp)
+    local temp = state:get_progress("body_temp")
+    if ( sev == 4 and temp < 39  ) then
+        state:add_progress("body_temp", 1)
     end
 
 end

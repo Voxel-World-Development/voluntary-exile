@@ -39,6 +39,8 @@ player_api.register_state(state_table)
 player_api.get_state(player) -- Get a state object for a player
 player_api.get_state_by_name(playername) -- or playername
 player_api.is_valid_state(statename) -- returns true if the state is registered
+player_api.insert_state_callback(statename, callback_name, func)
+    -- Inserts a new callback to a state, where name is on_timer/on_add/etc
 
 [State object]
 -- STATE MANIPULATION --
@@ -147,6 +149,7 @@ pstate:lower_severity(state)
     on_add   = func(pstate, statename),
     on_clear = func(pstate, statename, prev_severity),
     on_timer = func(pstate, statename, prev_severity),
+    on_progress = func(pstate, statename, old_progress),
 
     -- on_timer's configuration
     timer = 1, -- Set number of seconds for timer func calls

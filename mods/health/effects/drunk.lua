@@ -26,8 +26,6 @@ local function drunk_on_timer(state, stname)
         state:clear(stname) return
     end
 
-    local meta = player:get_meta()
-
     if sev == 1 then HEALTH.stagger(player, stname, "worse")
     elseif sev == 2 then HEALTH.stagger(player, stname, "severe")
     elseif sev == 3 then
@@ -40,10 +38,9 @@ local function drunk_on_timer(state, stname)
         HEALTH.stagger(player, stname, "crippling")
         --vomiting and hypothermia
         HEALTH.vomit(player, stname, "severe" )
-        local temp = tonumber(meta:get_string("temperature"))
+        local temp = state:get_progress("body_temp")
         if temp >= 34 then
-            temp = temp - random(1,3)
-            meta:set_string("temperature", temp)
+            state:remove_progress("body_temp", random(1,3))
         end
         --damage
         if random()<0.25 then

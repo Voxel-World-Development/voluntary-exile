@@ -476,10 +476,10 @@ local stat_funcs = {
             player:hud_change(data.text, "text", "")
         end
     end,
-    effects = function(player, hud_data, _meta, v)
+    effects = function(player, hud_data)
         -- calculate stat color
         local stat_col = stat_color.fine
-        v = player_api.get_warn_count(player)
+        local v = player_api.get_warn_count(player)
         local t = concat_text("x", v)
         if v > 4 then
             stat_col = stat_color.extreme
@@ -675,6 +675,15 @@ HEALTH.register_on_stat_change(function(player, setting, value, meta)
     -- player, hud_data, meta, value (if not enviro_temp), true for forceupdate
     stat_func(player, hud_data, meta, setting ~= "enviro_temp" and value or nil, true)
 end)
+
+local function update_body_temp(state, stname, _old_value)
+    local hud_data = hud[state.playername]
+    if not hud_data then return end
+    local player = core.get_player_by_name(state.playername)
+    local meta = player:get_meta()
+    stat_funcs["body_temp"](player, hud_data, meta, state:get_progress(stname))
+end
+player_api.insert_state_callback("body_temp", "on_progress", update_body_temp)
 
 
 local timer = 0

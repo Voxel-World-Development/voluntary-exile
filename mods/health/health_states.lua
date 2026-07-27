@@ -16,24 +16,61 @@ HEALTH.internal_temp_table = {
     --immediate death
 }
 
--- Example state, used to translate core temperature into a severity on above
---  Nothing is saved at the moment
--- #TODO: translate illnesses into states
-player_api.register_state({
-        mod = "health",
-        name = "int_temp",
-        priority = 1,
-        -- optional entries below
-        id = 1, -- numeric id, unique count per mod, might be removed later
-        threshold = { [0] =  0, 26, 31, 36, 38, 44, 47, 100}, -- read -4
-        --label = ("body temp"),
-        -- ^^ invisible state. Display uses basic states instead, as example
-        severity_txt = {
-            [0] = S("Caveman in ice"), S("Frozen"), S("Frostbitten"),
-            S("Chilled"), "",
-            S("Too warm"), S("Heat stroke"), S("Cooked"), S("Bones and ash") },
-})
 
+local body_on_change = function(state, stname, old)
+    local sev = state:get_severity(stname)
+    if not sev or sev == old then return end -- no change
+    if sev < 0 then
+        state:label(stname, HEALTH.S("Hypothermia"))
+    elseif sev > 0 then
+        state:label(stname, HEALTH.S("Hyperthermia"))
+    elseif sev == 0 then
+        state:label(stname)
+    end
+end
+local function body_on_timer(state, stname)
+    local sev = state:get_severity(stname)
+    if not sev or sev == 0 then return end
+    if sev < 0 then -- Themoregulation,  move toward normal temp
+        state:add_progress(stname, 1) -- Should it cost a point of energy?
+    elseif sev > 0 then
+        state:add_progress(stname, -1)
+    end
+    local player = core.get_player_by_name(state.playername)
+    player:get_meta():set_int("temperature", state:get_progress(stname))
+end
+
+local body = {
+    [ 1] = { ["l"] =  -4, ["r"] =  -8, ["m"] = -20 },
+    [ 2] = { ["l"] =  -8, ["r"] = -32, ["m"] = -40 },
+    [ 3] = { ["l"] = -16, ["r"] = -64, ["m"] = -80 },
+    [ 4] = { ["l"] = -10000, ["r"] = -10000, ["m"] = -10000 }, }
+
+player_api.register_state({
+        name = "body_temp",
+        priority = 1, severity = 0, progress = 37, -- Default 0/37 degrees
+        threshold = { -- Degrees celsius
+            [-4] = 0, [-3] = 26, [-2] = 31, [-1] = 36, [0] = 38,
+            [1] = 43, [2] = 47, [3] = 100, }, -- sev 4 = 100+, get cooked nerd
+        groups = { ["core_stat"] = 1 },
+
+        on_add = function(state, stname)
+            local player = core.get_player_by_name(state.playername)
+            local old_value = player:get_meta():get_int("temperature")
+            state:set_progress(stname, old_value)
+        end,
+        on_raise = body_on_change,
+        on_lower = body_on_change,
+        on_timer = body_on_timer,
+
+        timer = 60, startup = true,
+
+        effect_tables = {
+            [-4] = body[4], [-3] = body[3], [-2] = body[2], [-1] = body[1],
+            [0] = {},
+            [ 1] = body[1], [ 2] = body[2], [ 3] = body[3], [ 4] = body[4],
+        },
+})
 player_api.register_state({
         mod = "health",
         name = "energy",
