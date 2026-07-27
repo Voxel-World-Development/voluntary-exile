@@ -11,14 +11,12 @@ local function dustfever_on_timer(state, stname)
     -- small chance of getting worse, otherwise recover (-3 to +1 progress)
     if random() > 0.25 then state:add_progress(stname, random(1, 5) - 4) end
 
-    local meta = player:get_meta()
-    local temp = tonumber(meta:get_string("temperature"))
+    local temp = state:get_progress("body_temp")
     if  ( sev == 1 or sev == 2 and temp < 39 ) or
         ( sev == 3 and temp <= 40 ) or
         ( sev == 4 and temp <= 41 ) then
 
-        temp = temp + 1
-        meta:set_string("temperature", temp)
+        state:add_progress("body_temp", 1)
     end
 end
 

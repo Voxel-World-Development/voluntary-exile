@@ -43,13 +43,12 @@ function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_tabl
     modify_int(user,meta,"thirst",f_table.th)
     modify_int(user,meta,"hunger",f_table.hu)
     modify_int(user,meta,"energy",f_table.en)
-    modify_int(user,meta,"temperature",f_table.temp)
     local st = player_api.get_state(user)
     if st then
-        st:set_progress("thirst", f_table.th)
-        st:set_progress("hunger", f_table.hu)
-        st:set_progress("energy", f_table.en)
-        st:set_progress("int_temp", f_table.temp)
+        st:add_progress("thirst", f_table.th)
+        st:add_progress("hunger", f_table.hu)
+        st:add_progress("energy", f_table.en)
+        st:add_progress("body_temp", f_table.temp)
     end
 
 
@@ -128,13 +127,8 @@ local function fast_interval(dtime)
                 local thirst = meta:get_int("thirst")
                 local hunger = meta:get_int("hunger")
                 local energy = meta:get_int("energy")
-                local temperature = meta:get_int("temperature")
+                local temperature = st:get_progress("body_temp")
 
-                if temperature == 37 then
-                    if st:is("bodytemp") then
-                        st:clear("bodytemp")
-                    end
-                end
                 ----------------
                 --movement/digging
                 local controls = player:get_player_control()
@@ -232,8 +226,7 @@ local function fast_interval(dtime)
                     and (enviro_temp < stress_low or enviro_temp > stress_high) then
                     --heat or cool to ambient temperature
                     temperature = (temperature*0.95) + (enviro_temp*0.05)
-                    meta:set_int("temperature", temperature)
-                    st:set_progress("int_temp", temperature)
+                    st:set_progress("body_temp", temperature)
                 end
 
 

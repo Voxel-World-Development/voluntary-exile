@@ -44,17 +44,14 @@ local function tiku_high_on_timer(state, stname)
         HEALTH.auditory_hallucination(player, stname, unpack(audio[sev]))
     end
 
-    local meta = player:get_meta()
-
-    local temp = tonumber(meta:get_string("temperature"))
+    local temp = state:get_progress("body_temp")
     if  ( sev == 2 and temp < 38 and random() < 0.3 ) or
         ( sev == 3 and temp <= 38 and random() < 0.6 ) then
 
-        temp = temp + random(2,3)
+        state:add_progress("body_temp", random(2,3))
     elseif sev == 4 and temp <= 43 then
-        temp = temp + random(2,4)
+        state:add_progress("body_temp", random(2,4))
     end
-    meta:set_string("temperature", temp)
 
     if sev == 3 then
         HEALTH.stagger(player, stname, "worse")

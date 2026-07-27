@@ -101,11 +101,22 @@ local pstate = { -- state query/control object, one per player
     }
 }
 
+local function add_startup_states(state)
+    for _, nm in ipairs(startup_states) do
+        if not state:is(nm) then state:add(nm) end
+    end
+end
+
 -- Create an empty state for this player
-local function blank_states(pname, nosave)
+local function empty_state(pname)
+    local clean = table.copy(pstate)
+    clean.playername = pname
+    return clean
+end
+-- Clears existing states, as on death/respawn
+local function blank_states(pname)
     local st = playerstates[pname]
-    local newst = table.copy(pstate)
-    newst.playername = pname
+    local newst = empty_state(pname)
     if st then -- Old state exists, so copy "persistent" states over
         for k, v in pairs(st.list) do
             if statedefs[k] and statedefs[k].persistent == true then
@@ -113,25 +124,25 @@ local function blank_states(pname, nosave)
             end
         end
     end
-    if not nosave then -- nosave means we're about to load states from disk
-        for i = 1, #startup_states do -- So don't bother adding "startup" states
-            newst:add(startup_states[i])
-        end
-    end
+    add_startup_states(newst)
     playerstates[pname] = newst
-    if not nosave then pstate.save_states(newst) end
+    pstate.save_states(newst)
 end
 
 -- Load saved states on rejoin, or else create blank object
 local function load_states(pname)
-    blank_states(pname, true)
-    if not storage:contains(pname) then return end
+    if not storage:contains(pname.."_st") then blank_states(pname) return end
+
     local load = core.deserialize(storage:get(pname.."_st"))
     if load then
+        playerstates[pname] = empty_state(pname)
         playerstates[pname].list = load
+        add_startup_states(playerstates[pname])
         for k in pairs(load) do -- Reload effect stacks
             check_effect_stack(playerstates[pname], k)
         end
+    else
+        blank_states(pname)
     end
 end
 -- Save out immediately, for important changes that can't be lost on a crash
@@ -172,6 +183,29 @@ function player_api.get_warn_count(player)
         end
     end
     return count
+end
+
+function player_api.insert_state_callback(stname, cbname, func)
+    local stdef = statedefs[stname]
+    if not stdef then
+        error("Attempted to insert callback to non-existent state: "..stname)
+    end
+    local valid = { ["on_add"] = 1, ["on_clear"] = 1, ["on_timer"] = 1,
+        ["on_raise"] = 1, ["on_lower"] = 1, ["on_progress"] = 1, }
+    if not valid[cbname] then error("Inserting invalid callback name "..
+                                    cbname.." to state "..stname) end
+    -- No previous callback? Easy, done
+    if not stdef[cbname] then  stdef[cbname] = func  return end
+    -- Callback exists? That takes some doing
+    if type(stdef[cbname]) == "function" then -- One function, make it a table
+        local def = { stdef[cbname], func }
+        stdef[cbname] = def
+        return
+    elseif type(stdef[cbname]) == "table" then -- Already a table, just add it
+        table.insert(stdef[cbname], func)
+        return
+    end
+    error("Could not insert "..cbname.." callback into state: "..stname)
 end
 
 
@@ -435,6 +469,8 @@ end
 -- +/- adjustment to progress. raises or lowers severity at thresholds
 -- For convenience, this will add the state to the player if he doesn't have it
 function pstate.add_progress(self, state, adjustment)
+    if adjustment == 0 then return true end
+
     if self:run_on_group(pstate.add_progress, state, adjustment) then
         return true end
 
@@ -448,6 +484,7 @@ function pstate.add_progress(self, state, adjustment)
                  "Tried to alter progress on a severity-only state:"..state)
         return
     end
+    local old_pr = stbl.progress
     local sev = progress_to_severity(state, stbl)
     stbl.progress = stbl.progress + adjustment
     cap_progress(self, state)
@@ -455,6 +492,8 @@ function pstate.add_progress(self, state, adjustment)
     if sev ~= newsev then
         change_severity(self, state, newsev)
     end
+
+    do_callbacks(self, statedefs[state].on_progress, state, old_pr)
     return true
 end
 function pstate.remove_progress(self, state, adjustment)

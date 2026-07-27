@@ -115,7 +115,6 @@ function HEALTH.set_default_attributes(player, meta)
     st:add("thirst", attrb.thirst)
     st:add("hunger", attrb.hunger)
     st:add("energy", attrb.energy)
-    st:add("int_temp", attrb.temperature)
 end
 function HEALTH.reset_attributes(...)
     HEALTH.set_default_attributes(...)
@@ -124,18 +123,18 @@ end
 -- MISCELLANEOUS GET FUNCTIONS
 
 -- permits player or meta argument
-function HEALTH.get_meta_stats(meta)
-    meta = is_meta(meta) and meta or core.is_player(meta) and meta:get_meta()
-    if not meta then
-        error("HEALTH.get_meta_stats: invalid parameter given for meta/player"..
-              " (not active player or not valid metadata)")
+function HEALTH.get_meta_stats(player)
+    if not core.is_player(player) then
+        error("HEALTH.get_meta_stats: invalid object given for player")
     end
+    local meta = player:get_meta()
+    local st = player_api.get_state(player)
     -- stats
     return {
         thirst = meta:get_int("thirst"),
         hunger = meta:get_int("hunger"),
         energy = meta:get_int("energy"),
-        temperature = meta:get_int("temperature"),
+        temperature = st:get_progress("body_temp"),
         heal_rate = meta:get_int("heal_rate"),
         thirst_rate = meta:get_int("thirst_rate"),
         hunger_rate = meta:get_int("hunger_rate"),
@@ -174,12 +173,11 @@ function HEALTH.set_meta_stats(player, stats, meta)
 end
 
 -- returns player's health stats - meta argument is optional
-function HEALTH.get_player_stats(player, meta)
+function HEALTH.get_player_stats(player)
     if not core.is_player(player) then
         error("HEALTH.get_player_stats: not given an active player")
     end
-    meta = is_meta(meta) and meta or player:get_meta()
-    local fields = HEALTH.get_meta_stats(meta)
+    local fields = HEALTH.get_meta_stats(player)
     fields.health = player:get_hp()
     return fields
 end
@@ -311,16 +309,14 @@ function HEALTH.health_calc(player,meta,dontset)
     dontset = type(dontset) == "boolean" and dontset or false -- will be dontset if true otherwise defaults to false
     -- incase meta not provided then get it!
     meta = is_meta(meta) and meta or player:get_meta()
-    local pname = player:get_player_name()
     local bstats = HEALTH.get_default_attributes() -- get base starting stats
-    local stats = HEALTH.get_meta_stats(meta)
+    local stats = HEALTH.get_meta_stats(player)
 
     -- player's current stats as variables
     local health = player:get_hp()
     local energy = stats.energy
     local hunger = stats.hunger
     local thirst = stats.thirst
-    local temperature = stats.temperature
 
     -- base stats to prevent compounding
     local h_rate = bstats.heal_rate
@@ -462,27 +458,6 @@ function HEALTH.health_calc(player,meta,dontset)
     elseif hunger < 600 then
         mov = mov - 1
         jum = jum - 1
-    end
-
-    local st = player_api.get_state_by_name(pname)
-    st:set_progress("int_temp", temperature)
-    local l = st:get_severity("int_temp") - 4
-
-    local effect = HEALTH.internal_temp_table[math.abs(l)]
-
-    h_rate = h_rate + effect.h_adj
-    r_rate = r_rate + effect.r_adj
-    mov = mov + effect.mov_adj
-    jum = jum + effect.mov_adj
-
-    local sev = math.abs(l)
-
-    if l > 0 then
-        st:add_basic("bodytemp", HEALTH.S("Hyperthermia"), 3, sev)
-    elseif l < 0 then
-        st:add_basic("bodytemp", HEALTH.S("Hypothermia"), 3, sev)
-    elseif st:is("bodytemp") then
-        st:clear("bodytemp")
     end
 
     -- update stats
@@ -756,9 +731,7 @@ core.register_on_joinplayer(function(player)
         local thirst = meta:get_int("thirst")
         local hunger = meta:get_int("hunger")
         local energy = meta:get_int("energy")
-        local temperature = meta:get_int("temperature")
         local st = player_api.get_state(player)
-        st:add("int_temp", temperature)
         st:add("energy", energy)
         st:add("hunger", hunger)
         st:add("thirst", thirst)
@@ -841,23 +814,12 @@ core.register_globalstep(function(dtime)
                     local r_rate = stats.recovery_rate
 
                     --update
-                    local temperature1 = 0
-                    if temperature > 37 then
-                        temperature1 = temperature1 - 1
-                        if temperature > 47 then
-                            h_rate = h_rate -1
-                        end
-                    elseif temperature < 37 then
-                        temperature1 = temperature1 + 1
-                        if temperature < 27 then
-                            h_rate = h_rate -1
-                        end
+                    if temperature > 47 or temperature < 27 then
+                        h_rate = h_rate -1 -- Reduce healing by one point
                     end
 
                     --update
                     HEALTH.modify_hp(player,h_rate)
-                    temperature = HEALTH.modify_int(player,
-                        meta,"temperature",temperature1)
                     thirst = HEALTH.modify_int(player,meta,
                                                "thirst",t_rate)
                     hunger = HEALTH.modify_int(player,meta,
@@ -865,7 +827,6 @@ core.register_globalstep(function(dtime)
                     energy = HEALTH.modify_int(player,meta,"energy",r_rate)
 
                     local st = player_api.get_state_by_name(name)
-                    st:set_progress("int_temp", temperature)
                     st:set_progress("energy", energy)
                     st:set_progress("hunger", hunger)
                     st:set_progress("thirst", thirst)

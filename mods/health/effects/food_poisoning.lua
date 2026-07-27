@@ -21,13 +21,11 @@ local function food_poison_on_timer(state, stname)
         HEALTH.stagger(player, stname, "worse")
     end
 
-    local meta = player:get_meta()
-    local temp = tonumber(meta:get_string("temperature"))
-    if  ( sev == 2 and temp < 42  )or
+    local temp = state:get_progress("body_temp")
+    if  ( sev == 2 and temp < 42 ) or
         ( sev == 3 and temp <= 42) then
 
-        temp = temp + random(2,3)
-        meta:set_string("temperature", temp)
+        state:add_progress("body_temp", random(2,3))
     end
 
 end
