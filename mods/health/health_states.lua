@@ -72,10 +72,9 @@ player_api.register_state({
         progress = 1000, min_progress = 0, max_progress = 1000,
         meta_store = "energy",
         groups = { ["core_stat"] = 1 },
+        timer = 60, startup = true,
 
         threshold = { [0] =  1, 200, 400, 600, 700, 800 }, -- default * 10
-
-        timer = 60, startup = true,
 
         label = "-", -- Display severity only
         severity_txt = {
@@ -98,30 +97,55 @@ player_api.register_state({
 })
 
 player_api.register_state({
-        mod = "health",
         name = "hunger",
         priority = 1,
-        id = 2,
-        threshold = { [0] =  200, 400, 600, 800 }, -- default * 10
+        progress = 1000, min_progress = 0, max_progress = 1000,
+        meta_store = "hunger",
+        groups = { ["core_stat"] = 1 },
+        timer = 60, startup = true,
+
+        threshold = { [0] =  1, 200, 400, 600, 800 }, -- default * 10
+
         label = "-", -- Display severity only
-        severity_txt = { [0] = S("Starving"), S("Thin"), "", "", S("Well-fed") },
+        severity_txt = { [0] = S("Starving"), S("Emaciated"), S("Thin"), "", "", S("Well-fed") },
+
+        effect_tables = {
+            [0] = { ["m"] = -30, ["j"] = -30, ["l"] = -12, ["r"] = -10, },
+            [1] = { ["m"] = -20, ["j"] = -20, ["l"] =  -2, ["r"] =  -2, },
+            [2] = { ["m"] = -10, ["j"] = -10, ["l"] =  -1, ["r"] =  -1, },
+            [3] = { ["m"] = -20, ["j"] = -20,  },
+            [5] = { ["m"] =   1, ["j"] =   1, ["l"] =   1, ["r"] =   2, },
+        },
 })
 
 player_api.register_state({
-        mod = "health",
         name = "thirst",
         priority = 1,
-        id = 2,
+        progress = 100, min_progress = 0, max_progress = 100,
+        meta_store = "thirst",
+        groups = { ["core_stat"] = 1 },
+        timer = 60, startup = true,
+
+        threshold = { [0] = 1, 20, 40, 60, 80 },
+
         label = "-", -- Display severity only
-        severity_txt = { [0] = S("Dying of thirst"), S("Very thirsty"),
-            S("Thirsty"), "", "" },
+        severity_txt = { [0] = S("Dying of thirst"), -- 0-1
+            S("Parched"), -- 2-20
+            S("Very thirsty"), -- 21-40
+            S("Thirsty"), "", "" }, -- 40-60, 60-80, 80-100
+
+        effect_tables = {
+            [0] = { ["m"] = -30, ["j"] = -30, ["l"] = -12, ["r"] = -10 }, -- 1
+            [1] = { ["m"] = -20, ["j"] = -20, ["l"] =  -2, ["r"] =  -2 }, -- 20
+            [2] = { ["m"] = -10, ["j"] = -10, ["l"] =  -1, ["r"] =  -1 }, -- 40
+            [3] = { ["m"] =  -1, ["j"] =  -1, }, -- 60
+            [5] = { ["m"] =   1, ["j"] =   1, ["l"] =   1, ["r"] =   2 }, -- 100
+        },
 })
 
 player_api.register_state({
-        mod = "health",
         name = "resting",
         priority = 1,
-        id = 2,
         label = S("Resting"), -- Display severity only
         severity = 2,
         severity_txt = { [0] = S("(Shivering)"), S("poorly"), "",

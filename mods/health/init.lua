@@ -111,9 +111,6 @@ function HEALTH.set_default_attributes(player, meta)
             meta:set_string(name,value)
         end
     end
-    local st = player_api.get_state(player)
-    st:add("thirst", attrb.thirst)
-    st:add("hunger", attrb.hunger)
 end
 function HEALTH.reset_attributes(...)
     HEALTH.set_default_attributes(...)
@@ -130,8 +127,8 @@ function HEALTH.get_meta_stats(player)
     local st = player_api.get_state(player)
     -- stats
     return {
-        thirst = meta:get_int("thirst"),
-        hunger = meta:get_int("hunger"),
+        thirst = st:get_progress("thirst"),
+        hunger = st:get_progress("hunger"),
         energy = st:get_progress("energy"),
         temperature = st:get_progress("body_temp"),
         heal_rate = meta:get_int("heal_rate"),
@@ -313,8 +310,6 @@ function HEALTH.health_calc(player,meta,dontset)
 
     -- player's current stats as variables
     local health = player:get_hp()
-    local hunger = stats.hunger
-    local thirst = stats.thirst
 
     -- base stats to prevent compounding
     local h_rate = bstats.heal_rate
@@ -372,58 +367,6 @@ function HEALTH.health_calc(player,meta,dontset)
     elseif health < 16 then
         mov = mov - 10
         jum = jum - 10
-    end
-
-    --bonus/malus from thirst
-    if thirst > 80 then
-        h_rate = h_rate + 1
-        r_rate = r_rate + 2
-        mov = mov + 1
-        jum = jum + 1
-    elseif thirst < 1 then
-        h_rate = h_rate - 12
-        r_rate = r_rate - 10
-        mov = mov - 30
-        jum = jum - 30
-    elseif thirst < 20 then
-        h_rate = h_rate - 2
-        r_rate = r_rate - 2
-        mov = mov - 20
-        jum = jum - 20
-    elseif thirst < 40 then
-        h_rate = h_rate - 1
-        r_rate = r_rate - 1
-        mov = mov - 10
-        jum = jum - 10
-    elseif thirst < 60 then
-        mov = mov - 1
-        jum = jum - 1
-    end
-
-    --bonus/malus from hunger
-    if hunger > 800 then
-        h_rate = h_rate + 1
-        r_rate = r_rate + 2
-        mov = mov + 1
-        jum = jum + 1
-    elseif hunger < 1 then
-        h_rate = h_rate - 12
-        r_rate = r_rate - 10
-        mov = mov - 30
-        jum = jum - 30
-    elseif hunger < 200 then
-        h_rate = h_rate - 2
-        r_rate = r_rate - 2
-        mov = mov - 20
-        jum = jum - 20
-    elseif hunger < 400 then
-        h_rate = h_rate - 1
-        r_rate = r_rate - 1
-        mov = mov - 10
-        jum = jum - 10
-    elseif hunger < 600 then
-        mov = mov - 1
-        jum = jum - 1
     end
 
     -- update stats
@@ -694,11 +637,7 @@ core.register_on_joinplayer(function(player)
         --set physics etc
         HEALTH.update_player_physics(player)
         local meta = player:get_meta()
-        local thirst = meta:get_int("thirst")
-        local hunger = meta:get_int("hunger")
         local st = player_api.get_state(player)
-        st:add("hunger", hunger)
-        st:add("thirst", thirst)
 
         convert_effects_list(player, meta)
 
@@ -765,8 +704,6 @@ core.register_globalstep(function(dtime)
                     --apply rate adjustments for current player status
 
                     local stats = HEALTH.malus_bonus(player,meta)
-                    local thirst
-                    local hunger
 
                     --apply rate adjustments for current player status
                     local h_rate = stats.heal_rate
@@ -782,15 +719,11 @@ core.register_globalstep(function(dtime)
 
                     --update
                     HEALTH.modify_hp(player,h_rate)
-                    thirst = HEALTH.modify_int(player,meta,
-                                               "thirst",t_rate)
-                    hunger = HEALTH.modify_int(player,meta,
-                                               "hunger",hun_rate)
 
                     local st = player_api.get_state_by_name(name)
                     st:add_progress("energy", r_rate)
-                    st:set_progress("hunger", hunger)
-                    st:set_progress("thirst", thirst)
+                    st:add_progress("hunger", hun_rate)
+                    st:add_progress("thirst", t_rate)
 
                     --update formspec display
                     player_api.refresh_formspec_states(player)
