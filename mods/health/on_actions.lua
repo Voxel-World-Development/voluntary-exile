@@ -40,15 +40,11 @@ function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_tabl
     local meta = user:get_meta()
     -- set new values
     modify_hp(user,f_table.hp)
-    modify_int(user,meta,"thirst",f_table.th)
-    modify_int(user,meta,"hunger",f_table.hu)
     local st = player_api.get_state(user)
-    if st then
-        st:add_progress("thirst", f_table.th)
-        st:add_progress("hunger", f_table.hu)
-        st:add_progress("energy", f_table.en)
-        st:add_progress("body_temp", f_table.temp)
-    end
+    st:add_progress("thirst", f_table.th)
+    st:add_progress("hunger", f_table.hu)
+    st:add_progress("energy", f_table.en)
+    st:add_progress("body_temp", f_table.temp)
 
 
     -- and update malus (need for setting correct physics)
@@ -123,8 +119,8 @@ local function fast_interval(dtime)
             if health > 0 and
                 player:get_armor_groups().immortal ~= 1 then
                 local st = player_api.get_state_by_name(name)
-                local thirst = meta:get_int("thirst")
-                local hunger = meta:get_int("hunger")
+                local thirst = st:get_progress("thirst")
+                local hunger = st:get_progress("hunger")
                 local energy = st:get_progress("energy")
                 local temperature = st:get_progress("body_temp")
 
@@ -355,20 +351,12 @@ local function fast_interval(dtime)
                     thirst = 100
                 end
 
-                if hunger < 0 then
-                    hunger = 0
-                elseif hunger > 1000 then
-                    hunger = 1000
-                end
-
 
                 st:set_progress("energy", energy)
                 st:set_progress("hunger", hunger)
                 st:set_progress("thirst", thirst)
 
                 --update
-                HEALTH.set_int(player,meta,"hunger",hunger)
-                HEALTH.set_int(player,meta,"thirst",thirst)
                 player:set_hp(health)
 
                 --update formspec display

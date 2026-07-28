@@ -685,6 +685,8 @@ local function state_update(state, stname, _old_value)
 end
 player_api.insert_state_callback("body_temp", "on_progress", state_update)
 player_api.insert_state_callback("energy", "on_progress", state_update)
+player_api.insert_state_callback("hunger", "on_progress", state_update)
+player_api.insert_state_callback("thirst", "on_progress", state_update)
 
 
 local timer = 0
