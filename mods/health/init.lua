@@ -114,7 +114,6 @@ function HEALTH.set_default_attributes(player, meta)
     local st = player_api.get_state(player)
     st:add("thirst", attrb.thirst)
     st:add("hunger", attrb.hunger)
-    st:add("energy", attrb.energy)
 end
 function HEALTH.reset_attributes(...)
     HEALTH.set_default_attributes(...)
@@ -133,7 +132,7 @@ function HEALTH.get_meta_stats(player)
     return {
         thirst = meta:get_int("thirst"),
         hunger = meta:get_int("hunger"),
-        energy = meta:get_int("energy"),
+        energy = st:get_progress("energy"),
         temperature = st:get_progress("body_temp"),
         heal_rate = meta:get_int("heal_rate"),
         thirst_rate = meta:get_int("thirst_rate"),
@@ -314,7 +313,6 @@ function HEALTH.health_calc(player,meta,dontset)
 
     -- player's current stats as variables
     local health = player:get_hp()
-    local energy = stats.energy
     local hunger = stats.hunger
     local thirst = stats.thirst
 
@@ -375,38 +373,6 @@ function HEALTH.health_calc(player,meta,dontset)
         mov = mov - 10
         jum = jum - 10
     end
-
-    --bonus/malus from energy
-    if energy > 800 then
-        h_rate = h_rate + 2
-        mov = mov + 15
-        jum = jum + 15
-    elseif energy < 1 then
-        h_rate = h_rate - 1
-        mov = mov - 40
-        jum = jum - 40
-        t_rate = t_rate - 12
-        hun_rate = hun_rate - 24
-    elseif energy < 200 then
-        h_rate = h_rate - 1
-        mov = mov - 20
-        jum = jum - 20
-        t_rate = t_rate - 4
-        hun_rate = hun_rate - 8
-    elseif energy < 400 then
-        mov = mov - 10
-        jum = jum - 10
-        t_rate = t_rate - 3
-        hun_rate = hun_rate - 4
-    elseif energy < 600 then
-        mov = mov - 5
-        jum = jum - 5
-        t_rate = t_rate - 2
-        hun_rate = hun_rate - 2
-    elseif energy < 700 then
-        hun_rate = hun_rate - 1
-    end
-
 
     --bonus/malus from thirst
     if thirst > 80 then
@@ -730,9 +696,7 @@ core.register_on_joinplayer(function(player)
         local meta = player:get_meta()
         local thirst = meta:get_int("thirst")
         local hunger = meta:get_int("hunger")
-        local energy = meta:get_int("energy")
         local st = player_api.get_state(player)
-        st:add("energy", energy)
         st:add("hunger", hunger)
         st:add("thirst", thirst)
 
@@ -774,7 +738,6 @@ core.register_on_respawnplayer(function(player)
 end)
 
 core.register_on_leaveplayer(function(player, _timed_out)
-        --TODO: Find a way to save this on singleplayer or for 1st hosted player
         local meta = player:get_meta()
         local velo = player:get_velocity() or player:get_player_velocity()
         meta:set_string("player_velocity", core.pos_to_string(velo))
@@ -804,8 +767,6 @@ core.register_globalstep(function(dtime)
                     local stats = HEALTH.malus_bonus(player,meta)
                     local thirst
                     local hunger
-                    local energy
-                    local temperature = stats.temperature
 
                     --apply rate adjustments for current player status
                     local h_rate = stats.heal_rate
@@ -814,6 +775,7 @@ core.register_globalstep(function(dtime)
                     local r_rate = stats.recovery_rate
 
                     --update
+                    local temperature = stats.temperature
                     if temperature > 47 or temperature < 27 then
                         h_rate = h_rate -1 -- Reduce healing by one point
                     end
@@ -824,10 +786,9 @@ core.register_globalstep(function(dtime)
                                                "thirst",t_rate)
                     hunger = HEALTH.modify_int(player,meta,
                                                "hunger",hun_rate)
-                    energy = HEALTH.modify_int(player,meta,"energy",r_rate)
 
                     local st = player_api.get_state_by_name(name)
-                    st:set_progress("energy", energy)
+                    st:add_progress("energy", r_rate)
                     st:set_progress("hunger", hunger)
                     st:set_progress("thirst", thirst)
 

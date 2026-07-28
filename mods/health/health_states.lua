@@ -36,8 +36,6 @@ local function body_on_timer(state, stname)
     elseif sev > 0 then
         state:add_progress(stname, -1)
     end
-    local player = core.get_player_by_name(state.playername)
-    player:get_meta():set_int("temperature", state:get_progress(stname))
 end
 
 local body = {
@@ -53,12 +51,8 @@ player_api.register_state({
             [-4] = 0, [-3] = 26, [-2] = 31, [-1] = 36, [0] = 38,
             [1] = 43, [2] = 47, [3] = 100, }, -- sev 4 = 100+, get cooked nerd
         groups = { ["core_stat"] = 1 },
+        meta_store = "temperature",
 
-        on_add = function(state, stname)
-            local player = core.get_player_by_name(state.playername)
-            local old_value = player:get_meta():get_int("temperature")
-            state:set_progress(stname, old_value)
-        end,
         on_raise = body_on_change,
         on_lower = body_on_change,
         on_timer = body_on_timer,
@@ -71,15 +65,36 @@ player_api.register_state({
             [ 1] = body[1], [ 2] = body[2], [ 3] = body[3], [ 4] = body[4],
         },
 })
+
 player_api.register_state({
-        mod = "health",
         name = "energy",
         priority = 1,
-        id = 2,
-        threshold = { [0] =  200, 400, 600, 800 }, -- default * 10
+        progress = 1000, min_progress = 0, max_progress = 1000,
+        meta_store = "energy",
+        groups = { ["core_stat"] = 1 },
+
+        threshold = { [0] =  1, 200, 400, 600, 700, 800 }, -- default * 10
+
+        timer = 60, startup = true,
+
         label = "-", -- Display severity only
         severity_txt = {
-            [0] = S("Exhausted"), S("Weary"), S("Tired"), "", S("Well-rested") },
+            [0] = S("Exhausted"), -- At 0-1
+            S("Exhausted"), -- 2-200
+            S("Weary"), -- 201-400
+            S("Tired"), -- 401-600
+            "", "", S("Well-rested") }, -- 601-700, 701-800, 800-1000
+
+        effect_tables = {
+            [0] = { -- energy = 0-1, #TODO: make player collapse somehow
+              ["m"] = -40, ["j"] = -40, ["t"] = -12, ["h"] = -24, ["l"] = -1 },
+            { ["m"] = -20, ["j"] = -20, ["t"] =  -4, ["h"] =  -8, ["l"] = -1 },
+            { ["m"] = -10, ["j"] = -10, ["t"] =  -3, ["h"] =  -4 }, -- < 400
+            { ["m"] =  -5, ["j"] =  -5, ["t"] =  -2, ["h"] =  -2 }, -- < 600
+            { ["h"] =  -1 }, -- < 700
+            {}, -- < 800
+            { ["m"] =  15, ["j"] =  15, ["l"] =  2 }, -- > 800
+        }
 })
 
 player_api.register_state({

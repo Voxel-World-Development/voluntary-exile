@@ -42,7 +42,6 @@ function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_tabl
     modify_hp(user,f_table.hp)
     modify_int(user,meta,"thirst",f_table.th)
     modify_int(user,meta,"hunger",f_table.hu)
-    modify_int(user,meta,"energy",f_table.en)
     local st = player_api.get_state(user)
     if st then
         st:add_progress("thirst", f_table.th)
@@ -126,7 +125,7 @@ local function fast_interval(dtime)
                 local st = player_api.get_state_by_name(name)
                 local thirst = meta:get_int("thirst")
                 local hunger = meta:get_int("hunger")
-                local energy = meta:get_int("energy")
+                local energy = st:get_progress("energy")
                 local temperature = st:get_progress("body_temp")
 
                 ----------------
@@ -302,9 +301,6 @@ local function fast_interval(dtime)
                     if dam_weather then
                         health = health - 1
                         energy = energy - 15
-                        if energy < 0 then
-                            energy = 0
-                        end
 
                         --dust fever
                         if random() < 0.03 then
@@ -315,9 +311,6 @@ local function fast_interval(dtime)
 
                     elseif exh_weather then
                         energy = energy - 15
-                        if energy < 0 then
-                            energy = 0
-                        end
 
                         --dust fever
                         if random() < 0.02 then
@@ -328,9 +321,6 @@ local function fast_interval(dtime)
 
                     elseif rain or snow then
                         energy = energy - 2
-                        if energy < 0 then
-                            energy = 0
-                        end
                     end
                 end
 
@@ -359,13 +349,6 @@ local function fast_interval(dtime)
                 ------------------
                 --Final Housekeeping
 
-                --cap energy etc
-                if energy < 0 then
-                    energy = 0
-                elseif energy > 1000 then
-                    energy = 1000
-                end
-
                 if thirst < 0 then
                     thirst = 0
                 elseif thirst > 100 then
@@ -384,7 +367,6 @@ local function fast_interval(dtime)
                 st:set_progress("thirst", thirst)
 
                 --update
-                HEALTH.set_int(player,meta,"energy",energy)
                 HEALTH.set_int(player,meta,"hunger",hunger)
                 HEALTH.set_int(player,meta,"thirst",thirst)
                 player:set_hp(health)
@@ -392,7 +374,6 @@ local function fast_interval(dtime)
                 --update formspec display
                 player_api.refresh_formspec_states(player)
             end
-
 
         end
     end

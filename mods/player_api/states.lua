@@ -102,8 +102,16 @@ local pstate = { -- state query/control object, one per player
 }
 
 local function add_startup_states(state)
+    local meta = core.get_player_by_name(state.playername):get_meta()
     for _, nm in ipairs(startup_states) do
         if not state:is(nm) then state:add(nm) end
+        -- Load from meta, if present, for backwards compatibility
+        local mname = statedefs[nm].meta_store
+        if mname then
+            if meta:contains(mname) then
+                state:set_progress(nm, meta:get_int(mname))
+            end
+        end
     end
 end
 
@@ -116,11 +124,15 @@ end
 -- Clears existing states, as on death/respawn
 local function blank_states(pname)
     local st = playerstates[pname]
+    local meta = core.get_player_by_name(pname):get_meta()
     local newst = empty_state(pname)
     if st then -- Old state exists, so copy "persistent" states over
         for k, v in pairs(st.list) do
             if statedefs[k] and statedefs[k].persistent == true then
                 newst.list[k] = v
+            end
+            if statedefs[k].meta_store then
+                meta:set_string(statedefs[k].meta_store, "") -- Clear meta
             end
         end
     end
@@ -148,13 +160,22 @@ end
 -- Save out immediately, for important changes that can't be lost on a crash
 function pstate.save_states(self)
     local saveout = {}
+    -- Player meta backend for core stats, will be removed at a future date
+    -- Allows characters to move to old versions cleanly, for tests/bisects/etc
+    local meta = core.get_player_by_name(self.playername):get_meta()
+
     for sname, dat in pairs(self.list) do
         if statedefs[sname].priority > 0 then
             saveout[sname] = dat
+            local mname = statedefs[sname].meta_store
+            if mname then
+                meta:set_int(mname, dat.progress)
+            end
         end
     end
-    storage:set_string(self.playername.."_st", core.serialize(saveout))
+        storage:set_string(self.playername.."_st", core.serialize(saveout))
     self.time_since_saved = 0
+
 end
 
 -- Used to get the state object for a player, by name or by player object
