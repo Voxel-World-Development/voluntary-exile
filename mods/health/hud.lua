@@ -676,14 +676,15 @@ HEALTH.register_on_stat_change(function(player, setting, value, meta)
     stat_func(player, hud_data, meta, setting ~= "enviro_temp" and value or nil, true)
 end)
 
-local function update_body_temp(state, stname, _old_value)
+local function state_update(state, stname, _old_value)
     local hud_data = hud[state.playername]
     if not hud_data then return end
     local player = core.get_player_by_name(state.playername)
     local meta = player:get_meta()
-    stat_funcs["body_temp"](player, hud_data, meta, state:get_progress(stname))
+    stat_funcs[stname](player, hud_data, meta, state:get_progress(stname))
 end
-player_api.insert_state_callback("body_temp", "on_progress", update_body_temp)
+player_api.insert_state_callback("body_temp", "on_progress", state_update)
+player_api.insert_state_callback("energy", "on_progress", state_update)
 
 
 local timer = 0
