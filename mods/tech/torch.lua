@@ -402,6 +402,7 @@ local function register_torch_node (name, given_def)
         on_flood = on_flood,
         on_dig = on_dig,
 
+        _use_tip = S("Use as fire starter"),
         _on_use_item = function(player, wielded_item, pointed_thing)
             inferno.use_item_firelighter(player, pointed_thing)
         end,

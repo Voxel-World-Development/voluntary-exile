@@ -488,7 +488,7 @@ local fire_sticks = {
     description = S("Fire Sticks"),
     inventory_image = "inferno_fire_sticks.png",
     sound = {breaks = "tech_tool_breaks"},
-
+    _dig_tip = S("Use as fire starter"),
     on_use = function(itemstack, user, pointed_thing)
         --TODO: this is very similar to inferno.use_item_firelighter
         --this just has tool wear things etc embedded, that need pulling out.
