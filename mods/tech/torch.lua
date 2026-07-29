@@ -189,54 +189,6 @@ local function on_flood(pos, _oldnode, _newnode)
 end
 
 
---------------------------------------------
---Unlit Torch
---TODO : ideally should have cieling and wall versions.
--- ...but it was a hassle.
---... Let's just say you had to put it down to light it.
---[[
-core.register_node("tech:torch_unlit", {
-
-    drawtype = "mesh",
-    mesh = "torch_floor.obj",
-    selection_box = {
-        type = "wallmounted",
-        wall_bottom = {-1/8, -1/2, -1/8, 1/8, 2/16, 1/8},
-    },
-
-    description = S("Torch (unlit)"),
-    --inventory_image = "tech_torch_unlit.png",
-    --wield_image = "tech_torch_unlit.png",
-    tiles = {"tech_torch_unlit.png",},
-    stack_max = EXILE.stack_max_medium,
-    liquids_pointable = false,
-
-    use_texture_alpha = c_alpha.clip,
-    paramtype = "light",
-    paramtype2 = "wallmounted",
-    sunlight_propagates = true,
-    walkable = false,
-
-    groups = {
-        choppy=2,
-        dig_immediate=3,
-        attached_node=1,
-        temp_pass = 1,
-        flammable = 1
-    },
-
-    sounds = nodes_nature.node_sound_wood_defaults(),
-    floodable = true,
-    on_flood = on_flood,
-
-    on_burn = function(pos)
-        EXILE.switch_node(pos, "tech:torch")
-    end
-
-})
-]]
-
-
 
 -- Register unlit torches (common def)
 local function register_torch_unlit_node (name, given_def)
