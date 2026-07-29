@@ -19,6 +19,8 @@ local heat = 450
 -------------------------------------------
 local use_item_firelighter = function(player, wielded_item, pointed_thing)
 
+    if pointed_thing.type ~= "node" then return end
+
     local node_under = core.get_node(pointed_thing.under).name
     local nodedef = core.registered_nodes[node_under]
     if not nodedef then return end
