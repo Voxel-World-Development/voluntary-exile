@@ -14,29 +14,6 @@ local light_power = 8
 local temp = 2
 local heat = 450
 
-
-
--------------------------------------------
-local use_item_firelighter = function(player, wielded_item, pointed_thing)
-
-    if pointed_thing.type ~= "node" then return end
-
-    local node_under = core.get_node(pointed_thing.under).name
-    local nodedef = core.registered_nodes[node_under]
-    if not nodedef then return end
-
-    if nodedef.on_ignite then
-        local spos = pointed_thing.above or user:get_pos()
-        core.sound_play(
-            "tech_fire_small",
-            {pos = spos, gain = 0.5, max_hear_distance = 8}
-        )
-        nodedef.on_ignite(pointed_thing.under, player)
-        core.log("action", "Ignited "..node_under)
-    end
-
-end
-
 -------------------------------------------
 --save usage into inventory, to prevent infinite torch supply
 local on_dig = function(pos, node, digger)
@@ -425,7 +402,9 @@ local function register_torch_node (name, given_def)
         on_flood = on_flood,
         on_dig = on_dig,
 
-        _on_use_item = use_item_firelighter,
+        _on_use_item = function(player, wielded_item, pointed_thing)
+            inferno.use_item_firelighter(player, pointed_thing)
+        end,
 
         on_construct = function(pos)
             --duration of burn
