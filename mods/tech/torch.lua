@@ -192,6 +192,181 @@ local function on_flood(pos, _oldnode, _newnode)
 end
 
 
+--------------------------------------------
+--Unlit Torch
+--TODO : ideally should have cieling and wall versions.
+-- ...but it was a hassle.
+--... Let's just say you had to put it down to light it.
+--[[
+core.register_node("tech:torch_unlit", {
+
+    drawtype = "mesh",
+    mesh = "torch_floor.obj",
+    selection_box = {
+        type = "wallmounted",
+        wall_bottom = {-1/8, -1/2, -1/8, 1/8, 2/16, 1/8},
+    },
+
+    description = S("Torch (unlit)"),
+    --inventory_image = "tech_torch_unlit.png",
+    --wield_image = "tech_torch_unlit.png",
+    tiles = {"tech_torch_unlit.png",},
+    stack_max = EXILE.stack_max_medium,
+    liquids_pointable = false,
+
+    use_texture_alpha = c_alpha.clip,
+    paramtype = "light",
+    paramtype2 = "wallmounted",
+    sunlight_propagates = true,
+    walkable = false,
+
+    groups = {
+        choppy=2,
+        dig_immediate=3,
+        attached_node=1,
+        temp_pass = 1,
+        flammable = 1
+    },
+
+    sounds = nodes_nature.node_sound_wood_defaults(),
+    floodable = true,
+    on_flood = on_flood,
+
+    on_burn = function(pos)
+        EXILE.switch_node(pos, "tech:torch")
+    end
+
+})
+]]
+
+
+
+-- Register unlit torches (common def)
+local function register_torch_unlit_node (name, given_def)
+    local def = {
+        drawtype = "mesh",
+        tiles = {"tech_torch_unlit.png"},
+
+        use_texture_alpha = c_alpha.clip,
+        paramtype = "light",
+        paramtype2 = "wallmounted",
+        sunlight_propagates = true,
+        walkable = false,
+        light_source = light_power,
+
+        groups = {
+            choppy=2,
+            dig_immediate=3,
+            attached_node=1,
+            temp_pass = 1,
+            flammable = 1
+        },
+
+        drop = "tech:torch_unlit",
+
+        sounds = nodes_nature.node_sound_wood_defaults(),
+        floodable = true,
+        on_flood = on_flood,
+
+    }
+
+    -- complete/override def fields with given_def values and groups
+    for field, value in pairs(given_def) do
+        if field ~= "groups" then
+            def[field] = value
+        else -- groups field, add them
+            for g,v in pairs(def.groups) do
+                def.groups[g] = v
+            end
+        end
+    end
+
+    core.register_node(name, def)
+end
+
+-- base item + floor torch definition
+register_torch_unlit_node("tech:torch_unlit", {
+    mesh = "torch_floor.obj",
+    selection_box = {
+        type = "wallmounted",
+        wall_bottom = {-1/8, -1/2, -1/8, 1/8, 2/16, 1/8},
+    },
+
+    description = S("Torch (unlit)"),
+    inventory_image = "tech_torch_unlit.png",
+    wield_image = "tech_torch_unlit.png",
+    stack_max = EXILE.stack_max_medium,
+    liquids_pointable = false,
+
+    on_ignite = function(pos, _user)
+        local node = core.get_node(pos)
+        node.name = "tech:torch"
+        EXILE.switch_node(pos, node) -- preserve param2
+    end,
+
+    on_place = function(itemstack, placer, pointed_thing)
+        local under = pointed_thing.under
+        local above = pointed_thing.above
+
+        if ( core.is_player(placer)
+             and not placer:get_player_control().sneak) then
+            local on_click = EXILE.on_rightclick(itemstack, placer,
+                                                   pointed_thing)
+            if on_click ~= false then
+                return on_click or itemstack
+            end
+        end
+        local wdir = core.dir_to_wallmounted(
+            vector.subtract(under, above))
+        local fakestack = itemstack
+        if wdir == 0 then
+            fakestack:set_name("tech:torch_unlit_ceiling")
+        elseif wdir == 1 then
+            fakestack:set_name("tech:torch_unlit")
+        else
+            fakestack:set_name("tech:torch_unlit_wall")
+        end
+
+        itemstack = core.item_place(
+            fakestack, placer, pointed_thing, wdir)
+        itemstack:set_name("tech:torch_unlit")
+
+        return itemstack
+    end,
+})
+
+-- torch on a wall
+register_torch_unlit_node("tech:torch_unlit_wall", {
+    mesh = "torch_wall.obj",
+    selection_box = {
+        type = "wallmounted",
+        wall_side = {-1/2, -1/2, -1/8, -1/8, 1/8, 1/8},
+    },
+    groups = {not_in_creative_inventory = 1},
+    on_ignite = function(pos, _user)
+        local node = core.get_node(pos)
+        node.name = "tech:torch_wall"
+        EXILE.switch_node(pos, node) -- preserve param2
+    end,
+})
+
+-- torch under a ceiling
+register_torch_unlit_node("tech:torch_unlit_ceiling", {
+    mesh = "torch_ceiling.obj",
+    selection_box = {
+        type = "wallmounted",
+        wall_top = {-1/8, -1/16, -5/16, 1/8, 1/2, 1/8},
+    },
+    groups = {not_in_creative_inventory = 1},
+    on_ignite = function(pos, _user)
+        local node = core.get_node(pos)
+        node.name = "tech:torch_ceiling"
+        EXILE.switch_node(pos, node) -- preserve param2
+    end,
+})
+
+
+
 -------------------------------------------
 -- Register torches (common def)
 local function register_torch_node (name, given_def)
@@ -219,7 +394,8 @@ local function register_torch_node (name, given_def)
             attached_node=1,
             torch=1,
             temp_effect = 1,
-            temp_pass = 1
+            temp_pass = 1,
+            igniter = 1
         },
 
         drop = "tech:torch",
@@ -359,7 +535,7 @@ register_torch_node("tech:torch_ceiling", {
 --A bundle from sticks and fibre
 crafting.register_recipe({
         type = {"crafting_spot",'knife','hand'},
-        output = "tech:torch 1",
+        output = "tech:torch_unlit 1",
         items = {"tech:stick 1", "group:fibrous_plant 4"},
         level = 0,
         always_known = true,
