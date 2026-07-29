@@ -343,8 +343,7 @@ local function register_torch_node (name, given_def)
             attached_node=1,
             torch=1,
             temp_effect = 1,
-            temp_pass = 1,
-            igniter = 1
+            temp_pass = 1
         },
 
         drop = "tech:torch",
