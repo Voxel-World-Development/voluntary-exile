@@ -393,8 +393,9 @@ core.register_abm({
 --------------------------------------------------
 -- Shared Fire Startering Function
 function inferno.use_item_firelighter(player, pointed_thing)
+    if not pointed_thing then return end
+    if pointed_thing.type ~= "node" then return end
 
-    if pointed_thing.type ~= "node" then return itemstack end
     local node_under = core.get_node(pointed_thing.under).name
     local pos_under = pointed_thing.under
     local nodedef = core.registered_nodes[node_under]
