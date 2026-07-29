@@ -201,7 +201,6 @@ local function register_torch_unlit_node (name, given_def)
         paramtype2 = "wallmounted",
         sunlight_propagates = true,
         walkable = false,
-        light_source = light_power,
 
         groups = {
             choppy=2,
