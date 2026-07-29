@@ -250,7 +250,11 @@ core.register_node(
             end
             lightsource.update_fuel_infotext(lantern_desc, pos)
         end,
-        on_infotext = lightsource.infotext_get
+        on_infotext = lightsource.infotext_get,
+        _use_tip = S("Use as fire starter"),
+        _on_use_item = function(player, wielded_item, pointed_thing)
+            inferno.use_item_firelighter(player, pointed_thing)
+        end,
 })
 
 crafting.register_recipe({
