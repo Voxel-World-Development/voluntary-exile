@@ -72,6 +72,24 @@ local function do_callbacks(self, funcs, statename, old_value)
     end
 end
 
+-- Displays a HUD message when states change
+local function label_notify(self, state, old_sev, old_label)
+    local new_sev = self:get_severity(state)
+    local new_label = self:get_label(state)
+    if new_label == nil and old_label == nil then return end
+
+    local pname = self.playername
+    if old_label == nil and new_label then
+        EXILE.send_message(pname, "++ "..new_label, 2)
+    elseif new_label == nil and old_label ~= nil then
+        EXILE.send_message(pname, "-- "..old_label, 2)
+    elseif new_sev > old_sev then
+        EXILE.send_message(pname, "> "..new_label, 2)
+    elseif new_sev < old_sev then
+        EXILE.send_message(pname, "< "..new_label, 2)
+    end
+end
+
 local startup_states = {}
 
 function player_api.register_state(state_table)
@@ -269,10 +287,7 @@ function pstate.add(self, state, prog, sev)
     end
     self.list[state] = { name = state, progress = progress, severity = severity,
                          timer = timer }
-    if not sev then
-        self.list[state].severity =
-            progress_to_severity(state, self.list[state], prog)
-    end
+    label_notify(self, state, nil, nil)
     do_callbacks(self, stdef.on_add, state)
 end
 -- Create a simple state on-the-spot, without registering first
@@ -417,17 +432,18 @@ local function progress_range(name, statetable, sev)
     return range, top, bottom
 end
 
-
-
 -- Change severity to a new absolute value, run callbacks
 local function change_severity(self, statename, new_value)
     local stbl = self.list[statename]
     local stdef = statedefs[statename] -- definition
     if stbl.severity == new_value then return end
 
-    local old_value = stbl.severity or progress_to_severity(statename, stbl)
-        or stdef.severity
+    local old_label =  self:get_label(statename)
+    local old_value = self:get_severity(statename)
+
     stbl.severity = new_value
+
+    label_notify(self, statename, old_value, old_label)
 
     if stdef and new_value == nil then -- Clear callbacks
         do_callbacks(self, stdef.on_clear, statename, old_value)
