@@ -246,6 +246,13 @@ register_torch_unlit_node("tech:torch_unlit", {
     stack_max = EXILE.stack_max_medium,
     liquids_pointable = false,
 
+    _use_tip = S("Light from flame"),
+    _on_use_item = function(player, wielded_item, pointed_thing)
+        return inferno.use_item_on_firelighter(
+            player, wielded_item, pointed_thing, "tech:torch", base_fuel
+        )
+    end,
+
     on_ignite = function(pos, _user)
         local node = core.get_node(pos)
         node.name = "tech:torch"
