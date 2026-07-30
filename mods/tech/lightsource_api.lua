@@ -138,6 +138,17 @@ function lightsource.ignite(desc, pos, meta)
     lightsource.update_fuel_infotext(desc, pos)
 end
 
+function lightsource.on_use(player, wielded_item, pointed_thing, desc)
+    local meta = wielded_item:get_meta()
+    local fuel = meta:get_int("fuel")
+    if fuel > 0 then
+        return inferno.use_item_on_firelighter(
+            player, wielded_item, pointed_thing, desc.lit_name, fuel
+        )
+    end
+
+end
+
 function lightsource.refill(desc, pos, clicker, itemstack)
     --hit it with oil to restore
     local stack_name = itemstack:get_name()

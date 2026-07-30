@@ -192,6 +192,10 @@ core.register_node(
         on_ignite = function(pos, _user)
             lightsource.ignite(lantern_desc, pos)
         end,
+        _use_tip = S("Light from flame"),
+        _on_use_item = function(player, wielded_item, pointed_thing)
+            return lightsource.on_use(player, wielded_item, pointed_thing, lantern_desc)
+        end,
         on_rightclick = function(pos, _node, clicker, itemstack, _pointed_thing)
             lightsource.refill(lantern_desc, pos, clicker, itemstack)
         end,

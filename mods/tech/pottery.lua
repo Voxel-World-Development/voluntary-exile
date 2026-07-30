@@ -409,6 +409,10 @@ local function register_lamps(desc, oil_lamp_data, alterscript)
         on_ignite = function(pos, _user)
             lightsource.ignite(oil_lamp_data, pos)
         end,
+        _use_tip = S("Light from flame"),
+        _on_use_item = function(player, wielded_item, pointed_thing)
+            return lightsource.on_use(player, wielded_item, pointed_thing, oil_lamp_data)
+        end,
         on_rightclick = function(pos, _node, clicker, itemstack, _pointed_thing)
             lightsource.refill(oil_lamp_data, pos, clicker, itemstack)
         end,
