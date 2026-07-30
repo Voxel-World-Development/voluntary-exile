@@ -447,7 +447,8 @@ function inferno.use_item_on_firelighter(player, wielded_item, pointed_thing, li
     if not nodedef or not nodedef.groups then return end
 
     if nodedef.groups.igniter
-    or nodedef.groups.safe_igniter then
+    or nodedef.groups.safe_igniter
+    or nodedef.groups.flames then
 
         local player_inv = player:get_inventory()
         local new_stack = ItemStack(lit_name)
