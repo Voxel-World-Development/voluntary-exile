@@ -187,11 +187,19 @@ function pstate.save_states(self)
     local meta = player:get_meta()
 
     for sname, dat in pairs(self.list) do
-        if statedefs[sname].priority > 0 then
-            saveout[sname] = dat
-            local mname = statedefs[sname].meta_store
-            if mname then
-                meta:set_int(mname, dat.progress)
+        if not statedefs[sname] then -- Not registered anymore?
+            if dat.priority and dat.priority > 0 then
+                saveout[sname] = dat -- Might be from a mod, keep it
+            else
+                self.list[sname] = nil -- No priority? Seems invalid, wipe it
+            end
+        else
+            if statedefs[sname].priority > 0 then
+                saveout[sname] = dat
+                local mname = statedefs[sname].meta_store
+                if mname then
+                    meta:set_int(mname, dat.progress)
+                end
             end
         end
     end
@@ -221,7 +229,8 @@ function player_api.get_warn_count(player)
     local count = 0
     for name, data in pairs(state.list) do
         local stdef = statedefs[name]
-        if data.warn == true or (data.warn ~= false and stdef.warn == true) then
+        if data.warn == true or (data.warn ~= false
+                                 and stdef and stdef.warn == true) then
             count = count + 1
         end
     end
@@ -290,7 +299,7 @@ function pstate.add(self, state, prog, sev)
         error("Added non-basic state with neither progress nor severity")
     end
     self.list[state] = { name = state, progress = progress, severity = severity,
-                         timer = timer }
+                         timer = timer, priority = stdef.priority }
     label_notify(self, state, nil, nil)
     do_callbacks(self, stdef.on_add, state)
 end
@@ -417,6 +426,7 @@ local function progress_range(name, statetable, sev)
             "neither a progress nor a severity value: "..name)
         return 0, 0
     end
+
     local stdef = statedefs[name] -- definition
     local threshold = stdef and stdef.threshold or def_thr
 
@@ -591,7 +601,7 @@ function pstate.raise_severity(self, state)
         return -- Max, no change
     end
 
-    local diff = progress_range(state, stbl, old_sev)
+    local diff = progress_range(state, stbl, new_sev)
     self:add_progress(state, diff)
     return true
 end
@@ -657,6 +667,8 @@ end
 -- Also returns label priority as a second return value
 function pstate.get_label(self, name)
     local stdef = statedefs[name]
+    if not stdef then return nil end
+
     local statetbl = self.list[name] or {}
     local sev = statetbl.severity
         or progress_to_severity(name, statetbl)
