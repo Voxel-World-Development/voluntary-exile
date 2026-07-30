@@ -522,7 +522,9 @@ core.register_node(
         --walkable = false,
         drop = "tech:wood_ash",
         groups = {crumbly = 1, falling_node = 1,
-                  temp_effect = 1, temp_pass = 1},
+                  temp_effect = 1, temp_pass = 1,
+                  safe_igniter = 1
+                },
         --damage_per_second = 1,
         sounds = nodes_nature.node_sound_dirt_defaults(),
 
@@ -587,7 +589,9 @@ core.register_node(
         --walkable = false,
         drop = "tech:wood_ash_block",
         groups = {crumbly = 1, falling_node = 1,
-                  temp_effect = 1, temp_pass = 1},
+                  temp_effect = 1, temp_pass = 1,
+                  safe_igniter = 1
+                },
         --damage_per_second = 1,
         sounds = nodes_nature.node_sound_dirt_defaults(),
 
@@ -762,7 +766,9 @@ core.register_node(
         --walkable = false,
         drop = "tech:wood_ash",
         groups = {crumbly = 1, falling_node = 1,
-                  temp_effect = 1, temp_pass = 1},
+                  temp_effect = 1, temp_pass = 1,
+                  safe_igniter = 1
+                },
         --damage_per_second = 1,
         sounds = nodes_nature.node_sound_dirt_defaults(),
 
@@ -807,7 +813,9 @@ core.register_node(
         --walkable = false,
         drop = "tech:wood_ash_block",
         groups = {crumbly = 1, falling_node = 1,
-                  temp_effect = 1, temp_pass = 1},
+                  temp_effect = 1, temp_pass = 1,
+                  safe_igniter = 1
+                },
         --damage_per_second = 1,
         sounds = nodes_nature.node_sound_dirt_defaults(),
 
