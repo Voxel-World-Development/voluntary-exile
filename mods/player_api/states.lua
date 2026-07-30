@@ -73,6 +73,7 @@ local function do_callbacks(self, funcs, statename, old_value)
 end
 
 -- Displays a HUD message when states change
+-- #TODO: Add a player setting to shut it off?
 local function label_notify(self, state, old_sev, old_label)
     local new_sev = self:get_severity(state)
     local new_label = self:get_label(state)
@@ -180,7 +181,10 @@ function pstate.save_states(self)
     local saveout = {}
     -- Player meta backend for core stats, will be removed at a future date
     -- Allows characters to move to old versions cleanly, for tests/bisects/etc
-    local meta = core.get_player_by_name(self.playername):get_meta()
+    local player = core.get_player_by_name(self.playername)
+    if not player then playerstates[self.playername] = nil return end
+
+    local meta = player:get_meta()
 
     for sname, dat in pairs(self.list) do
         if statedefs[sname].priority > 0 then
@@ -712,6 +716,7 @@ end)
 
 core.register_on_leaveplayer(function(player)
         player_api.get_state(player):save_states()
+        playerstates[player:get_player_name()] = nil
 end)
 
 core.register_on_shutdown(function()
