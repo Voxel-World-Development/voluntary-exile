@@ -228,7 +228,7 @@ core.register_node(
             type = "fixed",
             fixed = {-3/16, -8/16, -3/16, 3/16, 7/16, 3/16},
         },
-        groups = {dig_immediate=3, temp_pass = 1, falling_node = 1},
+        groups = {dig_immediate=3, temp_pass = 1, falling_node = 1, safe_igniter = 1},
         sounds = nodes_nature.node_sound_stone_defaults(),
         on_construct = function(pos)
             lightsource.start_burning(lantern_desc, pos)
