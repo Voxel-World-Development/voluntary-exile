@@ -42,7 +42,10 @@ Fire:
 -----
 `flammable`: can catch fire. Has a 1 in [value] chance of catching fire.
              Use, on_burn = function(pos) for custom post fire results.
-`igniter`: can ignite flammable.
+`igniter`: can ignite nearby flammable.
+`safe_igniter`: can be used to ignite flames, but will not cause nearby flammable to ignite.
+    e.g. an open fire should be `igniter`, a lamp `safe_igniter`.
+    Consider pairing `safe_igniter` with an "on_use" function for lighting fires.
 `cools_lava`: will cool neighboring lava to basalt
 `puts_out_fire`: will extinguish neighboring flames and fires
 
