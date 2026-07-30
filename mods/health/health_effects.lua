@@ -75,8 +75,8 @@ function HEALTH.vomit(player, stname, param )
 
                 --must directly set them, as time delay means it isn't
                 --  feeding into main health loop
-                HEALTH.modify_int(player,meta,"thirst",-rant)
-                st:remove_progress(player,meta,"hunger",ranh)
+                st:remove_progress("thirst",-rant)
+                st:remove_progress("hunger", ranh)
         end)
     end
 end
