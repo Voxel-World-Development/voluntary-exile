@@ -4,14 +4,12 @@ Welcome to the tutorial=
 Shelter=
 Crafting=
 The Spirit of Exile=
-
 # init.lua
 Welcome to Exile!=
 Exile is an original game with unique mechanics@nthat may be unfamiliar to players of other voxel@ngames. It may be difficult to learn.=
 Would you like to enter a tutorial mode@nto learn how to play the game?=
 Starting tutorial=
 Stopping tutorial=
-
 # nodes.lua
 Tutorial wall=
 Tutorial iron wall=
@@ -36,9 +34,9 @@ Keep fires away from water, muddy ground, and anything that can catch on fire.=
 Dig this plant and right click with an empty hand to open the crafting menu. Craft sticks from the plants.=
 Look in the tools tab and craft a digging stick, which can break the clay blocking the door.=
 A flat surface to work on allows more crafts.@nCraft an adze to remove the log that's in the way.=
-More crafts come with tools and stations.@nCraft iron ingots for an iron pick to cut the stone covering the exit.=
+More crafts come with tools and stations.@nCraft an iron pick to cut the stone covering the exit.=
 You'll need a ladder here. Put down your adze to make sticks from a log, then combine with the fiber from the pot. The ladder is made in the weaving tab of hand crafting.=
-Some crafts need to be done by cooking with fire or soaking things under a liquid.=
+Some crafts need to be done by cooking with fire or soaking things under a liquid, but they're not covered here.=
 Exile is a challenging game. Failure is normal, and a part of the fun!=
 Can you jump the gap?=
 Do you want to try again?=
@@ -51,6 +49,5 @@ An informational node=
 Exit the tutorial?=
 Exit=
 Glowing Transporter Pad=
-
 # overrides.lua
 Disabled in the tutorial=

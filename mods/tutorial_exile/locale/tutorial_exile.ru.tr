@@ -4,14 +4,12 @@ Welcome to the tutorial=Добро пожаловать на обучение!
 Shelter=Укрытие от погоды
 Crafting=Создание
 The Spirit of Exile=Суть Exile
-
 # init.lua
 Welcome to Exile!=Добро пожаловать в Exile!
 Exile is an original game with unique mechanics@nthat may be unfamiliar to players of other voxel@ngames. It may be difficult to learn.=Exile - это оригинальная игра с уникальной механикой,@nкоторая будет незнакома игрокам других воксельных@nигр. Ее может быть трудно освоить.
 Would you like to enter a tutorial mode@nto learn how to play the game?=Хотите пройти короткое обучение по@nтому, как играть в игру?
 Starting tutorial=Начинается обучение
 Stopping tutorial=Остонавливается обучение
-
 # nodes.lua
 Tutorial wall=Стена обучения
 Tutorial iron wall=Железная стена обучения
@@ -36,9 +34,9 @@ Keep fires away from water, muddy ground, and anything that can catch on fire.=�
 Dig this plant and right click with an empty hand to open the crafting menu. Craft sticks from the plants.=Выкопайте это растение и нажмите правой кнопкой мыши с пустой рукой, чтобы открыть меню изготовления. Сделайте из растения палки.
 Look in the tools tab and craft a digging stick, which can break the clay blocking the door.=Найдите палку для копания в разделе "инструменты". Её можно использовать, чтобы убрать глину, загораживающую дверь.
 A flat surface to work on allows more crafts.@nCraft an adze to remove the log that's in the way.=Работа на плоской поверхности позволяет изготовить больше вещей.@nСделайте тесло, чтобы убрать бревно, загораживающие ваш путь.
-More crafts come with tools and stations.@nCraft iron ingots for an iron pick to cut the stone covering the exit.=Инструменты и станции позволят вам изготовить больше предметов.@nСделайте из железных слитков кирку, чтобы убрать камень, загораживающий выход.
+More crafts come with tools and stations.@nCraft an iron pick to cut the stone covering the exit.=
 You'll need a ladder here. Put down your adze to make sticks from a log, then combine with the fiber from the pot. The ladder is made in the weaving tab of hand crafting.=Здесь вам понадобится dеревочная лестница. Положите тесло, чтобы сделать палки из бревна, затем используйте их вместе с волокном из горшка. 
-Some crafts need to be done by cooking with fire or soaking things under a liquid.=Чтобы изготовить некоторые вещи, материалы надо нагреть на огне или замочить их в жидкости.
+Some crafts need to be done by cooking with fire or soaking things under a liquid, but they're not covered here.=
 Exile is a challenging game. Failure is normal, and a part of the fun!=Exile - сложная игра. Неуспех нормален, и является частью наслаждения игрой.
 Can you jump the gap?=Можете ли вы перепрыгнуть этот провал?
 Do you want to try again?=Хотите ли вы это попробовать ещё раз?
@@ -51,6 +49,11 @@ An informational node=Узел информации
 Exit the tutorial?=Выйти из обучения?
 Exit=Выход
 Glowing Transporter Pad=Светящияся транспортная площадка
-
 # overrides.lua
 Disabled in the tutorial=Недоступно в обучении
+
+
+##### not used anymore #####
+
+More crafts come with tools and stations.@nCraft iron ingots for an iron pick to cut the stone covering the exit.=Инструменты и станции позволят вам изготовить больше предметов.@nСделайте из железных слитков кирку, чтобы убрать камень, загораживающий выход.
+Some crafts need to be done by cooking with fire or soaking things under a liquid.=Чтобы изготовить некоторые вещи, материалы надо нагреть на огне или замочить их в жидкости.
