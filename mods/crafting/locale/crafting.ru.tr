@@ -5,14 +5,14 @@ Missing required items!=Отсутствуют необходимые предм
 
 # groups.lua
 Log=бревно
-Fibrous Plant=волокнистое растение
-Compostable=компост
-Hard Wood=твёрдая древесина
-Woody Plant=древесное растение
-Woodslab=деревянная плита
-Bioluminescent=биолюминесцентное растение
-Pottery=керамика
-Bundleable Fiber=растительные волокна
+Fibrous Plant=Волокнистое растение
+Compostable=Компост
+Hard Wood=Твёрдая древесина
+Woody Plant=Древесное растение
+Woodslab=Деревянная плита
+Bioluminescent=Биолюминесцентное растение
+Pottery=Керамика
+Bundleable Fiber=Растительные волокна
 Fruit=Фрукт
 Seed=Семя
 Any empty @1=Любой пустой @1
