@@ -151,9 +151,9 @@ local function register_rope_block(multiple, max_multiple, name_prefix,
         sounds = {
             footstep = {name = "ropes_creak", gain = 0.5},
             dig = {
-                      name = "ropes_new",
-                      gain = (math.random(40,50)/100),
-                      pitch = (math.random(100,120)/100)
+                      name = "ropes_box_rolling",
+                      gain = (math.random(80,100)/100),
+                      pitch = (math.random(90,160)/100)
                   },
             dug = {
                       name = "nodes_nature_dig_choppy",

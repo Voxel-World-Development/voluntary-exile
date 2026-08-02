@@ -24,9 +24,9 @@ ropes.make_rope_on_timer = function(rope_node_name)
                 ropes.move_players_down(pos, 1)
                 local boxpos = {x = pos.x, y = pos.y + maxlength - currentlength, z = pos.z}
                 core.sound_play(
-                    "ropes_new",{
-                        pos = boxpos, gain = (math.random(20,30)/100),
-                        pitch = (math.random(80,100)/100),
+                    "ropes_box_rolling",{
+                        pos = boxpos, gain = math.random(60,80)/100,
+                        pitch = math.random(80,90)/100,
                         max_hear_distance = 14, fade = 1,
                 })
             else
