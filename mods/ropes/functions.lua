@@ -3,6 +3,7 @@ ropes.make_rope_on_timer = function(rope_node_name)
         local currentend = core.get_node(pos)
         local currentmeta = core.get_meta(pos)
         local currentlength = currentmeta:get_int("length_remaining")
+        local maxlength = currentmeta:get_int("length_max")
         local placer_name = currentmeta:get_string("placer")
         local newpos = {x=pos.x, y=pos.y-1, z=pos.z}
         local newnode = core.get_node(newpos)
@@ -16,11 +17,20 @@ ropes.make_rope_on_timer = function(rope_node_name)
                                        param2=oldnode.param2})
                 local newmeta = core.get_meta(newpos)
                 newmeta:set_int("length_remaining", currentlength-1)
+                newmeta:set_int("length_max", maxlength)
                 newmeta:set_string("placer", placer_name)
                 core.set_node(pos, {name=rope_node_name,
                                     param2=oldnode.param2})
                 ropes.move_players_down(pos, 1)
+                local boxpos = {x = pos.x, y = pos.y + maxlength - currentlength, z = pos.z}
+                core.sound_play(
+                    "ropes_new",{
+                        pos = boxpos, gain = (math.random(20,30)/100),
+                        pitch = (math.random(80,100)/100),
+                        max_hear_distance = 14, fade = 1,
+                })
             else
+                -- keep the timer running. Maybe someone removes a node below.
                 local timer = core.get_node_timer( pos )
                 timer:start( 1 )
             end

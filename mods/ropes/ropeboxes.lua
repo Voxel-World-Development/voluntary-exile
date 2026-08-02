@@ -148,6 +148,19 @@ local function register_rope_block(multiple, max_multiple, name_prefix,
         selection_box = {type="regular"},
         collision_box = {type="regular"},
         groups = {choppy=2, oddly_breakable_by_hand=1, rope_block = 1},
+        sounds = {
+            footstep = {name = "ropes_creak", gain = 0.5},
+            dig = {
+                      name = "ropes_new",
+                      gain = (math.random(40,50)/100),
+                      pitch = (math.random(100,120)/100)
+                  },
+            dug = {
+                      name = "nodes_nature_dig_choppy",
+                      gain = 1,
+                      pitch = 1
+                  },
+        },
 
         after_place_node = function(pos, placer)
             local pos_below = {x=pos.x, y=pos.y-1, z=pos.z}
@@ -164,6 +177,7 @@ local function register_rope_block(multiple, max_multiple, name_prefix,
                 core.add_node(pos_below, {name="ropes:rope_bottom"})
                 local meta = core.get_meta(pos_below)
                 meta:set_int("length_remaining", ropes.ropeLength*multiple)
+                meta:set_int("length_max", ropes.ropeLength*multiple)
                 meta:set_string("placer", placer:get_player_name())
             end
         end,
@@ -294,12 +308,6 @@ local rope_bottom_def = {
     },
 
     on_construct = function( pos )
-        core.sound_play(
-            "ropes_new",{
-                pos = pos, gain = (math.random(5,15)/100),
-                pitch = (math.random(90,110)/100),
-                max_hear_distance = 14, fade = 1,
-        })
         local timer = core.get_node_timer( pos )
         timer:start( 1 )
     end,
