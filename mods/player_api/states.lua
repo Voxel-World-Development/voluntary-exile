@@ -79,6 +79,12 @@ local function label_notify(self, state, old_sev, old_label)
     local new_label = self:get_label(state)
     if new_label == nil and old_label == nil then return end
 
+    local stbl = self.list[state] or {}
+    local stdef = statedefs[state] or {}
+    if stbl.warn == true or stbl.warn == nil and stdef.warn == true then
+        return  -- Only notify on warn = true states!
+    end
+
     local pname = self.playername
     if old_label == nil and new_label then
         EXILE.send_message(pname, "++ "..new_label, 2)
@@ -407,9 +413,10 @@ progress_to_severity = function (name, statetable, number)
     end
 
     local threshold = stdef and stdef.threshold or def_thr
-    local i = 0
-    if not threshold[0] then i = 1 end -- technically optional to start at 0
-    while i <= #threshold and number > threshold[i] do
+    local bottom = 1
+    while threshold[bottom-1] do bottom = bottom -1 end
+    local i = bottom
+    while threshold[i] and number > threshold[i] do
         i = i + 1
     end
     return i
@@ -622,10 +629,7 @@ function pstate.lower_severity(self, state)
 
     local old_sev = stbl.severity or progress_to_severity(state, stbl)
     if not old_sev then return end
-    local new_sev = old_sev - 1
-
-    if new_sev < 1 and not stdef.threshold[0] then return end -- Min, no change
-    if new_sev < 0 then return end
+    if not stdef.threshold[old_sev] then return end -- hit the bottom
 
     local diff = progress_range(state, stbl, old_sev)
     self:add_progress(state, diff * -1 )

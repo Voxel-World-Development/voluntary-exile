@@ -51,7 +51,6 @@ function HEALTH.vomit(player, stname, param )
     if player:get_armor_groups().immortal == 1 then return end
 
     local st = player_api.get_state(player)
-    local meta = player:get_meta()
     --vomit repeatedly after time
 
     local ranrep = random(repeat_min, repeat_max)
@@ -75,7 +74,7 @@ function HEALTH.vomit(player, stname, param )
 
                 --must directly set them, as time delay means it isn't
                 --  feeding into main health loop
-                st:remove_progress("thirst",-rant)
+                st:remove_progress("thirst", rant)
                 st:remove_progress("hunger", ranh)
         end)
     end
