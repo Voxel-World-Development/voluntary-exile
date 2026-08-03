@@ -508,7 +508,7 @@ HEALTH.cure_table = {
     ["nodes_nature:hakimi_flowering"] = {
         ch = 0.75,
         sv = 1,
-        {tags = "food_poisoning", "Fungal Infection", "dust_fever"}
+        {tags = "food_poisoning", "fungal_infection", "dust_fever"}
     },
     -- merki is anti-parasitic
     ["nodes_nature:merki"] =
