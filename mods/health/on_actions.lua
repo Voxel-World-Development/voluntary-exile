@@ -301,7 +301,7 @@ local function fast_interval(dtime)
                         --dust fever
                         if random() < 0.03 then
                             if climate.active_weather.name == 'lethal_duststorm' then
-                                HEALTH.add_new_effect(player, {"dust_fever", 1})
+                                st:add_progress("dust_fever", 2)
                             end
                         end
 
@@ -311,7 +311,7 @@ local function fast_interval(dtime)
                         --dust fever
                         if random() < 0.02 then
                             if climate.active_weather.name == 'duststorm' then
-                                HEALTH.add_new_effect(player, {"dust_fever", 1})
+                                st:add_progress("dust_fever", 2)
                             end
                         end
 
@@ -334,7 +334,7 @@ local function fast_interval(dtime)
                     posu.y = posu.y - 1.6
 
                     if EXILE.pos_group(posu, "wet_sediment") then
-                        st:add_progress("fungal_infection", random(5,10))
+                        st:add_progress("fungal_infection", random(1,2))
                     end
                 end
 
