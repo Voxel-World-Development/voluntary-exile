@@ -36,7 +36,7 @@ end
 player_api.register_state({
     name = "fungal_infection",
     priority = 1,
-    severity = 0, progress = 0, min_progress = 0, max_progress = 100,
+    severity = 0, progress = 10, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
     label = NS("Fungal Infection"),
     groups = { ["meta-stim"] = 1 },

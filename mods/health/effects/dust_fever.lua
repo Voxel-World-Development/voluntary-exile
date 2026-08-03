@@ -23,7 +23,7 @@ end
 player_api.register_state({
     name = "dust_fever",
     priority = 1,
-    severity = 0, progress = 0, min_progress = 0, max_progress = 100,
+    severity = 0, progress = 10, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
     label = NS("Dust Fever"),
     warn = true,
