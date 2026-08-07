@@ -18,6 +18,7 @@ mapscan.storage:set_string("interrupted", "true") -- set it and start
 local border = "------------------------------------------------------------"
 
 if backend == "lbm" then
+    mapscan.storage:set_string("interrupted", "")
     core.log("warning", border)
     core.log("warning", "MAP SCAN: Using LBM fallback.")
     core.log("warning", "Caution: This may be unreliable.")
