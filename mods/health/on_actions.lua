@@ -236,7 +236,8 @@ local function fast_interval(dtime)
                 --when in bed, under shelter boost energy
                 if energy < 1000 then
                     if bed_rest.player[name] then
-                        st:add("resting") local sev = 2
+                        if not st:is("resting") then st:add("resting") end
+                        local sev = 2
                         --best rest is under shelter, in a non-extreme temperature
                         local lvl = bed_rest.level[name]
                         if rain

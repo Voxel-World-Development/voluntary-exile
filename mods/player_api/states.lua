@@ -81,7 +81,7 @@ local function label_notify(self, state, old_sev, old_label)
 
     local stbl = self.list[state] or {}
     local stdef = statedefs[state] or {}
-    if stbl.warn == true or stbl.warn == nil and stdef.warn == true then
+    if not (stbl.warn == true or stbl.warn == nil and stdef.warn == true ) then
         return  -- Only notify on warn = true states!
     end
 
