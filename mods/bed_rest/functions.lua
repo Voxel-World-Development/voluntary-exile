@@ -282,7 +282,7 @@ local function lay_down(player, level, pos, bed_pos, state, skip, seating)
         bed_rest.player[name] = { sit = seating }
         bed_rest.level[name] = level
 
-        if not st:is("resting") then st:add("resting") end
+        st:add("resting")
         if not core.is_singleplayer() then
             EXILE.infotext_set_new(bed_pos, nil,
                                      {status=S('Status: Occupied by @1', name)})
