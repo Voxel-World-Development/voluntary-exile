@@ -22,12 +22,12 @@ local function fungal_on_timer(state, stname)
     if random() > 0.125 then state:add_progress(stname, random(1, 5) - 4) end
 
     local body_temp = state:get_severity("body_temp")
-    if body_temp < 4 then -- Lowered body temp gives fungus an easy time
-        state:add_progress(stname, 8 - body_temp * 2) -- add 2, 4, 6 points
+    if body_temp < 0 then  -- Lowered body temp gives fungus an easy time
+        state:add_progress(stname, (body_temp * -2) - 1) -- add 1, 3, 5 points
     end
 
     local temp = state:get_progress("body_temp")
-    if ( sev == 4 and temp < 39  ) then
+    if ( sev == 4 and temp < 39 ) then
         state:add_progress("body_temp", 1)
     end
 
@@ -36,7 +36,7 @@ end
 player_api.register_state({
     name = "fungal_infection",
     priority = 1,
-    severity = 0, progress = 10, min_progress = 0, max_progress = 100,
+    severity = 1, progress = 10, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
     label = NS("Fungal Infection"),
     groups = { ["meta-stim"] = 1 },

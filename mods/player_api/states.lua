@@ -803,6 +803,16 @@ if core.settings:get_bool("exile_debug") ~= true then return end
             out = st:raise_severity(stname)
             if out then text = "Raised severity of "..stname end
 
+        elseif change and change:sub(1,3) == "add" then
+            local amt = tonumber(change:sub(4))
+            if amt == nil and not st:is(stname) then
+                st:add(stname)
+                return true, "Added "..stname
+            end
+            if type(amt) ~= "number" then return false, "Must be a number" end
+            st:add_progress(stname, tonumber(amt))
+            return true, "Added "..tostring(amt).." progress to "..stname
+
         elseif not st:is(stname) and not_group then
             return false, "That state is not active for you"
 
@@ -816,12 +826,6 @@ if core.settings:get_bool("exile_debug") ~= true then return end
                       dump(def.effect_tables[sev]))
             end
             return true, "State "..stname.." contents dumped to stdout"
-
-        elseif change:sub(1,3) == "add" then
-            local amt = tonumber(change:sub(4))
-            if type(amt) ~= "number" then return false, "Must be a number" end
-            st:add_progress(stname, tonumber(amt))
-            return true, "Added "..tostring(amt).." progress to "..stname
 
         elseif change:sub(1,3) == "sub" then
             local amt = tonumber(change:sub(4))
