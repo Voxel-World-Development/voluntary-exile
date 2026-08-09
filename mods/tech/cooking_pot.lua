@@ -205,6 +205,16 @@ local function soup_after_place(pos, _placer, itemstack, _pointed_thing)
     meta:from_table(item_meta:to_table())
 end
 
+-- Set or reset parts of meta data related to contents of bowls.
+-- Clearing `description` and `eat_value` makes empty bowls stack again.
+-- `meta`: MetaDataRef of placed bowl or Itemstack
+-- `description`: string to overwrite a bowl's description; "" to reset
+-- `eat_value`: string, serialized table of food effects; "" to reset
+local set_bowl_filled_meta = function(meta, description, eat_value)
+    meta:set_string("description", description)
+    meta:set_string("eat_value", eat_value)
+end
+
 -- register_food_bowl_filled
 -- used by register_food_bowl to register soups/stews
 -- requires name, a definition, and an "empty" (a node information to revert to when transferring or eaten)
@@ -356,21 +366,23 @@ local function register_food_bowl_filled(name, def, empty, food_table, transfer,
           local ediblestack = ItemStack(ndef.name) -- use stack for reference
           -- playermade edible
           if ndef.groups.edible == 2 then
+              -- transfer eat_value to ediblestack
               local meta = core.get_meta(pos)
               local eat_value = meta:get_string("eat_value")
-              meta:set_string("eat_value","") -- clear as we're consuming
-              -- transfer eat_value to ediblestack
               local imeta = ediblestack:get_meta()
               imeta:set_string("eat_value",eat_value)
+              -- reset food effects and special description of bowl at pos
+              set_bowl_filled_meta(meta, "", "")
+
               HEALTH.eatdrink_playermade(ediblestack, clicker, pointed_thing)
           -- regular edible
           else
               HEALTH.eatdrink(ediblestack, clicker, pointed_thing)
           end
           -- play eating sound
-         if ft.sound then
-           EXILE.sound_play(EXILE.merge_tables(ft.sound, {pos = pos}))
-         end
+          if ft.sound then
+              EXILE.sound_play(EXILE.merge_tables(ft.sound, {pos = pos}))
+          end
 
           EXILE.switch_node(pos, node) -- save any meta
       end or nil
@@ -999,7 +1011,7 @@ core.register_node("tech:cooking_pot",{
         local inv = meta:get_inventory()
         local pottype = meta:get_string("type")
         if ( not inv:is_empty("main")
-             or pottype ~= "") then -- type is empty on uprepared pot
+             or pottype ~= "") then -- type is empty on unprepared pot
             EXILE.yes_or_no(playername,
                               S("This pot is full and heavy. "..
                                 "Spill it?"), spill_pot,
@@ -1152,8 +1164,8 @@ core.register_node("tech:cooking_pot",{
       -- set up soup bowl for player
       become = ItemStack(become)
       local becmeta = become:get_meta()
-      becmeta:set_string("eat_value", core.serialize(indexed_eat_value(eat)))
-      becmeta:set_string("description", soup_desc)
+      set_bowl_filled_meta(becmeta, soup_desc,
+                           core.serialize(indexed_eat_value(eat)))
       -- modify pot data on success
       local function modify_pot()
           -- calculate new soup_perc
