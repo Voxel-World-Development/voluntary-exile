@@ -113,6 +113,9 @@ local function add_stage(num, finish)
     local current = inst.ready + 1
     if stages[current] == nil then return end -- All done
     if current == finish + 1 then
+        if inst.in_use == false then
+            inst.active = 0
+        end
         print("Finished add_stage on ",current, " vs ",finish)
         return
     end
@@ -220,14 +223,14 @@ local function stage_init(pname, start_at_stage)
     -- Find a spot that isn't taken, spawn an instance there
     local selected = 0
     if not start_at_stage then start_at_stage = 0 end
-    local active = #stages
     for i = 1, #instance do
         if instance[i].in_use == false
+            and instance[i].active == 0
             and instance[i].ready >= start_at_stage then
 
             selected = i
             instance[i].in_use = true
-            active = instance[i].active -- Don't reload past the last used stage
+            instance[i].active = start_at_stage
             break
         end
     end
@@ -244,7 +247,7 @@ local function stage_init(pname, start_at_stage)
     i_num[pname] = selected
     save_out(instance[selected])
 
-    core.after(2, add_stage, selected, active)
+    core.after(2, add_stage, selected)
     return selected
 end
 
@@ -320,19 +323,19 @@ local function stage_change(player, playername)
     local inst = instance[num]
     if not num or not inst then print("can't stage_change: ",pname) return end
 
-    if stages[inst.active].exit then
+    if stages[inst.active] and stages[inst.active].exit then
         stages[inst.active]:exit(player, playername, inst)
     end
 
     inst.active = inst.active + 1
     player:get_meta():set_string("tutorial_stage", inst.active)
     clear(player)
+    save_out(inst)
     if inst.active > #stages then
         player:get_meta():set_string("tutorial_stage", "")
         tutorial.exit(player)
         return
     end
-    save_out(inst)
     enter_stage(player, pname)
 end
 
@@ -457,8 +460,11 @@ core.register_chatcommand(
                 if instance[i].in_use == true then -- Listed as used, but is it?
                     local not_used = true
                     for pname, number in pairs(i_num) do -- Search i_num
-                        if number == i and core.get_player_by_name(pname) then
-                                not_used = false ; break
+                        if number == i then
+                            if core.get_player_by_name(pname) then
+                                not_used = false
+                            end
+                            break
                         end
                     end
                     if not_used == true then  instance[i].in_use = false  end
