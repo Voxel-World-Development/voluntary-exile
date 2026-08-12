@@ -185,7 +185,7 @@ local function restore_player(player)
             close_out()
             -- Stuck in tutorial, probably due to a crash?
             -- Give 'em a letter and boot 'em out
-            player:get_inventory():add_item("main", "lore:exile_letter")
+            lore.give_letter(player)
             region.spawn(player)
         end
         return

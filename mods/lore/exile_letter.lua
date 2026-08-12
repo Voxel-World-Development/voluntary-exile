@@ -527,23 +527,22 @@ core.register_node(
 })
 
 
---------------------------------------
-core.register_on_newplayer(function(player)
-        local inv = player:get_inventory()
+function lore.give_letter(player)
         local letter = ItemStack("lore:exile_letter")
         local stack_meta = letter:get_meta()
         stack_meta:set_string("creator", player:get_player_name())
         stack_meta:set_string("lore:letter_text", generate_text(player, "new"))
+
+        local inv = player:get_inventory()
         inv:add_item("main", letter)
+end
+--------------------------------------
+core.register_on_newplayer(function(player)
+        lore.give_letter(player)
 end)
 
 core.register_on_respawnplayer(function(player)
         local meta = player:get_meta()
         if meta:get("playtime_suspended") then return end
-        local inv = player:get_inventory()
-        local letter = ItemStack("lore:exile_letter")
-        local stack_meta = letter:get_meta()
-        stack_meta:set_string("creator", player:get_player_name())
-        stack_meta:set_string("lore:letter_text", generate_text(player, "new"))
-        inv:add_item("main", letter)
+        lore.give_letter(player)
 end)

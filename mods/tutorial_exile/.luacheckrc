@@ -21,7 +21,7 @@ return {
         "worldedit",
 
         -- runtime dependencies
-        "region", "triggers", "zone",
+        "region", "triggers", "zone", "lore",
 
         -- debugging dependencies
         "__DEBUG__",
