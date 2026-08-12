@@ -200,7 +200,7 @@ function ncrafting.dough_get_on_timer(chance)
                 -- set baking data if we're a bakeable
                 baking_data = HEALTH.bake_table[node.name]
                 if baking_data then
-                    meta.set_string("baking", baking_data.time)
+                    meta:set_string("baking", baking_data.time)
                 end
                 meta:set_string("fermentation", "")
                 node.param2 = 1 -- set param2 to 1 for "fresh batch"
