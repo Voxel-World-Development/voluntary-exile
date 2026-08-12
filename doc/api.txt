@@ -80,8 +80,9 @@ EXILE.on_rightclick(itemstack, user, pointed_thing, aboveorunder)
 		- looks for a rightclick function, runs it. Returns false
 		  if there is none, or passes the itemstack/etc of on_rightclick
 EXILE.pos_group(pos, group) - returns group value (or nil) of the node at pos
-EXILE.safe_landing_spot(pos)
+EXILE.safe_landing_spot(pos, scan_range)
 		- returns true if it's safe for a player to be placed here
+                  scan_range is how far down to look for safe ground, default 20
 EXILE.slabs_combine(player, itemstack, pointed_thing, swap_node)
 +EXILE.slabs_split_hand(player, pointed_node, pointed_thing, wielded_item)
 		- for slabs that can be split/joined by hand. example: see snow

@@ -88,7 +88,8 @@ local function dump_tutorial_state()
     core.log("error", "")
     core.log("error", "Players in: "..dump(i_num))
     core.log("error", "")
-    core.log("error", "Instance data: "..dump(instance))
+    core.log("error", "Instance data: ")
+    for i = 1, #instance do print(i," : ",dump(instance[i])) end
 end
 
 local function error_tutorial_state(num)
@@ -105,16 +106,15 @@ local function add_stage(num, finish)
         error_tutorial_state(num)
         return
     end
+    if not finish then finish = #stages end
 
     -- #TODO: Shift this into an interruptible job system
     local inst = instance[num]
     local current = inst.ready + 1
     if stages[current] == nil then return end -- All done
-    if finish and current == finish + 1 then
+    if current == finish + 1 then
         print("Finished add_stage on ",current, " vs ",finish)
-        inst.in_use = false
-        inst.active = 0
-        return -- Reloaded a previous stage, set inactive
+        return
     end
     local anchor = vector.add(inst.offset, stages[current].location)
     loadschem(anchor, stages[current].schem)
@@ -134,15 +134,23 @@ local function reload(num)
     instance[num].ready = 0
     core.after(delay, add_stage, num, instance[num].active)
 end
+-- In case of a broken stage, reload it immediately, and all subsequent stages
+local fixing = {} -- And don't do it multiple times if lag makes this slow
+local function reload_NOW(num, start)
+    if fixing[num] then return end
+    fixing[num] = true
+    if not instance[num] then
+        error_tutorial_state(num)
+        return
+    end
+    instance[num].in_use = true
+    instance[num].ready = start - 1
+    add_stage(num, #stages)
+    core.after(3, function() fixing[num] = nil end)
+end
 
-local unload = {}
+local unload = {} -- Instances to unload when their player logs out
 
---[[
-    singleplayer: this doesn't run.
-                  leaves all as-is. need to record i_num and tables for rejoin
-    hosting: doesn't run for first player, treat him like single player
-    multi:
-]]--
 core.register_on_leaveplayer(function(player)
         local pname = player:get_player_name()
         if not pname or pname == "" then return end
@@ -212,7 +220,7 @@ local function stage_init(pname, start_at_stage)
     -- Find a spot that isn't taken, spawn an instance there
     local selected = 0
     if not start_at_stage then start_at_stage = 0 end
-    local active
+    local active = #stages
     for i = 1, #instance do
         if instance[i].in_use == false
             and instance[i].ready >= start_at_stage then
@@ -230,6 +238,9 @@ local function stage_init(pname, start_at_stage)
             offset = calc_offset(selected)
         }
     end
+    core.log("action", "Tutorial selected instace #"..selected..
+             " for player "..pname.." at offset: "..
+             core.pos_to_string(instance[selected].offset) )
     i_num[pname] = selected
     save_out(instance[selected])
 
@@ -237,8 +248,9 @@ local function stage_init(pname, start_at_stage)
     return selected
 end
 
+-- Find the current stage's spawn pos and move the player there
+-- Returns true if successful
 local function move_to_spawn_pos(player, playername)
-    -- Find the current stage's spawn pos and move the player there
     local pname = playername player:get_player_name(player)
     local num = i_num[pname]
     if not num then
@@ -252,15 +264,30 @@ local function move_to_spawn_pos(player, playername)
                 + stages[act].location
                 + inst.offset )
     end
+
+    -- Load it and see if it's right
+    core.load_area(vector.new(pos.x + 1 , pos.y + 2, pos.z + 1),
+                     vector.new(pos.x - 1 , pos.y - 2, pos.z - 1))
+
+    if not EXILE.safe_landing_spot(pos, 8) then -- Uh-oh! Bad spawn!
+        core.log("warning",
+                 "TUTORIAL: Tried to place player in an unsafe spawn pos! ")
+
+        reload_NOW(num, act) -- Reload the invalid stage
+        core.after(0.3, stage.open, player) -- And try again
+        return
+    end
+
     local facing = stages[act].facing
     player:set_look_horizontal(facing)
     player:set_look_vertical(0)
 
-    print("Moving ",pname," to spawn pos for stage ",
-          act," at ",core.pos_to_string(pos))
+    core.log("action", table.concat({"Moving ",pname," to spawn pos for stage ",
+                                     act," at ",core.pos_to_string(pos)}) )
     player:set_pos(pos)
     core.sound_play( {name="lore_gateway", gain=0.20},
         {pos = pos, max_hear_distance=100} )
+    return true
 end
 
 
@@ -271,7 +298,9 @@ local function enter_stage(player, playername, preferred_stage)
     if not num or not inst then print("can't enter_stage: ",pname) return end
 
     if preferred_stage then inst.active = preferred_stage end
-    move_to_spawn_pos(player, pname)
+
+    if not move_to_spawn_pos(player, pname) then return end
+
     if stages[inst.active].splashtext then
         triggers.hud_splash(player,
                             stages[inst.active].splashicon,
@@ -396,10 +425,10 @@ function stage.distance_to_base(playername)
     return vector.subtract(pos, stagep)
 end
 
-
 core.register_chatcommand(
     "tutr_next",{
         privs = "server",
+        description = "Skips to the next stage of the tutorial",
         func = function(name,_param)
             if core.check_player_privs(name, "server") == false then return end
             climate.set_weather_override(name, nil, "")
@@ -408,11 +437,36 @@ core.register_chatcommand(
 })
 
 core.register_chatcommand(
-    "tutr_dumpstage",{
+    "tutr_dumpstate",{
         privs = "server",
+        description = "Logs all data about the current state of the tutorial",
         func = function(name,_param)
             if core.check_player_privs(name, "server") == false then return end
             dump_tutorial_state()
+        end
+})
+
+core.register_chatcommand(
+    "tutr_resetall",{
+        privs = "server",
+        description =
+            "Resets tutorial stage data, forcing all stages to reload on use",
+        func = function(name,_param)
+            if core.check_player_privs(name, "server") == false then return end
+            for i = 1, #instance do
+                if instance[i].in_use == true then -- Listed as used, but is it?
+                    local not_used = true
+                    for pname, number in pairs(i_num) do -- Search i_num
+                        if number == i and core.get_player_by_name(pname) then
+                                not_used = false ; break
+                        end
+                    end
+                    if not_used == true then  instance[i].in_use = false  end
+                end
+                if instance[i].in_use == false then
+                    instance[i].ready = 0
+                end
+            end
         end
 })
 

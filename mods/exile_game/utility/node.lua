@@ -247,7 +247,7 @@ function EXILE.pos_group(pos, group_name)
     if group_val > 0 then return group_val end
 end
 
-function EXILE.safe_landing_spot(pos)
+function EXILE.safe_landing_spot(pos, scanrange)
     if not vector.check(pos) then return false end
     local floor = vector.new( pos.x, pos.y-1, pos.z )
     local def_top = EXILE.get_nodedef(pos + vector.new(0,1,0))
@@ -266,7 +266,7 @@ function EXILE.safe_landing_spot(pos)
     end
 
     -- floor is not walkable, search below it for a walkable floor
-    for i = 0, 20 do
+    for i = 0, scanrange or 20 do
         floor = floor + vector.new(0,-1,0)
         def_flr = EXILE.get_nodedef(floor)
         if (def_flr and def_flr.walkable == true) then
