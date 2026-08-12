@@ -177,10 +177,9 @@ function ncrafting.dough_get_on_timer(chance)
             if temp >= 70 then
                 if not meta:contains("baking") then
                     -- remove any fermentation
-                    local metat = meta:to_table() or {}
+                    meta:set_string("fermentation", "")
                     -- and add baking int to the cleared fields
-                    metat.fields = {baking = baking_data.time}
-                    meta:from_table(metat)
+                    meta:set_string("baking", baking_data.time)
                     -- reset timer to be cooking
                     core.get_node_timer(pos):start(ncrafting.cook_rate)
                     return false
@@ -198,14 +197,12 @@ function ncrafting.dough_get_on_timer(chance)
             -- we're done fermenting!
             if not ncrafting.ferment_on_timer(pos, elapsed) then
                 node = core.get_node(pos) -- we're a new node now
-                local metat = meta:to_table()
-                metat.fields = {}
                 -- set baking data if we're a bakeable
                 baking_data = HEALTH.bake_table[node.name]
                 if baking_data then
-                  metat.fields.baking = baking_data.time
+                    meta.set_string("baking", baking_data.time)
                 end
-                meta:from_table(metat)
+                meta:set_string("fermentation", "")
                 node.param2 = 1 -- set param2 to 1 for "fresh batch"
                 core.swap_node(pos,node)
                 return false
