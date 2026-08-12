@@ -154,6 +154,14 @@ local function store_player(player)
     player:override_day_night_ratio(1)
 end
 
+local function read_player_store(name)
+        local readps = mstore:get_string(name)
+        if readps ~= "" then
+            pstore[name] = core.deserialize(readps)
+        end
+end
+
+
 local function restore_player(player)
     local name = player:get_player_name()
 
@@ -161,13 +169,30 @@ local function restore_player(player)
     player_api.set_invisible(player, false)
     climate.set_weather_override(player:get_player_name(), nil, "")
 
-    local ps = pstore[name]
+    local ps = pstore[name] or read_player_store(name)
+    local meta = player:get_meta()
 
-    if not ps then return end
+    local function close_out()
+        meta:set_string("playtime_suspended", "")
+        region.enable_spawnex(name)
+        mstore:set_string(name, "")
+        end_time_freeze()
+        player:override_day_night_ratio(nil)
+    end
+
+    if not ps then
+        if player:get_pos().y > 9000 then
+            close_out()
+            -- Stuck in tutorial, probably due to a crash?
+            -- Give 'em a letter and boot 'em out
+            player:get_inventory():add_item("main", "lore:exile_letter")
+            region.spawn(player)
+        end
+        return
+    end
 
     player:set_pos(ps.pos)  ;  pstore[name].pos = nil
 
-    local meta = player:get_meta()
     HEALTH.set_player_stats(player, ps.stats, meta)
     pstore[name].stats = nil
 
@@ -186,18 +211,7 @@ local function restore_player(player)
 
     pstore[name].invis = nil
 
-    end_time_freeze()
-    meta:set_string("playtime_suspended", "")
-    region.enable_spawnex(name)
-    mstore:set_string(name, "")
-    player:override_day_night_ratio(nil)
-end
-
-local function read_player_store(name)
-        local readps = mstore:get_string(name)
-        if readps ~= "" then
-            pstore[name] = core.deserialize(readps)
-        end
+    close_out()
 end
 
 
