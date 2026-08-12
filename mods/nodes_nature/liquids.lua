@@ -42,6 +42,16 @@ local function get_after_destruct(name, renewable)
             node.name == "nodes_nature:"..name.."_flowing" then
             return
         end
+        if core.get_item_group(node.name, "dry_sediment") > 0 then
+            local rt = nodes_nature.replacement_types
+            local wet = tgcr.find_replacement(node.name, rt.REPLACEMENT_WET)
+            if node.name ~= wet then
+                node.name = wet
+                EXILE.switch_node(pos, node)
+                return
+            end
+        end
+
         local state = {replaced = false}
         local function try_overflowing(level)
             if state.replaced then return end
