@@ -49,9 +49,10 @@ end)
 local function reset_player(player, pname, pos, nmeta, metastring)
     local pmeta = player:get_meta()
     player:set_hp(20)
-    health.set_int(player, pmeta, "energy", 1000)
-    health.set_int(player, pmeta, "hunger", 1000)
-    health.set_int(player, pmeta, "thirst", 100)
+    local st = player_api.get_state_by_name(pname)
+    st:set_progress("energy", 1000)
+    st:set_progress("hunger", 1000)
+    st:set_progress("thirst", 100)
     health.quick_physics(player, pmeta)
     return true
 end
@@ -73,16 +74,18 @@ end
 local function setenergy(player, pname, pos, nmeta, metastring)
     local val = tonumber(metastring)
     if not val then return end
+    local st = player_api.get_state_by_name(pname)
     local pmeta = player:get_meta()
-    health.set_int(player, pmeta, "energy", val * 10) -- energy is 1-1000, tenths of percent
+    st:set_progress("energy", val * 10) -- energy is 1-1000, tenths of percent
     health.quick_physics(player, pmeta)
     return true
 end
 local function sethunger(player, pname, pos, nmeta, metastring)
     local val = tonumber(metastring)
     if not val then return end
+    local st = player_api.get_state_by_name(pname)
     local pmeta = player:get_meta()
-    health.set_int(player, pmeta, "hunger", val * 10) -- 1-1000, same as energy
+    st:set_progress("hunger", val * 10) -- 1-1000, same as energy
     health.quick_physics(player, pmeta)
     return true
 end
@@ -90,7 +93,8 @@ local function setthirst(player, pname, pos, nmeta, metastring)
     local val = tonumber(metastring)
     if not val then return end
     local pmeta = player:get_meta()
-    health.set_int(player, pmeta, "thirst", val) -- thirst is 1-100
+    local st = player_api.get_state_by_name(pname)
+    st:set_progress("thirst", val) -- thirst is 1-100
     health.quick_physics(player, pmeta)
     return true
 end
