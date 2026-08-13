@@ -2,6 +2,8 @@
 
 --for importing old saves
 
+--Old hammer
+core.register_alias("tech:hammer", "tech:hammer_basalt")
 --Changed for v0.4.0
 core.register_alias("minimal:zone_trigger", "exile_game:zone_trigger")
 core.register_alias("minimal:trigger", "exile_game:trigger")
