@@ -152,20 +152,18 @@ local drop_entity = {
     on_punch=function(self, puncher, _time_from_last_punch,
                       _tool_capabilities, _dir)
         --drink
-        if not core.is_player(puncher) then return end -- not player, begoneth!
-        local meta = puncher:get_meta()
-        if not meta then return end -- oh... this is awkward
-        local thirst = meta:get_int("thirst")
+        if not core.is_player(puncher) then return end -- not a player, begone!
+        local st = player_api.get_state(puncher)
+        local thirst = st:get_progress("thirst")
         --only drink if thirsty
         if thirst < 100 then
 
-            HEALTH.modify_int(puncher, meta, "thirst", self.thirst)
+            st:add_progress("thirst", self.thirst)
             if self.sounds and self.sounds.consume then
                 EXILE.sound_play(EXILE.merge_tables(self.sounds.consume, {object = puncher}))
             end
             self.object:remove()
 
-            local st = player_api.get_state(puncher)
             --food poisoning
             if st and random() < 0.05 then
                 st:add_progress("food_poisoning", 2)

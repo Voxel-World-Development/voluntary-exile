@@ -39,11 +39,11 @@ local function drink_water(player)
     if not core.is_player(player) then
         return
     end
-    local meta = player:get_meta()
-    local thirst = meta:get_int("thirst")
+    local st = player_api.get_state(player)
+    local thirst = st:get_progress("thirst")
     if thirst < 100 then
         -- only drink when thirsty, return true and set player's thirst if so
-        HEALTH.set_int(player,meta,"thirst",100)
+        st:add_progress("thirst",100)
         return true
     end
 end

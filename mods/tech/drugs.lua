@@ -168,9 +168,9 @@ local function drink_tang(pos, node, clicker, itemstack, pointed_thing, ininv)
         return
     end
     --lets skull an entire vat of booze, what could possibly go wrong...
-    local meta = clicker:get_meta()
+    local st = player_api.get_state(clicker)
     --only drink if thirsty
-    if meta:get_int("thirst") < 100 then
+    if st:get_progress("thirst") < 100 then
         if not ininv then
             core.swap_node(pos, {name = empty})
         else
