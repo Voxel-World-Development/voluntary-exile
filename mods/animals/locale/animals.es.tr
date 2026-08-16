@@ -7,34 +7,34 @@ Live @1=@1 Vivo
 @1 Eggs=Huevos de @1
 
 # crafts.lua
-small invertebrate=pequeño invertebrado
-large invertebrate=grande invertebrado
-small bird=pequeña ave
+small invertebrate=invertebrado pequeño
+large invertebrate=invertebrado grande
+small bird=ave pequeña
 large bird=ave grande
 small fish=pez pequeño
 large fish=pez grande
-@1 Carcass=Cadáver de un @1
-Cooked @1=@1 Asado
+@1 Carcass=Cuerpo de un @1
+Cooked @1=@1 Cocinado
 Burned @1=@1 Quemado
 
 #chichasa.lua
-Female Chichasa=
-Chichasa Egg=
-Live Female Chichasa=
-Male Chichasa=
+Female Chichasa=Chichasa Hembra
+Chichasa Egg=Huevo de Chichasa
+Live Female Chichasa=Chichasa Hembra Viva
+Male Chichasa=Chichasa Macho
 
 # darkasthaan.lua
-Darkasthaan=
-Live Darkasthaan=
+Darkasthaan=Darkasthaan
+Live Darkasthaan=Darkasthaan Vivo
 
 # gundu.lua
-Gundu=
+Gundu=Gundu
 
 # impethu.lua
-Impethu=
+Impethu=Impethu
 
 # kubwakubwa.lua
-Kubwakubwa=
+Kubwakubwa=Kubwakubwa
 
 # pegasun.lua
 Female Pegasun=Pegasun Hembra
@@ -43,7 +43,7 @@ Live Female Pegasun=Pegasun Hembra Viva
 Male Pegasun=Pegasun Macho
 
 # sarkamos.lua
-Sarkamos=
+Sarkamos=Sarkamos
 
 # sneachan.lua
-Sneachan=
+Sneachan=Sneachan

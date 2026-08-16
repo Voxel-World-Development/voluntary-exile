@@ -1,0 +1,54 @@
+# textdomain: crafting
+# api.lua
+@1's @2=El @2 de @1
+Missing required items!=¡Faltan productos necesarios!
+
+# groups.lua
+Log=Tronco
+Fibrous Plant=Planta Fibrosa
+Compostable=Compostable
+Hard wood=Madera dura
+Woody Plant=Planta Leñosa
+Woodslab=Tabla de Madera
+Bioluminescent=Bioluminiscente
+Pottery=Cerámica
+Bundleable Fiber=Fibra Agrupable
+Fruit=Fruta
+Seed=Semilla
+Any empty @1=Cualquier @1 vacío
+# hint: unit of item like "Freshwater (Pot)":
+@1 (@2)=@1 (@2)
+Any @1=Cualquier @1
+
+# gui/crafting_FS.lua
+Filter=Filtrar
+Reset=Reiniciar
+Hint=Pista
+Save this=Guardar esto
+
+# gui/inventory_FS.lua
+Crafting?=¿Artesanía?
+
+# gui/recipe_panel.lua
+@1:=@1:
+Will be crafted @1 times=Será elaborado @1 veces
+Tool (=Herramienta (
+will not be consumed=no será consumido
+or=o
+# ex.: "Stick: Craft 5 x 2.":
+@1: Craft @2@3.=@1: Elaborar @2@3.
+First, select an item to craft.=Selecciona primero un producto a elaborar.
+Not enough room to transfer everything=No hay espacio suficiente para transferir todo
+
+# gui/stations_FS.lua
+Flat, clear Surface=Superficie plana, despejada
+You are using: @1=Estás utilizando: @1
+Crafted by: @1=Elaborado por: @1
+
+# gui/tools_and_types.lua
+Tool used=Herramientas utilizadas
+
+
+# commented
+Pot=Vasija
+Ingredients=Ingredientes

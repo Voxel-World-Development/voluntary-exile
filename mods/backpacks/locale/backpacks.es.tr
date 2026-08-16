@@ -1,29 +1,29 @@
 # textdomain: backpacks
 # init.lua
-@1's @2=
-Empty=
-Full=
+@1's @2=@2 de @1
+Empty=Vacío
+Full=Lleno
 
 # popular_item + slots
-@1 full=
-@1 partial=
-@1 empty=
-Slots: @1, @2, @3=
-@n@1 @2/@3 @n@4=
+@1 full=@1 lleno
+@1 partial=@1 parcial
+@1 empty=@1 vacío
+Slots: @1, @2, @3=Posiciones: @1, @2, @3
+@n@1 @2/@3 @n@4=@n@1 @2/@3 @n@4
 
 # basic slots
 - @1/@2/@3=- @1/@2/@3
 
 # pack-dump mechanics
-Dump Into Storage=
-Pack Up Storage=
+Dump Into Storage=Almacenar en el Compartimento
+Pack Up Storage=Empaquetar el Compartimento
 
 # custom _empty_name, _full_name
-Empty @1=
-Full @1=
+Empty @1=@1 Vacío
+Full @1=@1 Lleno
 
 # use_tip
-Dump or pack=
-Dump=
-Pack=
-@1 contents into storage=
+Dump or pack=Almacenar o empaquetar
+Dump=Almacenar
+Pack=Empaquetar
+@1 contents into storage=@1 contenidos en el compartimento

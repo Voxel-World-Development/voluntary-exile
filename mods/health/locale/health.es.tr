@@ -4,47 +4,47 @@ This is inedible.=Esto no es comestible.
 Eat=Comer
 
 # health_effects.lua
-Food Poisoning=Intoxicación alimentaria
+Food Poisoning=Intoxicación Alimentaria
 Dust Fever=Fiebre de Polvo
-Intestinal Parasites=Parásitos intestinales
+Intestinal Parasites=Parásitos Intestinales
 Tiku High=Dopado con Tiku
 Neurotoxicity=Neurotoxicidad
 Hepatotoxicity=Hepatoxicidad
 Photosensitivity=Fotosensibilidad
-Meta-Stim=Meta-Stim
+Meta-Stim=Meta-Estimulado
 Fungal Infection=Micosis
-Drunk=Beodo
+Drunk=Beod@@
 Hangover=Resaca
 
 # health_states.lua
-Caveman in ice=
-Frozen=
-Frostbitten=
-Chilled=
-Too warm=
-Heat stroke=
-Cooked=Cocinado
-Bones and ash=
-Exhausted=
-Weary=
-Tired=Cansado
-Well-rested=
-Starving=
+Caveman in ice=Cavernícola en hielo
+Frozen=Helad@@
+Frostbitten=Congelad@@
+Chilled=Frí@@
+Too warm=Demasiado caliente
+Heat stroke=Golpe de calor
+Cooked=Cocinad@@
+Bones and ash=Huesos y ceniza
+Exhausted=Exhaust@@
+Weary=Agotad@@
+Tired=Cansad@@
+Well-rested=Bien descansad@@
+Starving=Famélic@@
 Thin=Delgado
-Well-fed=
+Well-fed=Bien alimentado
 Dying of thirst=Muriendo de sed
 Very thirsty=Muy sediento
 Thirsty=Sediento
 Resting=Descansando
-(Shivering)=
-poorly=
-comfortably=
+(Shivering)=(Tiritando)
+poorly=malamente
+comfortably=confortablemente
 (Sweating)=(Sudando)
 
 #init.lua
-Hyperthermia=
-Hypothermia=
+Hyperthermia=Hipertermia
+Hypothermia=Hipotermia
 
 
 # commented code
-body temp=
+body temp=temp. corporal

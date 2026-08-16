@@ -1,29 +1,29 @@
 # textdomain: nodecrafting
 # dyes.lua
-red=
-crimson=
-yellow=
-green=
-blue=
-indigo=
-black=
-@1 dye=
-treated by cooking=
-treated by soaking=
-treated by burning=
-useless =
-untreated=
-@1bundle of @2, @3=
-Bundle of plants=
-Treated bundle of plants=
-Dyer's Table=
-Dyer's Table@n(Used to create dyes)=
-Dump=
-Dye Pot=
-Dump the dye from the pot?=
+red=rojo
+crimson=carmesí
+yellow=amarillo
+green=verde
+blue=azul
+indigo=añil
+black=negro
+@1 dye=tinte @1
+treated by cooking=tratado mediante cocción
+treated by soaking=tratado mediante remojo
+treated by burning=tratado mediante quemado
+useless =inútil 
+untreated=sin tratar
+@1bundle of @2, @3=@1manojo de @2, @3
+Bundle of plants=Manojo de plantas
+Treated bundle of plants=Monojo de plantas tratadas
+Dyer's Table=Mesa de tintorero
+Dyer's Table@n(Used to create dyes)=Mesa de tintorero@n(Usado para crear tintes)
+Dump=Tirar
+Dye Pot=Vasija de tinte
+Dump the dye from the pot?=¿Tirar el tinte de la vasija?
 
 # fermentation.lua
-Fermenting @1=
+Fermenting @1=Fermentando @1
 
 # microbial.lua
-@1 added to the @2=
+@1 added to the @2=@1 añadido al @2

@@ -1,10 +1,10 @@
 # textdomain: creative
 # init.lua
-Allow player to use creative inventory=Permitir al jugador usar el inventario creativo
+Allow player to use creative inventory=Permite al jugador usar el inventario creativo
 
 # inventory.lua
 Search=Buscar
-Reset=Resetear
+Reset=Reiniciar
 Previous page=Pág. siguiente
 Next page=Pág. anterior
 All=Todos
