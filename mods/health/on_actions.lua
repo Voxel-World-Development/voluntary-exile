@@ -214,6 +214,19 @@ local function fast_interval(dtime)
                     end
                 end
 
+                -- Half-assed hypoxia, just a placeholder until the addition
+                --   of a proper hypoxia state
+                if player_pos.y > 5000 and player_pos.y < 8999 then
+                    local depth = (player_pos.y - 5000) / 4000 -- ~0.1 to 1.0
+                    -- Best bed_level is 3, so best rest is 3 * 16 = 48
+                    -- But you shouldn't be able to just lay down and recover
+                    energy = energy - ( 50 * depth)
+                end
+                -- And half-assed high-altitude pulmonary edema for more fun
+                if player_pos.y > 8000 and player_pos.y < 8999 then
+                    if random() < 0.50 then health = health - 2 end
+                end
+
                 --totally exhausted, heat stroke or hypothermia now sets in
                 if energy <= 0
                     and (enviro_temp < stress_low or enviro_temp > stress_high) then

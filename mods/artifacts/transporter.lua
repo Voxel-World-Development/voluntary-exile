@@ -78,6 +78,10 @@ local function send_objects(target_pos, pos)
         point = Ray:next()
         if point and point.type == "object" then
             point.ref:set_pos(target_pos)
+            if target_pos.y > 8000 and point.ref.punch then
+                -- Uh-oh, you get a Galaxy Quest "inside-out" malfunction
+                point.ref:punch(nil, 5, { damage_groups = { fleshy = 30 }})
+            end
         end
     until point == nil
 end
