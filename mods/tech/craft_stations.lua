@@ -222,6 +222,7 @@ local function on_place_loclim_spot(itemstack, placer, pointed_thing,
         or (vcheck == true and valid == false) then
 
         core.chat_send_player(
+            -- TR: please add context
             placer:get_player_name(),
             S("Cannot place here! Needs a whole block of: ")..msg..".")
 

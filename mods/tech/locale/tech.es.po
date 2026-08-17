@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 18:22+0200\n"
-"PO-Revision-Date: 2026-08-21 18:33+0200\n"
+"POT-Creation-Date: 2026-08-21 19:10+0200\n"
+"PO-Revision-Date: 2026-08-21 19:11+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -346,6 +346,7 @@ msgstr ""
 msgid "Breadmaking"
 msgstr ""
 
+#. TR: please add context
 msgid "Cannot place here! Needs a whole block of: "
 msgstr ""
 
@@ -871,7 +872,8 @@ msgstr ""
 msgid "Lit Lantern"
 msgstr ""
 
-msgid "lever"
+#. TR: name/description of the tool
+msgid "Lever"
 msgstr "Palanca"
 
 msgid "Rotate face"
@@ -883,7 +885,8 @@ msgstr "Voltear al alineador"
 msgid "Rotate axis"
 msgstr "Rota el eje"
 
-msgid "alignment tool"
+#. TR: name/description of the tool
+msgid "Alignment tool"
 msgstr "Alineador"
 
 msgid "Pick up a node's facing"
@@ -1113,6 +1116,12 @@ msgstr "Piso de Madera Laminado"
 
 msgid "Wooden Stairs"
 msgstr "Escalinata de Madera"
+
+#~ msgid "lever"
+#~ msgstr "Palanca"
+
+#~ msgid "alignment tool"
+#~ msgstr "Alineador"
 
 #~ msgid "Limestone Mortar and Pestle"
 #~ msgstr "Mortero de Caliza"

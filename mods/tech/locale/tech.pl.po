@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 18:22+0200\n"
-"PO-Revision-Date: 2026-08-21 18:33+0200\n"
+"POT-Creation-Date: 2026-08-21 19:10+0200\n"
+"PO-Revision-Date: 2026-08-21 19:11+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -347,6 +347,7 @@ msgstr ""
 msgid "Breadmaking"
 msgstr ""
 
+#. TR: please add context
 msgid "Cannot place here! Needs a whole block of: "
 msgstr ""
 
@@ -872,7 +873,8 @@ msgstr ""
 msgid "Lit Lantern"
 msgstr ""
 
-msgid "lever"
+#. TR: name/description of the tool
+msgid "Lever"
 msgstr ""
 
 msgid "Rotate face"
@@ -884,7 +886,8 @@ msgstr ""
 msgid "Rotate axis"
 msgstr ""
 
-msgid "alignment tool"
+#. TR: name/description of the tool
+msgid "Alignment tool"
 msgstr ""
 
 msgid "Pick up a node's facing"

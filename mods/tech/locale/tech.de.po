@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 18:22+0200\n"
-"PO-Revision-Date: 2026-08-21 18:34+0200\n"
+"POT-Creation-Date: 2026-08-21 19:10+0200\n"
+"PO-Revision-Date: 2026-08-21 19:12+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -232,11 +232,11 @@ msgstr "Dicke Stofftunika"
 msgid "Bowl of @1 Soup"
 msgstr "Schale mit @1-Suppe"
 
-msgid "Bowl of @1 Stew"
-msgstr "Schale mit @1-Eintopf"
-
 msgid "Bowl of @1"
 msgstr "Schale mit @1"
+
+msgid "Bowl of @1 Stew"
+msgstr "Schale mit @1-Eintopf"
 
 msgid "Empty Bowl"
 msgstr "Leere Schale"
@@ -346,6 +346,7 @@ msgstr "Spitzhacke"
 msgid "Breadmaking"
 msgstr "Brotherstellung"
 
+#. TR: please add context
 msgid "Cannot place here! Needs a whole block of: "
 msgstr "Hier kann es nicht platziert werden! Benötigt einen ganzen Block von: "
 
@@ -873,7 +874,8 @@ msgstr "Nicht angezündete Laterne"
 msgid "Lit Lantern"
 msgstr "Angezündete Laterne"
 
-msgid "lever"
+#. TR: name/description of the tool
+msgid "Lever"
 msgstr "Hebelarm"
 
 msgid "Rotate face"
@@ -885,7 +887,8 @@ msgstr "Zum Ausrichter umwandeln"
 msgid "Rotate axis"
 msgstr "Achse rotieren"
 
-msgid "alignment tool"
+#. TR: name/description of the tool
+msgid "Alignment tool"
 msgstr "Ausrichtungswerkzeug"
 
 msgid "Pick up a node's facing"
@@ -1115,6 +1118,12 @@ msgstr "Holzbodenbretter"
 
 msgid "Wooden Stairs"
 msgstr "Holztreppen"
+
+#~ msgid "lever"
+#~ msgstr "Hebelarm"
+
+#~ msgid "alignment tool"
+#~ msgstr "Ausrichtungswerkzeug"
 
 #~ msgid "Bricks"
 #~ msgstr "Ziegel"

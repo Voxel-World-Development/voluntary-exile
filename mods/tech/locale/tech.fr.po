@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 18:22+0200\n"
-"PO-Revision-Date: 2026-08-21 18:33+0200\n"
+"POT-Creation-Date: 2026-08-21 19:10+0200\n"
+"PO-Revision-Date: 2026-08-21 19:11+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -235,11 +235,11 @@ msgstr "Tunique en tissu épais"
 msgid "Bowl of @1 Soup"
 msgstr "Bol de soupe de @1"
 
-msgid "Bowl of @1 Stew"
-msgstr ""
-
 msgid "Bowl of @1"
 msgstr "Bol de @1"
+
+msgid "Bowl of @1 Stew"
+msgstr ""
 
 msgid "Empty Bowl"
 msgstr "Bol vide"
@@ -349,6 +349,7 @@ msgstr "Pioche"
 msgid "Breadmaking"
 msgstr "Fabrication du pain"
 
+#. TR: please add context
 msgid "Cannot place here! Needs a whole block of: "
 msgstr "Impossible de placer ici ! Besoin d'un bloc entier de : "
 
@@ -890,7 +891,8 @@ msgstr "Lanterne éteinte"
 msgid "Lit Lantern"
 msgstr "Lanterne allumée"
 
-msgid "lever"
+#. TR: name/description of the tool
+msgid "Lever"
 msgstr "Levier"
 
 msgid "Rotate face"
@@ -902,7 +904,8 @@ msgstr "Retourner pour aligner"
 msgid "Rotate axis"
 msgstr "Pivoter l'axe"
 
-msgid "alignment tool"
+#. TR: name/description of the tool
+msgid "Alignment tool"
 msgstr "Outil d'alignement"
 
 msgid "Pick up a node's facing"
@@ -1132,6 +1135,12 @@ msgstr "Planches de plancher en bois"
 
 msgid "Wooden Stairs"
 msgstr "Escalier en bois"
+
+#~ msgid "lever"
+#~ msgstr "Levier"
+
+#~ msgid "alignment tool"
+#~ msgstr "Outil d'alignement"
 
 #~ msgid "Bricks"
 #~ msgstr "Briques"
