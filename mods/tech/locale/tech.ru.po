@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:10+0200\n"
-"PO-Revision-Date: 2026-08-21 19:11+0200\n"
+"POT-Creation-Date: 2026-08-21 19:20+0200\n"
+"PO-Revision-Date: 2026-08-21 19:21+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -230,39 +230,69 @@ msgstr "Туника из легкой ткани"
 msgid "Thick Fabric Tunic"
 msgstr "Туника из плотной ткани"
 
-msgid "Bowl of @1 Soup"
+msgid "Bowl of Soup"
 msgstr ""
 
+msgid "Bowl of Stew"
+msgstr ""
+
+#. TR: @1 is the content of the Bowl's description
+#. example of @1 : "Marshman's Salad"
 msgid "Bowl of @1"
-msgstr ""
-
-msgid "Bowl of @1 Stew"
 msgstr ""
 
 msgid "Empty Bowl"
 msgstr ""
 
+#. TR: name of the group description for bowls
 msgid "Bowl"
 msgstr ""
 
+#. TR: will be displayed as ingredient in soup pot
 msgid "Water"
 msgstr "Вода"
 
+#. TR: @1 is what the pot is containing, it is a list of ingredients
+#. this is displayed as infotext
+#. TR: @1 is a list of ingredients
 msgid "Contents: @1"
 msgstr "Содержимое: @1"
 
-msgid "Bowl of @1 "
+msgid "Stew pot"
 msgstr ""
 
-msgid "Status: @1 pot (finished)"
+#, fuzzy
+#| msgid "Soup Pot"
+msgid "Soup pot"
+msgstr "Горшок для супа"
+
+#. TR: @1 is the first ingredient of the stew
+#. example : "Bowl of Zufani Stew"
+msgid "Bowl of @1 Stew"
+msgstr ""
+
+#. TR: @1 is the first ingredient of the soup
+#. example : "Bowl of Zufani Soup"
+msgid "Bowl of @1 Soup"
+msgstr ""
+
+#. TR: @1 is "Soup pot" or "Stew pot"
+#, fuzzy
+#| msgid "Status: @1 pot (finished)"
+msgid "Status: @1 (finished)"
 msgstr "Статус: Готов - @1"
 
-msgid "Status: @1 pot (cooking)"
+#. TR: @1 is "Soup pot" or "Stew pot"
+#, fuzzy
+#| msgid "Status: @1 pot (cooking)"
+msgid "Status: @1 (cooking)"
 msgstr "Статус: Готовится - @1"
 
-msgid "Status: @1 pot"
-msgstr "Статус: Содержит - @1"
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1"
+msgstr "Состояние: @1"
 
+#. TR: Cooking pot for soups and stews
 msgid "Cooking Pot"
 msgstr "Горшок для приготовления пищи"
 
@@ -272,6 +302,7 @@ msgstr "Этот горшок полный и тяжелый. Вылить ег�
 msgid "Unprepared Pot"
 msgstr "Неподготовленный горшок"
 
+#. TR: content of cooking pot is empty
 msgid "Contents: <EMPTY>"
 msgstr "Содержимое: <ПУСТО>"
 
@@ -290,9 +321,11 @@ msgstr "Горшок для супа"
 msgid "Note: Add food to the pot to make soup"
 msgstr "Примечание: Добавьте продукты в горшок, чтобы приготовить суп"
 
+#. TR: description of unfired cooking pot
 msgid "Cooking Pot (unfired)"
 msgstr "Горшок для приготовления пищи (необожженный)"
 
+#. TR: description of unfired bowl
 msgid "Bowl (unfired)"
 msgstr ""
 
@@ -905,9 +938,6 @@ msgstr "Пустой"
 msgid "@1% fuel left"
 msgstr "Осталось @1% топлива"
 
-msgid "Status: @1"
-msgstr "Состояние: @1"
-
 msgid "Stick"
 msgstr "Палка"
 
@@ -1117,6 +1147,15 @@ msgstr "Деревянные доски пола"
 
 msgid "Wooden Stairs"
 msgstr "Деревянные ступеньки"
+
+#~ msgid "Status: @1 pot (finished)"
+#~ msgstr "Статус: Готов - @1"
+
+#~ msgid "Status: @1 pot (cooking)"
+#~ msgstr "Статус: Готовится - @1"
+
+#~ msgid "Status: @1 pot"
+#~ msgstr "Статус: Содержит - @1"
 
 #~ msgid "lever"
 #~ msgstr "Рычаг"

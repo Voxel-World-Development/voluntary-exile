@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:10+0200\n"
-"PO-Revision-Date: 2026-08-21 19:11+0200\n"
+"POT-Creation-Date: 2026-08-21 19:20+0200\n"
+"PO-Revision-Date: 2026-08-21 19:21+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -230,39 +230,63 @@ msgstr ""
 msgid "Thick Fabric Tunic"
 msgstr ""
 
-msgid "Bowl of @1 Soup"
+msgid "Bowl of Soup"
 msgstr ""
 
+msgid "Bowl of Stew"
+msgstr ""
+
+#. TR: @1 is the content of the Bowl's description
+#. example of @1 : "Marshman's Salad"
 msgid "Bowl of @1"
-msgstr ""
-
-msgid "Bowl of @1 Stew"
 msgstr ""
 
 msgid "Empty Bowl"
 msgstr ""
 
+#. TR: name of the group description for bowls
 msgid "Bowl"
 msgstr ""
 
+#. TR: will be displayed as ingredient in soup pot
 msgid "Water"
 msgstr ""
 
+#. TR: @1 is what the pot is containing, it is a list of ingredients
+#. this is displayed as infotext
+#. TR: @1 is a list of ingredients
 msgid "Contents: @1"
 msgstr ""
 
-msgid "Bowl of @1 "
+msgid "Stew pot"
 msgstr ""
 
-msgid "Status: @1 pot (finished)"
+msgid "Soup pot"
 msgstr ""
 
-msgid "Status: @1 pot (cooking)"
+#. TR: @1 is the first ingredient of the stew
+#. example : "Bowl of Zufani Stew"
+msgid "Bowl of @1 Stew"
 msgstr ""
 
-msgid "Status: @1 pot"
+#. TR: @1 is the first ingredient of the soup
+#. example : "Bowl of Zufani Soup"
+msgid "Bowl of @1 Soup"
 msgstr ""
 
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1 (finished)"
+msgstr ""
+
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1 (cooking)"
+msgstr ""
+
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1"
+msgstr ""
+
+#. TR: Cooking pot for soups and stews
 msgid "Cooking Pot"
 msgstr ""
 
@@ -272,6 +296,7 @@ msgstr ""
 msgid "Unprepared Pot"
 msgstr ""
 
+#. TR: content of cooking pot is empty
 msgid "Contents: <EMPTY>"
 msgstr ""
 
@@ -290,9 +315,11 @@ msgstr ""
 msgid "Note: Add food to the pot to make soup"
 msgstr ""
 
+#. TR: description of unfired cooking pot
 msgid "Cooking Pot (unfired)"
 msgstr ""
 
+#. TR: description of unfired bowl
 msgid "Bowl (unfired)"
 msgstr ""
 
@@ -903,9 +930,6 @@ msgid "Empty"
 msgstr ""
 
 msgid "@1% fuel left"
-msgstr ""
-
-msgid "Status: @1"
 msgstr ""
 
 msgid "Stick"

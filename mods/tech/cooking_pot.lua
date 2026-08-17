@@ -271,12 +271,20 @@ local function register_food_bowl_filled(name, def, empty, food_table, transfer,
     -- dependent upon groups for alternative "true" - edible 2 will make it true if not provided
     save_meta = type(save_meta) ~= "boolean" and def.groups.edible == 2 or type(save_meta) == "boolean" and save_meta
     -- figure out if we're a soup or stew
-    local soupstew = def.groups.soup and "soup" or def.groups.stew and "stew" or nil
+    local soupstew = def.groups.soup and "soup"
+                  or def.groups.stew and "stew"
+                  or nil
     -- set description
+    -- description_tag could be a non soup/non stew content, like "Marshman's Salad"
     local desc_tag = def.description_tag
     def.description_tag = nil
-    def.description = def.description or soupstew == "soup" and S("Bowl of @1 Soup","") or soupstew == "stew" and
-        S("Bowl of @1 Stew","") or desc_tag and S("Bowl of @1", desc_tag) or name
+    def.description = def.description
+        or soupstew == "soup" and S("Bowl of Soup")
+        or soupstew == "stew" and S("Bowl of Stew")
+        -- TR: @1 is the content of the Bowl's description
+        -- example of @1 : "Marshman's Salad"
+        or desc_tag and S("Bowl of @1", desc_tag)
+        or name
     -- set tiles
     if not def.tiles or not def.tiles[1] then
         -- how???
@@ -478,6 +486,7 @@ end
 tech.register_food_bowl = register_food_bowl
 
 -- adding custom group description to be used in crafting recipes
+-- TR: name of the group description for bowls
 crafting.register_group_desc("bowl", S("Bowl"))
 
 -- registration of clay + wooden food bowls, and their soup + stew variants
@@ -767,6 +776,7 @@ local function pot_receive_fs_closed(pos, _formname, _fields, sender)
     local contents = {} -- table containing list of pot contents
     if water_type == 'nodes_nature:freshwater_source' then -- regular water
         total.th = 100
+        -- TR: will be displayed as ingredient in soup pot
         contents = {S("Water")}
     elseif water_type == 'nodes_nature:saltwater_source' then -- saltwater, NOT YET IMPLEMENTED
         return
@@ -805,7 +815,8 @@ local function pot_receive_fs_closed(pos, _formname, _fields, sender)
     adjust_baking(meta, time)
     -- convert to string
     contents = table.concat(contents, ", ")
-    -- for infotext
+    -- TR: @1 is what the pot is containing, it is a list of ingredients
+    -- this is displayed as infotext
     meta:set_string("contents_string",S("Contents: @1",contents))
     meta:set_string("note","nil") -- clear note about adding food
     -- pos, meta, meta_params, custom_func, nodedef
@@ -818,6 +829,14 @@ end
 local function pot_receive_fields(pos, formname, fields, sender)
     if fields.quit then
         pot_receive_fs_closed(pos, formname, fields, sender)
+    end
+end
+
+local function get_pot_desc(kind)
+    if kind == "Stew" then
+        return S("Stew pot")
+    else
+        return S("Soup pot")
     end
 end
 
@@ -894,25 +913,40 @@ local function pot_cook(pos, _elapsed)
                 if sounds.frying_final then
                     EXILE.sound_play(pos, sounds.frying_final)
                 end
+                -- change from "Soup" to "Stew" if needed
                 -- stew is when hunger content is greater than thirst content
-                kind = total.hu > total.th and "Stew" or kind
+                if total.hu > total.th then
+                    kind = "Stew"
+                    meta:set_string("type",kind)
+                end
                 -- remove formspec + inventory, set percentage
                 meta:set_string("formspec","")
                 inv:set_size("main", 0)
                 meta:set_int("soup_percent",100)
                 -- set as finished
                 meta:set_string("status", "finished")
-                -- set kind again for soup/stew
-                if kind == "Stew" then meta:set_string("type",kind) end
                 -- get proper description
-                local desc = S(
-                  "Bowl of @1 "..(kind == "Stew" and "Stew" or "Soup"),firstingr
-                )
+                local desc
+                if kind == "Stew" then
+                    -- TR: @1 is the first ingredient of the stew
+                    -- example : "Bowl of Zufani Stew"
+                    desc = S("Bowl of @1 Stew",firstingr)
+                else
+                    -- TR: @1 is the first ingredient of the soup
+                    -- example : "Bowl of Zufani Soup"
+                    desc = S("Bowl of @1 Soup",firstingr)
+                end
+
                 meta:set_string("soup_desc", desc) -- used to name gotten soup
                 inv:set_list("main", inv_main)
                 -- set infotext
+                -- #TODO this is not right, @1 should not be that
+                -- in the rest of the code, in contents_string, we have the list of ingredients
+                -- TR: @1 is a list of ingredients
                 meta:set_string("contents_string",S("Contents: @1",desc))
-                meta:set_string("status_string",S("Status: @1 pot (finished)",S(kind)))
+                -- TR: @1 is "Soup pot" or "Stew pot"
+                meta:set_string("status_string",
+                        S("Status: @1 (finished)", get_pot_desc(kind)))
                 -- pos, meta, meta_params, custom_func, nodedef
                 EXILE.infotext_set_new(pos, meta, nil, nil, ndef)
             -- we're gonna cook!
@@ -921,7 +955,9 @@ local function pot_cook(pos, _elapsed)
                 -- not cooking already, let's get to it!
                 if status ~= 'cooking' then
                     meta:set_string('status', 'cooking')
-                    meta:set_string('status_string',S("Status: @1 pot (cooking)", S(kind)))
+                    -- TR: @1 is "Soup pot" or "Stew pot"
+                    meta:set_string('status_string',
+                            S("Status: @1 (cooking)", get_pot_desc(kind)))
                     EXILE.infotext_set_new(pos, meta, nil, nil, ndef)
                     spawn_steam(pos,{amt={14,24}})
                     if sounds.frying_start then
@@ -947,7 +983,9 @@ local function pot_cook(pos, _elapsed)
             elseif temp < 100 then
                 if status ~= 'prepared' and status ~= 'cooling' then
                     meta:set_string("status", "cooling")
-                    meta:set_string("status_string",S('Status: @1 pot', S(kind)))
+                    -- TR: @1 is "Soup pot" or "Stew pot"
+                    meta:set_string("status_string",
+                            S('Status: @1', get_pot_desc(kind)))
                     EXILE.infotext_set_new(pos, meta, nil, nil, ndef)
                 end
             end -- baking/temp if statements
@@ -964,7 +1002,6 @@ local function pot_cook(pos, _elapsed)
                 -- now set baking
                 meta:set_int("baking",baking)
             end
-
       end -- 'kind' if statement
   end -- 'finished' if statement
   return true
@@ -982,6 +1019,7 @@ local function indexed_eat_value(keyed_eat_table)
 end
 
 core.register_node("tech:cooking_pot",{
+    -- TR: Cooking pot for soups and stews
     description = S("Cooking Pot"),
     tiles = {"tech_pottery.png",
     "tech_pottery.png",
@@ -1013,8 +1051,7 @@ core.register_node("tech:cooking_pot",{
         if ( not inv:is_empty("main")
              or pottype ~= "") then -- type is empty on unprepared pot
             EXILE.yes_or_no(playername,
-                              S("This pot is full and heavy. "..
-                                "Spill it?"), spill_pot,
+                              S("This pot is full and heavy. Spill it?"), spill_pot,
                               { spillpos = pos } )
             return false
         end
@@ -1078,6 +1115,7 @@ core.register_node("tech:cooking_pot",{
         params = EXILE.infotext_get_base_params(nil, meta, params)
         -- get base status'
         params.status_string = params.status_string or S("Unprepared Pot")
+        -- TR: content of cooking pot is empty
         params.contents_string = params.contents_string or S("Contents: <EMPTY>")
         params.note = params.note or S("Note: Add water to pot to make soup")
         if params.note == "nil" then params.note = nil end -- no note to add
@@ -1206,6 +1244,7 @@ core.register_node("tech:cooking_pot",{
 
 core.register_node(
     "tech:cooking_pot_unfired", {
+        -- TR: description of unfired cooking pot
         description = S("Cooking Pot (unfired)"),
         tiles = {"nodes_nature_clay.png",
                  "nodes_nature_clay.png",
@@ -1259,6 +1298,7 @@ crafting.register_recipe({
 -- soup bowl crafts
 core.register_node(
     "tech:food_bowl_clay_unfired", {
+        -- TR: description of unfired bowl
         description = S("Bowl (unfired)"),
         tiles = {"nodes_nature_clay.png",
                  "nodes_nature_clay.png",

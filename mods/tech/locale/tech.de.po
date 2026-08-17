@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:10+0200\n"
-"PO-Revision-Date: 2026-08-21 19:12+0200\n"
+"POT-Creation-Date: 2026-08-21 19:20+0200\n"
+"PO-Revision-Date: 2026-08-21 19:21+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -229,39 +229,65 @@ msgstr "Leiche Stofftunika"
 msgid "Thick Fabric Tunic"
 msgstr "Dicke Stofftunika"
 
-msgid "Bowl of @1 Soup"
-msgstr "Schale mit @1-Suppe"
+msgid "Bowl of Soup"
+msgstr "Schale mit Suppe"
 
+msgid "Bowl of Stew"
+msgstr "Schale mit Eintopf"
+
+#. TR: @1 is the content of the Bowl's description
+#. example of @1 : "Marshman's Salad"
 msgid "Bowl of @1"
 msgstr "Schale mit @1"
-
-msgid "Bowl of @1 Stew"
-msgstr "Schale mit @1-Eintopf"
 
 msgid "Empty Bowl"
 msgstr "Leere Schale"
 
+#. TR: name of the group description for bowls
 msgid "Bowl"
 msgstr "Schale"
 
+#. TR: will be displayed as ingredient in soup pot
 msgid "Water"
 msgstr "Wasser"
 
+#. TR: @1 is what the pot is containing, it is a list of ingredients
+#. this is displayed as infotext
+#. TR: @1 is a list of ingredients
 msgid "Contents: @1"
 msgstr "Inhalt: @1"
 
-msgid "Bowl of @1 "
-msgstr ""
+#, fuzzy
+#| msgid "Stew"
+msgid "Stew pot"
+msgstr "Eintopf"
 
-msgid "Status: @1 pot (finished)"
-msgstr "Status: @1topf (fertig)"
+msgid "Soup pot"
+msgstr "Suppentopf"
 
-msgid "Status: @1 pot (cooking)"
-msgstr "Status: @1topf (kochend)"
+#. TR: @1 is the first ingredient of the stew
+#. example : "Bowl of Zufani Stew"
+msgid "Bowl of @1 Stew"
+msgstr "Schale mit @1-Eintopf"
 
-msgid "Status: @1 pot"
-msgstr "Status: @1topf"
+#. TR: @1 is the first ingredient of the soup
+#. example : "Bowl of Zufani Soup"
+msgid "Bowl of @1 Soup"
+msgstr "Schale mit @1-Suppe"
 
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1 (finished)"
+msgstr "Status: @1 (fertig)"
+
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1 (cooking)"
+msgstr "Status: @1 (kochend)"
+
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1"
+msgstr "Status: @1"
+
+#. TR: Cooking pot for soups and stews
 msgid "Cooking Pot"
 msgstr "Kochtopf"
 
@@ -271,6 +297,7 @@ msgstr "Dieser Topf ist voll und schwer. Ausschütten?"
 msgid "Unprepared Pot"
 msgstr "Unvorbereiteter Topf"
 
+#. TR: content of cooking pot is empty
 msgid "Contents: <EMPTY>"
 msgstr "Inhalt: <LEER>"
 
@@ -289,9 +316,11 @@ msgstr "Suppentopf"
 msgid "Note: Add food to the pot to make soup"
 msgstr "Anmerkung: Nahrung hinzugeben, um Suppe zu machen"
 
+#. TR: description of unfired cooking pot
 msgid "Cooking Pot (unfired)"
 msgstr "Kochtopf (ungebrannt)"
 
+#. TR: description of unfired bowl
 msgid "Bowl (unfired)"
 msgstr "Schale (ungebrannt)"
 
@@ -906,9 +935,6 @@ msgstr "Leer"
 msgid "@1% fuel left"
 msgstr "@1% Brennstoff übrig"
 
-msgid "Status: @1"
-msgstr "Status: @1"
-
 msgid "Stick"
 msgstr "Stock"
 
@@ -1118,6 +1144,15 @@ msgstr "Holzbodenbretter"
 
 msgid "Wooden Stairs"
 msgstr "Holztreppen"
+
+#~ msgid "Status: @1 pot (finished)"
+#~ msgstr "Status: @1topf (fertig)"
+
+#~ msgid "Status: @1 pot (cooking)"
+#~ msgstr "Status: @1topf (kochend)"
+
+#~ msgid "Status: @1 pot"
+#~ msgstr "Status: @1topf"
 
 #~ msgid "lever"
 #~ msgstr "Hebelarm"

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:10+0200\n"
-"PO-Revision-Date: 2026-08-21 19:11+0200\n"
+"POT-Creation-Date: 2026-08-21 19:20+0200\n"
+"PO-Revision-Date: 2026-08-21 19:21+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -58,12 +58,16 @@ msgstr "Combiner avec une autre dalle"
 msgid "Lime Mortar"
 msgstr "Mortier de chaux"
 
+#, fuzzy
+#| msgid "Mortar and Pestle"
 msgid "Mortar board"
-msgstr "planche à mortier"
+msgstr "mortier"
 
+#, fuzzy
 msgid "Fill with mortar"
 msgstr "Remplir avec du mortier"
 
+#, fuzzy
 msgid "Place mortar"
 msgstr "placer du mortier"
 
@@ -74,12 +78,14 @@ msgid "Loose Bricks"
 msgstr "Briques détachées"
 
 #, fuzzy
+#| msgid "Loose Bricks"
 msgid "Loose Brick Stair"
-msgstr "Escalier de briques détachées"
+msgstr "Briques détachées"
 
 #, fuzzy
+#| msgid "Loose Bricks"
 msgid "Loose Brick Slab"
-msgstr "Dalle de briques détachées"
+msgstr "Briques détachées"
 
 msgid "Brick and Mortar"
 msgstr "Briques et mortier"
@@ -180,7 +186,6 @@ msgstr "gneiss"
 msgid "Jade"
 msgstr "jade"
 
-#, fuzzy
 msgid "Sitting Mat"
 msgstr "Coussin"
 
@@ -232,39 +237,63 @@ msgstr "Tunique en tissu léger"
 msgid "Thick Fabric Tunic"
 msgstr "Tunique en tissu épais"
 
-msgid "Bowl of @1 Soup"
-msgstr "Bol de soupe de @1"
+msgid "Bowl of Soup"
+msgstr "Bol de soupe"
 
+msgid "Bowl of Stew"
+msgstr "Bol de ragoût"
+
+#. TR: @1 is the content of the Bowl's description
+#. example of @1 : "Marshman's Salad"
 msgid "Bowl of @1"
 msgstr "Bol de @1"
-
-msgid "Bowl of @1 Stew"
-msgstr ""
 
 msgid "Empty Bowl"
 msgstr "Bol vide"
 
+#. TR: name of the group description for bowls
 msgid "Bowl"
 msgstr "Bol"
 
+#. TR: will be displayed as ingredient in soup pot
 msgid "Water"
 msgstr "Eau"
 
+#. TR: @1 is what the pot is containing, it is a list of ingredients
+#. this is displayed as infotext
+#. TR: @1 is a list of ingredients
 msgid "Contents: @1"
 msgstr "Contenu: @1"
 
-msgid "Bowl of @1 "
-msgstr "Bol de @1 "
-
-msgid "Status: @1 pot (finished)"
+msgid "Stew pot"
 msgstr ""
 
-msgid "Status: @1 pot (cooking)"
+msgid "Soup pot"
+msgstr "Marmite de soupe"
+
+#. TR: @1 is the first ingredient of the stew
+#. example : "Bowl of Zufani Stew"
+msgid "Bowl of @1 Stew"
 msgstr ""
 
-msgid "Status: @1 pot"
-msgstr ""
+#. TR: @1 is the first ingredient of the soup
+#. example : "Bowl of Zufani Soup"
+msgid "Bowl of @1 Soup"
+msgstr "Bol de soupe de @1"
 
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1 (finished)"
+msgstr "Statut : @1 (cuisson terminée)"
+
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1 (cooking)"
+msgstr "Statut : @1 (cuisson en cours)"
+
+#. TR: @1 is "Soup pot" or "Stew pot"
+msgid "Status: @1"
+msgstr "Statut : @1"
+
+#. TR: Cooking pot for soups and stews
 msgid "Cooking Pot"
 msgstr "Marmite"
 
@@ -274,6 +303,7 @@ msgstr "Cette marmite est pleine et lourde. La renverser?"
 msgid "Unprepared Pot"
 msgstr "Marmite"
 
+#. TR: content of cooking pot is empty
 msgid "Contents: <EMPTY>"
 msgstr "Contenu: <VIDE>"
 
@@ -292,9 +322,11 @@ msgstr "Marmite"
 msgid "Note: Add food to the pot to make soup"
 msgstr "Remarque: Ajoutez de la nourriture à la marmite pour faire de la soupe"
 
+#. TR: description of unfired cooking pot
 msgid "Cooking Pot (unfired)"
-msgstr "Marmite (non cuite)"
+msgstr "Marmite (argile crue, à cuire)"
 
+#. TR: description of unfired bowl
 msgid "Bowl (unfired)"
 msgstr "Bol (non cuit)"
 
@@ -923,9 +955,6 @@ msgstr "Vide"
 msgid "@1% fuel left"
 msgstr "@1% de carburant restant"
 
-msgid "Status: @1"
-msgstr "Statut : @1"
-
 msgid "Stick"
 msgstr "Bâton"
 
@@ -987,7 +1016,7 @@ msgid "Iron Chest"
 msgstr "Coffre en fer"
 
 msgid "Bare Hands"
-msgstr "Mains nues"
+msgstr ""
 
 msgid "Flat Surface"
 msgstr "Surface plane"
@@ -1110,7 +1139,7 @@ msgid "Iron Sign"
 msgstr "Panneau d'acier"
 
 msgid "Empty "
-msgstr "Vide "
+msgstr "Vide"
 
 msgid "Water Pot"
 msgstr "Cruche"
@@ -1135,6 +1164,9 @@ msgstr "Planches de plancher en bois"
 
 msgid "Wooden Stairs"
 msgstr "Escalier en bois"
+
+#~ msgid "Bowl of @1 "
+#~ msgstr "Bol de @1 "
 
 #~ msgid "lever"
 #~ msgstr "Levier"
