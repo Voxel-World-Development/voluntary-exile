@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:20+0200\n"
-"PO-Revision-Date: 2026-08-21 19:21+0200\n"
+"POT-Creation-Date: 2026-08-21 19:24+0200\n"
+"PO-Revision-Date: 2026-08-21 19:25+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -303,9 +303,11 @@ msgstr ""
 msgid "Note: Add water to pot to make soup"
 msgstr ""
 
+#. TR: display to the player that a bowl is needed to get the soup/stew from the cooking pot
 msgid "Note: Use a Bowl to Get!"
 msgstr ""
 
+#. TR: leftover is what is left in the pot as % of soup/stew
 msgid "Leftover: @1%"
 msgstr ""
 

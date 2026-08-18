@@ -1122,7 +1122,9 @@ core.register_node("tech:cooking_pot",{
         -- percentage system + note to get soup with a bowl
         if params.status == "finished" then
             local leftover = params.soup_percent or 100
+            -- TR: display to the player that a bowl is needed to get the soup/stew from the cooking pot
             params.note = S("Note: Use a Bowl to Get!").."\n"..
+            -- TR: leftover is what is left in the pot as % of soup/stew
                 S("Leftover: @1%",leftover)
         end
         -- prioritize in order:
