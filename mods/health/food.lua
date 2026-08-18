@@ -100,6 +100,7 @@ local function food_do(user, name, st, fooddo_table, which)
     -- iterate through effects and add upon chance
     for _,effect in pairs(effects) do
         if not effect.ch or math.random() <= effect.ch then
+            if effect.tg == "int_temp" then effect.tg = "body_temp" end
             if player_api.is_valid_state(effect.tg) then -- do state illness 1st
                 local progress = effect.prg
                 if progress then

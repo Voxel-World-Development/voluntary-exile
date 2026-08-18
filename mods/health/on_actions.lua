@@ -8,9 +8,6 @@ local random = math.random
 local function modify_hp(...) -- player, hp_amt
     return HEALTH.modify_hp(...)
 end
-local function modify_int(...) -- player, int_name, int_value
-    return HEALTH.modify_int(...)
-end
 
 
 -- for HEALTH.register_on_player_eat

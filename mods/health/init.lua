@@ -205,12 +205,6 @@ end
 
 -- permit check for change of health by other mods
 local changed_callbacks = {}
--- player, setting name, setting value, player's meta
-local function stat_changed(player, name, value, meta)
-    for _, func in ipairs(changed_callbacks) do
-        func(player, name, value, meta)
-    end
-end
 
 -- DOES NOT GET CALLED FOR HP CHANGES SEE (insert)
 -- register a function to be called when a stat changes (hunger, thirst, energy, bodytemp)
@@ -239,55 +233,36 @@ function HEALTH.modify_hp(player,value)
     return phealth -- return modified health
 end
 
--- meta argument optional
--- sets player stat values between certain limits
-function HEALTH.set_int(player,meta,name,value)
-    if type(name) ~= "string" then
-        error("HEALTH.set_int: expected string for stat name (3rd parameter) got type '"..type(name).."'")
-    end
-    assert(core.is_player(player), "HEALTH.set_int: not given an active player")
-    meta = is_meta(meta) and meta or player:get_meta()
-    assert(is_meta(meta),
-           "HEALTH.set_int: meta argument is not metadata!")
-    -- permit strings to number
-    -- lowercase stat name
-    value = type(value) == "number" and value or type(value) ~= "number" and tonumber(value) or 0
-    name = name:lower()
 
-    value = math.ceil(value)
-    -- check for names to set custom limits
-    if (name == "hunger" or name == "energy") then
-        value = math_clamp(value,0,1000)
-    elseif (name == "thirst" or name == "temperature") then
-        value = math_clamp(value,0,100)
+-- Deprecated functions, use states instead or just modify meta directly for
+--  anything that is not kept in states
+local deprecated_warning_count = 0
+function HEALTH.set_int(player,_meta,name,value)
+    if not core.is_player(player) then return end
+    if deprecated_warning_count < 10 then
+        core.log("warning", "HEALTH.set_int is deprecated")
+        deprecated_warning_count = deprecated_warning_count + 1
     end
-    meta:set_int(name,value)
-
-    stat_changed(player, name, value, meta)
-    return value -- return provided value
+    local st = player_api.get_state(player)
+    if name == "temperature" then name = "body_temp" end -- Renamed
+    if st:is(name) then
+        st:set_progress(name, value)
+    else core.log("Not a state: "..name) return end
+    return st:get_progress(name) -- Return changed value
 end
 
--- optional meta argument
--- allows any code that depends on HEALTH to use modify_int
---   to reliably modify stats like hunger or thirst without hardsetting accidentally or calculating for it
-function HEALTH.modify_int(player,meta,name,value)
-    if type(name) ~= "string" then
-        error("HEALTH.modify_int: expected string for stat name (3rd parameter) got type '"..type(name).."'")
+function HEALTH.modify_int(player,_meta,name,value)
+    if not core.is_player(player) then return end
+    if deprecated_warning_count < 10 then
+        core.log("warning", "HEALTH.modify_int is deprecated")
+        deprecated_warning_count = deprecated_warning_count + 1
     end
-    assert(core.is_player(player), "HEALTH.modify_int: not given an active player")
-    meta = is_meta(meta) and meta or player:get_meta()
-    assert(is_meta(meta),
-           "HEALTH.modify_int: meta argument is not metadata!")
-    -- permit strings to number
-    -- lowercase stat name
-    value = type(value) == "number" and value or type(value) ~= "number" and tonumber(value) or 0
-    name = name:lower()
-
-    local stat = meta:get_int(name)
-    value = math.ceil(value) -- no floats
-
-    return HEALTH.set_int(player,meta,name,(stat + value))
-    -- return modified value (use set_int to keep metadata within limits)
+    local st = player_api.get_state(player)
+    if name == "temperature" then name = "body_temp" end -- Renamed
+    if st:is(name) then
+        st:add_progress(name, value)
+    else core.log("Not a state: "..name) end
+    return st:get_progress(name)
 end
 
 
@@ -382,7 +357,7 @@ function HEALTH.health_calc(player,meta,dontset)
     -- set player's meta otherwise and return stats
     for name,value in pairs(stats) do
         if (type(value) == "number") then
-            HEALTH.set_int(player,meta,name,value)
+            meta:set_string(name,value)
         elseif (type(value) == "string") then
             meta:set_string(value)
         end
@@ -554,7 +529,7 @@ local function convert_effects_list(player, meta)
     end
     -- clear effects_list
     meta:set_string("effects_list", "")
-    HEALTH.set_int(player, meta, "effects_num", "")
+    meta:set_int("effects_num", "")
 end
 
 -----------------------------
@@ -583,9 +558,9 @@ function HEALTH.malus_bonus(player,meta)
     -- set player's meta to diseased
     for name,value in pairs(stats) do
         if (type(value) == "number" and name ~= "move" or name ~= "jump") then
-            HEALTH.set_int(player,meta,name,value)
+            meta:set_int(name,value)
         elseif (type(value) == "string") then
-            meta:set_string(value)
+            meta:set_string(name, value)
         end
     end
 
@@ -637,7 +612,6 @@ core.register_on_joinplayer(function(player)
         --set physics etc
         HEALTH.update_player_physics(player)
         local meta = player:get_meta()
-        local st = player_api.get_state(player)
 
         convert_effects_list(player, meta)
 
@@ -666,7 +640,7 @@ core.register_on_dieplayer(function(player)
         player_monoids.fly:del_change(player, "health:metastim")
         player_monoids.gravity:del_change(player, "health:metastim")
         meta:set_string("effects_list", "")
-        HEALTH.set_int(player, meta, "effects_num", 0)
+        meta:set_int("effects_num", 0)
         -- stop all sounds
         HEALTH.stop_sounds(player)
 end)
