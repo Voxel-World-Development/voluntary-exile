@@ -232,11 +232,11 @@ msgstr "Dicke Stofftunika"
 msgid "Bowl of @1 Soup"
 msgstr "Schale mit @1-Suppe"
 
-msgid "Bowl of @1"
-msgstr "Schale mit @1"
-
 msgid "Bowl of @1 Stew"
 msgstr "Schale mit @1-Eintopf"
+
+msgid "Bowl of @1"
+msgstr "Schale mit @1"
 
 msgid "Empty Bowl"
 msgstr "Leere Schale"
@@ -308,7 +308,7 @@ msgid "Grinding stone"
 msgstr "Schleifstein"
 
 msgid "Mortar and pestle"
-msgstr ""
+msgstr "Mörser und Stößel"
 
 msgid "Crafting"
 msgstr "Fertigung"
@@ -347,7 +347,7 @@ msgid "Breadmaking"
 msgstr "Brotherstellung"
 
 msgid "Cannot place here! Needs a whole block of: "
-msgstr ""
+msgstr "Hier kann es nicht platziert werden! Benötigt einen ganzen Block von: "
 
 msgid "Mixing Spot"
 msgstr "Mischplatz"
@@ -371,7 +371,7 @@ msgid "Wooden Mortar and Pestle"
 msgstr "Holzmörser und -stößel"
 
 msgid " Mortar and Pestle"
-msgstr ""
+msgstr " Mörser und Stößel"
 
 msgid "Brick Maker's Bench"
 msgstr "Ziegelmacherbank"
@@ -691,8 +691,10 @@ msgstr "Ikippehefe"
 msgid "Infect Dough"
 msgstr "zu Teig hinzugeben"
 
+#, fuzzy
+#| msgid "@1 Fermented"
 msgid "Fermented @1"
-msgstr ""
+msgstr "@1 fermentiert"
 
 msgid "Black Bread"
 msgstr "Schwarzbrot"
@@ -1088,7 +1090,7 @@ msgid "Iron Sign"
 msgstr "Eisenschild"
 
 msgid "Empty "
-msgstr ""
+msgstr "Leer "
 
 msgid "Water Pot"
 msgstr "Krug"

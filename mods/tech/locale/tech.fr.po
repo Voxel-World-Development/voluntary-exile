@@ -59,13 +59,13 @@ msgid "Lime Mortar"
 msgstr "Mortier de chaux"
 
 msgid "Mortar board"
-msgstr ""
+msgstr "planche à mortier"
 
 msgid "Fill with mortar"
-msgstr ""
+msgstr "Remplir avec du mortier"
 
 msgid "Place mortar"
-msgstr ""
+msgstr "placer du mortier"
 
 msgid "Loose Bricks (unfired)"
 msgstr "Briques détachées (non cuites)"
@@ -73,11 +73,13 @@ msgstr "Briques détachées (non cuites)"
 msgid "Loose Bricks"
 msgstr "Briques détachées"
 
+#, fuzzy
 msgid "Loose Brick Stair"
-msgstr ""
+msgstr "Escalier de briques détachées"
 
+#, fuzzy
 msgid "Loose Brick Slab"
-msgstr ""
+msgstr "Dalle de briques détachées"
 
 msgid "Brick and Mortar"
 msgstr "Briques et mortier"
@@ -178,8 +180,9 @@ msgstr "gneiss"
 msgid "Jade"
 msgstr "jade"
 
+#, fuzzy
 msgid "Sitting Mat"
-msgstr ""
+msgstr "Coussin"
 
 msgid "Stool"
 msgstr ""
@@ -232,11 +235,11 @@ msgstr "Tunique en tissu épais"
 msgid "Bowl of @1 Soup"
 msgstr "Bol de soupe de @1"
 
-msgid "Bowl of @1"
-msgstr ""
-
 msgid "Bowl of @1 Stew"
 msgstr ""
+
+msgid "Bowl of @1"
+msgstr "Bol de @1"
 
 msgid "Empty Bowl"
 msgstr "Bol vide"
@@ -245,13 +248,13 @@ msgid "Bowl"
 msgstr "Bol"
 
 msgid "Water"
-msgstr ""
+msgstr "Eau"
 
 msgid "Contents: @1"
 msgstr "Contenu: @1"
 
 msgid "Bowl of @1 "
-msgstr ""
+msgstr "Bol de @1 "
 
 msgid "Status: @1 pot (finished)"
 msgstr ""
@@ -308,7 +311,7 @@ msgid "Grinding stone"
 msgstr "Meule"
 
 msgid "Mortar and pestle"
-msgstr ""
+msgstr "Mortier et pilon"
 
 msgid "Crafting"
 msgstr "Artisanat"
@@ -347,7 +350,7 @@ msgid "Breadmaking"
 msgstr "Fabrication du pain"
 
 msgid "Cannot place here! Needs a whole block of: "
-msgstr "Impossible de placer ici! Besoin d'un bloc entier de:"
+msgstr "Impossible de placer ici ! Besoin d'un bloc entier de : "
 
 msgid "Mixing Spot"
 msgstr "Emplacement pour le mélange"
@@ -371,7 +374,7 @@ msgid "Wooden Mortar and Pestle"
 msgstr ""
 
 msgid " Mortar and Pestle"
-msgstr ""
+msgstr " Mortier et pilon"
 
 msgid "Brick Maker's Bench"
 msgstr "Établi de fabrication de briques"
@@ -494,10 +497,11 @@ msgid "Wicker well lining"
 msgstr "Doublure de puits en osier"
 
 msgid "Wet wicker well lining"
-msgstr ""
+msgstr "Doublure de puits en osier humide"
 
+#, fuzzy
 msgid "Salty wet wicker well lining"
-msgstr ""
+msgstr "Doublure de puits en osier mouillée d'eau salée"
 
 msgid "Reinforce a well wall"
 msgstr "Renforcer le mur d'un puit"
@@ -505,8 +509,9 @@ msgstr "Renforcer le mur d'un puit"
 msgid "Loose Wattle"
 msgstr "Clayonnage distendu"
 
+#, fuzzy
 msgid "Wattle and Daub"
-msgstr ""
+msgstr "Torchis"
 
 msgid "Wattle Door Frame"
 msgstr "Cadre de porte en clayonnage"
@@ -628,21 +633,33 @@ msgstr "Purée d'Anperla"
 msgid "Burned Anperla"
 msgstr "Anperla brûlé"
 
+#, fuzzy
+#| msgid "flour"
 msgid "Flour"
 msgstr "farine"
 
+#, fuzzy
+#| msgid "bread flour"
 msgid "Bread Flour"
 msgstr "farine à pain"
 
+#, fuzzy
+#| msgid "cake flour"
 msgid "Cake Flour"
 msgstr "farine à gâteau"
 
+#, fuzzy
+#| msgid "dough"
 msgid "Dough"
 msgstr "pâte"
 
+#, fuzzy
+#| msgid "bread dough"
 msgid "Bread Dough"
 msgstr "pâte à pain"
 
+#, fuzzy
+#| msgid "cake dough"
 msgid "Cake Dough"
 msgstr "pâte à gâteau"
 
@@ -691,8 +708,10 @@ msgstr "Levain Ikippe"
 msgid "Infect Dough"
 msgstr "Ensemencer la pâte"
 
+#, fuzzy
+#| msgid "@1 Fermented"
 msgid "Fermented @1"
-msgstr ""
+msgstr "@1 fermentée"
 
 msgid "Black Bread"
 msgstr "Pain noir"
@@ -851,19 +870,19 @@ msgid "Lantern Case"
 msgstr "Boîtier de lanterne"
 
 msgid "Status: needs a @1 and a wick (@2)!"
-msgstr ""
+msgstr "Statut: nécessite un @1 et une mèche (@2) !"
 
 msgid "Lantern Case with a wick"
 msgstr "Boîtier de lanterne avec une mèche"
 
 msgid "Status: needs a @1!"
-msgstr ""
+msgstr "Statut: nécessite un @1 !"
 
 msgid "Lantern Case with Glass"
 msgstr "Boîtier de lanterne avec verre"
 
 msgid "Status: needs a wick (@1)!"
-msgstr ""
+msgstr "Statut: nécessite une mèche (@1) !"
 
 msgid "Unlit Lantern"
 msgstr "Lanterne éteinte"
@@ -899,7 +918,7 @@ msgid "Empty"
 msgstr "Vide"
 
 msgid "@1% fuel left"
-msgstr ""
+msgstr "@1% de carburant restant"
 
 msgid "Status: @1"
 msgstr "Statut : @1"
@@ -908,7 +927,7 @@ msgid "Stick"
 msgstr "Bâton"
 
 msgid "Plant Fibre"
-msgstr "Fibres végétales"
+msgstr "Fibre végétale"
 
 msgid "Vegetable Oil"
 msgstr "Huile végétale"
@@ -995,7 +1014,7 @@ msgid "Till soil slowly"
 msgstr "Labourer le sol lentement"
 
 msgid "Place tool for farming crafts"
-msgstr ""
+msgstr "Placer l'outil pour l'agriculture"
 
 msgid "Placed Digging Stick"
 msgstr "Bâton à fouir placé"
@@ -1007,7 +1026,7 @@ msgid "Cut softwood logs"
 msgstr "Couper du bois tendre"
 
 msgid "Place tool for woodworking crafts"
-msgstr ""
+msgstr "Placer l'outil pour la menuiserie"
 
 msgid "Placed @1 adze"
 msgstr "Herminette en @1 placée"
@@ -1022,7 +1041,7 @@ msgid "Stun animals"
 msgstr "Assommer les animaux"
 
 msgid "Place tool for hammering crafts"
-msgstr ""
+msgstr "Placer l'outil pour marteler"
 
 msgid "Placed @1 Hammer"
 msgstr "Marteau en @1 placé"
@@ -1085,10 +1104,10 @@ msgid "Oiled Sign"
 msgstr ""
 
 msgid "Iron Sign"
-msgstr ""
+msgstr "Panneau d'acier"
 
 msgid "Empty "
-msgstr ""
+msgstr "Vide "
 
 msgid "Water Pot"
 msgstr "Cruche"
@@ -1100,10 +1119,10 @@ msgid "Salty Clay Water Pot"
 msgstr ""
 
 msgid " Glass Bottle"
-msgstr ""
+msgstr "Bouteille en verre"
 
 msgid " Glass Bottle With "
-msgstr ""
+msgstr "Bouteille en verre avec"
 
 msgid "Wooden Ladder"
 msgstr "Échelle en bois"

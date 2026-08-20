@@ -750,7 +750,7 @@ msgid "Clay Water Pot With Potash"
 msgstr ""
 
 msgid "Burnt Wood with Potash"
-msgstr "s"
+msgstr ""
 
 msgid "Pile of burnt Wood"
 msgstr ""

@@ -309,7 +309,7 @@ msgid "Grinding stone"
 msgstr "Точильный камень"
 
 msgid "Mortar and pestle"
-msgstr ""
+msgstr "Ступка и пестик"
 
 msgid "Crafting"
 msgstr "Создание"
@@ -372,7 +372,7 @@ msgid "Wooden Mortar and Pestle"
 msgstr "Деревянная ступка и пестик"
 
 msgid " Mortar and Pestle"
-msgstr ""
+msgstr " Ступка и пестик"
 
 msgid "Brick Maker's Bench"
 msgstr "Верстак кирпичника"
@@ -1089,7 +1089,7 @@ msgid "Iron Sign"
 msgstr ""
 
 msgid "Empty "
-msgstr ""
+msgstr "Пустой "
 
 msgid "Water Pot"
 msgstr ""
