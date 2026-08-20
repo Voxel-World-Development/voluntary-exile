@@ -1,17 +1,17 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Luanti textdomain tech x.x.x\n"
+"Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 12:31+0000\n"
-"PO-Revision-Date: 2026-08-20 12:31+0000\n"
-"Last-Translator: \n"
+"POT-Creation-Date: 2026-08-21 18:22+0200\n"
+"PO-Revision-Date: 2026-08-21 18:33+0200\n"
+"Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: ltt_convert 0.2.1\n"
+"X-Generator: Poedit 3.0.1\n"
 
 msgid "Woven Bag"
 msgstr "Sac tissé"
@@ -72,6 +72,12 @@ msgstr "Briques détachées (non cuites)"
 
 msgid "Loose Bricks"
 msgstr "Briques détachées"
+
+msgid "Loose Brick Stair"
+msgstr ""
+
+msgid "Loose Brick Slab"
+msgstr ""
 
 msgid "Brick and Mortar"
 msgstr "Briques et mortier"
@@ -226,10 +232,10 @@ msgstr "Tunique en tissu épais"
 msgid "Bowl of @1 Soup"
 msgstr "Bol de soupe de @1"
 
-msgid "Bowl of @1 Stew"
+msgid "Bowl of @1"
 msgstr ""
 
-msgid "Bowl of @1"
+msgid "Bowl of @1 Stew"
 msgstr ""
 
 msgid "Empty Bowl"
@@ -243,6 +249,9 @@ msgstr ""
 
 msgid "Contents: @1"
 msgstr "Contenu: @1"
+
+msgid "Bowl of @1 "
+msgstr ""
 
 msgid "Status: @1 pot (finished)"
 msgstr ""
@@ -298,20 +307,14 @@ msgstr "Mélange"
 msgid "Grinding stone"
 msgstr "Meule"
 
-msgid "Mortar and Pestle"
-msgstr "Mortier et pilon"
+msgid "Mortar and pestle"
+msgstr ""
 
 msgid "Crafting"
 msgstr "Artisanat"
 
 msgid "Carpentry Bench"
 msgstr "Établi de menuiserie"
-
-msgid "Bricks"
-msgstr "Briques"
-
-msgid "Blocks"
-msgstr "Blocs"
 
 msgid "Spinning Wheel"
 msgstr "Rouet"
@@ -361,17 +364,14 @@ msgstr "Emplacement pour le meulage"
 msgid "Hammering Spot"
 msgstr "Emplacement pour le martelage"
 
+msgid "Mortar and Pestle"
+msgstr "Mortier et pilon"
+
 msgid "Wooden Mortar and Pestle"
 msgstr ""
 
-msgid "Limestone Mortar and Pestle"
-msgstr "Mortier et pilon en calcaire"
-
-msgid "Basalt Mortar and Pestle"
-msgstr "Mortier et pilon en basalte"
-
-msgid "Granite Mortar and Pestle"
-msgstr "Mortier et pilon en granite"
+msgid " Mortar and Pestle"
+msgstr ""
 
 msgid "Brick Maker's Bench"
 msgstr "Établi de fabrication de briques"
@@ -748,6 +748,9 @@ msgstr "Cruche en bois avec solution de potasse"
 msgid "Clay Water Pot With Potash"
 msgstr "Cruche en argile avec potasse"
 
+msgid "Burnt Wood with Potash"
+msgstr ""
+
 msgid "Pile of burnt Wood"
 msgstr ""
 
@@ -847,20 +850,20 @@ msgstr "Accorder l'accès au propriétaire de la clé."
 msgid "Lantern Case"
 msgstr "Boîtier de lanterne"
 
-msgid "Status: needs a clear glass pane and a wick (coarse fibre)!"
-msgstr "Statut: nécessite un carreau de verre transparent et une mèche (fibre grossière)!"
+msgid "Status: needs a @1 and a wick (@2)!"
+msgstr ""
 
 msgid "Lantern Case with a wick"
 msgstr "Boîtier de lanterne avec une mèche"
 
-msgid "Status: needs a clear glass pane!"
-msgstr "Statut: nécessite un carreau de verre transparent!"
+msgid "Status: needs a @1!"
+msgstr ""
 
 msgid "Lantern Case with Glass"
 msgstr "Boîtier de lanterne avec verre"
 
-msgid "Status: needs a wick (coarse fibre)!"
-msgstr "Statut: nécessite une mèche (fibre grossière)!"
+msgid "Status: needs a wick (@1)!"
+msgstr ""
 
 msgid "Unlit Lantern"
 msgstr "Lanterne éteinte"
@@ -960,9 +963,6 @@ msgstr "Coffre en bois"
 
 msgid "Iron Chest"
 msgstr "Coffre en fer"
-
-msgid "Burnt Wood with Potash"
-msgstr ""
 
 msgid "Bare Hands"
 msgstr "Mains nues"
@@ -1087,65 +1087,23 @@ msgstr ""
 msgid "Iron Sign"
 msgstr ""
 
-msgid "Empty Clay Water Pot"
-msgstr ""
-
-msgid "Empty Clay Watering Can"
-msgstr ""
-
-msgid "Empty Wooden Water Pot"
-msgstr ""
-
-msgid "Empty Wooden Watering Can"
+msgid "Empty "
 msgstr ""
 
 msgid "Water Pot"
 msgstr "Cruche"
 
-msgid "Clay Water Pot with Freshwater"
-msgstr "Cruche en argile avec eau douce"
-
-msgid "Wooden Water Pot with Freshwater"
-msgstr "Cruche en bois avec eau douce"
-
-msgid "Clay Water Pot with Salt Water"
-msgstr "Cruche en argile avec eau salée"
-
-msgid "Wooden Water Pot with Salt Water"
-msgstr "Cruche en bois avec eau salée"
+msgid " "
+msgstr ""
 
 msgid "Salty Clay Water Pot"
 msgstr ""
 
-msgid "Clay Watering Can with Freshwater"
-msgstr "Arrosoir en argile avec eau douce"
+msgid " Glass Bottle"
+msgstr ""
 
-msgid "Clay Watering Can with Salt Water"
-msgstr "Arrosoir en argile avec eau salée"
-
-msgid "Wooden Watering Can with Freshwater"
-msgstr "Arrosoir en bois avec eau douce"
-
-msgid "Wooden Watering Can with Salt Water"
-msgstr "Arrosoir en bois avec eau salée"
-
-msgid "Green Glass Bottle"
-msgstr "Bouteille en verre vert"
-
-msgid "Clear Glass Bottle"
-msgstr "Bouteille en verre transparent"
-
-msgid "Green Glass Bottle With Salt Water"
-msgstr "Bouteille en verre vert avec eau salée"
-
-msgid "Clear Glass Bottle With Salt Water"
-msgstr "Bouteille en verre transparent avec eau salée"
-
-msgid "Green Glass Bottle With Freshwater"
-msgstr "Bouteille en verre vert avec eau douce"
-
-msgid "Clear Glass Bottle With Freshwater"
-msgstr "Bouteille en verre transparent avec eau douce"
+msgid " Glass Bottle With "
+msgstr ""
 
 msgid "Wooden Ladder"
 msgstr "Échelle en bois"
@@ -1156,3 +1114,68 @@ msgstr "Planches de plancher en bois"
 msgid "Wooden Stairs"
 msgstr "Escalier en bois"
 
+#~ msgid "Bricks"
+#~ msgstr "Briques"
+
+#~ msgid "Blocks"
+#~ msgstr "Blocs"
+
+#~ msgid "Limestone Mortar and Pestle"
+#~ msgstr "Mortier et pilon en calcaire"
+
+#~ msgid "Basalt Mortar and Pestle"
+#~ msgstr "Mortier et pilon en basalte"
+
+#~ msgid "Granite Mortar and Pestle"
+#~ msgstr "Mortier et pilon en granite"
+
+#~ msgid "Status: needs a clear glass pane and a wick (coarse fibre)!"
+#~ msgstr "Statut: nécessite un carreau de verre transparent et une mèche (fibre grossière)!"
+
+#~ msgid "Status: needs a clear glass pane!"
+#~ msgstr "Statut: nécessite un carreau de verre transparent!"
+
+#~ msgid "Status: needs a wick (coarse fibre)!"
+#~ msgstr "Statut: nécessite une mèche (fibre grossière)!"
+
+#~ msgid "Clay Water Pot with Freshwater"
+#~ msgstr "Cruche en argile avec eau douce"
+
+#~ msgid "Wooden Water Pot with Freshwater"
+#~ msgstr "Cruche en bois avec eau douce"
+
+#~ msgid "Clay Water Pot with Salt Water"
+#~ msgstr "Cruche en argile avec eau salée"
+
+#~ msgid "Wooden Water Pot with Salt Water"
+#~ msgstr "Cruche en bois avec eau salée"
+
+#~ msgid "Clay Watering Can with Freshwater"
+#~ msgstr "Arrosoir en argile avec eau douce"
+
+#~ msgid "Clay Watering Can with Salt Water"
+#~ msgstr "Arrosoir en argile avec eau salée"
+
+#~ msgid "Wooden Watering Can with Freshwater"
+#~ msgstr "Arrosoir en bois avec eau douce"
+
+#~ msgid "Wooden Watering Can with Salt Water"
+#~ msgstr "Arrosoir en bois avec eau salée"
+
+#~ msgid "Green Glass Bottle"
+#~ msgstr "Bouteille en verre vert"
+
+#~ msgid "Clear Glass Bottle"
+#~ msgstr "Bouteille en verre transparent"
+
+#~ msgid "Green Glass Bottle With Salt Water"
+#~ msgstr "Bouteille en verre vert avec eau salée"
+
+#~ msgid "Clear Glass Bottle With Salt Water"
+#~ msgstr "Bouteille en verre transparent avec eau salée"
+
+#~ msgid "Green Glass Bottle With Freshwater"
+#~ msgstr "Bouteille en verre vert avec eau douce"
+
+#~ msgid "Clear Glass Bottle With Freshwater"
+#~ msgstr "Bouteille en verre transparent avec eau douce"

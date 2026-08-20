@@ -1,17 +1,17 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Luanti textdomain tech x.x.x\n"
+"Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 12:31+0000\n"
-"PO-Revision-Date: 2026-08-20 12:31+0000\n"
-"Last-Translator: \n"
+"POT-Creation-Date: 2026-08-21 18:22+0200\n"
+"PO-Revision-Date: 2026-08-21 18:33+0200\n"
+"Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: ltt_convert 0.2.1\n"
+"X-Generator: Poedit 3.0.1\n"
 
 msgid "Woven Bag"
 msgstr "Mochila de Mimbre"
@@ -72,6 +72,12 @@ msgstr "Ladrillos Sueltos sin Curar"
 
 msgid "Loose Bricks"
 msgstr "Ladrillos Sueltos"
+
+msgid "Loose Brick Stair"
+msgstr ""
+
+msgid "Loose Brick Slab"
+msgstr ""
 
 msgid "Brick and Mortar"
 msgstr "Ladrillos con Mortero"
@@ -226,10 +232,10 @@ msgstr "Tunica de Tela Gruesa"
 msgid "Bowl of @1 Soup"
 msgstr ""
 
-msgid "Bowl of @1 Stew"
+msgid "Bowl of @1"
 msgstr ""
 
-msgid "Bowl of @1"
+msgid "Bowl of @1 Stew"
 msgstr ""
 
 msgid "Empty Bowl"
@@ -242,6 +248,9 @@ msgid "Water"
 msgstr ""
 
 msgid "Contents: @1"
+msgstr ""
+
+msgid "Bowl of @1 "
 msgstr ""
 
 msgid "Status: @1 pot (finished)"
@@ -298,20 +307,14 @@ msgstr ""
 msgid "Grinding stone"
 msgstr "Piedra de Amolar"
 
-msgid "Mortar and Pestle"
-msgstr "Mortero"
+msgid "Mortar and pestle"
+msgstr ""
 
 msgid "Crafting"
 msgstr ""
 
 msgid "Carpentry Bench"
 msgstr "Banco de Carpintería"
-
-msgid "Bricks"
-msgstr ""
-
-msgid "Blocks"
-msgstr ""
 
 msgid "Spinning Wheel"
 msgstr "Rueca Hiladora"
@@ -343,7 +346,7 @@ msgstr ""
 msgid "Breadmaking"
 msgstr ""
 
-msgid "Cannot place here! Needs a whole block of:"
+msgid "Cannot place here! Needs a whole block of: "
 msgstr ""
 
 msgid "Mixing Spot"
@@ -361,17 +364,14 @@ msgstr "Lugar para Amolar"
 msgid "Hammering Spot"
 msgstr "Lugar para Martillar"
 
+msgid "Mortar and Pestle"
+msgstr "Mortero"
+
 msgid "Wooden Mortar and Pestle"
 msgstr ""
 
-msgid "Limestone Mortar and Pestle"
-msgstr "Mortero de Caliza"
-
-msgid "Basalt Mortar and Pestle"
-msgstr "Mortero de Basalto"
-
-msgid "Granite Mortar and Pestle"
-msgstr "Mortero de Granito"
+msgid " Mortar and Pestle"
+msgstr ""
 
 msgid "Brick Maker's Bench"
 msgstr "Banco Ladrillero"
@@ -748,6 +748,9 @@ msgstr ""
 msgid "Clay Water Pot With Potash"
 msgstr ""
 
+msgid "Burnt Wood with Potash"
+msgstr ""
+
 msgid "Pile of burnt Wood"
 msgstr ""
 
@@ -847,19 +850,19 @@ msgstr ""
 msgid "Lantern Case"
 msgstr ""
 
-msgid "Status: needs a clear glass pane and a wick (coarse fibre)!"
+msgid "Status: needs a @1 and a wick (@2)!"
 msgstr ""
 
 msgid "Lantern Case with a wick"
 msgstr ""
 
-msgid "Status: needs a clear glass pane!"
+msgid "Status: needs a @1!"
 msgstr ""
 
 msgid "Lantern Case with Glass"
 msgstr ""
 
-msgid "Status: needs a wick (coarse fibre)!"
+msgid "Status: needs a wick (@1)!"
 msgstr ""
 
 msgid "Unlit Lantern"
@@ -931,8 +934,8 @@ msgstr ""
 msgid "Clay Oil Lamp"
 msgstr "Lampara Ceramica"
 
-msgid "Clay Oil Lamp (lit)"
-msgstr "Lampara Ceramica Encendida"
+msgid "Clay Oil Lamp (Lit)"
+msgstr ""
 
 msgid "Hanging Oil Lamp"
 msgstr ""
@@ -960,9 +963,6 @@ msgstr "Cofre de Madera"
 
 msgid "Iron Chest"
 msgstr "Cofre de Hierro"
-
-msgid "Burnt Wood with Potash"
-msgstr ""
 
 msgid "Bare Hands"
 msgstr ""
@@ -1087,65 +1087,23 @@ msgstr ""
 msgid "Iron Sign"
 msgstr ""
 
-msgid "Empty Clay Water Pot"
-msgstr ""
-
-msgid "Empty Clay Watering Can"
-msgstr ""
-
-msgid "Empty Wooden Water Pot"
-msgstr ""
-
-msgid "Empty Wooden Watering Can"
+msgid "Empty "
 msgstr ""
 
 msgid "Water Pot"
 msgstr ""
 
-msgid "Clay Water Pot with Freshwater"
-msgstr "Vasija Ceramica con Agua Fresca"
-
-msgid "Wooden Water Pot with Freshwater"
-msgstr "Vasija de Madera con Agua Fresca"
-
-msgid "Clay Water Pot with Salt Water"
-msgstr "Vasija Ceramica con Agua Salada"
-
-msgid "Wooden Water Pot with Salt Water"
-msgstr "Vasija de Madera con Agua Salada"
+msgid " "
+msgstr ""
 
 msgid "Salty Clay Water Pot"
 msgstr ""
 
-msgid "Clay Watering Can with Freshwater"
+msgid " Glass Bottle"
 msgstr ""
 
-msgid "Clay Watering Can with Salt Water"
+msgid " Glass Bottle With "
 msgstr ""
-
-msgid "Wooden Watering Can with Freshwater"
-msgstr ""
-
-msgid "Wooden Watering Can with Salt Water"
-msgstr ""
-
-msgid "Green Glass Bottle"
-msgstr "Botella de Vidrio Verde"
-
-msgid "Clear Glass Bottle"
-msgstr "Botella de Vidrio Transparente"
-
-msgid "Green Glass Bottle With Salt Water"
-msgstr "Botella de Vidrio Verde cos Agua Salada"
-
-msgid "Clear Glass Bottle With Salt Water"
-msgstr "Botella de Vidrio Transparente cos Agua Salada"
-
-msgid "Green Glass Bottle With Freshwater"
-msgstr "Botella de Vidrio Verde con Agua Fresca"
-
-msgid "Clear Glass Bottle With Freshwater"
-msgstr "Botella de Vidrio Transparente con Agua Fresca"
 
 msgid "Wooden Ladder"
 msgstr "Escalera de Madera"
@@ -1156,3 +1114,44 @@ msgstr "Piso de Madera Laminado"
 msgid "Wooden Stairs"
 msgstr "Escalinata de Madera"
 
+#~ msgid "Limestone Mortar and Pestle"
+#~ msgstr "Mortero de Caliza"
+
+#~ msgid "Basalt Mortar and Pestle"
+#~ msgstr "Mortero de Basalto"
+
+#~ msgid "Granite Mortar and Pestle"
+#~ msgstr "Mortero de Granito"
+
+#~ msgid "Clay Oil Lamp (lit)"
+#~ msgstr "Lampara Ceramica Encendida"
+
+#~ msgid "Clay Water Pot with Freshwater"
+#~ msgstr "Vasija Ceramica con Agua Fresca"
+
+#~ msgid "Wooden Water Pot with Freshwater"
+#~ msgstr "Vasija de Madera con Agua Fresca"
+
+#~ msgid "Clay Water Pot with Salt Water"
+#~ msgstr "Vasija Ceramica con Agua Salada"
+
+#~ msgid "Wooden Water Pot with Salt Water"
+#~ msgstr "Vasija de Madera con Agua Salada"
+
+#~ msgid "Green Glass Bottle"
+#~ msgstr "Botella de Vidrio Verde"
+
+#~ msgid "Clear Glass Bottle"
+#~ msgstr "Botella de Vidrio Transparente"
+
+#~ msgid "Green Glass Bottle With Salt Water"
+#~ msgstr "Botella de Vidrio Verde cos Agua Salada"
+
+#~ msgid "Clear Glass Bottle With Salt Water"
+#~ msgstr "Botella de Vidrio Transparente cos Agua Salada"
+
+#~ msgid "Green Glass Bottle With Freshwater"
+#~ msgstr "Botella de Vidrio Verde con Agua Fresca"
+
+#~ msgid "Clear Glass Bottle With Freshwater"
+#~ msgstr "Botella de Vidrio Transparente con Agua Fresca"

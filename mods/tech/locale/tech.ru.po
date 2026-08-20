@@ -1,17 +1,18 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Luanti textdomain tech x.x.x\n"
+"Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 12:31+0000\n"
-"PO-Revision-Date: 2026-08-20 12:31+0000\n"
-"Last-Translator: \n"
+"POT-Creation-Date: 2026-08-21 18:22+0200\n"
+"PO-Revision-Date: 2026-08-21 18:32+0200\n"
+"Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: ltt_convert 0.2.1\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit 3.0.1\n"
 
 msgid "Woven Bag"
 msgstr "Вязанная сумка"
@@ -72,6 +73,12 @@ msgstr "Кирпичи (необожженные)"
 
 msgid "Loose Bricks"
 msgstr "Обожженные кирпичи"
+
+msgid "Loose Brick Stair"
+msgstr ""
+
+msgid "Loose Brick Slab"
+msgstr ""
 
 msgid "Brick and Mortar"
 msgstr "Кирпич с раствором"
@@ -226,10 +233,10 @@ msgstr "Туника из плотной ткани"
 msgid "Bowl of @1 Soup"
 msgstr ""
 
-msgid "Bowl of @1 Stew"
+msgid "Bowl of @1"
 msgstr ""
 
-msgid "Bowl of @1"
+msgid "Bowl of @1 Stew"
 msgstr ""
 
 msgid "Empty Bowl"
@@ -243,6 +250,9 @@ msgstr "Вода"
 
 msgid "Contents: @1"
 msgstr "Содержимое: @1"
+
+msgid "Bowl of @1 "
+msgstr ""
 
 msgid "Status: @1 pot (finished)"
 msgstr "Статус: Готов - @1"
@@ -298,20 +308,14 @@ msgstr "Смешивание"
 msgid "Grinding stone"
 msgstr "Точильный камень"
 
-msgid "Mortar and Pestle"
-msgstr "Ступка и пестик"
+msgid "Mortar and pestle"
+msgstr ""
 
 msgid "Crafting"
 msgstr "Создание"
 
 msgid "Carpentry Bench"
 msgstr "Верстак столяра"
-
-msgid "Bricks"
-msgstr "Кирпичи"
-
-msgid "Blocks"
-msgstr "Блоки"
 
 msgid "Spinning Wheel"
 msgstr "Прядильное колесо"
@@ -361,17 +365,14 @@ msgstr "Точильное место"
 msgid "Hammering Spot"
 msgstr "Ударное место"
 
+msgid "Mortar and Pestle"
+msgstr "Ступка и пестик"
+
 msgid "Wooden Mortar and Pestle"
 msgstr "Деревянная ступка и пестик"
 
-msgid "Limestone Mortar and Pestle"
-msgstr "Известняк Ступка и пестик"
-
-msgid "Basalt Mortar and Pestle"
-msgstr "Базальт Ступка и пестик"
-
-msgid "Granite Mortar and Pestle"
-msgstr "Гранит Ступка и пестик"
+msgid " Mortar and Pestle"
+msgstr ""
 
 msgid "Brick Maker's Bench"
 msgstr "Верстак кирпичника"
@@ -748,6 +749,9 @@ msgstr "Деревянный горшок для воды с раствором 
 msgid "Clay Water Pot With Potash"
 msgstr "Глиняный горшок для воды с калием"
 
+msgid "Burnt Wood with Potash"
+msgstr ""
+
 msgid "Pile of burnt Wood"
 msgstr ""
 
@@ -961,9 +965,6 @@ msgstr "Деревянный сундук"
 msgid "Iron Chest"
 msgstr "Железный сундук"
 
-msgid "Burnt Wood with Potash"
-msgstr ""
-
 msgid "Bare Hands"
 msgstr "Голые руки"
 
@@ -1087,65 +1088,23 @@ msgstr ""
 msgid "Iron Sign"
 msgstr ""
 
-msgid "Empty Clay Water Pot"
-msgstr ""
-
-msgid "Empty Clay Watering Can"
-msgstr ""
-
-msgid "Empty Wooden Water Pot"
-msgstr ""
-
-msgid "Empty Wooden Watering Can"
+msgid "Empty "
 msgstr ""
 
 msgid "Water Pot"
 msgstr ""
 
-msgid "Clay Water Pot with Freshwater"
-msgstr "Глиняный горшок с пресной водой"
-
-msgid "Wooden Water Pot with Freshwater"
-msgstr "Деревянный горшок с пресной водой"
-
-msgid "Clay Water Pot with Salt Water"
-msgstr "Глиняный горшок с соленой водой"
-
-msgid "Wooden Water Pot with Salt Water"
-msgstr "Деревянный горшок с соленой водой"
+msgid " "
+msgstr ""
 
 msgid "Salty Clay Water Pot"
 msgstr ""
 
-msgid "Clay Watering Can with Freshwater"
-msgstr "Глиняная лейка с пресной водой"
+msgid " Glass Bottle"
+msgstr ""
 
-msgid "Clay Watering Can with Salt Water"
-msgstr "Глиняная лейка с соленой водой"
-
-msgid "Wooden Watering Can with Freshwater"
-msgstr "Деревянная лейка с пресной водой"
-
-msgid "Wooden Watering Can with Salt Water"
-msgstr "Деревянная лейка с соленой водой"
-
-msgid "Green Glass Bottle"
-msgstr "Зеленая стеклянная бутылка"
-
-msgid "Clear Glass Bottle"
-msgstr "Прозрачная стеклянная бутылка"
-
-msgid "Green Glass Bottle With Salt Water"
-msgstr "Зеленая стеклянная бутылка с соленой водой"
-
-msgid "Clear Glass Bottle With Salt Water"
-msgstr "Прозрачная стеклянная бутылка с соленой водой"
-
-msgid "Green Glass Bottle With Freshwater"
-msgstr "Зеленая стеклянная бутылка с пресной водой"
-
-msgid "Clear Glass Bottle With Freshwater"
-msgstr "Прозрачная стеклянная бутылка с пресной водой"
+msgid " Glass Bottle With "
+msgstr ""
 
 msgid "Wooden Ladder"
 msgstr "Деревянная лестница"
@@ -1156,3 +1115,59 @@ msgstr "Деревянные доски пола"
 msgid "Wooden Stairs"
 msgstr "Деревянные ступеньки"
 
+#~ msgid "Bricks"
+#~ msgstr "Кирпичи"
+
+#~ msgid "Blocks"
+#~ msgstr "Блоки"
+
+#~ msgid "Limestone Mortar and Pestle"
+#~ msgstr "Известняк Ступка и пестик"
+
+#~ msgid "Basalt Mortar and Pestle"
+#~ msgstr "Базальт Ступка и пестик"
+
+#~ msgid "Granite Mortar and Pestle"
+#~ msgstr "Гранит Ступка и пестик"
+
+#~ msgid "Clay Water Pot with Freshwater"
+#~ msgstr "Глиняный горшок с пресной водой"
+
+#~ msgid "Wooden Water Pot with Freshwater"
+#~ msgstr "Деревянный горшок с пресной водой"
+
+#~ msgid "Clay Water Pot with Salt Water"
+#~ msgstr "Глиняный горшок с соленой водой"
+
+#~ msgid "Wooden Water Pot with Salt Water"
+#~ msgstr "Деревянный горшок с соленой водой"
+
+#~ msgid "Clay Watering Can with Freshwater"
+#~ msgstr "Глиняная лейка с пресной водой"
+
+#~ msgid "Clay Watering Can with Salt Water"
+#~ msgstr "Глиняная лейка с соленой водой"
+
+#~ msgid "Wooden Watering Can with Freshwater"
+#~ msgstr "Деревянная лейка с пресной водой"
+
+#~ msgid "Wooden Watering Can with Salt Water"
+#~ msgstr "Деревянная лейка с соленой водой"
+
+#~ msgid "Green Glass Bottle"
+#~ msgstr "Зеленая стеклянная бутылка"
+
+#~ msgid "Clear Glass Bottle"
+#~ msgstr "Прозрачная стеклянная бутылка"
+
+#~ msgid "Green Glass Bottle With Salt Water"
+#~ msgstr "Зеленая стеклянная бутылка с соленой водой"
+
+#~ msgid "Clear Glass Bottle With Salt Water"
+#~ msgstr "Прозрачная стеклянная бутылка с соленой водой"
+
+#~ msgid "Green Glass Bottle With Freshwater"
+#~ msgstr "Зеленая стеклянная бутылка с пресной водой"
+
+#~ msgid "Clear Glass Bottle With Freshwater"
+#~ msgstr "Прозрачная стеклянная бутылка с пресной водой"

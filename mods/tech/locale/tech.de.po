@@ -1,17 +1,17 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Luanti textdomain tech x.x.x\n"
+"Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 12:31+0000\n"
-"PO-Revision-Date: 2026-08-20 12:31+0000\n"
-"Last-Translator: \n"
+"POT-Creation-Date: 2026-08-21 18:22+0200\n"
+"PO-Revision-Date: 2026-08-21 18:34+0200\n"
+"Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: ltt_convert 0.2.1\n"
+"X-Generator: Poedit 3.0.1\n"
 
 msgid "Woven Bag"
 msgstr "Webtasche"
@@ -72,6 +72,12 @@ msgstr "Lose Ziegel (ungebrannt)"
 
 msgid "Loose Bricks"
 msgstr "Lose Ziegel"
+
+msgid "Loose Brick Stair"
+msgstr ""
+
+msgid "Loose Brick Slab"
+msgstr ""
 
 msgid "Brick and Mortar"
 msgstr "Ziegel und Mörtel"
@@ -226,11 +232,11 @@ msgstr "Dicke Stofftunika"
 msgid "Bowl of @1 Soup"
 msgstr "Schale mit @1-Suppe"
 
-msgid "Bowl of @1 Stew"
-msgstr "Schale mit @1-Eintopf"
-
 msgid "Bowl of @1"
 msgstr "Schale mit @1"
+
+msgid "Bowl of @1 Stew"
+msgstr "Schale mit @1-Eintopf"
 
 msgid "Empty Bowl"
 msgstr "Leere Schale"
@@ -243,6 +249,9 @@ msgstr "Wasser"
 
 msgid "Contents: @1"
 msgstr "Inhalt: @1"
+
+msgid "Bowl of @1 "
+msgstr ""
 
 msgid "Status: @1 pot (finished)"
 msgstr "Status: @1topf (fertig)"
@@ -298,20 +307,14 @@ msgstr "Mischen"
 msgid "Grinding stone"
 msgstr "Schleifstein"
 
-msgid "Mortar and Pestle"
-msgstr "Mörser und Stößel"
+msgid "Mortar and pestle"
+msgstr ""
 
 msgid "Crafting"
 msgstr "Fertigung"
 
 msgid "Carpentry Bench"
 msgstr "Schreinerbank"
-
-msgid "Bricks"
-msgstr "Ziegel"
-
-msgid "Blocks"
-msgstr "Blöcke"
 
 msgid "Spinning Wheel"
 msgstr "Spinnrad"
@@ -343,8 +346,8 @@ msgstr "Spitzhacke"
 msgid "Breadmaking"
 msgstr "Brotherstellung"
 
-msgid "Cannot place here! Needs a whole block of:"
-msgstr "Hier kann es nicht platziert werden! Benötigt einen ganzen Block von:"
+msgid "Cannot place here! Needs a whole block of: "
+msgstr ""
 
 msgid "Mixing Spot"
 msgstr "Mischplatz"
@@ -361,17 +364,14 @@ msgstr "Schleifplatz"
 msgid "Hammering Spot"
 msgstr "Hammerplatz"
 
+msgid "Mortar and Pestle"
+msgstr "Mörser und Stößel"
+
 msgid "Wooden Mortar and Pestle"
 msgstr "Holzmörser und -stößel"
 
-msgid "Limestone Mortar and Pestle"
-msgstr "Kalksteinmörser und Stößel"
-
-msgid "Basalt Mortar and Pestle"
-msgstr "Basaltmörser und Stößel"
-
-msgid "Granite Mortar and Pestle"
-msgstr "Granitmörser und Stößel"
+msgid " Mortar and Pestle"
+msgstr ""
 
 msgid "Brick Maker's Bench"
 msgstr "Ziegelmacherbank"
@@ -691,8 +691,8 @@ msgstr "Ikippehefe"
 msgid "Infect Dough"
 msgstr "zu Teig hinzugeben"
 
-msgid "@1 Fermented"
-msgstr "@1 fermentiert"
+msgid "Fermented @1"
+msgstr ""
 
 msgid "Black Bread"
 msgstr "Schwarzbrot"
@@ -747,6 +747,9 @@ msgstr "Holzwasserkrug mit Pottaschelösung"
 
 msgid "Clay Water Pot With Potash"
 msgstr "Tonwasserkrug mit Pottasche"
+
+msgid "Burnt Wood with Potash"
+msgstr "Angebranntes Holz mit Pottasche"
 
 msgid "Pile of burnt Wood"
 msgstr "Haufen angebrannten Holzes"
@@ -961,9 +964,6 @@ msgstr "Holztruhe"
 msgid "Iron Chest"
 msgstr "Eisentruhe"
 
-msgid "Burnt Wood with Potash"
-msgstr "Angebranntes Holz mit Pottasche"
-
 msgid "Bare Hands"
 msgstr "Bloße Hände"
 
@@ -1087,65 +1087,23 @@ msgstr "Geöltes Schild"
 msgid "Iron Sign"
 msgstr "Eisenschild"
 
-msgid "Empty Clay Water Pot"
-msgstr "Leerer Tonwasserkrug"
-
-msgid "Empty Clay Watering Can"
-msgstr "Leere Tongießkanne"
-
-msgid "Empty Wooden Water Pot"
-msgstr "Leerer Holzwasserkrug"
-
-msgid "Empty Wooden Watering Can"
-msgstr "Leere Holzgießkanne"
+msgid "Empty "
+msgstr ""
 
 msgid "Water Pot"
 msgstr "Krug"
 
-msgid "Clay Water Pot with Freshwater"
-msgstr "Tonwasserkrug mit Süßwasser"
-
-msgid "Wooden Water Pot with Freshwater"
-msgstr "Holzwasserkrug mit Süßwasser"
-
-msgid "Clay Water Pot with Salt Water"
-msgstr "Tonwasserkrug mit Salzwasser"
-
-msgid "Wooden Water Pot with Salt Water"
-msgstr "Holzwasserkrug mit Salzwasser"
+msgid " "
+msgstr ""
 
 msgid "Salty Clay Water Pot"
 msgstr "Tonwasserkrug mit Salz"
 
-msgid "Clay Watering Can with Freshwater"
-msgstr "Tongießkanne mit Süßwasser"
+msgid " Glass Bottle"
+msgstr ""
 
-msgid "Clay Watering Can with Salt Water"
-msgstr "Tongießkanne mit Salzwasser"
-
-msgid "Wooden Watering Can with Freshwater"
-msgstr "Holzgießkanne mit Süßwasser"
-
-msgid "Wooden Watering Can with Salt Water"
-msgstr "Holzgießkanne mit Salzwasser"
-
-msgid "Green Glass Bottle"
-msgstr "Grünglasflasche"
-
-msgid "Clear Glass Bottle"
-msgstr "Klarglasflasche"
-
-msgid "Green Glass Bottle With Salt Water"
-msgstr "Grünglasflasche mit Salzwasser"
-
-msgid "Green Glass Bottle With Freshwater"
-msgstr "Grünglasflasche mit Süßwasser"
-
-msgid "Clear Glass Bottle With Salt Water"
-msgstr "Klarglasflasche mit Salzwasser"
-
-msgid "Clear Glass Bottle With Freshwater"
-msgstr "Klarglasflasche mit Süßwasser"
+msgid " Glass Bottle With "
+msgstr ""
 
 msgid "Wooden Ladder"
 msgstr "Holzleiter"
@@ -1156,3 +1114,77 @@ msgstr "Holzbodenbretter"
 msgid "Wooden Stairs"
 msgstr "Holztreppen"
 
+#~ msgid "Bricks"
+#~ msgstr "Ziegel"
+
+#~ msgid "Blocks"
+#~ msgstr "Blöcke"
+
+#~ msgid "Cannot place here! Needs a whole block of:"
+#~ msgstr "Hier kann es nicht platziert werden! Benötigt einen ganzen Block von:"
+
+#~ msgid "Limestone Mortar and Pestle"
+#~ msgstr "Kalksteinmörser und Stößel"
+
+#~ msgid "Basalt Mortar and Pestle"
+#~ msgstr "Basaltmörser und Stößel"
+
+#~ msgid "Granite Mortar and Pestle"
+#~ msgstr "Granitmörser und Stößel"
+
+#~ msgid "@1 Fermented"
+#~ msgstr "@1 fermentiert"
+
+#~ msgid "Empty Clay Water Pot"
+#~ msgstr "Leerer Tonwasserkrug"
+
+#~ msgid "Empty Clay Watering Can"
+#~ msgstr "Leere Tongießkanne"
+
+#~ msgid "Empty Wooden Water Pot"
+#~ msgstr "Leerer Holzwasserkrug"
+
+#~ msgid "Empty Wooden Watering Can"
+#~ msgstr "Leere Holzgießkanne"
+
+#~ msgid "Clay Water Pot with Freshwater"
+#~ msgstr "Tonwasserkrug mit Süßwasser"
+
+#~ msgid "Wooden Water Pot with Freshwater"
+#~ msgstr "Holzwasserkrug mit Süßwasser"
+
+#~ msgid "Clay Water Pot with Salt Water"
+#~ msgstr "Tonwasserkrug mit Salzwasser"
+
+#~ msgid "Wooden Water Pot with Salt Water"
+#~ msgstr "Holzwasserkrug mit Salzwasser"
+
+#~ msgid "Clay Watering Can with Freshwater"
+#~ msgstr "Tongießkanne mit Süßwasser"
+
+#~ msgid "Clay Watering Can with Salt Water"
+#~ msgstr "Tongießkanne mit Salzwasser"
+
+#~ msgid "Wooden Watering Can with Freshwater"
+#~ msgstr "Holzgießkanne mit Süßwasser"
+
+#~ msgid "Wooden Watering Can with Salt Water"
+#~ msgstr "Holzgießkanne mit Salzwasser"
+
+#~ msgid "Green Glass Bottle"
+#~ msgstr "Grünglasflasche"
+
+#~ msgid "Clear Glass Bottle"
+#~ msgstr "Klarglasflasche"
+
+#~ msgid "Green Glass Bottle With Salt Water"
+#~ msgstr "Grünglasflasche mit Salzwasser"
+
+#~ msgid "Green Glass Bottle With Freshwater"
+#~ msgstr "Grünglasflasche mit Süßwasser"
+
+#~ msgid "Clear Glass Bottle With Salt Water"
+#~ msgstr "Klarglasflasche mit Salzwasser"
+
+#~ msgid "Clear Glass Bottle With Freshwater"
+#~ msgstr "Klarglasflasche mit Süßwasser"
