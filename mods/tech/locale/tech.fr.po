@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:24+0200\n"
-"PO-Revision-Date: 2026-08-21 19:25+0200\n"
+"POT-Creation-Date: 2026-08-21 19:27+0200\n"
+"PO-Revision-Date: 2026-08-21 19:28+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -265,33 +265,27 @@ msgstr "Eau"
 msgid "Contents: @1"
 msgstr "Contenu: @1"
 
-msgid "Stew pot"
-msgstr ""
-
-msgid "Soup pot"
-msgstr "Marmite de soupe"
-
 #. TR: @1 is the first ingredient of the stew
 #. example : "Bowl of Zufani Stew"
 msgid "Bowl of @1 Stew"
-msgstr ""
+msgstr "Bol de ragoût de @1"
 
 #. TR: @1 is the first ingredient of the soup
 #. example : "Bowl of Zufani Soup"
 msgid "Bowl of @1 Soup"
 msgstr "Bol de soupe de @1"
 
-#. TR: @1 is "Soup pot" or "Stew pot"
-msgid "Status: @1 (finished)"
-msgstr "Statut : @1 (cuisson terminée)"
+msgid "Cooked"
+msgstr "Cuit"
 
-#. TR: @1 is "Soup pot" or "Stew pot"
-msgid "Status: @1 (cooking)"
-msgstr "Statut : @1 (cuisson en cours)"
+msgid "Status: "
+msgstr "Statut : "
 
-#. TR: @1 is "Soup pot" or "Stew pot"
-msgid "Status: @1"
-msgstr "Statut : @1"
+msgid "Cooking"
+msgstr "Cuisson en cours"
+
+msgid "Filled and uncooked"
+msgstr "Rempli et non cuit"
 
 #. TR: Cooking pot for soups and stews
 msgid "Cooking Pot"
@@ -312,11 +306,11 @@ msgstr "Remarque: Ajoutez de l'eau à la marmite pour faire de la soupe"
 
 #. TR: display to the player that a bowl is needed to get the soup/stew from the cooking pot
 msgid "Note: Use a Bowl to Get!"
-msgstr ""
+msgstr "Il faut utiliser un bol pour se servir !"
 
 #. TR: leftover is what is left in the pot as % of soup/stew
 msgid "Leftover: @1%"
-msgstr ""
+msgstr "Reste dans le pot : @1%"
 
 msgid "Soup Pot"
 msgstr "Marmite"
@@ -957,6 +951,9 @@ msgstr "Vide"
 msgid "@1% fuel left"
 msgstr "@1% de carburant restant"
 
+msgid "Status: @1"
+msgstr "Statut : @1"
+
 msgid "Stick"
 msgstr "Bâton"
 
@@ -1166,6 +1163,15 @@ msgstr "Planches de plancher en bois"
 
 msgid "Wooden Stairs"
 msgstr "Escalier en bois"
+
+#~ msgid "Soup pot"
+#~ msgstr "Marmite de soupe"
+
+#~ msgid "Status: @1 (finished)"
+#~ msgstr "Statut : @1 (cuisson terminée)"
+
+#~ msgid "Status: @1 (cooking)"
+#~ msgstr "Statut : @1 (cuisson en cours)"
 
 #~ msgid "Bowl of @1 "
 #~ msgstr "Bol de @1 "

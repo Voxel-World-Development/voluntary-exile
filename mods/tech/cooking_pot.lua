@@ -832,14 +832,6 @@ local function pot_receive_fields(pos, formname, fields, sender)
     end
 end
 
-local function get_pot_desc(kind)
-    if kind == "Stew" then
-        return S("Stew pot")
-    else
-        return S("Soup pot")
-    end
-end
-
 local function pot_cook(pos, _elapsed)
     local meta = core.get_meta(pos)
     -- node definition used to get name, sounds, and determine portions
@@ -944,9 +936,8 @@ local function pot_cook(pos, _elapsed)
                 -- in the rest of the code, in contents_string, we have the list of ingredients
                 -- TR: @1 is a list of ingredients
                 meta:set_string("contents_string",S("Contents: @1",desc))
-                -- TR: @1 is "Soup pot" or "Stew pot"
                 meta:set_string("status_string",
-                        S("Status: @1 (finished)", get_pot_desc(kind)))
+                        S('Status: ') .. S('Cooked'))
                 -- pos, meta, meta_params, custom_func, nodedef
                 EXILE.infotext_set_new(pos, meta, nil, nil, ndef)
             -- we're gonna cook!
@@ -955,9 +946,8 @@ local function pot_cook(pos, _elapsed)
                 -- not cooking already, let's get to it!
                 if status ~= 'cooking' then
                     meta:set_string('status', 'cooking')
-                    -- TR: @1 is "Soup pot" or "Stew pot"
                     meta:set_string('status_string',
-                            S("Status: @1 (cooking)", get_pot_desc(kind)))
+                            S('Status: ') .. S('Cooking'))
                     EXILE.infotext_set_new(pos, meta, nil, nil, ndef)
                     spawn_steam(pos,{amt={14,24}})
                     if sounds.frying_start then
@@ -983,9 +973,8 @@ local function pot_cook(pos, _elapsed)
             elseif temp < 100 then
                 if status ~= 'prepared' and status ~= 'cooling' then
                     meta:set_string("status", "cooling")
-                    -- TR: @1 is "Soup pot" or "Stew pot"
                     meta:set_string("status_string",
-                            S('Status: @1', get_pot_desc(kind)))
+                            S('Status: ') .. S('Filled and uncooked'))
                     EXILE.infotext_set_new(pos, meta, nil, nil, ndef)
                 end
             end -- baking/temp if statements

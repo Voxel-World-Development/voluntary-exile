@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:24+0200\n"
-"PO-Revision-Date: 2026-08-21 19:25+0200\n"
+"POT-Creation-Date: 2026-08-21 19:27+0200\n"
+"PO-Revision-Date: 2026-08-21 19:28+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -258,14 +258,6 @@ msgstr "Вода"
 msgid "Contents: @1"
 msgstr "Содержимое: @1"
 
-msgid "Stew pot"
-msgstr ""
-
-#, fuzzy
-#| msgid "Soup Pot"
-msgid "Soup pot"
-msgstr "Горшок для супа"
-
 #. TR: @1 is the first ingredient of the stew
 #. example : "Bowl of Zufani Stew"
 msgid "Bowl of @1 Stew"
@@ -276,21 +268,17 @@ msgstr ""
 msgid "Bowl of @1 Soup"
 msgstr ""
 
-#. TR: @1 is "Soup pot" or "Stew pot"
-#, fuzzy
-#| msgid "Status: @1 pot (finished)"
-msgid "Status: @1 (finished)"
-msgstr "Статус: Готов - @1"
+msgid "Cooked"
+msgstr ""
 
-#. TR: @1 is "Soup pot" or "Stew pot"
-#, fuzzy
-#| msgid "Status: @1 pot (cooking)"
-msgid "Status: @1 (cooking)"
-msgstr "Статус: Готовится - @1"
+msgid "Status: "
+msgstr ""
 
-#. TR: @1 is "Soup pot" or "Stew pot"
-msgid "Status: @1"
-msgstr "Состояние: @1"
+msgid "Cooking"
+msgstr ""
+
+msgid "Filled and uncooked"
+msgstr ""
 
 #. TR: Cooking pot for soups and stews
 msgid "Cooking Pot"
@@ -940,6 +928,9 @@ msgstr "Пустой"
 msgid "@1% fuel left"
 msgstr "Осталось @1% топлива"
 
+msgid "Status: @1"
+msgstr "Состояние: @1"
+
 msgid "Stick"
 msgstr "Палка"
 
@@ -1150,10 +1141,19 @@ msgstr "Деревянные доски пола"
 msgid "Wooden Stairs"
 msgstr "Деревянные ступеньки"
 
-#~ msgid "Status: @1 pot (finished)"
+#, fuzzy
+#~| msgid "Soup Pot"
+#~ msgid "Soup pot"
+#~ msgstr "Горшок для супа"
+
+#, fuzzy
+#~| msgid "Status: @1 pot (finished)"
+#~ msgid "Status: @1 (finished)"
 #~ msgstr "Статус: Готов - @1"
 
-#~ msgid "Status: @1 pot (cooking)"
+#, fuzzy
+#~| msgid "Status: @1 pot (cooking)"
+#~ msgid "Status: @1 (cooking)"
 #~ msgstr "Статус: Готовится - @1"
 
 #~ msgid "Status: @1 pot"

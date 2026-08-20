@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:24+0200\n"
-"PO-Revision-Date: 2026-08-21 19:25+0200\n"
+"POT-Creation-Date: 2026-08-21 19:27+0200\n"
+"PO-Revision-Date: 2026-08-21 19:28+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -257,14 +257,6 @@ msgstr ""
 msgid "Contents: @1"
 msgstr ""
 
-msgid "Stew pot"
-msgstr ""
-
-#, fuzzy
-#| msgid "Soup"
-msgid "Soup pot"
-msgstr "Sopa"
-
 #. TR: @1 is the first ingredient of the stew
 #. example : "Bowl of Zufani Stew"
 msgid "Bowl of @1 Stew"
@@ -275,16 +267,16 @@ msgstr ""
 msgid "Bowl of @1 Soup"
 msgstr ""
 
-#. TR: @1 is "Soup pot" or "Stew pot"
-msgid "Status: @1 (finished)"
+msgid "Cooked"
 msgstr ""
 
-#. TR: @1 is "Soup pot" or "Stew pot"
-msgid "Status: @1 (cooking)"
+msgid "Status: "
 msgstr ""
 
-#. TR: @1 is "Soup pot" or "Stew pot"
-msgid "Status: @1"
+msgid "Cooking"
+msgstr ""
+
+msgid "Filled and uncooked"
 msgstr ""
 
 #. TR: Cooking pot for soups and stews
@@ -935,6 +927,9 @@ msgstr ""
 msgid "@1% fuel left"
 msgstr ""
 
+msgid "Status: @1"
+msgstr ""
+
 msgid "Stick"
 msgstr "Vara"
 
@@ -1144,6 +1139,11 @@ msgstr "Piso de Madera Laminado"
 
 msgid "Wooden Stairs"
 msgstr "Escalinata de Madera"
+
+#, fuzzy
+#~| msgid "Soup"
+#~ msgid "Soup pot"
+#~ msgstr "Sopa"
 
 #~ msgid "lever"
 #~ msgstr "Palanca"
