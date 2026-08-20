@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:35+0200\n"
-"PO-Revision-Date: 2026-08-21 19:36+0200\n"
+"POT-Creation-Date: 2026-08-21 19:38+0200\n"
+"PO-Revision-Date: 2026-08-21 19:39+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -1120,22 +1120,34 @@ msgstr ""
 msgid "Iron Sign"
 msgstr ""
 
-msgid "Empty "
+msgid "Clay Water Pot"
+msgstr ""
+
+msgid "Wooden Water Pot"
+msgstr ""
+
+msgid "Clay Watering Can"
+msgstr ""
+
+msgid "Wooden Watering Can"
+msgstr ""
+
+msgid "Clear Glass Bottle"
+msgstr "Botella de Vidrio Transparente"
+
+msgid "Green Glass Bottle"
+msgstr "Botella de Vidrio Verde"
+
+msgid "Freshwater"
+msgstr ""
+
+msgid "Salt Water"
 msgstr ""
 
 msgid "Water Pot"
 msgstr ""
 
-msgid " "
-msgstr ""
-
 msgid "Salty Clay Water Pot"
-msgstr ""
-
-msgid " Glass Bottle"
-msgstr ""
-
-msgid " Glass Bottle With "
 msgstr ""
 
 msgid "Wooden Ladder"
@@ -1181,12 +1193,6 @@ msgstr "Escalinata de Madera"
 
 #~ msgid "Wooden Water Pot with Salt Water"
 #~ msgstr "Vasija de Madera con Agua Salada"
-
-#~ msgid "Green Glass Bottle"
-#~ msgstr "Botella de Vidrio Verde"
-
-#~ msgid "Clear Glass Bottle"
-#~ msgstr "Botella de Vidrio Transparente"
 
 #~ msgid "Green Glass Bottle With Salt Water"
 #~ msgstr "Botella de Vidrio Verde cos Agua Salada"

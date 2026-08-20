@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:35+0200\n"
-"PO-Revision-Date: 2026-08-21 19:36+0200\n"
+"POT-Creation-Date: 2026-08-21 19:38+0200\n"
+"PO-Revision-Date: 2026-08-21 19:39+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -1144,23 +1144,35 @@ msgstr ""
 msgid "Iron Sign"
 msgstr "Panneau d'acier"
 
-msgid "Empty "
-msgstr "Vide"
+msgid "Clay Water Pot"
+msgstr "Cruche en argile"
+
+msgid "Wooden Water Pot"
+msgstr "Cruche en bois"
+
+msgid "Clay Watering Can"
+msgstr "Arrosoir en argile"
+
+msgid "Wooden Watering Can"
+msgstr "Arrosoir en bois"
+
+msgid "Clear Glass Bottle"
+msgstr "Bouteille en verre transparent"
+
+msgid "Green Glass Bottle"
+msgstr "Bouteille en verre vert"
+
+msgid "Freshwater"
+msgstr "Eau douce"
+
+msgid "Salt Water"
+msgstr "Eau salée"
 
 msgid "Water Pot"
 msgstr "Cruche"
 
-msgid " "
-msgstr ""
-
 msgid "Salty Clay Water Pot"
-msgstr ""
-
-msgid " Glass Bottle"
-msgstr "Bouteille en verre"
-
-msgid " Glass Bottle With "
-msgstr "Bouteille en verre avec"
+msgstr "Cruche en argile (Sel)"
 
 msgid "Wooden Ladder"
 msgstr "Échelle en bois"
@@ -1170,6 +1182,15 @@ msgstr "Planches de plancher en bois"
 
 msgid "Wooden Stairs"
 msgstr "Escalier en bois"
+
+#~ msgid "Empty "
+#~ msgstr "Vide"
+
+#~ msgid " Glass Bottle"
+#~ msgstr "Bouteille en verre"
+
+#~ msgid " Glass Bottle With "
+#~ msgstr "Bouteille en verre avec"
 
 #~ msgid "Soup pot"
 #~ msgstr "Marmite de soupe"
@@ -1236,12 +1257,6 @@ msgstr "Escalier en bois"
 
 #~ msgid "Wooden Watering Can with Salt Water"
 #~ msgstr "Arrosoir en bois avec eau salée"
-
-#~ msgid "Green Glass Bottle"
-#~ msgstr "Bouteille en verre vert"
-
-#~ msgid "Clear Glass Bottle"
-#~ msgstr "Bouteille en verre transparent"
 
 #~ msgid "Green Glass Bottle With Salt Water"
 #~ msgstr "Bouteille en verre vert avec eau salée"

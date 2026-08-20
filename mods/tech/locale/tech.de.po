@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:35+0200\n"
-"PO-Revision-Date: 2026-08-21 19:36+0200\n"
+"POT-Creation-Date: 2026-08-21 19:38+0200\n"
+"PO-Revision-Date: 2026-08-21 19:39+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -1122,23 +1122,35 @@ msgstr "Geöltes Schild"
 msgid "Iron Sign"
 msgstr "Eisenschild"
 
-msgid "Empty "
-msgstr "Leer "
+msgid "Clay Water Pot"
+msgstr "Tonwasservase"
+
+msgid "Wooden Water Pot"
+msgstr "Holzwasservase"
+
+msgid "Clay Watering Can"
+msgstr "Tongießkanne"
+
+msgid "Wooden Watering Can"
+msgstr "Holzgießkanne"
+
+msgid "Clear Glass Bottle"
+msgstr "Klarglasflasche"
+
+msgid "Green Glass Bottle"
+msgstr "Grünglasflasche"
+
+msgid "Freshwater"
+msgstr "Süßwasser"
+
+msgid "Salt Water"
+msgstr "Salzwasser"
 
 msgid "Water Pot"
 msgstr "Krug"
 
-msgid " "
-msgstr ""
-
 msgid "Salty Clay Water Pot"
 msgstr "Tonwasserkrug mit Salz"
-
-msgid " Glass Bottle"
-msgstr ""
-
-msgid " Glass Bottle With "
-msgstr ""
 
 msgid "Wooden Ladder"
 msgstr "Holzleiter"
@@ -1148,6 +1160,9 @@ msgstr "Holzbodenbretter"
 
 msgid "Wooden Stairs"
 msgstr "Holztreppen"
+
+#~ msgid "Empty "
+#~ msgstr "Leer "
 
 #, fuzzy
 #~| msgid "Stew"
