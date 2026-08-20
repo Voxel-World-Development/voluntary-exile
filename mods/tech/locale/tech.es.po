@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:38+0200\n"
-"PO-Revision-Date: 2026-08-21 19:39+0200\n"
+"POT-Creation-Date: 2026-08-21 19:41+0200\n"
+"PO-Revision-Date: 2026-08-21 19:42+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -1147,6 +1147,8 @@ msgstr ""
 msgid "Water Pot"
 msgstr ""
 
+#. TR: Clay Water Pot that contained salty water that evaporated from it
+#. The salt can then be collected from it
 msgid "Salty Clay Water Pot"
 msgstr ""
 

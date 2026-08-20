@@ -309,6 +309,8 @@ end
 
 -- pot with collectable salt
 core.register_node("tech:clay_water_pot_dry_salt",{
+    -- TR: Clay Water Pot that contained salty water that evaporated from it
+    -- The salt can then be collected from it
     description = S("Salty Clay Water Pot"),
     tiles = {
         "tech_pottery.png^tech_pot_empty.png",
