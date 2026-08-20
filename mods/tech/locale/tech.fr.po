@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:41+0200\n"
-"PO-Revision-Date: 2026-08-21 19:42+0200\n"
+"POT-Creation-Date: 2026-08-21 19:43+0200\n"
+"PO-Revision-Date: 2026-08-21 19:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -402,11 +402,17 @@ msgstr "Emplacement pour le martelage"
 msgid "Mortar and Pestle"
 msgstr "Mortier et pilon"
 
-msgid "Wooden Mortar and Pestle"
-msgstr ""
+msgid "Limestone Mortar and pestle"
+msgstr "Mortier et pilon en calcaire"
 
-msgid " Mortar and Pestle"
-msgstr " Mortier et pilon"
+msgid "Basalt Mortar and pestle"
+msgstr "Mortier et pilon en basalte"
+
+msgid "Granite Mortar and pestle"
+msgstr "Mortier et pilon en granite"
+
+msgid "Wooden Mortar and Pestle"
+msgstr "Mortier et pilon en bois"
 
 msgid "Brick Maker's Bench"
 msgstr "Établi de fabrication de briques"
@@ -1184,6 +1190,9 @@ msgstr "Planches de plancher en bois"
 
 msgid "Wooden Stairs"
 msgstr "Escalier en bois"
+
+#~ msgid " Mortar and Pestle"
+#~ msgstr " Mortier et pilon"
 
 #~ msgid "Empty "
 #~ msgstr "Vide"

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:41+0200\n"
-"PO-Revision-Date: 2026-08-21 19:41+0200\n"
+"POT-Creation-Date: 2026-08-21 19:43+0200\n"
+"PO-Revision-Date: 2026-08-21 19:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -398,11 +398,20 @@ msgstr "Ударное место"
 msgid "Mortar and Pestle"
 msgstr "Ступка и пестик"
 
+#, fuzzy
+msgid "Limestone Mortar and pestle"
+msgstr "Известняк Ступка и пестик"
+
+#, fuzzy
+msgid "Basalt Mortar and pestle"
+msgstr "Базальт Ступка и пестик"
+
+#, fuzzy
+msgid "Granite Mortar and pestle"
+msgstr "Гранит ступка и пестик"
+
 msgid "Wooden Mortar and Pestle"
 msgstr "Деревянная ступка и пестик"
-
-msgid " Mortar and Pestle"
-msgstr " Ступка и пестик"
 
 msgid "Brick Maker's Bench"
 msgstr "Верстак кирпичника"
@@ -1164,6 +1173,9 @@ msgstr "Деревянные доски пола"
 
 msgid "Wooden Stairs"
 msgstr "Деревянные ступеньки"
+
+#~ msgid " Mortar and Pestle"
+#~ msgstr " Ступка и пестик"
 
 #~ msgid "Empty "
 #~ msgstr "Пустой "

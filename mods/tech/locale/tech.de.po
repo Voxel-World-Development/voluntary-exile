@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:41+0200\n"
-"PO-Revision-Date: 2026-08-21 19:42+0200\n"
+"POT-Creation-Date: 2026-08-21 19:43+0200\n"
+"PO-Revision-Date: 2026-08-21 19:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -394,11 +394,20 @@ msgstr "Hammerplatz"
 msgid "Mortar and Pestle"
 msgstr "Mörser und Stößel"
 
+#, fuzzy
+msgid "Limestone Mortar and pestle"
+msgstr "Kalksteinmörser und Stößel"
+
+#, fuzzy
+msgid "Basalt Mortar and pestle"
+msgstr "Basaltmörser und Stößel"
+
+#, fuzzy
+msgid "Granite Mortar and pestle"
+msgstr "Granitmörser und Stößel"
+
 msgid "Wooden Mortar and Pestle"
 msgstr "Holzmörser und -stößel"
-
-msgid " Mortar and Pestle"
-msgstr " Mörser und Stößel"
 
 msgid "Brick Maker's Bench"
 msgstr "Ziegelmacherbank"
@@ -1162,6 +1171,9 @@ msgstr "Holzbodenbretter"
 
 msgid "Wooden Stairs"
 msgstr "Holztreppen"
+
+#~ msgid " Mortar and Pestle"
+#~ msgstr " Mörser und Stößel"
 
 #~ msgid "Empty "
 #~ msgstr "Leer "

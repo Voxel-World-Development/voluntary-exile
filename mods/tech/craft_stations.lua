@@ -625,11 +625,12 @@ end
 -- Exile's defautl registrations:
 
 -- available materials for Exile's registered Mortar and Pestle
+-- and their translated string
 local mortar_and_pestle_mats = {
-    "limestone",
-    "basalt",
-    "granite",
-    "wooden"
+    limestone = S("Limestone Mortar and pestle"),
+    basalt = S("Basalt Mortar and pestle"),
+    granite = S("Granite Mortar and pestle"),
+    wooden = S("Wooden Mortar and Pestle")
 }
 
 -- specific defintion per material
@@ -646,12 +647,12 @@ local mortar_and_pestle_mats = {
     ]]--
 local function generate_mortar_def(mat)
     local def = {}
-    -- item name
+    -- item name and description
     def.name = "tech:mortar_pestle_" .. mat
+    def.description =  mortar_and_pestle_mats[mat]
 
     -- tiles and sounds
     if mat == "wooden" then
-        def.description = S("Wooden Mortar and Pestle")
         def.tiles = {"tech_primitive_wood.png"}
         def.sounds = nodes_nature.node_sound_wood_defaults()
         def.recipe = {
@@ -662,8 +663,6 @@ local function generate_mortar_def(mat)
             always_known = true,
         }
     else
-        local capsmat = mat:gsub("^%l", string.upper)
-        def.description =  S(capsmat .." Mortar and Pestle")
         def.tiles = {"nodes_nature_" .. mat .. ".png"}
         def.sounds = nodes_nature.node_sound_stone_defaults()
         def.recipe = {
@@ -689,7 +688,7 @@ end
     in order to have only one recipe for all stone mortars.
     so it could be back (with custom image/texture I guess ?)
     ]]
-for _, mat in pairs (mortar_and_pestle_mats) do
+for mat, _ in pairs (mortar_and_pestle_mats) do
     tech.register_mortar_pestle("tech:mortar_pestle_" .. mat,  -- name
                                           generate_mortar_def(mat)) -- def
 end

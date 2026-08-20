@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:41+0200\n"
-"PO-Revision-Date: 2026-08-21 19:42+0200\n"
+"POT-Creation-Date: 2026-08-21 19:43+0200\n"
+"PO-Revision-Date: 2026-08-21 19:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -394,11 +394,21 @@ msgstr "Lugar para Martillar"
 msgid "Mortar and Pestle"
 msgstr "Mortero"
 
-msgid "Wooden Mortar and Pestle"
-msgstr ""
+#, fuzzy
+msgid "Limestone Mortar and pestle"
+msgstr "Mortero de Caliza"
 
-msgid " Mortar and Pestle"
-msgstr ""
+#, fuzzy
+msgid "Basalt Mortar and pestle"
+msgstr "Mortero de Basalto"
+
+#, fuzzy
+msgid "Granite Mortar and pestle"
+msgstr "Mortero de Granito"
+
+#, fuzzy
+msgid "Wooden Mortar and Pestle"
+msgstr "Mortero de Madera"
 
 msgid "Brick Maker's Bench"
 msgstr "Banco Ladrillero"
