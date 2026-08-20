@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 19:27+0200\n"
-"PO-Revision-Date: 2026-08-21 19:28+0200\n"
+"POT-Creation-Date: 2026-08-21 19:33+0200\n"
+"PO-Revision-Date: 2026-08-21 19:34+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -229,16 +229,18 @@ msgstr "Leiche Stofftunika"
 msgid "Thick Fabric Tunic"
 msgstr "Dicke Stofftunika"
 
+#. TR: @1 is soup or stew description
+#. example: "Bowl of Zufani Soup"
+#. TR: @1 is the content of the Bowl's description
+#. example of @1 : "Marshman's Salad"
+msgid "Bowl of @1"
+msgstr "Schale mit @1"
+
 msgid "Bowl of Soup"
 msgstr "Schale mit Suppe"
 
 msgid "Bowl of Stew"
 msgstr "Schale mit Eintopf"
-
-#. TR: @1 is the content of the Bowl's description
-#. example of @1 : "Marshman's Salad"
-msgid "Bowl of @1"
-msgstr "Schale mit @1"
 
 msgid "Empty Bowl"
 msgstr "Leere Schale"
@@ -252,20 +254,21 @@ msgid "Water"
 msgstr "Wasser"
 
 #. TR: @1 is what the pot is containing, it is a list of ingredients
-#. this is displayed as infotext
-#. TR: @1 is a list of ingredients
+#. example: "Water, Ingredient A, Ingredient B"
+#. TR: @1 is the content of the Cooking Pot
+#. example: "Zufani Soup"
 msgid "Contents: @1"
 msgstr "Inhalt: @1"
 
 #. TR: @1 is the first ingredient of the stew
-#. example : "Bowl of Zufani Stew"
-msgid "Bowl of @1 Stew"
-msgstr "Schale mit @1-Eintopf"
+#. example : "Zufani Stew"
+msgid "@1 Stew"
+msgstr "@1-Eintopf"
 
 #. TR: @1 is the first ingredient of the soup
-#. example : "Bowl of Zufani Soup"
-msgid "Bowl of @1 Soup"
-msgstr "Schale mit @1-Suppe"
+#. example : "Zufani Soup"
+msgid "@1 Soup"
+msgstr "@1-Suppe"
 
 msgid "Cooked"
 msgstr "Fertig"

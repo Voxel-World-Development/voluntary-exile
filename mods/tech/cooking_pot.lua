@@ -210,8 +210,10 @@ end
 -- `meta`: MetaDataRef of placed bowl or Itemstack
 -- `description`: string to overwrite a bowl's description; "" to reset
 -- `eat_value`: string, serialized table of food effects; "" to reset
-local set_bowl_filled_meta = function(meta, description, eat_value)
-    meta:set_string("description", description)
+local set_bowl_filled_meta = function(meta, soup_desc, eat_value)
+    -- TR: @1 is soup or stew description
+    -- example: "Bowl of Zufani Soup"
+    meta:set_string("description", S('Bowl of @1', soup_desc))
     meta:set_string("eat_value", eat_value)
 end
 
@@ -816,7 +818,7 @@ local function pot_receive_fs_closed(pos, _formname, _fields, sender)
     -- convert to string
     contents = table.concat(contents, ", ")
     -- TR: @1 is what the pot is containing, it is a list of ingredients
-    -- this is displayed as infotext
+    -- example: "Water, Ingredient A, Ingredient B"
     meta:set_string("contents_string",S("Contents: @1",contents))
     meta:set_string("note","nil") -- clear note about adding food
     -- pos, meta, meta_params, custom_func, nodedef
@@ -921,12 +923,12 @@ local function pot_cook(pos, _elapsed)
                 local desc
                 if kind == "Stew" then
                     -- TR: @1 is the first ingredient of the stew
-                    -- example : "Bowl of Zufani Stew"
-                    desc = S("Bowl of @1 Stew",firstingr)
+                    -- example : "Zufani Stew"
+                    desc = S("@1 Stew",firstingr)
                 else
                     -- TR: @1 is the first ingredient of the soup
-                    -- example : "Bowl of Zufani Soup"
-                    desc = S("Bowl of @1 Soup",firstingr)
+                    -- example : "Zufani Soup"
+                    desc = S("@1 Soup",firstingr)
                 end
 
                 meta:set_string("soup_desc", desc) -- used to name gotten soup
@@ -934,7 +936,8 @@ local function pot_cook(pos, _elapsed)
                 -- set infotext
                 -- #TODO this is not right, @1 should not be that
                 -- in the rest of the code, in contents_string, we have the list of ingredients
-                -- TR: @1 is a list of ingredients
+                -- TR: @1 is the content of the Cooking Pot
+                -- example: "Zufani Soup"
                 meta:set_string("contents_string",S("Contents: @1",desc))
                 meta:set_string("status_string",
                         S('Status: ') .. S('Cooked'))
