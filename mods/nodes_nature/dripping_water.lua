@@ -56,6 +56,13 @@ local drop_entity = {
         drip_count = drip_count + 1
     end,
 
+    on_deactivate = function(self, _removal)
+        -- Some drops may fail to increment the counter -> don't go negative
+        if drip_count > 0 then
+            drip_count = drip_count - 1
+        end
+    end,
+
     fall_detach = function(self)
         self.falling = true
         self.ownpos = nil
@@ -95,7 +102,6 @@ local drop_entity = {
                 -- hey! you placed a block into me!!! no drip for u
                 if not (inside and inside.name and EXILE.is_group(inside.name, "air") ) then
                     self.object:remove()
-                    drip_count = drip_count - 1
                 end
             end
             return -- nothing interesting, return
@@ -116,7 +122,6 @@ local drop_entity = {
                 elseif self.sounds and self.sounds.drip then
                     EXILE.sound_play(EXILE.merge_tables(self.sounds.drip, {pos=ownpos}))
                 end
-                drip_count = drip_count - 1
                 return self.object:remove()
             end
         end
@@ -131,7 +136,6 @@ local drop_entity = {
             elseif self.sounds and self.sounds.sploosh then
                 EXILE.sound_play(EXILE.merge_tables(self.sounds.sploosh, {pos=ownpos}))
             end
-            drip_count = drip_count - 1
             return self.object:remove()
         end
 
@@ -141,7 +145,6 @@ local drop_entity = {
         if below.name == "ignore" then
             -- remove, to avoid accumulation of hundreds of drops in single
             -- loaded mapblocks, just outside active_block_range
-            drip_count = drip_count - 1
             return self.object:remove()
         end
     end,
@@ -161,7 +164,6 @@ local drop_entity = {
                 EXILE.sound_play(EXILE.merge_tables(self.sounds.consume, {object = puncher}))
             end
             self.object:remove()
-            drip_count = drip_count - 1
 
             --food poisoning
             if random() < 0.005 then
