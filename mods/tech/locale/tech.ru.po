@@ -731,6 +731,7 @@ msgstr "Дрожжи Икиппе"
 msgid "Infect Dough"
 msgstr ""
 
+#. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
 msgid "Fermented @1"
 msgstr "Ферментированное @1"
 
