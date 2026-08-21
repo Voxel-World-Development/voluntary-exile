@@ -734,21 +734,21 @@ msgstr "Pâte de Rhuya"
 msgid "Hardy Rhuya Dough"
 msgstr "Pâte de Rhuya rustique"
 
+msgid "Barshocha Dough"
+msgstr "Pâte de Barshocha"
+
 msgid "All-Purpose Dough"
 msgstr "Pâte tout usage"
 
-msgid "Barshocha Dough"
-msgstr "Pâte de Barshocha"
+#. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
+msgid "Fermented @1"
+msgstr "@1 fermentée"
 
 msgid "Ikippe Yeast"
 msgstr "Levain Ikippe"
 
 msgid "Infect Dough"
 msgstr "Ensemencer la pâte"
-
-#. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
-msgid "Fermented @1"
-msgstr "@1 fermentée"
 
 msgid "Black Bread"
 msgstr "Pain noir"

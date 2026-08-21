@@ -719,21 +719,21 @@ msgstr "Тесто из руйи"
 msgid "Hardy Rhuya Dough"
 msgstr "Тесто из зимней руйи"
 
+msgid "Barshocha Dough"
+msgstr ""
+
 msgid "All-Purpose Dough"
 msgstr ""
 
-msgid "Barshocha Dough"
-msgstr ""
+#. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
+msgid "Fermented @1"
+msgstr "Ферментированное @1"
 
 msgid "Ikippe Yeast"
 msgstr "Дрожжи Икиппе"
 
 msgid "Infect Dough"
 msgstr ""
-
-#. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
-msgid "Fermented @1"
-msgstr "Ферментированное @1"
 
 msgid "Black Bread"
 msgstr "Черный хлеб"

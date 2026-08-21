@@ -716,20 +716,20 @@ msgstr ""
 msgid "Hardy Rhuya Dough"
 msgstr ""
 
+msgid "Barshocha Dough"
+msgstr ""
+
 msgid "All-Purpose Dough"
 msgstr ""
 
-msgid "Barshocha Dough"
+#. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
+msgid "Fermented @1"
 msgstr ""
 
 msgid "Ikippe Yeast"
 msgstr ""
 
 msgid "Infect Dough"
-msgstr ""
-
-#. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
-msgid "Fermented @1"
 msgstr ""
 
 msgid "Black Bread"

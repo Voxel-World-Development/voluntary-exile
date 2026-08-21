@@ -715,23 +715,23 @@ msgstr "Rhuyateig"
 msgid "Hardy Rhuya Dough"
 msgstr "Zäher Rhuyateig"
 
-msgid "All-Purpose Dough"
-msgstr "Allzweckteig"
-
 msgid "Barshocha Dough"
 msgstr "Barshochateig"
 
-msgid "Ikippe Yeast"
-msgstr "Ikippehefe"
-
-msgid "Infect Dough"
-msgstr "zu Teig hinzugeben"
+msgid "All-Purpose Dough"
+msgstr "Allzweckteig"
 
 #. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
 #, fuzzy
 #| msgid "@1 Fermented"
 msgid "Fermented @1"
 msgstr "@1 fermentiert"
+
+msgid "Ikippe Yeast"
+msgstr "Ikippehefe"
+
+msgid "Infect Dough"
+msgstr "zu Teig hinzugeben"
 
 msgid "Black Bread"
 msgstr "Schwarzbrot"
