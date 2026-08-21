@@ -1,7 +1,5 @@
-----------------------------------------------------------
 --BRICKS AND MORTAR
-
-
+----------------------------------------------------------
 --[[
     Biggest pros:
     -ease of use
@@ -37,8 +35,7 @@ local random = math.random
 --crushed_lime
 --broken into gravel
 --fire into quicklime
-core.register_node(
-    "tech:crushed_lime", {
+core.register_node("tech:crushed_lime", {
         description = S("Crushed Lime"),
         tiles = {"tech_crushed_lime.png"},
         stack_max = EXILE.stack_max_bulky *2,
@@ -56,11 +53,9 @@ core.register_node(
 })
 
 
-
 --quicklime
 --turns back into lime when exposed to air
-core.register_node(
-    "tech:quicklime", {
+core.register_node("tech:quicklime", {
         description = S("Quicklime"),
         tiles = {"tech_quicklime.png"},
         stack_max = EXILE.stack_max_bulky *2,
@@ -120,8 +115,7 @@ core.register_node(
 
 --slaked lime
 --turns back into lime when exposed to air
-core.register_node(
-    "tech:slaked_lime", {
+core.register_node("tech:slaked_lime", {
         description = S("Slaked Lime"),
         tiles = {"tech_flour.png"},
         stack_max = EXILE.stack_max_bulky *2,
@@ -167,8 +161,7 @@ core.register_node(
 --same as above, but got mixed with salt water, I suspect that's bad...
 --but can't find what would happen
 --turns back into lime when exposed to air
-core.register_node(
-    "tech:slaked_lime_ruined", {
+core.register_node("tech:slaked_lime_ruined", {
         description = S("Slaked Lime (ruined)"),
         tiles = {"tech_flour.png"},
         stack_max = EXILE.stack_max_bulky *2,
@@ -204,8 +197,7 @@ core.register_node(
 --Lime mortar
 --Hooray... the product we actually want. Slaked lime with sand
 --really should set to something, but creates logical mass balance problems
-core.register_node(
-    "tech:lime_mortar_slab", {
+core.register_node("tech:lime_mortar_slab", {
         description = S("Lime Mortar Slab"),
         tiles = {"tech_lime_mortar.png"},
         drawtype = "nodebox",
@@ -227,8 +219,7 @@ core.register_node(
 })
 
 
-core.register_node(
-    "tech:lime_mortar", {
+core.register_node("tech:lime_mortar", {
         description = S("Lime Mortar"),
         tiles = {"tech_lime_mortar.png"},
         stack_max = EXILE.stack_max_bulky *2,
@@ -242,8 +233,8 @@ core.register_node(
 })
 
 
+-- MORTAR BOARD
 -----------------------------------------------------
--- Mortar board
 
 local mortar_max_uses = 8
 local mortar_use = 65536 / mortar_max_uses -- how much wear used per click
@@ -341,8 +332,7 @@ local function place_mortar(itemstack, user, pointed_thing)
     return newstack
 end
 
-core.register_tool(
-    "tech:mortar_board", {
+core.register_tool("tech:mortar_board", {
         description = S("Mortar board"),
         inventory_image = "tech_mortar_board.png",
         _dig_tip = S("Fill with mortar"),
@@ -358,13 +348,13 @@ core.register_tool(
             local node = core.get_node(pos)
             return fill_mortar_board(itemstack, user, pos, node)
         end,
-
 })
 
 
------------------------------------------------------
 --MORTAR RECIPES
+-----------------------------------------------------
 
+-- mortar board
 crafting.register_recipe({
         type = "brick_makers_bench",
         output = "tech:mortar_board",
@@ -374,6 +364,7 @@ crafting.register_recipe({
         sound = {name = "nodes_nature_wood_footstep", gain = 0.1}
 })
 
+-- lime mortar
 crafting.register_recipe({
         type = "brick_makers_bench_mixing",
         output = "tech:lime_mortar",
@@ -383,6 +374,7 @@ crafting.register_recipe({
         sound = {name = "nodes_nature_mud", gain = 0.1}
 })
 
+-- lime mortar slabs
 crafting.register_recipe({
         type = "brick_makers_bench_mixing",
         output = "tech:lime_mortar_slab 2",
@@ -393,7 +385,7 @@ crafting.register_recipe({
 })
 
 
---crush lime
+--crushed lime
 crafting.register_recipe({
         type = {"hammering_block","hammer"},
         output = "tech:crushed_lime",
@@ -402,6 +394,7 @@ crafting.register_recipe({
         always_known = true,
 })
 
+-- crushed lime (alternative)
 crafting.register_recipe({
         type = {"hammering_block","hammer"},
         output = "tech:crushed_lime",
@@ -421,15 +414,12 @@ crafting.register_recipe({
         sound = {name = "nodes_nature_mud", gain = 0.1}
 })
 
-
--------------------------------------------------------
 --BRICKS
+-------------------------------------------------------
 
 --step one bricks, it's same deal as pottery
---
 
-core.register_node(
-    'tech:loose_brick_unfired', {
+core.register_node('tech:loose_brick_unfired', {
         description = S('Loose Bricks (unfired)'),
         tiles = {"tech_roof_tiles_unfired.png"},
         stack_max = EXILE.stack_max_bulky *4,
@@ -479,9 +469,7 @@ core.register_node(
         end,
 })
 
-
-core.register_node(
-    'tech:fired_bricks', {
+core.register_node('tech:fired_bricks', {
         description = S('Loose Bricks'),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_bulky *4,
@@ -522,12 +510,8 @@ core.register_node(
 
 core.register_alias("tech:loose_bricks", "tech:fired_bricks")
 
-
---------------------------------------
---Mortared Bricks
-
-stairs.register_stair_and_slab({
-    "fired_bricks",
+-- register stair and slabs version of fired_bricks
+stairs.register_stair_and_slab({"fired_bricks",
     "tech:fired_bricks",
     "brick_makers_bench",
     "false",
@@ -541,6 +525,8 @@ stairs.register_stair_and_slab({
     nil,
 })
 
+--Mortared Bricks
+--------------------------------------
 
 core.register_node("tech:fired_bricks_mortar", {
                            description = S("Brick and Mortar"),
@@ -552,9 +538,8 @@ core.register_node("tech:fired_bricks_mortar", {
                            sounds = nodes_nature.node_sound_stone_defaults(),
 })
 
-
-stairs.register_stair_and_slab({
-    "fired_bricks_mortar",
+-- register stair and slabs version of fired_bricks_mortar
+stairs.register_stair_and_slab({"fired_bricks_mortar",
     "tech:fired_bricks_mortar",
     "brick_makers_bench",
     "false",
@@ -570,10 +555,10 @@ stairs.register_stair_and_slab({
 })
 
 
------------------------------------------------------
 --BRICK RECIPES
+-----------------------------------------------------
 
---unfired
+--unfired loose bricks
 crafting.register_recipe({
         type = "brick_makers_bench",
         output = "tech:loose_brick_unfired 8",
@@ -583,12 +568,11 @@ crafting.register_recipe({
         sound = {name = "nodes_nature_dirt_footstep", pitch={0.6, 0.85}}
 })
 
---------------------------------------
 --ROOF TILES
+--------------------------------------
 
 --loose tiles allow for bulk firing, later craft into usable tile
-core.register_node(
-    "tech:roof_tile_loose_unfired", {
+core.register_node("tech:roof_tile_loose_unfired", {
         description = S("Loose Roof Tile (unfired)"),
         tiles = {"tech_roof_tiles_unfired.png"},
         stack_max = EXILE.stack_max_medium/2,
@@ -663,8 +647,7 @@ core.register_node(
         end,
 })
 
-core.register_node(
-    "tech:roof_tile_loose", {
+core.register_node("tech:roof_tile_loose", {
         description = S("Loose Roof Tile"),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_medium/2,
@@ -728,9 +711,7 @@ core.register_node(
         sounds = nodes_nature.node_sound_stone_defaults(),
 })
 
-
-core.register_node(
-    "tech:roof_tile", {
+core.register_node("tech:roof_tile", {
         description = S("Roof Tile"),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_medium,
@@ -761,9 +742,7 @@ core.register_node(
         sounds = nodes_nature.node_sound_stone_defaults(),
 })
 
-
-core.register_node(
-    "tech:roof_tile_oc", {
+core.register_node("tech:roof_tile_oc", {
         description = S("Roof Tile (outer corner)"),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_medium,
@@ -794,10 +773,7 @@ core.register_node(
         sounds = nodes_nature.node_sound_stone_defaults(),
 })
 
-
-
-core.register_node(
-    "tech:roof_tile_ic", {
+core.register_node("tech:roof_tile_ic", {
         description = S("Roof Tile (inner corner)"),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_medium,
@@ -829,10 +805,10 @@ core.register_node(
 })
 
 
+--ROOF TILE RECIPES
 -----------------------------------------------------
---ROOF TLE RECIPES
 
---unfired
+--unfired loose tiles
 crafting.register_recipe({
         type = "brick_makers_bench",
         output = "tech:roof_tile_loose_unfired",
@@ -842,7 +818,7 @@ crafting.register_recipe({
         sound = {name = "nodes_nature_dirt_footstep", pitch={0.6, 0.85}}
 })
 
---usable tile
+--usable roof tiles
 crafting.register_recipe({
         type = "brick_makers_bench",
         output = "tech:roof_tile 6",
@@ -852,7 +828,9 @@ crafting.register_recipe({
 })
 
 
---switch inner/outer
+--switch inner/outer/default tiles:
+
+-- inner roof tile from default
 crafting.register_recipe({
         type = "brick_makers_bench_mixing",
         output = "tech:roof_tile_ic",
@@ -861,6 +839,7 @@ crafting.register_recipe({
         always_known = true,
 })
 
+-- outer roof tile from default
 crafting.register_recipe({
         type = "brick_makers_bench_mixing",
         output = "tech:roof_tile_oc",
@@ -869,6 +848,7 @@ crafting.register_recipe({
         always_known = true,
 })
 
+-- default roof tile from inner
 crafting.register_recipe({
         type = "brick_makers_bench_mixing",
         output = "tech:roof_tile",
@@ -877,6 +857,7 @@ crafting.register_recipe({
         always_known = true,
 })
 
+-- default roof tile from outer
 crafting.register_recipe({
         type = "brick_makers_bench_mixing",
         output = "tech:roof_tile",
@@ -885,14 +866,12 @@ crafting.register_recipe({
         always_known = true,
 })
 
-
---------------------------------------
 --FIRED CLAY TILE BLOCKS
+--------------------------------------
 
 -- solid block of tiles, fired, matches the roof tiles, can make tiled stairs
 
-core.register_node(
-    "tech:tile_block_unfired", {
+core.register_node("tech:tile_block_unfired", {
         description = S("Tile Block (unfired)"),
         tiles = {"tech_roof_tiles_unfired.png"},
         stack_max = EXILE.stack_max_medium/2,
@@ -925,8 +904,7 @@ local loose_tile_after_place_node = function(pos, placer, _itemstack, _pt)
     end
 end
 
-core.register_node(
-    "tech:tile_block_loose", {
+core.register_node("tech:tile_block_loose", {
         description = S("Tile Block (Loose)"),
         tiles = {loose_tile_texture},
         stack_max = EXILE.stack_max_medium/2,
@@ -942,8 +920,7 @@ core.register_node(
         end
 })
 
-core.register_node(
-    "tech:tile_block", {
+core.register_node("tech:tile_block", {
         description = S("Tile Block"),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_medium/2,
@@ -955,6 +932,7 @@ core.register_node(
         drop = "tech:tile_block_loose",
 })
 
+-- unfired tile block
 crafting.register_recipe({
         type = "brick_makers_bench",
         output = "tech:tile_block_unfired",
