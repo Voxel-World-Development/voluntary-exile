@@ -54,14 +54,20 @@ end
 -- used to avoid translation string looking like "@1 @2"
 -- So we can keep using the full string in translation
 local to_s = {
-    clay = "Clay",
-    wooden = "Wooden",
-    freshwater = "Freshwater",
-    salt_water = "Salt Water",
-    water_pot = "Water Pot",
-    watering_can = "Watering Can",
-    clear = "Clear",
-    green = "Green"
+    water_pot = {
+        clay = S("Clay Water Pot"),
+        wooden = S("Wooden Water Pot")
+    },
+    watering_can = {
+        clay = S("Clay Watering Can"),
+        wooden = S("Wooden Watering Can")
+    },
+    bottle = {
+        clear = S("Clear Glass Bottle"),
+        green = S("Green Glass Bottle")
+    },
+    freshwater = S("Freshwater"),
+    salt_water = S("Salt Water")
 }
 
 local mats_def = {
@@ -146,7 +152,7 @@ for _, container in pairs ({"water_pot", "watering_can"}) do
     for mat, _ in pairs (mats_def) do
         local name = "tech:" .. mat .. "_".. container
         local def = {
-            description = S("Empty " .. to_s[mat] ..  " " .. to_s[container]),
+            description = to_s[container][mat],
             -- Appearance
             tiles = tech.get_stored_liquid_tiles(mat, container),
             drawtype = "nodebox",
@@ -239,8 +245,7 @@ local function get_base_def(mat, container, liquid)
         source = "nodes_nature:".. liquid .."_source",
         empty = "tech:".. mat .. "_" .. container,
         -- TODO make translation ! maybe a cleared function for translators :D
-        description = S(to_s[mat] ..  " " .. to_s[container]
-                                  .. " with " .. to_s[liquid]),
+        description = to_s[container][mat] .. " (".. to_s[liquid] ..")",
         groups = {dig_immediate = 2},
         tiles = tech.get_stored_liquid_tiles(mat, container, "^tech_pot_water.png"),
         node_box = nodeboxes[container]
@@ -304,6 +309,8 @@ end
 
 -- pot with collectable salt
 core.register_node("tech:clay_water_pot_dry_salt",{
+    -- TR: Clay Water Pot that contained salty water that evaporated from it
+    -- The salt can then be collected from it
     description = S("Salty Clay Water Pot"),
     tiles = {
         "tech_pottery.png^tech_pot_empty.png",
@@ -369,7 +376,7 @@ local bottle_base_properties = {
 -- TODO add green/clear translation and maybe functions to make them easier
 for _, glass in pairs ({"green", "clear"}) do
     local empty_def = {
-        description = S(to_s[glass] .. " Glass Bottle"),
+        description = to_s["bottle"][glass],
         tiles = {"tech_bottle_".. glass .. ".png"},
         inventory_image = "tech_bottle_".. glass .. "_icon.png",
         paramtype = "light",
@@ -422,9 +429,7 @@ for _, glass in pairs ({"green", "clear"}) do
         local filled_def = {
             source = "nodes_nature:".. liquid .."_source",
             empty = "tech:glass_bottle_" .. glass,
-            description = S(to_s[glass]
-                            .. " Glass Bottle With "
-                            ..to_s[liquid]),
+            description = to_s["bottle"][glass] .. " (" .. to_s[liquid] .. ")",
             groups = {dig_immediate = 2},
             tiles  = {tile},
             inventory_image = "tech_bottle_icon_water.png"

@@ -166,7 +166,8 @@ end
 -- lever
 core.register_tool(
     "tech:lever", {
-        description = S("lever"),
+        -- TR: name/description of the tool
+        description = S("Lever"),
         inventory_image = "tech_tool_lever.png",
         groups = {tool = 1},
         _uses = 400,
@@ -254,7 +255,8 @@ end
 
 core.register_tool(
     "tech:aligner", {
-        description = S("alignment tool"),
+        -- TR: name/description of the tool
+        description = S("Alignment tool"),
         inventory_image = "tech_tool_lever.png^[transformFX",
         groups = {tool = 1},
         _uses = 400,

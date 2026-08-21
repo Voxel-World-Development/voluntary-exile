@@ -44,9 +44,12 @@ core.register_node(
             --   the pane and coarse fibre
             meta:set_string(
                 "status",
-                S("Status: needs a @1 and a wick (@2)!",
-                  core.registered_nodes["tech:pane_clear"].description,
-                  core.registered_items["tech:coarse_fibre"].description))
+                    S("Status: ")..
+                    -- TR: @1 is the translation of "Clear Glass Pane"
+                    --     @2 is the translation of "Coarse Fibre"
+                    S("needs a @1 and a wick (@2)!",
+                    core.registered_nodes["tech:pane_clear"].description,
+                    core.registered_items["tech:coarse_fibre"].description))
             EXILE.infotext_set_new(pos, meta)
             --EXILE.infotext_merge(pos, ("Status: needs a clear glass pane and a wick (coarse fibre)!"), meta)
         end,
@@ -88,10 +91,11 @@ core.register_node(
         sounds = nodes_nature.node_sound_stone_defaults(),
         on_construct = function(pos)
             local meta = core.get_meta(pos)
-            meta:set_string(
-                "status",S("Status: needs a @1!",
-                           core.registered_nodes[
-                               "tech:pane_clear"].description))
+            meta:set_string("status",
+                ("Status: ")..
+                -- TR: @1 is the translation of "Clear Glass Pane"
+                S("needs a @1!",
+                         core.registered_nodes["tech:pane_clear"].description))
             EXILE.infotext_set_new(pos, meta)
             --EXILE.infotext_merge(pos, ("Status: needs a clear glass pane!"),
             --meta)
@@ -129,9 +133,10 @@ core.register_node(
         sounds = nodes_nature.node_sound_stone_defaults(),
         on_construct = function(pos)
             local meta = core.get_meta(pos)
-            meta:set_string(
-                "status",S(
-                    "Status: needs a wick (@1)!",
+            meta:set_string("status",
+                ("Status: ")..
+                -- TR: @1 is the translation of "Coarse Fibre"
+                S("needs a wick (@1)!",
                     core.registered_items["tech:coarse_fibre"].description))
             EXILE.infotext_set_new(pos, meta)
             --EXILE.infotext_merge(pos,
