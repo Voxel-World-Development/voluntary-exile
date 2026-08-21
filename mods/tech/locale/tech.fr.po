@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 01:44+0200\n"
+"POT-Creation-Date: 2026-09-22 01:50+0200\n"
 "PO-Revision-Date: 2026-09-16 01:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
@@ -68,9 +68,11 @@ msgstr "Dalle en brique de @1 avec mortier"
 msgid "@1 Brick with Mortar Stair"
 msgstr "Escalier en brique de @1 avec mortier"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Basalt"
-msgstr "basalte"
+msgstr "de basalte"
 
 #: bricks_and_mortar.lua
 msgid "Brick and Mortar"
@@ -84,21 +86,27 @@ msgstr "Dalle en briques et mortier"
 msgid "Brick and Mortar Stair"
 msgstr "Escalier en briques et mortier"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Claystone"
-msgstr "Argilite"
+msgstr "d'argilite"
 
 #: bricks_and_mortar.lua earthen_building.lua fires.lua pottery.lua
 msgid "Combine with another slab"
 msgstr "Combiner avec une autre dalle"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Conglomerate"
-msgstr "Conglomérat"
+msgstr "de conglomérat"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Coquina"
-msgstr ""
+msgstr "de coquina"
 
 #: bricks_and_mortar.lua
 msgid "Crushed Lime"
@@ -108,21 +116,29 @@ msgstr "Chaux concassée"
 msgid "Fill with mortar"
 msgstr "Remplir avec du mortier"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Gneiss"
-msgstr "gneiss"
+msgstr "de gneiss"
 
-#: bricks_and_mortar.lua tools.lua
-msgid "Granite"
-msgstr "granite"
-
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
-msgid "Ironstone"
-msgstr "Fer"
+msgctxt "tech:brick"
+msgid "Granite"
+msgstr "de granite"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick"
+msgid "Ironstone"
+msgstr "de fer"
+
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Jade"
-msgstr "jade"
+msgstr "de jade"
 
 #: bricks_and_mortar.lua
 msgid "Lime Mortar"
@@ -132,9 +148,11 @@ msgstr "Mortier de chaux"
 msgid "Lime Mortar Slab"
 msgstr "Dalle de mortier de chaux"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Limestone"
-msgstr "Calcaire"
+msgstr "de calcaire"
 
 #: bricks_and_mortar.lua
 msgid "Loose Brick Slab"
@@ -184,17 +202,23 @@ msgstr "Tuile de toit (coin intérieur)"
 msgid "Roof Tile (outer corner)"
 msgstr "Tuile de toit (coin extérieur)"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Sandstone"
-msgstr "Grès"
+msgstr "de grès"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Scoria"
-msgstr ""
+msgstr "de scoria"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Siltstone"
-msgstr "Lutite"
+msgstr "de siltite"
 
 #: bricks_and_mortar.lua
 msgid "Slaked Lime"
@@ -1357,6 +1381,10 @@ msgid "Bare Hands"
 msgstr "Mains nues"
 
 #: tools.lua
+msgid "Basalt"
+msgstr "basalte"
+
+#: tools.lua
 msgid "Cut any wood"
 msgstr "Couper n'importe quel bois"
 
@@ -1393,6 +1421,10 @@ msgid "Flip to stone etcher"
 msgstr "Retourner pour graver avec"
 
 #: tools.lua
+msgid "Granite"
+msgstr "granite"
+
+#: tools.lua
 msgid "Iron Axe"
 msgstr "Hache en fer"
 
@@ -1411,6 +1443,10 @@ msgstr "Pioche en fer"
 #: tools.lua
 msgid "Iron Shovel"
 msgstr "Pelle en fer"
+
+#: tools.lua
+msgid "Jade"
+msgstr "jade"
 
 #: tools.lua
 msgid "Place tool for cutting crafts"
@@ -1580,17 +1616,38 @@ msgstr "Escalier en bois"
 #~ msgid "Clay Watering Can with Salt Water"
 #~ msgstr "Arrosoir en argile avec eau salée"
 
+#~ msgid "Claystone"
+#~ msgstr "Argilite"
+
 #~ msgid "Clear Glass Bottle With Freshwater"
 #~ msgstr "Bouteille en verre transparent avec eau douce"
 
 #~ msgid "Clear Glass Bottle With Salt Water"
 #~ msgstr "Bouteille en verre transparent avec eau salée"
 
+#~ msgid "Conglomerate"
+#~ msgstr "Conglomérat"
+
+#~ msgid "Gneiss"
+#~ msgstr "gneiss"
+
 #~ msgid "Green Glass Bottle With Freshwater"
 #~ msgstr "Bouteille en verre vert avec eau douce"
 
 #~ msgid "Green Glass Bottle With Salt Water"
 #~ msgstr "Bouteille en verre vert avec eau salée"
+
+#~ msgid "Ironstone"
+#~ msgstr "Fer"
+
+#~ msgid "Limestone"
+#~ msgstr "Calcaire"
+
+#~ msgid "Sandstone"
+#~ msgstr "Grès"
+
+#~ msgid "Siltstone"
+#~ msgstr "Lutite"
 
 #~ msgid "Status: needs a clear glass pane and a wick (coarse fibre)!"
 #~ msgstr "Statut: nécessite un carreau de verre transparent et une mèche (fibre grossière)!"

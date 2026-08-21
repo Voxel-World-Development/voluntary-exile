@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 01:44+0200\n"
+"POT-Creation-Date: 2026-09-22 01:50+0200\n"
 "PO-Revision-Date: 2026-09-16 01:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
@@ -68,7 +68,10 @@ msgstr "@1ziegel-mit-Mörtel-Platte"
 msgid "@1 Brick with Mortar Stair"
 msgstr "@1ziegel-mit-Mörtel-Treppe"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Basalt"
 msgstr "Basalt"
 
@@ -84,7 +87,10 @@ msgstr "Ziegel-und-Mörtel-Platte"
 msgid "Brick and Mortar Stair"
 msgstr "Ziegel-und-Mörtel-Treppe"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Claystone"
 msgstr "Tonstein"
 
@@ -92,11 +98,17 @@ msgstr "Tonstein"
 msgid "Combine with another slab"
 msgstr "Mit anderer Platte kombinieren"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Conglomerate"
 msgstr "Konglomerat"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Coquina"
 msgstr "Coquina"
 
@@ -108,19 +120,31 @@ msgstr "Zerdrückter Kalk"
 msgid "Fill with mortar"
 msgstr "Mörtel aufnehmen"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Gneiss"
 msgstr "Gneis"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Granite"
 msgstr "Granit"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Ironstone"
 msgstr "Eisenstein"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Jade"
 msgstr "Jade"
 
@@ -132,7 +156,10 @@ msgstr "Kalkmörtel"
 msgid "Lime Mortar Slab"
 msgstr "Kalkmörtelplatte"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Limestone"
 msgstr "Kalkstein"
 
@@ -184,15 +211,24 @@ msgstr "Dachziegel (innere Ecke)"
 msgid "Roof Tile (outer corner)"
 msgstr "Dachziegel (äußere Ecke)"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Sandstone"
 msgstr "Sandstein"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Scoria"
 msgstr "Scoria"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Siltstone"
 msgstr "Schluffstein"
 
@@ -1355,6 +1391,10 @@ msgid "Bare Hands"
 msgstr "Bloße Hände"
 
 #: tools.lua
+msgid "Basalt"
+msgstr "Basalt"
+
+#: tools.lua
 msgid "Cut any wood"
 msgstr "Jedes Holz fällen"
 
@@ -1391,6 +1431,10 @@ msgid "Flip to stone etcher"
 msgstr "Zum Steinkratzer umwandeln"
 
 #: tools.lua
+msgid "Granite"
+msgstr "Granit"
+
+#: tools.lua
 msgid "Iron Axe"
 msgstr "Eisenaxt"
 
@@ -1409,6 +1453,10 @@ msgstr "Eisenspitzhacke"
 #: tools.lua
 msgid "Iron Shovel"
 msgstr "Eisenschaufel"
+
+#: tools.lua
+msgid "Jade"
+msgstr "Jade"
 
 #: tools.lua
 msgid "Place tool for cutting crafts"

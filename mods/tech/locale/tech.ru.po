@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 01:44+0200\n"
+"POT-Creation-Date: 2026-09-22 01:50+0200\n"
 "PO-Revision-Date: 2026-09-16 01:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
@@ -68,7 +68,10 @@ msgstr "Плита из кирпичей с раствором @1"
 msgid "@1 Brick with Mortar Stair"
 msgstr "Лестница из кирпичей с раствором @1"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Basalt"
 msgstr "Базальт"
 
@@ -84,7 +87,10 @@ msgstr "Плита из кирпича и раствора"
 msgid "Brick and Mortar Stair"
 msgstr "Лестница из кирпича и раствора"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Claystone"
 msgstr "Аргиллит"
 
@@ -92,11 +98,17 @@ msgstr "Аргиллит"
 msgid "Combine with another slab"
 msgstr "Соедините с другой плитой"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Conglomerate"
 msgstr "Конгломерат"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Coquina"
 msgstr "Ракушечник"
 
@@ -108,19 +120,31 @@ msgstr "Дробленая известь"
 msgid "Fill with mortar"
 msgstr ""
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Gneiss"
 msgstr "Гнейс"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Granite"
 msgstr "Гранит"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Ironstone"
 msgstr "Железняк"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Jade"
 msgstr "Нефрит"
 
@@ -132,7 +156,10 @@ msgstr "Известковый раствор"
 msgid "Lime Mortar Slab"
 msgstr "Плита с известковым раствором"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Limestone"
 msgstr "Известняк"
 
@@ -184,15 +211,24 @@ msgstr "Кровельная плитка (внутренний угол)"
 msgid "Roof Tile (outer corner)"
 msgstr "Кровельная плитка (внешний угол)"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Sandstone"
 msgstr "Песчаник"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Scoria"
 msgstr "Шлак"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Siltstone"
 msgstr "Алевролит"
 
@@ -1358,6 +1394,10 @@ msgid "Bare Hands"
 msgstr "Голые руки"
 
 #: tools.lua
+msgid "Basalt"
+msgstr "Базальт"
+
+#: tools.lua
 msgid "Cut any wood"
 msgstr "Резать любое дерево"
 
@@ -1394,6 +1434,10 @@ msgid "Flip to stone etcher"
 msgstr "Перевернуть на каменный резчик"
 
 #: tools.lua
+msgid "Granite"
+msgstr "Гранит"
+
+#: tools.lua
 msgid "Iron Axe"
 msgstr "Железный топор"
 
@@ -1412,6 +1456,10 @@ msgstr "Железная кирка"
 #: tools.lua
 msgid "Iron Shovel"
 msgstr "Железная лопата"
+
+#: tools.lua
+msgid "Jade"
+msgstr "Нефрит"
 
 #: tools.lua
 msgid "Place tool for cutting crafts"
@@ -1585,11 +1633,20 @@ msgstr "Деревянные ступеньки"
 #~ msgid "Clay Watering Can with Salt Water"
 #~ msgstr "Глиняная лейка с соленой водой"
 
+#~ msgid "Claystone"
+#~ msgstr "Аргиллит"
+
 #~ msgid "Clear Glass Bottle With Freshwater"
 #~ msgstr "Прозрачная стеклянная бутылка с пресной водой"
 
 #~ msgid "Clear Glass Bottle With Salt Water"
 #~ msgstr "Прозрачная стеклянная бутылка с соленой водой"
+
+#~ msgid "Conglomerate"
+#~ msgstr "Конгломерат"
+
+#~ msgid "Coquina"
+#~ msgstr "Ракушечник"
 
 #~ msgid "Empty Clay Water Pot"
 #~ msgstr "Пустой глиняный горшок для воды"
@@ -1603,11 +1660,29 @@ msgstr "Деревянные ступеньки"
 #~ msgid "Empty Wooden Watering Can"
 #~ msgstr "Пустая деревянная лейка"
 
+#~ msgid "Gneiss"
+#~ msgstr "Гнейс"
+
 #~ msgid "Green Glass Bottle With Freshwater"
 #~ msgstr "Зеленая стеклянная бутылка с пресной водой"
 
 #~ msgid "Green Glass Bottle With Salt Water"
 #~ msgstr "Зеленая стеклянная бутылка с соленой водой"
+
+#~ msgid "Ironstone"
+#~ msgstr "Железняк"
+
+#~ msgid "Limestone"
+#~ msgstr "Известняк"
+
+#~ msgid "Sandstone"
+#~ msgstr "Песчаник"
+
+#~ msgid "Scoria"
+#~ msgstr "Шлак"
+
+#~ msgid "Siltstone"
+#~ msgstr "Алевролит"
 
 #, fuzzy
 #~| msgid "Soup Pot"

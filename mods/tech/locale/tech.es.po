@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 01:44+0200\n"
+"POT-Creation-Date: 2026-09-22 01:50+0200\n"
 "PO-Revision-Date: 2026-09-16 01:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
@@ -68,7 +68,10 @@ msgstr "Losa de Ladrillo de @1 con Mortero "
 msgid "@1 Brick with Mortar Stair"
 msgstr "Escalera de Ladrillo de @1 con Mortero"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Basalt"
 msgstr "Basalto"
 
@@ -84,7 +87,9 @@ msgstr "Losa de Ladrillo con Mortero"
 msgid "Brick and Mortar Stair"
 msgstr "Escalera de Ladrillo con Mortero"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Claystone"
 msgstr "Piedra Arcillosa"
 
@@ -92,11 +97,15 @@ msgstr "Piedra Arcillosa"
 msgid "Combine with another slab"
 msgstr "Combinar con otra losa"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Conglomerate"
 msgstr "Conglomerado"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Coquina"
 msgstr "Coquina"
 
@@ -108,19 +117,31 @@ msgstr "Cal Triturada"
 msgid "Fill with mortar"
 msgstr "Rellenar con mortero"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Gneiss"
 msgstr "Gneis"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Granite"
 msgstr "Granito"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Ironstone"
-msgstr "Piedra Ferruginosa"
+msgstr "Mineral de Hierro"
 
-#: bricks_and_mortar.lua tools.lua
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Jade"
 msgstr "Jade"
 
@@ -132,7 +153,10 @@ msgstr "Mortero de Cal"
 msgid "Lime Mortar Slab"
 msgstr "Losa de Mortero de Cal"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+#, fuzzy
+msgctxt "tech:brick"
 msgid "Limestone"
 msgstr "Piedra Caliza"
 
@@ -188,15 +212,21 @@ msgstr "Tejado (esquina interna)"
 msgid "Roof Tile (outer corner)"
 msgstr "Tejado (esquina externa)"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Sandstone"
 msgstr "Piedra Arenisca"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Scoria"
 msgstr "Escoria"
 
+#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Siltstone"
 msgstr "Piedra Limolita"
 
@@ -1359,6 +1389,10 @@ msgid "Bare Hands"
 msgstr "Manos Desnudas"
 
 #: tools.lua
+msgid "Basalt"
+msgstr "Basalto"
+
+#: tools.lua
 msgid "Cut any wood"
 msgstr "Corta cualquier madera"
 
@@ -1395,6 +1429,10 @@ msgid "Flip to stone etcher"
 msgstr "Cambiar a grabador de piedra"
 
 #: tools.lua
+msgid "Granite"
+msgstr "Granito"
+
+#: tools.lua
 msgid "Iron Axe"
 msgstr "Hacha de Hierro"
 
@@ -1413,6 +1451,10 @@ msgstr "Pico de Hierro"
 #: tools.lua
 msgid "Iron Shovel"
 msgstr "Pala de Hierro"
+
+#: tools.lua
+msgid "Jade"
+msgstr "Jade"
 
 #: tools.lua
 msgid "Place tool for cutting crafts"
@@ -1593,6 +1635,9 @@ msgstr "Escalinata de Madera"
 
 #~ msgid "Green Glass Bottle With Salt Water"
 #~ msgstr "Botella de Vidrio Verde con Agua Salada"
+
+#~ msgid "Ironstone"
+#~ msgstr "Piedra Ferruginosa"
 
 #~ msgid "Status: @1 pot"
 #~ msgstr "Estado: Vasija de @1"
