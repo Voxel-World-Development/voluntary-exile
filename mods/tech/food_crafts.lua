@@ -400,7 +400,7 @@ core.register_node(
         paramtype = "light"
 })
 
----- DOUGHS
+---- DOUGHS AND FERMENTED DOUGHS
 
 -- dough fermentation mechanics
 local dough_yeast_temp_range = {min=15, max=40}
@@ -411,136 +411,174 @@ local dough_infection = ncrafting.dough_infection -- params; player, pos, nodede
 local dough_preserve_metadata = ncrafting.dough_preserve_metadata -- params; pos, oldnode, oldmeta, drops
 local dough_after_place_node = ncrafting.dough_after_place_node -- params; pos, placer, itemstack, pointed_thing
 
-core.register_node(
-    "tech:maraka_dough",  {
-        description = S("Maraka Dough"),
-        tiles = {"tech_dough_strong.png"},
-        stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
-          type = "fixed",
-          fixed = {-4/16, -0.5, -4/16, 4/16, -4/16, 4/16},
-        },
-        groups = {dig_immediate = 3, falling_node=1, dough=1, cake_dough=1,
-              heatable=75, temp_pass=1},
-        sounds = nodes_nature.node_sound_dirt_defaults(),
-        paramtype = "light",
-        _ferment_time = {min=15,max=36},
-        _ferment_temp_range = dough_yeast_temp_range,
-        _ferment_to = "tech:maraka_dough_fermented",
-        on_construct = function(pos)
-            core.get_node_timer(pos):start(ncrafting.ferment_interval)
-        end,
-        on_microbial_infection = dough_infection,
-        on_timer = get_dough_on_timer(),
-        preserve_metadata = dough_preserve_metadata,
-        after_place_node = dough_after_place_node
-})
+local ferm_dough_preserve_metadata = ncrafting.dough_fermented_preserve_metadata -- params; pos, oldnode, oldmeta, drops
 
-core.register_node(
-    "tech:rhuya_dough",  {
-        description = S("Rhuya Dough"),
-        tiles = {"tech_dough.png"},
-        stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
-          type = "fixed",
-          fixed = {-5/16, -0.5, -5/16, 5/16, -4/16, 5/16},
-        },
-        groups = {dig_immediate = 3, falling_node=1, dough=1, cake_dough=1,
-            heatable=75, temp_pass=1},
-        sounds = nodes_nature.node_sound_dirt_defaults(),
-        paramtype = "light",
-        _ferment_time = {min=12,max=30},
-        _ferment_temp_range = dough_yeast_temp_range,
-        _ferment_to = "tech:rhuya_dough_fermented",
-        on_construct = function(pos)
-            core.get_node_timer(pos):start(ncrafting.ferment_interval)
-        end,
-        on_microbial_infection = dough_infection,
-        on_timer = get_dough_on_timer(),
-        preserve_metadata = dough_preserve_metadata,
-        after_place_node = dough_after_place_node
-})
+local dough_to_s = {
+    maraka_dough = S("Maraka Dough"),
+    rhuya_dough = S("Rhuya Dough"),
+    rhuya_wintery_dough = S("Hardy Rhuya Dough"),
+    barszcz_dough = S("Barshocha Dough"),
+    all_dough = S("All-Purpose Dough")
+}
 
-core.register_node(
-    "tech:rhuya_wintery_dough",  {
-        description = S("Hardy Rhuya Dough"),
-        tiles = {"tech_dough_strong.png"},
-        stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
-          type = "fixed",
-          fixed = {-5/16, -0.5, -5/16, 5/16, -4/16, 5/16},
-        },
-        groups = {dig_immediate = 3, falling_node=1, dough=1, bread_dough=1,
-            heatable=75, temp_pass=1},
-        sounds = nodes_nature.node_sound_dirt_defaults(),
-        paramtype = "light",
-        _ferment_time = {min=20,max=46},
-        _ferment_temp_range = dough_yeast_temp_range,
-        _ferment_to = "tech:rhuya_wintery_dough_fermented",
-        on_construct = function(pos)
-            core.get_node_timer(pos):start(ncrafting.ferment_interval)
-        end,
-        on_microbial_infection = dough_infection,
-        on_timer = get_dough_on_timer(0.03), -- 3% chance
-        preserve_metadata = dough_preserve_metadata,
-        after_place_node = dough_after_place_node
-})
+-- register doughs and their fermented version
+-- *`size` is 1 (Maraka) or 2 (others, by default) and defines node_box choice
+-- *`add_groups` is a table of groups to add/modify to defaults settings
+-- `tile` : image of tile for tiles param
+-- `min_t` : minimum ferment time
+-- `max_t` : maximum ferment time
+-- *`chance` optional arg of get_dough_on_timer
+-- *`breads_get_microbes` is a function or nil
+-- *`add_ferment_groups` is a table of groups to add/modify to defaults settings
+local function register_dough(dough_name, size, add_groups, tile,
+    min_t, max_t, chance, breads_get_microbes, add_ferment_groups)
+    local name = "tech:" .. dough_name
+    local def = {
+        description = dough_to_s[dough_name],
 
-core.register_node(
-    "tech:all_dough",  {
-        description = S("All-Purpose Dough"),
-        -- likewise to all-purpose flour, texture must be a mix of regular and strong dough
-        tiles = {"tech_dough_all.png"},
         stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
-          type = "fixed",
-          fixed = {-5/16, -0.5, -5/16, 5/16, -4/16, 5/16},
-        },
         groups = {dig_immediate = 3, falling_node=1, dough=1,
             heatable=75, temp_pass=1},
         sounds = nodes_nature.node_sound_dirt_defaults(),
         paramtype = "light",
-        _ferment_time = {min=14,max=40},
         _ferment_temp_range = dough_yeast_temp_range,
-        _ferment_to = "tech:all_dough_fermented",
+        preserve_metadata = dough_preserve_metadata,
         on_construct = function(pos)
             core.get_node_timer(pos):start(ncrafting.ferment_interval)
         end,
         on_microbial_infection = dough_infection,
-        on_timer = get_dough_on_timer(0.02), -- 2% chance
-        preserve_metadata = dough_preserve_metadata,
-        after_place_node = dough_after_place_node
-})
+        on_timer = get_dough_on_timer(chance),
+        after_place_node = dough_after_place_node,
+        drawtype = "nodebox"
+    }
 
-core.register_node(
-    "tech:barszcz_dough",  {
-        description = S("Barshocha Dough"),
-        tiles = {"tech_dough_strong.png"},
-        stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
+    if size == 1 then
+        def.node_box = {
+          type = "fixed",
+          fixed = {-4/16, -0.5, -4/16, 4/16, -4/16, 4/16},
+        }
+    else
+        def.node_box = {
           type = "fixed",
           fixed = {-5/16, -0.5, -5/16, 5/16, -4/16, 5/16},
-        },
-        groups = {dig_immediate = 3, falling_node=1, dough=1, bread_dough=1,
-            heatable=80, temp_pass=1},
+        }
+    end
+
+    -- add/modify with custom groups
+    if add_groups then
+        for g_name, g_value in pairs(add_groups) do
+            def.groups[g_name] = g_value
+        end
+    end
+
+    -- add/modify with custom def
+    def.tiles = {tile}
+    def._ferment_time = {min=min_t,max=max_t}
+    def._ferment_to = name .. "_fermented"
+
+    -- register dough
+    core.register_node(name, def)
+
+    -- generate fermented version
+    local fermented_def = {
+        -- TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
+        description = S("Fermented @1", def.description),
+        tiles = {tile .. "^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
+        stack_max = EXILE.stack_max_medium * 2,
+        groups = {dig_immediate = 3, falling_node=1, fermented_dough=1,
+            heatable=85, temp_pass=1},
         sounds = nodes_nature.node_sound_dirt_defaults(),
         paramtype = "light",
-        _ferment_time = {min=15,max=40},
-        _ferment_temp_range = dough_yeast_temp_range,
-        _ferment_to = "tech:barszcz_dough_fermented",
-        on_construct = function(pos)
-            core.get_node_timer(pos):start(ncrafting.ferment_interval)
-        end,
-        on_microbial_infection = dough_infection,
-        on_timer = get_dough_on_timer(0.005), -- 0.5% chance
-        preserve_metadata = dough_preserve_metadata,
-        after_place_node = dough_after_place_node
-})
+        preserve_metadata = ferm_dough_preserve_metadata,
+        drawtype = "nodebox"
+    }
+
+    if size == 1 then
+        fermented_def.node_box = {
+          type = "fixed",
+          fixed = {-4/16, -0.5, -4/16, 4/16, -3/16, 4/16},
+        }
+    else
+        fermented_def.node_box = {
+          type = "fixed",
+          fixed = {-5/16, -0.5, -5/16, 5/16, -3/16, 5/16},
+        }
+    end
+
+    fermented_def.breads_get_microbes = breads_get_microbes
+
+    if def.groups.cake_dough then
+        fermented_def.groups.fermented_cake_dough = 1
+    elseif def.groups.bread_dough then
+        fermented_def.groups.bread_dough = 1
+    end
+
+    -- add/modify with custom groups
+    if add_ferment_groups then
+        for g_name, g_value in pairs(add_ferment_groups) do
+            def.groups[g_name] = g_value
+        end
+    end
+
+    -- register fermented version
+    core.register_node(def._ferment_to, fermented_def)
+end
+
+register_dough("maraka_dough",
+    1, --size
+    {cake_dough = 1}, --groups
+    "tech_dough_strong.png", -- tile
+    15, -- min ferment time
+    36, -- max ferment time
+    nil -- default on_timer chance
+)
+
+register_dough("rhuya_dough",
+    2, --size
+    {cake_dough = 1}, --groups
+    "tech_dough.png", -- tile
+    12, -- min ferment time
+    30, -- max ferment time
+    nil -- default on_timer chance
+)
+
+register_dough("rhuya_wintery_dough",
+    2, --size
+    {bread_dough = 1}, --groups
+    "tech_dough_strong.png", -- tile
+    20, -- min ferment time
+    46, -- max ferment time
+    0.03, -- on_timer : 3% chance
+    function(_pos, _oldnode, _nodedef) -- breads_get_microbes
+        return math.random(2,5)
+    end
+)
+
+register_dough("barszcz_dough",
+    2, --size
+    {bread_dough = 1, heatable=80}, --groups
+    "tech_dough_strong.png", -- tile
+    15, -- min ferment time
+    40, -- max ferment time
+    0.005, -- on_timer : 0.5% chance
+    function(_pos, _oldnode, _nodedef) -- breads_get_microbes
+        return math.random(1,6)
+    end,
+    {lye_dough=1, gummy_dough=1, heatable=80} --fermented groups
+)
+
+register_dough("all_dough",
+    2, --size
+    nil, -- no groups added
+    -- likewise to all-purpose flour, texture must be a mix of regular and strong dough
+    "tech_dough_all.png", -- tile
+    14, -- min ferment time
+    40, -- max ferment time
+    0.02, -- on_timer : 2% chance
+    function(_pos, _oldnode, _nodedef) -- breads_get_microbes
+        return math.random(2,4)
+    end
+)
 
 -- YEASTS
 
@@ -550,102 +588,6 @@ ncrafting.register_spreadable_microbe("yeast_dough",{
     groups = {infect_dough = 1}
 })
 
----- FERMENTED DOUGHS
-
-local ferm_dough_preserve_metadata = ncrafting.dough_fermented_preserve_metadata -- params; pos, oldnode, oldmeta, drops
-
-core.register_node(
-    "tech:maraka_dough_fermented",  {
-        description = S("Fermented @1",S("Maraka Dough")),
-        tiles = {"tech_dough_strong.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
-        stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
-          type = "fixed",
-          fixed = {-4/16, -0.5, -4/16, 4/16, -3/16, 4/16},
-        },
-        groups = {dig_immediate = 3, falling_node=1, fermented_dough=1,
-            fermented_cake_dough=1, heatable=85, temp_pass=1},
-        sounds = nodes_nature.node_sound_dirt_defaults(),
-        paramtype = "light",
-        preserve_metadata = ferm_dough_preserve_metadata
-})
-
-core.register_node(
-    "tech:rhuya_dough_fermented",  {
-        description = S("Fermented @1",S("Rhuya Dough")),
-        tiles = {"tech_dough.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
-        stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
-          type = "fixed",
-          fixed = {-5/16, -0.5, -5/16, 5/16, -3/16, 5/16},
-        },
-        groups = {dig_immediate = 3, falling_node=1, fermented_dough=1,
-            fermented_cake_dough=1, heatable=85, temp_pass=1},
-        sounds = nodes_nature.node_sound_dirt_defaults(),
-        paramtype = "light",
-        preserve_metadata = ferm_dough_preserve_metadata
-})
-
-core.register_node(
-    "tech:rhuya_wintery_dough_fermented",  {
-        description = S("Fermented @1",S("Hardy Rhuya Dough")),
-        tiles = {"tech_dough_strong.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
-        stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
-          type = "fixed",
-          fixed = {-5/16, -0.5, -5/16, 5/16, -3/16, 5/16},
-        },
-        groups = {dig_immediate = 3, falling_node=1, fermented_dough=1,
-            fermented_bread_dough=1, heatable=85, temp_pass=1},
-        sounds = nodes_nature.node_sound_dirt_defaults(),
-        paramtype = "light",
-        preserve_metadata = ferm_dough_preserve_metadata,
-        breads_get_microbes = function(_pos, _oldnode, _nodedef)
-            return math.random(2,5)
-        end
-})
-
-core.register_node(
-    "tech:barszcz_dough_fermented",  {
-        description = S("Fermented @1",S("Barshocha Dough")),
-        tiles = {"tech_dough_strong.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
-        stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
-          type = "fixed",
-          fixed = {-5/16, -0.5, -5/16, 5/16, -3/16, 5/16},
-        },
-        groups = {dig_immediate = 3, falling_node=1, fermented_dough=1,
-            fermented_bread_dough=1, lye_dough=1, gummy_dough=1, heatable=80, temp_pass=1},
-        sounds = nodes_nature.node_sound_dirt_defaults(),
-        paramtype = "light",
-        preserve_metadata = ferm_dough_preserve_metadata,
-        breads_get_microbes = function(_pos, _oldnode, _nodedef)
-            return math.random(1,6)
-        end
-})
-
-core.register_node(
-    "tech:all_dough_fermented",  {
-        description = S("Fermented @1",S("All-Purpose Dough")),
-        tiles = {"tech_dough_all.png^tech_dough_aerated_mask.png^tech_yeast_dough_overlay.png"},
-        stack_max = EXILE.stack_max_medium * 2,
-        drawtype = "nodebox",
-        node_box = {
-          type = "fixed",
-          fixed = {-5/16, -0.5, -5/16, 5/16, -3/16, 5/16},
-        },
-        groups = {dig_immediate = 3, falling_node=1, fermented_dough=1, heatable=85, temp_pass=1},
-        sounds = nodes_nature.node_sound_dirt_defaults(),
-        paramtype = "light",
-        preserve_metadata = ferm_dough_preserve_metadata,
-        breads_get_microbes = function(_pos, _oldnode, _nodedef)
-            return math.random(2,4)
-        end
-})
 
 ---- BREADS
 

@@ -727,6 +727,7 @@ msgstr "Ikippehefe"
 msgid "Infect Dough"
 msgstr "zu Teig hinzugeben"
 
+#. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
 #, fuzzy
 #| msgid "@1 Fermented"
 msgid "Fermented @1"

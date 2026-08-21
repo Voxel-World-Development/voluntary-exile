@@ -746,8 +746,7 @@ msgstr "Levain Ikippe"
 msgid "Infect Dough"
 msgstr "Ensemencer la pâte"
 
-#, fuzzy
-#| msgid "@1 Fermented"
+#. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
 msgid "Fermented @1"
 msgstr "@1 fermentée"
 
