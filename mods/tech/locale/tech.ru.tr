@@ -59,8 +59,8 @@ Gneiss=Гнейс
 Jade=Нефрит
 
 # chairs.lua
-Sitting Mat=Коврик для сидения
-Stool=Лавка
+Sitting Mat=
+Stool=
 
 # clothing.lua
 Woven Hat=Вязаная шляпа
@@ -80,11 +80,11 @@ Light Fabric Tunic=Туника из легкой ткани
 Thick Fabric Tunic=Туника из плотной ткани
 
 # cooking_pot.lua
-Bowl of @1 Soup=Миска с супом из @1
-Bowl of @1 Stew=Миска с похлёбкой из @1
-Bowl of @1=Миска с @1
-Empty Bowl=Пустая миска
-Bowl=Миска
+Bowl of @1 Soup=
+Bowl of @1 Stew=
+Bowl of @1=
+Empty Bowl=
+Bowl=
 Water=Вода
 Contents: @1=Содержимое: @1
 Status: @1 pot (finished)=Статус: Готов - @1
@@ -95,12 +95,12 @@ This pot is full and heavy. Spill it?=Этот горшок полный и тя
 Unprepared Pot=Неподготовленный горшок
 Contents: <EMPTY>=Содержимое: <ПУСТО>
 Note: Add water to pot to make soup=Примечание: Добавьте воды в горшок, чтобы приготовить суп
-Note: Use a Bowl to Get!=Примечание: используйте миску, чтобы взять суп.
-Leftover: @1%=Осталось: @1%
+Note: Use a Bowl to Get!=
+Leftover: @1%=
 Soup Pot=Горшок для супа
 Note: Add food to the pot to make soup=Примечание: Добавьте продукты в горшок, чтобы приготовить суп
 Cooking Pot (unfired)=Горшок для приготовления пищи (необожженный)
-Bowl (unfired)=Миска (необожженная)
+Bowl (unfired)=
 
 # craft-stations.lua
 # Craft station:
@@ -157,9 +157,9 @@ Clear Glass Trapdoor=Люк из прозрачного стекла
 
 # drugs.lua
 Herbal Medicine=Травы
-Eat=Съесть
+Eat=Есть
 Tiku (stimulant)=Тику (стимулятор)
-Vinegar=Уксус
+Vinegar=
 Tang Vinegar=Танговый уксус
 Tang Vinegar with Mother=Танговый уксус с маткой
 Mother of Tang=Матка Танга
@@ -231,11 +231,11 @@ Mashed Anperla (uncooked)=Пюре из анперлы (не приготовл�
 Mashed Anperla=Пюре из анперлы
 Burned Anperla=Сгоревшая анперла
 # groups of flours / doughs:
-Flour=Мука
-Bread Flour=Мука для хлеба
+Flour=
+Bread Flour=
 Cake Flour=
-Dough=Тесто
-Bread Dough=Тесто для хлеба
+Dough=
+Bread Dough=
 Cake Dough=
 Raw Rhuya Flour=Необработанная мука из руйи
 Rhuya Flour=Мука из руйи
@@ -248,17 +248,17 @@ Cured Barshocha Flour=
 Maraka Dough=Тесто из марака
 Rhuya Dough=Тесто из руйи
 Hardy Rhuya Dough=Тесто из зимней руйи
-All-Purpose Dough=Универсальная мука
+All-Purpose Dough=
 Barshocha Dough=
 Ikippe Yeast=Дрожжи Икиппе
 Infect Dough=
 Fermented @1=Ферментированное @1
 Black Bread=Черный хлеб
 Crumbly Bread=Рассыпчатый хлеб
-Unleavened Bread=Бездрожжевой хлеб
+Unleavened Bread=
 Fluffy Unleavened Bread=
-Basic Crackerbread=Простая лепёшка
-Soft Bread=Мягкий хлеб
+Basic Crackerbread=
+Soft Bread=
 Burned Bread=Подгоревший хлеб
 Cracked Egg=Разбитое яйцо
 Fried Egg=Яичница
@@ -337,7 +337,7 @@ Status: @1=Состояние: @1
 
 # plant_crafts.lua
 Stick=Палка
-Plant Fibre=Растительное волокно
+Plant Fibre=
 Vegetable Oil=Растительное масло
 
 # pottery.lua
@@ -368,21 +368,21 @@ Flat Surface=Плоская поверхность
 Stone Knife=Каменный нож
 Cut plants faster than bare hands=Срезайте растения быстрее, чем голыми руками
 Flip to stone etcher=Перевернуть на каменный резчик
-Place tool for cutting crafts=Положить инструмент для обработки резанием
+Place tool for cutting crafts=
 Placed Stone Knife=Каменный нож
 Digging Stick=Палка для копания
 Dig hard earth=Копайте твердую землю
 Till soil slowly=Медленно обрабатывайте почву
-Place tool for farming crafts=Положить инструмент для обработки растений
+Place tool for farming crafts=
 Placed Digging Stick=Палка для копания
 @1 Adze=Лопатка @1
 Cut softwood logs=Рубка бревен мягких пород древесины
-Place tool for woodworking crafts=Положить инструмент для деревообработки
+Place tool for woodworking crafts=
 Placed @1 adze=Лопатка @1
 @1 Hammer=Молоток @1
 Strike=Ударить
 Stun animals=Оглушать животных
-Place tool for hammering crafts=Положить инструмент для обработки ударением
+Place tool for hammering crafts=
 Placed @1 Hammer=Молоток @1
 Stone Club=Каменная дубина
 Iron Axe=Железный топор
@@ -404,25 +404,25 @@ Placed Iron Hoe=Железная мотыга
 Torch=Факел
 
 # ucsigns.lua
-Signs=Таблички
-@1 Sign=Табличка из @1
-Oiled Sign=Лакированая деревянная табличка
-Iron Sign=Железная табличка
+Signs=
+@1 Sign=
+Oiled Sign=
+Iron Sign=
 
 # waterworking.lua
-Empty Clay Water Pot=Пустой глиняный горшок для воды
-Empty Clay Watering Can=Пустая глиняная лейка
-Empty Wooden Water Pot=Пустой деревянный горшок для воды
-Empty Wooden Watering Can=Пустая деревянная лейка
+Empty Clay Water Pot=
+Empty Clay Watering Can=
+Empty Wooden Water Pot=
+Empty Wooden Watering Can=
 # group:
-Water Pot=Горшок для воды
+Water Pot=
 # Filled with Freshwater:
 Clay Water Pot with Freshwater=Глиняный горшок с пресной водой
 Wooden Water Pot with Freshwater=Деревянный горшок с пресной водой
 # Filled with Salt Water:
 Clay Water Pot with Salt Water=Глиняный горшок с соленой водой
 Wooden Water Pot with Salt Water=Деревянный горшок с соленой водой
-Salty Clay Water Pot=Горшок для воды с солью
+Salty Clay Water Pot=
 # Watering can:
 Clay Watering Can with Freshwater=Глиняная лейка с пресной водой
 Clay Watering Can with Salt Water=Глиняная лейка с соленой водой
