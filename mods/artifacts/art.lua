@@ -6,7 +6,6 @@
 ------------------------------------
 
 local S = artifacts.S
-local NS = function(s) return s end
 
 local c_alpha = EXILE.compat_alpha
 
@@ -311,19 +310,25 @@ local arch_mother = {
 -------------------------------------
 --Register scultpure
 
+local materials = {
+        moon_glass = S("Moon Glass"),
+        gold = S("Gold"),
+        jade = S("Jade"),
+}
+
 local list = {
-    {"mg_bloom", NS("Moon Glass"), "artifacts_moon_glass.png", bloom, 2},
-    {"mg_dancers", "Moon Glass", "artifacts_moon_glass.png", dancers, 2},
-    {"mg_bonsai", "Moon Glass", "artifacts_moon_glass.png", bonsai, 2},
+    {"mg_bloom", "moon_glass", "artifacts_moon_glass.png", bloom, 2},
+    {"mg_dancers", "moon_glass", "artifacts_moon_glass.png", dancers, 2},
+    {"mg_bonsai", "moon_glass", "artifacts_moon_glass.png", bonsai, 2},
 
-    {"j_axeman", NS("Jade"), "nodes_nature_jade.png", axeman, 2},
-    {"j_dragon_head", "Jade", "nodes_nature_jade.png", dragon_head, 2},
-    {"j_skull_head", "Jade", "nodes_nature_jade.png", skull_head, 2},
+    {"j_axeman", "jade", "nodes_nature_jade.png", axeman, 2},
+    {"j_dragon_head", "jade", "nodes_nature_jade.png", dragon_head, 2},
+    {"j_skull_head", "jade", "nodes_nature_jade.png", skull_head, 2},
 
-    {"g_arch_judge", NS("Gold"), "artifacts_gold.png", arch_judge, 2},
-    {"g_arch_beast", "Gold", "artifacts_gold.png", arch_beast, 2},
-    {"g_arch_trickster", "Gold", "artifacts_gold.png", arch_trickster, 2},
-    {"g_arch_mother", "Gold", "artifacts_gold.png", arch_mother, 2},
+    {"g_arch_judge", "gold", "artifacts_gold.png", arch_judge, 2},
+    {"g_arch_beast", "gold", "artifacts_gold.png", arch_beast, 2},
+    {"g_arch_trickster", "gold", "artifacts_gold.png", arch_trickster, 2},
+    {"g_arch_mother", "gold", "artifacts_gold.png", arch_mother, 2},
 
 }
 
@@ -339,17 +344,17 @@ for i in ipairs(list) do
     local sunlight_propagates = false
     local light = 0
     local alpha = c_alpha.clip
-    if material == "Moon Glass" then
+    if material == "moon_glass" then
         sound = nodes_nature.node_sound_glass_defaults()
         sunlight_propagates = true
         light = 5
         alpha = c_alpha.blend
-    elseif material == "Gold" then
+    elseif material == "gold" then
         tech.node_sound_metal_defaults()
     end
 
     core.register_node("artifacts:sculpture_"..name, {
-            description = S("@1 Sculpture",S(material)),
+            description = S("@1 Sculpture", materials[material]),
             tiles = {texture},
             stack_max = EXILE.stack_max_bulky *2,
             light_source = light,
