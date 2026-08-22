@@ -1495,12 +1495,14 @@ msgid "Signs"
 msgstr "Таблички"
 
 #: waterworking.lua
+#, fuzzy
 msgid "Clay Water Pot"
-msgstr ""
+msgstr "Глиняный горшок для воды"
 
 #: waterworking.lua
+#, fuzzy
 msgid "Clay Watering Can"
-msgstr ""
+msgstr "Глиняная лейка"
 
 #: waterworking.lua
 msgid "Clear Glass Bottle"
@@ -1529,12 +1531,14 @@ msgid "Water Pot"
 msgstr "Горшок для воды"
 
 #: waterworking.lua
+#, fuzzy
 msgid "Wooden Water Pot"
-msgstr ""
+msgstr "Деревянный горшок для воды"
 
 #: waterworking.lua
+#, fuzzy
 msgid "Wooden Watering Can"
-msgstr ""
+msgstr "Деревянная лейка"
 
 #: woodworking.lua
 msgid "Wooden Floor Boards"
