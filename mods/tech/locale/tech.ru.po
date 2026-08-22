@@ -235,11 +235,11 @@ msgstr ""
 
 #: chairs.lua
 msgid "Sitting Mat"
-msgstr ""
+msgstr "Коврик для сидения"
 
 #: chairs.lua
 msgid "Stool"
-msgstr ""
+msgstr "Лавка"
 
 #: clothing.lua
 msgid "Light Fabric Cape"
@@ -316,12 +316,12 @@ msgstr ""
 #. TR: name of the group description for bowls
 #: cooking_pot.lua
 msgid "Bowl"
-msgstr ""
+msgstr "Миска"
 
 #. TR: description of unfired bowl
 #: cooking_pot.lua
 msgid "Bowl (unfired)"
-msgstr ""
+msgstr "Миска (необожженная)"
 
 #. TR: @1 is soup or stew description
 #. example: "Bowl of Zufani Soup"
@@ -329,15 +329,17 @@ msgstr ""
 #. example of @1 : "Marshman's Salad"
 #: cooking_pot.lua
 msgid "Bowl of @1"
-msgstr ""
+msgstr "Миска с @1"
 
 #: cooking_pot.lua
+#, fuzzy
 msgid "Bowl of Soup"
-msgstr ""
+msgstr "Миска с супом"
 
 #: cooking_pot.lua
+#, fuzzy
 msgid "Bowl of Stew"
-msgstr ""
+msgstr "Миска с похлёбкой"
 
 #. TR: content of cooking pot is empty
 #: cooking_pot.lua
@@ -374,7 +376,7 @@ msgstr "Горшок для приготовления пищи (необожж�
 
 #: cooking_pot.lua
 msgid "Empty Bowl"
-msgstr ""
+msgstr "Пустая Миска"
 
 #: cooking_pot.lua
 #, fuzzy
@@ -384,7 +386,7 @@ msgstr "Наполненные и готовые к приготовлению"
 #. TR: leftover is what is left in the pot as % of soup/stew
 #: cooking_pot.lua
 msgid "Leftover: @1%"
-msgstr ""
+msgstr "Осталось: @1%"
 
 #: cooking_pot.lua
 msgid "Note: Add food to the pot to make soup"
@@ -397,7 +399,7 @@ msgstr "Примечание: Добавьте воды в горшок, что�
 #. TR: display to the player that a bowl is needed to get the soup/stew from the cooking pot
 #: cooking_pot.lua
 msgid "Note: Use a Bowl to Get!"
-msgstr ""
+msgstr "Примечание: используйте миску, чтобы взять суп."
 
 #: cooking_pot.lua
 msgid "Soup Pot"
@@ -433,7 +435,6 @@ msgid "Basalt Grinding Stone"
 msgstr "Базальтовый шлифовальный камень"
 
 #: craft_stations.lua
-#, fuzzy
 msgid "Basalt Mortar and pestle"
 msgstr "Базальт Ступка и пестик"
 
@@ -475,9 +476,8 @@ msgid "Granite Grinding Stone"
 msgstr "Гранитный шлифовальный камень"
 
 #: craft_stations.lua
-#, fuzzy
 msgid "Granite Mortar and pestle"
-msgstr "Гранит ступка и пестик"
+msgstr "Гранит Ступка и пестик"
 
 #: craft_stations.lua
 msgid "Grinding Spot"
@@ -500,7 +500,6 @@ msgid "Limestone Grinding Stone"
 msgstr "Известковый шлифовальный камень"
 
 #: craft_stations.lua
-#, fuzzy
 msgid "Limestone Mortar and pestle"
 msgstr "Известняк Ступка и пестик"
 
@@ -618,7 +617,7 @@ msgstr "Выпить"
 
 #: drugs.lua food_crafts.lua
 msgid "Eat"
-msgstr "Есть"
+msgstr "Съесть"
 
 #: drugs.lua
 msgid "Herbal Medicine"
@@ -654,7 +653,7 @@ msgstr "Тику (стимулятор)"
 
 #: drugs.lua
 msgid "Vinegar"
-msgstr ""
+msgstr "Уксус"
 
 #: earthen_building.lua
 msgid "Drystack"
@@ -830,19 +829,19 @@ msgstr "Блок древесной золы"
 
 #: food_crafts.lua
 msgid "All-Purpose Dough"
-msgstr ""
+msgstr "Тесто из универсальной муки"
 
 #: food_crafts.lua
 msgid "All-Purpose Flour"
-msgstr ""
+msgstr "Универсальная мука"
 
 #: food_crafts.lua
 msgid "Barshocha Dough"
-msgstr ""
+msgstr "Тесто из баршоча"
 
 #: food_crafts.lua
 msgid "Basic Crackerbread"
-msgstr ""
+msgstr "Простая лепёшка"
 
 #: food_crafts.lua
 msgid "Bitter Maraka Flour"
@@ -854,11 +853,11 @@ msgstr "Черный хлеб"
 
 #: food_crafts.lua
 msgid "Bread Dough"
-msgstr ""
+msgstr "Тесто для хлеба"
 
 #: food_crafts.lua
 msgid "Bread Flour"
-msgstr ""
+msgstr "Мука для хлеба"
 
 #: food_crafts.lua
 msgid "Burned Anperla"
@@ -878,11 +877,11 @@ msgstr "Подгоревшая мука из руйи"
 
 #: food_crafts.lua
 msgid "Cake Dough"
-msgstr ""
+msgstr "Тесто для выпечки"
 
 #: food_crafts.lua
 msgid "Cake Flour"
-msgstr ""
+msgstr "Мука для выпечки"
 
 #: food_crafts.lua
 msgid "Cooked Anperla Tuber"
@@ -898,11 +897,11 @@ msgstr "Рассыпчатый хлеб"
 
 #: food_crafts.lua
 msgid "Cured Barshocha Flour"
-msgstr ""
+msgstr "Обработанная мука из баршоча"
 
 #: food_crafts.lua
 msgid "Dough"
-msgstr ""
+msgstr "Тесто"
 
 #. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
 #: food_crafts.lua
@@ -911,11 +910,11 @@ msgstr "Ферментированное @1"
 
 #: food_crafts.lua
 msgid "Flour"
-msgstr ""
+msgstr "Мука"
 
 #: food_crafts.lua
 msgid "Fluffy Unleavened Bread"
-msgstr ""
+msgstr "Мягкий бездрожжевой хлеб"
 
 #: food_crafts.lua
 msgid "Fried Egg"
@@ -939,11 +938,11 @@ msgstr ""
 
 #: food_crafts.lua
 msgid "Maraka Cake"
-msgstr "Торт из марака"
+msgstr "Лепёшка из марака"
 
 #: food_crafts.lua
 msgid "Maraka Cake Burned"
-msgstr "Сгоревший торт из марака"
+msgstr "Сгоревшая лепёшка из марака"
 
 #: food_crafts.lua
 msgid "Maraka Dough"
@@ -987,19 +986,19 @@ msgstr ""
 
 #: food_crafts.lua
 msgid "Soft Bread"
-msgstr ""
+msgstr "Мягкий хлеб"
 
 #: food_crafts.lua
 msgid "Unbaked Maraka Cake"
-msgstr "Невыпеченный торт из марака"
+msgstr "Невыпеченная лепёшка из марака"
 
 #: food_crafts.lua
 msgid "Uncured Barshocha Flour"
-msgstr ""
+msgstr "Необработанная мука из баршоча"
 
 #: food_crafts.lua
 msgid "Unleavened Bread"
-msgstr ""
+msgstr "Бездрожжевой хлеб"
 
 #: glassworking.lua
 msgid "Burnt Wood with Potash"
@@ -1253,7 +1252,7 @@ msgstr "Состояние: @1"
 
 #: plant_crafts.lua
 msgid "Plant Fibre"
-msgstr ""
+msgstr "Растительное волокно"
 
 #: plant_crafts.lua
 msgid "Stick"
@@ -1401,19 +1400,19 @@ msgstr "Железная лопата"
 
 #: tools.lua
 msgid "Place tool for cutting crafts"
-msgstr ""
+msgstr "Положить инструмент для обработки резанием"
 
 #: tools.lua
 msgid "Place tool for farming crafts"
-msgstr ""
+msgstr "Положить инструмент для обработки растений"
 
 #: tools.lua
 msgid "Place tool for hammering crafts"
-msgstr ""
+msgstr "Положить инструмент для обработки ударением"
 
 #: tools.lua
 msgid "Place tool for woodworking crafts"
-msgstr ""
+msgstr "Положить инструмент для деревообработки"
 
 #: tools.lua
 msgid "Placed @1 Hammer"
@@ -1481,19 +1480,19 @@ msgstr "Факел"
 
 #: ucsigns.lua
 msgid "@1 Sign"
-msgstr ""
+msgstr "Табличка из @1"
 
 #: ucsigns.lua
 msgid "Iron Sign"
-msgstr ""
+msgstr "Железная табличка"
 
 #: ucsigns.lua
 msgid "Oiled Sign"
-msgstr ""
+msgstr "Лакированая деревянная табличка"
 
 #: ucsigns.lua
 msgid "Signs"
-msgstr ""
+msgstr "Таблички"
 
 #: waterworking.lua
 msgid "Clay Water Pot"
@@ -1509,7 +1508,7 @@ msgstr "Прозрачная стеклянная бутылка"
 
 #: waterworking.lua
 msgid "Freshwater"
-msgstr ""
+msgstr "Пресной водой"
 
 #: waterworking.lua
 msgid "Green Glass Bottle"
@@ -1517,17 +1516,17 @@ msgstr "Зеленая стеклянная бутылка"
 
 #: waterworking.lua
 msgid "Salt Water"
-msgstr ""
+msgstr "Соленой водой"
 
 #. TR: Clay Water Pot that contained salty water that evaporated from it
 #. The salt can then be collected from it
 #: waterworking.lua
 msgid "Salty Clay Water Pot"
-msgstr ""
+msgstr "Горшок для воды с солью"
 
 #: waterworking.lua
 msgid "Water Pot"
-msgstr ""
+msgstr "Горшок для воды"
 
 #: waterworking.lua
 msgid "Wooden Water Pot"
@@ -1548,12 +1547,6 @@ msgstr "Деревянная лестница"
 #: woodworking.lua
 msgid "Wooden Stairs"
 msgstr "Деревянные ступеньки"
-
-#~ msgid " Mortar and Pestle"
-#~ msgstr " Ступка и пестик"
-
-#~ msgid "Basalt Mortar and Pestle"
-#~ msgstr "Базальт Ступка и пестик"
 
 #~ msgid "Blocks"
 #~ msgstr "Блоки"
@@ -1579,20 +1572,23 @@ msgstr "Деревянные ступеньки"
 #~ msgid "Clear Glass Bottle With Salt Water"
 #~ msgstr "Прозрачная стеклянная бутылка с соленой водой"
 
-#~ msgid "Empty "
-#~ msgstr "Пустой "
+#~ msgid "Empty Clay Water Pot"
+#~ msgstr "Пустой глиняный горшок для воды"
 
-#~ msgid "Granite Mortar and Pestle"
-#~ msgstr "Гранит Ступка и пестик"
+#~ msgid "Empty Clay Watering Can"
+#~ msgstr "Пустая глиняная лейка"
+
+#~ msgid "Empty Wooden Water Pot"
+#~ msgstr "Пустой деревянный горшок для воды"
+
+#~ msgid "Empty Wooden Watering Can"
+#~ msgstr "Пустая деревянная лейка"
 
 #~ msgid "Green Glass Bottle With Freshwater"
 #~ msgstr "Зеленая стеклянная бутылка с пресной водой"
 
 #~ msgid "Green Glass Bottle With Salt Water"
 #~ msgstr "Зеленая стеклянная бутылка с соленой водой"
-
-#~ msgid "Limestone Mortar and Pestle"
-#~ msgstr "Известняк Ступка и пестик"
 
 #, fuzzy
 #~| msgid "Soup Pot"
@@ -1623,9 +1619,3 @@ msgstr "Деревянные ступеньки"
 
 #~ msgid "Wooden Watering Can with Salt Water"
 #~ msgstr "Деревянная лейка с соленой водой"
-
-#~ msgid "alignment tool"
-#~ msgstr "Инструмент выравнивания"
-
-#~ msgid "lever"
-#~ msgstr "Рычаг"
