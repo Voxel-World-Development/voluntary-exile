@@ -1368,21 +1368,27 @@ msgstr "Coffre en bois"
 msgid "Woven Storage Basket"
 msgstr "Panier de stockage tissé"
 
+#. TR: @1 is a material like "Basalt"
+#. ex of full string: "Basalt Adze"
 #: tools.lua
 msgid "@1 Adze"
-msgstr "Herminette en @1"
+msgstr "Herminette @1"
 
+#. TR: @1 is a material like "Basalt"
+#. ex of full string: "Basalt Hammer"
 #: tools.lua
 msgid "@1 Hammer"
-msgstr "Marteau en @1"
+msgstr "Marteau @1"
 
 #: tools.lua
 msgid "Bare Hands"
 msgstr "Mains nues"
 
+#. TR: to be used in "Basalt Adze" and "Placed Basalt Adze"
+#. TR: to be used in "Basalt Hammer" and "Placed Basalt Hammer"
 #: tools.lua
 msgid "Basalt"
-msgstr "basalte"
+msgstr "en basalte"
 
 #: tools.lua
 msgid "Cut any wood"
@@ -1420,9 +1426,11 @@ msgstr "Surface plane"
 msgid "Flip to stone etcher"
 msgstr "Retourner pour graver avec"
 
+#. TR: to be used in "Granite Adze" and "Placed Granite Adze"
+#. TR: to be used in "Granite Hammer" and "Placed Granite Hammer"
 #: tools.lua
 msgid "Granite"
-msgstr "granite"
+msgstr "en granite"
 
 #: tools.lua
 msgid "Iron Axe"
@@ -1444,9 +1452,10 @@ msgstr "Pioche en fer"
 msgid "Iron Shovel"
 msgstr "Pelle en fer"
 
+#. TR: to be used in "Jade Adze" and "Placed Jade Adze"
 #: tools.lua
 msgid "Jade"
-msgstr "jade"
+msgstr "en jade"
 
 #: tools.lua
 msgid "Place tool for cutting crafts"
@@ -1464,13 +1473,17 @@ msgstr "Placer l'outil pour marteler"
 msgid "Place tool for woodworking crafts"
 msgstr "Placer l'outil pour la menuiserie"
 
+#. TR: @1 is a material like "Basalt"
+#. ex of full string: "Placed Basalt Hammer"
 #: tools.lua
 msgid "Placed @1 Hammer"
-msgstr "Marteau en @1 placé"
+msgstr "Marteau @1 placé"
 
+#. TR: @1 is a material like "Basalt"
+#. ex of full string: "Placed Basalt Adze"
 #: tools.lua
 msgid "Placed @1 adze"
-msgstr "Herminette en @1 placée"
+msgstr "Herminette @1 placée"
 
 #: tools.lua
 msgid "Placed Digging Stick"

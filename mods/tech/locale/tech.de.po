@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 01:50+0200\n"
+"POT-Creation-Date: 2026-09-22 02:44+0200\n"
 "PO-Revision-Date: 2026-09-16 01:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
@@ -1378,10 +1378,14 @@ msgstr "Holztruhe"
 msgid "Woven Storage Basket"
 msgstr "Webvorratskorb"
 
+#. TR: @1 is a material like "Basalt"
+#. ex of full string: "Basalt Adze"
 #: tools.lua
 msgid "@1 Adze"
 msgstr "@1dechsel"
 
+#. TR: @1 is a material like "Basalt"
+#. ex of full string: "Basalt Hammer"
 #: tools.lua
 msgid "@1 Hammer"
 msgstr "@1hammer"
@@ -1390,6 +1394,8 @@ msgstr "@1hammer"
 msgid "Bare Hands"
 msgstr "Bloße Hände"
 
+#. TR: to be used in "Basalt Adze" and "Placed Basalt Adze"
+#. TR: to be used in "Basalt Hammer" and "Placed Basalt Hammer"
 #: tools.lua
 msgid "Basalt"
 msgstr "Basalt"
@@ -1430,6 +1436,8 @@ msgstr "Ebene Fläche"
 msgid "Flip to stone etcher"
 msgstr "Zum Steinkratzer umwandeln"
 
+#. TR: to be used in "Granite Adze" and "Placed Granite Adze"
+#. TR: to be used in "Granite Hammer" and "Placed Granite Hammer"
 #: tools.lua
 msgid "Granite"
 msgstr "Granit"
@@ -1454,6 +1462,7 @@ msgstr "Eisenspitzhacke"
 msgid "Iron Shovel"
 msgstr "Eisenschaufel"
 
+#. TR: to be used in "Jade Adze" and "Placed Jade Adze"
 #: tools.lua
 msgid "Jade"
 msgstr "Jade"
@@ -1474,10 +1483,14 @@ msgstr "Werkzeug platzieren für Hammerarbeiten"
 msgid "Place tool for woodworking crafts"
 msgstr "Werkzeug platzieren für Holzbearbeitung"
 
+#. TR: @1 is a material like "Basalt"
+#. ex of full string: "Placed Basalt Hammer"
 #: tools.lua
 msgid "Placed @1 Hammer"
 msgstr "Platzierter @1hammer"
 
+#. TR: @1 is a material like "Basalt"
+#. ex of full string: "Placed Basalt Adze"
 #: tools.lua
 msgid "Placed @1 adze"
 msgstr "Platzierte @1dechsel"

@@ -511,6 +511,8 @@ local function register_adze(suffix, def)
     -- register tool
     core.register_tool(
         name, {
+            -- TR: @1 is a material like "Basalt"
+            -- ex of full string: "Basalt Adze"
             description = S("@1 Adze", def.description),
             inventory_image = "tech_tool_adze_" .. suffix .. ".png",
             tool_capabilities = {
@@ -540,6 +542,8 @@ local function register_adze(suffix, def)
     -- register placed
     core.register_node(
         name.."_placed", {
+            -- TR: @1 is a material like "Basalt"
+            -- ex of full string: "Placed Basalt Adze"
             description = S("Placed @1 adze", def.description),
             inventory_image = "tech_tool_adze_"..suffix..".png",
             exile_crafting = {
@@ -590,16 +594,19 @@ local function register_adze(suffix, def)
 end
 -- less uses than granite bc softer stone
 register_adze("basalt", {
+    -- TR: to be used in "Basalt Adze" and "Placed Basalt Adze"
     description = S("Basalt"),
     uses = {choppy = 0.9, snappy = 0.7, crumbly = 0.9}
 })
 -- more uses than granite
 register_adze("jade", {
+    -- TR: to be used in "Jade Adze" and "Placed Jade Adze"
     description = S("Jade"),
     uses = {choppy = 1.5}
 })
 -- best for chopping
 register_adze("granite", {
+    -- TR: to be used in "Granite Adze" and "Placed Granite Adze"
     description = S("Granite"),
     uses = {snappy = 0.8}
 })
@@ -631,6 +638,8 @@ local function register_hammer(suffix, desc)
     local name = "tech:hammer_"..suffix -- used in tool registration, placed, and recipe
     core.register_tool(
     name, {
+        -- TR: @1 is a material like "Basalt"
+        -- ex of full string: "Basalt Hammer"
         description = S("@1 Hammer", desc),
         inventory_image = "tech_tool_hammer_" .. suffix .. ".png",
         tool_capabilities = {
@@ -670,6 +679,8 @@ local function register_hammer(suffix, desc)
     -- register placed
     core.register_node(
         name.."_placed", {
+            -- TR: @1 is a material like "Basalt"
+            -- ex of full string: "Placed Basalt Hammer"
             description = S("Placed @1 Hammer", desc),
         inventory_image = "tech_tool_hammer_" .. suffix .. ".png",
         exile_crafting = {
@@ -721,7 +732,10 @@ local function register_hammer(suffix, desc)
     })
 end
 -- basalt and granite hammer
+
+-- TR: to be used in "Basalt Hammer" and "Placed Basalt Hammer"
 register_hammer("basalt", S("Basalt"))
+-- TR: to be used in "Granite Hammer" and "Placed Granite Hammer"
 register_hammer("granite", S("Granite"))
 
 
