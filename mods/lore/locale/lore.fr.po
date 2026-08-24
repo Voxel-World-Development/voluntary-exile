@@ -1,0 +1,2580 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Exile/lore 0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-11 20:34+0200\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Poedit 3.2.2\n"
+
+#: bio_gen.lua
+msgid ""
+"\n"
+" @1 and @2,\n"
+" @3 had lived @4 life,\n"
+" until one day @5 @6...."
+msgstr ""
+"\n"
+" @1 et @2,\n"
+" @3 vivait @4,\n"
+" jusqu'à ce qu'un jour @5 @6...."
+
+#: bio_gen.lua
+msgid "Adventurous"
+msgstr "Aventureux(se)"
+
+#: bio_gen.lua
+msgid "Argumentative"
+msgstr "Querelleur(se)"
+
+#: bio_gen.lua
+msgid "Calm"
+msgstr "Calme"
+
+#: bio_gen.lua
+msgid "Careless"
+msgstr "Négligent(e)"
+
+#: bio_gen.lua
+msgid "Complacent"
+msgstr "Complaisant(e)"
+
+#: bio_gen.lua
+msgid "Conventional"
+msgstr "Conventionnel(le)"
+
+#: bio_gen.lua
+msgid "Critical"
+msgstr "Critique"
+
+#: bio_gen.lua
+msgid "Cynical"
+msgstr "Cynique"
+
+#: bio_gen.lua
+msgid "Disorganized"
+msgstr "Désorganisé(e)"
+
+#: bio_gen.lua
+msgid "Dutiful"
+msgstr "Ayant le sens du devoir"
+
+#: bio_gen.lua
+msgid "Expressive"
+msgstr "Expressif(ve)"
+
+#: bio_gen.lua
+msgid "Goal-driven"
+msgstr "Ayant les dents longues"
+
+#: bio_gen.lua
+msgid "Good-natured"
+msgstr "De bonne nature"
+
+#: bio_gen.lua
+msgid "Gregarious"
+msgstr "Grégaire"
+
+#: bio_gen.lua
+msgid "Gullible"
+msgstr "Crédule"
+
+#: bio_gen.lua
+msgid "Imaginative"
+msgstr "Imaginatif(ve)"
+
+#: bio_gen.lua
+msgid "Impulsive"
+msgstr "Impulsif(ve)"
+
+#: bio_gen.lua
+msgid "Moody"
+msgstr "Lunatique"
+
+#: bio_gen.lua
+msgid "Neurotic"
+msgstr "Névrosé(e)"
+
+#: bio_gen.lua
+msgid "Organized"
+msgstr "Organisé(e)"
+
+#: bio_gen.lua
+msgid "Outgoing"
+msgstr "Extraverti(e)"
+
+#: bio_gen.lua
+msgid "Paranoid"
+msgstr "Paranoïaque"
+
+#: bio_gen.lua
+msgid "Pleasant"
+msgstr "Agréable"
+
+#: bio_gen.lua
+msgid "Practical"
+msgstr "Terre à terre"
+
+#: bio_gen.lua
+msgid "Precise"
+msgstr "Précis(e)"
+
+#: bio_gen.lua
+msgid "Quiet"
+msgstr "Calme"
+
+#: bio_gen.lua
+msgid "Rebellious"
+msgstr "Rebelle"
+
+#: bio_gen.lua
+msgid "Reserved"
+msgstr "Réservé(e)"
+
+#: bio_gen.lua
+msgid "Self-satisfied"
+msgstr "Satisfait(e) de soi"
+
+#: bio_gen.lua
+msgid "Shy"
+msgstr "Timide"
+
+#: bio_gen.lua
+msgid "Slapdash"
+msgstr "Brouillon(ne)"
+
+#: bio_gen.lua
+msgid "Sociable"
+msgstr "Sociable"
+
+#: bio_gen.lua
+msgid "Soft-hearted"
+msgstr "Ayant bon cœur"
+
+#: bio_gen.lua
+msgid "Steady"
+msgstr "Constant(e)"
+
+#: bio_gen.lua
+msgid "Suspicious"
+msgstr "Suspicieux(se)"
+
+#: bio_gen.lua
+msgid "Traditional"
+msgstr "Traditionnel(le)"
+
+#: bio_gen.lua
+msgid "Unadventurous"
+msgstr "Casanier(e)"
+
+#: bio_gen.lua
+msgid "Unconventional"
+msgstr "Non conventionnel(le)"
+
+#: bio_gen.lua
+msgid "Unstable"
+msgstr "Instable"
+
+#: bio_gen.lua
+msgid "Withdrawn"
+msgstr "Intraverti(e)"
+
+#: bio_gen.lua
+msgid "a boring"
+msgstr "une vie ennuyeuse"
+
+#: bio_gen.lua
+msgid "a comfortable"
+msgstr "une vie confortable"
+
+#: bio_gen.lua
+msgid "a communal"
+msgstr "une vie communautaire"
+
+#: bio_gen.lua
+msgid "a constricted"
+msgstr "une vie restreinte"
+
+#: bio_gen.lua
+msgid "a dissipated"
+msgstr "une vie dissipée"
+
+#: bio_gen.lua
+msgid "a dissolute"
+msgstr "une vie dissolue"
+
+#: bio_gen.lua
+msgid "a dull"
+msgstr "une vie monotone"
+
+#: bio_gen.lua
+msgid "a family centred"
+msgstr "une vie centrée sur la famille"
+
+#: bio_gen.lua
+msgid "a frustrated"
+msgstr "une vie frustrante"
+
+#: bio_gen.lua
+msgid "a good"
+msgstr "une belle vie"
+
+#: bio_gen.lua
+msgid "a happy"
+msgstr "une vie heureuse"
+
+#: bio_gen.lua
+msgid "a hardworking"
+msgstr "une vie laborieuse"
+
+#: bio_gen.lua
+msgid "a homely"
+msgstr "une vie au foyer"
+
+#: bio_gen.lua
+msgid "a humdrum"
+msgstr "une vie banale"
+
+#: bio_gen.lua
+msgid "a long-suffering"
+msgstr "une vie de souffrances"
+
+#: bio_gen.lua
+msgid "a low-born"
+msgstr "une vie de basse-extraction"
+
+#: bio_gen.lua
+msgid "a mediocre"
+msgstr "une vie médiocre"
+
+#: bio_gen.lua
+msgid "a misspent"
+msgstr "une vie improductive"
+
+#: bio_gen.lua
+msgid "a mournful"
+msgstr "une vie lugubre"
+
+#: bio_gen.lua
+msgid "a narrow-horizoned"
+msgstr "une vie étroite"
+
+#: bio_gen.lua
+msgid "a normal"
+msgstr "une vie normale"
+
+#: bio_gen.lua
+msgid "a patriotic"
+msgstr "une vie patriotique"
+
+#: bio_gen.lua
+msgid "a pleasant"
+msgstr "une vie plaisante"
+
+#: bio_gen.lua
+msgid "a restricted"
+msgstr "une vie limitée"
+
+#: bio_gen.lua
+msgid "a satisfied"
+msgstr "une vie satisfaisante"
+
+#: bio_gen.lua
+msgid "a self-centred"
+msgstr "une vie égoïste"
+
+#: bio_gen.lua
+msgid "a selfless"
+msgstr "une vie désintéressée"
+
+#: bio_gen.lua
+msgid "a slave-like"
+msgstr "une vie d'esclave"
+
+#: bio_gen.lua
+msgid "a slothful"
+msgstr "une vie paresseuse"
+
+#: bio_gen.lua
+msgid "a soft"
+msgstr "une vie douce"
+
+#: bio_gen.lua
+msgid "a solitary"
+msgstr "une vie solitaire"
+
+#: bio_gen.lua
+msgid "a sorrowful"
+msgstr "une vie douloureuse"
+
+#: bio_gen.lua
+msgid "a strange"
+msgstr "une vie étrange"
+
+#: bio_gen.lua
+msgid "a well respected"
+msgstr "une vie respectable"
+
+#: bio_gen.lua
+msgid "ambitious"
+msgstr "ambitieux(se)"
+
+#: bio_gen.lua
+msgid "an aristocratic"
+msgstr "une vie aristocratique"
+
+#: bio_gen.lua
+msgid "an average"
+msgstr "une vie moyenne"
+
+#: bio_gen.lua
+msgid "an easy"
+msgstr "une vie facile"
+
+#: bio_gen.lua
+msgid "an eccentric"
+msgstr "une vie excentrique"
+
+#: bio_gen.lua
+msgid "an empty"
+msgstr "une vie vide de sens"
+
+#: bio_gen.lua
+msgid "an enjoyable"
+msgstr "une vie agréable"
+
+#: bio_gen.lua
+msgid "an honorable"
+msgstr "une vie honorable"
+
+#: bio_gen.lua
+msgid "an indulgent"
+msgstr "une vie complaisante"
+
+#: bio_gen.lua
+msgid "an oddball"
+msgstr "une vie fantasque"
+
+#: bio_gen.lua
+msgid "an overburdened"
+msgstr "une vie difficile"
+
+#: bio_gen.lua
+msgid "an uneventful"
+msgstr "une vie sans histoire"
+
+#: bio_gen.lua
+msgid "an unfulfilling"
+msgstr "une vie insatisfaisante"
+
+#: bio_gen.lua
+msgid "an unremarkable"
+msgstr "une vie ordinaire"
+
+#: bio_gen.lua
+msgid "an upstanding"
+msgstr "une vie honnête"
+
+#: bio_gen.lua
+msgid "assertive"
+msgstr "assertif(ve)"
+
+#: bio_gen.lua
+msgid "ate some odd beans"
+msgstr "mangea d'étrangers haricots"
+
+#: bio_gen.lua
+msgid "became obsessed"
+msgstr "devint obsessionnel"
+
+#: bio_gen.lua
+msgid "benevolent"
+msgstr "bienfaisant(e)"
+
+#: bio_gen.lua
+msgid "brave"
+msgstr "brave"
+
+#: bio_gen.lua
+msgid "built a perpetual-motion machine"
+msgstr "construisit une machine de mouvement perpétuel"
+
+#: bio_gen.lua
+msgid "bungled a sure thing"
+msgstr "bâcla une tâche pourtant facile"
+
+#: bio_gen.lua
+msgid "caring"
+msgstr "bienveillant(e)"
+
+#: bio_gen.lua
+msgid "cautious"
+msgstr "précautionneux(se)"
+
+#: bio_gen.lua
+msgid "charitable"
+msgstr "charitable"
+
+#: bio_gen.lua
+msgid "chaste"
+msgstr "chaste"
+
+#: bio_gen.lua
+msgid "chose the wrong path"
+msgstr "choisit le mauvais chemin"
+
+#: bio_gen.lua
+msgid "chose to live differently"
+msgstr "décida de vivre différemment"
+
+#: bio_gen.lua
+msgid "comical"
+msgstr "comique"
+
+#: bio_gen.lua
+msgid "committed"
+msgstr "engagé(e)"
+
+#: bio_gen.lua
+msgid "committed a simple indiscretion"
+msgstr "commit une indiscrétion"
+
+#: bio_gen.lua
+msgid "compassionate"
+msgstr "compatissant(e)"
+
+#: bio_gen.lua
+msgid "confident"
+msgstr "assuré(e)"
+
+#: bio_gen.lua
+msgid "considerate"
+msgstr "prévenant(e)"
+
+#: bio_gen.lua
+msgid "contemplative"
+msgstr "contemplatif(ve)"
+
+#: bio_gen.lua
+msgid "contented"
+msgstr "satisfait(e)"
+
+#: bio_gen.lua
+msgid "cooperative"
+msgstr "travailleur(se)"
+
+#: bio_gen.lua
+msgid "couldn't take it anymore"
+msgstr "n'en put plus"
+
+#: bio_gen.lua
+msgid "courageous"
+msgstr "courageux(se)"
+
+#: bio_gen.lua
+msgid "courteous"
+msgstr "courtois(e)"
+
+#: bio_gen.lua
+msgid "creative"
+msgstr "créatif(ve)"
+
+#: bio_gen.lua
+msgid "curious"
+msgstr "curieux(se)"
+
+#: bio_gen.lua
+msgid "decided love was dead"
+msgstr "décida que l'amour était mort"
+
+#: bio_gen.lua
+msgid "decided not live that way anymore"
+msgstr "décida de ne plus vivre ainsi désormais"
+
+#: bio_gen.lua
+msgid "defiant"
+msgstr "aimant le défi"
+
+#: bio_gen.lua
+msgid "dependable"
+msgstr "fiable"
+
+#: bio_gen.lua
+msgid "determined"
+msgstr "déterminé(e)"
+
+#: bio_gen.lua
+msgid "devoted"
+msgstr "dévoué(e)"
+
+#: bio_gen.lua
+msgid "did what it took to feed the family"
+msgstr "fit ce qui devait être fait pour nourrir la famille"
+
+#: bio_gen.lua
+msgid "did what needed to be done"
+msgstr "fit ce qui devait être fait"
+
+#: bio_gen.lua
+msgid "dignified"
+msgstr "digne"
+
+#: bio_gen.lua
+msgid "diligent"
+msgstr "assidu(e)"
+
+#: bio_gen.lua
+msgid "discerning"
+msgstr "perspicace"
+
+#: bio_gen.lua
+msgid "disciplined"
+msgstr "discipliné(e)"
+
+#: bio_gen.lua
+msgid "discovered a great passion"
+msgstr "decouvrit une grande passion"
+
+#: bio_gen.lua
+msgid "discovered a long-lost relative"
+msgstr "découvrit un parent perdu de vue"
+
+#: bio_gen.lua
+msgid "discovered a secret chamber"
+msgstr "découvrit une chambre secrète"
+
+#: bio_gen.lua
+msgid "discrete"
+msgstr "discret(e)"
+
+#: bio_gen.lua
+msgid "eloquent"
+msgstr "éloquent(e)"
+
+#: bio_gen.lua
+msgid "empathic"
+msgstr "empathique"
+
+#: bio_gen.lua
+msgid "ended up on the wrong side of history"
+msgstr "finit du mauvais côté de l'histoire"
+
+#: bio_gen.lua
+msgid "enthusiastic"
+msgstr "enthousiaste"
+
+#: bio_gen.lua
+msgid "extravagant"
+msgstr "extravagant(e)"
+
+#: bio_gen.lua
+msgid "faithful"
+msgstr "fidèle"
+
+#: bio_gen.lua
+msgid "fastidious"
+msgstr "méticuleux(se)"
+
+#: bio_gen.lua
+msgid "fell in love"
+msgstr "tomba amoureux(se)"
+
+#: bio_gen.lua
+msgid "fell into despair"
+msgstr "tomba dans le désespoir"
+
+#: bio_gen.lua
+msgid "fell on hard times"
+msgstr "subit un revers de la vie"
+
+#: bio_gen.lua
+msgid "felt like the world didn't care"
+msgstr "eut l'impression que le monde était trop indifférent"
+
+#: bio_gen.lua
+msgid "flexible"
+msgstr "flexible"
+
+#: bio_gen.lua
+msgid "focused"
+msgstr "concentré(e)"
+
+#: bio_gen.lua
+msgid "followed bad advice"
+msgstr "suivit un mauvais conseil"
+
+#: bio_gen.lua
+msgid "forgiving"
+msgstr "indulgent"
+
+#: bio_gen.lua
+msgid "fought for justice"
+msgstr "se battit pour la justice"
+
+#: bio_gen.lua
+msgid "found a bird that could predict the future"
+msgstr "trouva un oiseau qui pouvait prédire l'avenir"
+
+#: bio_gen.lua
+msgid "found a new way to make a living"
+msgstr "trouva une nouvelle façon de vivre"
+
+#: bio_gen.lua
+msgid "found a source of great joy"
+msgstr "trouva une source de grande joie"
+
+#: bio_gen.lua
+msgid "friendly"
+msgstr "amical(e)"
+
+#: bio_gen.lua
+msgid "frugal"
+msgstr "parcimonieux(se)"
+
+#: bio_gen.lua
+msgid "gave in to temptation"
+msgstr "succomba à la tentation"
+
+#: bio_gen.lua
+msgid "gave up everything for love"
+msgstr "abandonna tout par amour"
+
+#: bio_gen.lua
+msgid "gentle"
+msgstr "doux(ce)"
+
+#: bio_gen.lua
+msgid "got caught"
+msgstr "fût pris(e) la main dans le sac"
+
+#: bio_gen.lua
+msgid "got caught up in someone else's mess"
+msgstr "se retrouva pris(e) dans les embrouilles de quelqu'un d'autre"
+
+#: bio_gen.lua
+msgid "got in too deep"
+msgstr "mit son nez où il ne fallait pas"
+
+#: bio_gen.lua
+msgid "got involved with a travelling magician"
+msgstr "fût impliqué(e) avec un magicien voyageur"
+
+#: bio_gen.lua
+msgid "got mixed up in a love triangle"
+msgstr "se perdit dans un triangle amoureux"
+
+#: bio_gen.lua
+msgid "got snitched on"
+msgstr "fût dénoncé(e)"
+
+#: bio_gen.lua
+msgid "graceful"
+msgstr "gracieux(se)"
+
+#: bio_gen.lua
+msgid "grateful"
+msgstr "reconnaissant"
+
+#: bio_gen.lua
+msgid "had a daughter"
+msgstr "eut une fille"
+
+#: bio_gen.lua
+msgid "had a dream that explained everything"
+msgstr "eut rêve qui expliquait tout"
+
+#: bio_gen.lua
+msgid "had a great idea"
+msgstr "eut une idée géniale"
+
+#: bio_gen.lua
+msgid "had a momentary lapse of judgement"
+msgstr "eut une défaillance temporaire de jugement"
+
+#: bio_gen.lua
+msgid "had a son"
+msgstr "eut un fils"
+
+#: bio_gen.lua
+msgid "had an accident"
+msgstr "eut un accident"
+
+#: bio_gen.lua
+msgid "had an affair"
+msgstr "eut une liaison"
+
+#: bio_gen.lua
+msgid "had an epiphany"
+msgstr "eut une révélation"
+
+#: bio_gen.lua
+msgid "had too much to drink"
+msgstr "eut trop à boire"
+
+#: bio_gen.lua exile_letter.lua
+msgid "he"
+msgstr "il"
+
+#: bio_gen.lua
+msgid "helpful"
+msgstr "serviable"
+
+#: bio_gen.lua
+msgid "honest"
+msgstr "honnête"
+
+#: bio_gen.lua
+msgid "honorable"
+msgstr "honorable"
+
+#: bio_gen.lua
+msgid "hopeful"
+msgstr "optimiste"
+
+#: bio_gen.lua
+msgid "humble"
+msgstr "humble"
+
+#: bio_gen.lua
+msgid "idealistic"
+msgstr "idéaliste"
+
+#: bio_gen.lua
+msgid "impartial"
+msgstr "impartial(e)"
+
+#: bio_gen.lua
+msgid "industrious"
+msgstr "industrieux(se)"
+
+#: bio_gen.lua
+msgid "innocent"
+msgstr "innocent(e)"
+
+#: bio_gen.lua
+msgid "joyful"
+msgstr "joyeux(se)"
+
+#: bio_gen.lua
+msgid "just"
+msgstr "juste"
+
+#: bio_gen.lua
+msgid "kind"
+msgstr "gentil(le)"
+
+#: bio_gen.lua
+msgid "knowledgeable"
+msgstr "intelligent(e)"
+
+#: bio_gen.lua
+msgid "lashed out"
+msgstr "devitn violent(e)"
+
+#: bio_gen.lua
+msgid "learned the meaning of life"
+msgstr "découvrit le sens de la vie"
+
+#: bio_gen.lua
+msgid "learned the truth too late"
+msgstr "apprit une vérité trop tard"
+
+#: bio_gen.lua
+msgid "lost all hope"
+msgstr "perdit tout espoir"
+
+#: bio_gen.lua
+msgid "lost control"
+msgstr "perdit le contrôle"
+
+#: bio_gen.lua
+msgid "loving"
+msgstr "aimant(e)"
+
+#: bio_gen.lua
+msgid "loyal"
+msgstr "loyal(e)"
+
+#: bio_gen.lua
+msgid "made a bad bargain"
+msgstr "fit une mauvaise affaire"
+
+#: bio_gen.lua
+msgid "made a deal with the wrong people"
+msgstr "passa un marché avec la mauvaise personne"
+
+#: bio_gen.lua
+msgid "made a few minor changes"
+msgstr "fit quelques petits changements"
+
+#: bio_gen.lua
+msgid "made one bad decision"
+msgstr "prit une mauvaise décision"
+
+#: bio_gen.lua
+msgid "magnanimous"
+msgstr "magnanime"
+
+#: bio_gen.lua
+msgid "merciful"
+msgstr "miséricordieux(se)"
+
+#: bio_gen.lua
+msgid "met a man with two heads"
+msgstr "rencontra un homme avec deux têtes"
+
+#: bio_gen.lua
+msgid "misjudged the situation entirely"
+msgstr "fit une grave erreur de jugement"
+
+#: bio_gen.lua
+msgid "moderate"
+msgstr "modéré(e)"
+
+#: bio_gen.lua
+msgid "modest"
+msgstr "modeste"
+
+#: bio_gen.lua
+msgid "noble"
+msgstr "noble"
+
+#: bio_gen.lua
+msgid "offended a powerful man"
+msgstr "offensa un homme puissant"
+
+#: bio_gen.lua
+msgid "offended a powerful woman"
+msgstr "offensa une femme puissante"
+
+#: bio_gen.lua
+msgid "patient"
+msgstr "patient(e)"
+
+#: bio_gen.lua
+msgid "peaceful"
+msgstr "paisible"
+
+#: bio_gen.lua
+msgid "persistent"
+msgstr "tenace"
+
+#: bio_gen.lua
+msgid "picked a fight with the wrong people"
+msgstr "décida de se battre contre la mauvaise personne"
+
+#: bio_gen.lua
+msgid "picked the losing side"
+msgstr "choisit le côté des perdants"
+
+#: bio_gen.lua
+msgid "provoked the jealousy a rival"
+msgstr "provoqua la jalousie d'un rival"
+
+#: bio_gen.lua
+msgid "prudent"
+msgstr "prudent(e)"
+
+#: bio_gen.lua
+msgid "purposeful"
+msgstr "réfléchi(e)"
+
+#: bio_gen.lua
+msgid "put everything toward the cause"
+msgstr "se dévoua entièrement à la cause"
+
+#: bio_gen.lua
+msgid "raged against the machine"
+msgstr "s'emporta contre la machine"
+
+#: bio_gen.lua
+msgid "received a vision from the other side"
+msgstr "eut une vision de l'autre côté"
+
+#: bio_gen.lua
+msgid "refused to conform"
+msgstr "refuser de se conformer aux attentes"
+
+#: bio_gen.lua
+msgid "refused to hide anymore"
+msgstr "refusa de continuer à se cacher"
+
+#: bio_gen.lua
+msgid "reliable"
+msgstr "sur qui on peut compter"
+
+#: bio_gen.lua
+msgid "resolute"
+msgstr "résolu(e)"
+
+#: bio_gen.lua
+msgid "resourceful"
+msgstr " plein(e) de ressources"
+
+#: bio_gen.lua
+msgid "respectful"
+msgstr "respectueux(se)"
+
+#: bio_gen.lua
+msgid "responsible"
+msgstr "responsable"
+
+#: bio_gen.lua
+msgid "reverent"
+msgstr "révérencieux(se)"
+
+#: bio_gen.lua
+msgid "righteous"
+msgstr "droit(e)"
+
+#: bio_gen.lua
+msgid "rose up against the oppressor"
+msgstr "se dressa contre l'oppression"
+
+#: bio_gen.lua
+msgid "said one wrong thing"
+msgstr "dit une chose qu'il ne fallait pas"
+
+#: bio_gen.lua
+msgid "saw a fantastic opportunity"
+msgstr "vit une fantastique opportunité"
+
+#: bio_gen.lua
+msgid "saw a ghost"
+msgstr "vit un fantôme"
+
+#: bio_gen.lua
+msgid "saw things others did not see"
+msgstr "vit des choses que les autres ne virent pas"
+
+#: bio_gen.lua
+msgid "selfless"
+msgstr "désintéressé(e)"
+
+#: bio_gen.lua
+msgid "sensitive"
+msgstr "sensible"
+
+#: bio_gen.lua exile_letter.lua
+msgid "she"
+msgstr "elle"
+
+#: bio_gen.lua
+msgid "sincere"
+msgstr "sincère"
+
+#: bio_gen.lua
+msgid "snapped"
+msgstr "bascula"
+
+#: bio_gen.lua
+msgid "sober"
+msgstr "sobre"
+
+#: bio_gen.lua
+msgid "sold out and got swindled"
+msgstr "fût escroqué(e) et ruiné(e)"
+
+#: bio_gen.lua
+msgid "spoke truth to power"
+msgstr "dit la vérité au pouvoir"
+
+#: bio_gen.lua
+msgid "spontaneous"
+msgstr "spontané(e)"
+
+#: bio_gen.lua
+msgid "started something too big"
+msgstr "se lança de quelque chose de trop grand"
+
+#: bio_gen.lua
+msgid "steadfast"
+msgstr "inébranlable"
+
+#: bio_gen.lua
+msgid "stood up for the truth"
+msgstr "se leva pour défendre la vérité"
+
+#: bio_gen.lua
+msgid "strong"
+msgstr "fort(e)"
+
+#: bio_gen.lua
+msgid "tactful"
+msgstr "diplomate"
+
+#: bio_gen.lua
+msgid "temperate"
+msgstr "tempéré(e)"
+
+#: bio_gen.lua
+msgid "thought life needed shaking up"
+msgstr "pensa que sa vie avant besoin de changements"
+
+#: bio_gen.lua
+msgid "thought no one would notice"
+msgstr "crut que personne n'allait remarquer"
+
+#: bio_gen.lua
+msgid "thrifty"
+msgstr "économe"
+
+#: bio_gen.lua
+msgid "tolerant"
+msgstr "tolérant(e)"
+
+#: bio_gen.lua
+msgid "took a chance to grab power"
+msgstr "saisit sa chance de prendre le pouvoir"
+
+#: bio_gen.lua
+msgid "took a gamble"
+msgstr "prit un pari"
+
+#: bio_gen.lua
+msgid "took a stand"
+msgstr "pris position"
+
+#: bio_gen.lua
+msgid "took up a new hobby"
+msgstr "commença un nouveau loisir"
+
+#: bio_gen.lua
+msgid "tough"
+msgstr "robuste"
+
+#: bio_gen.lua
+msgid "tranquil"
+msgstr "tranquille"
+
+#: bio_gen.lua
+msgid "tried to learn the flute"
+msgstr "essaya d'apprendre la flûte"
+
+#: bio_gen.lua
+msgid "trusting"
+msgstr "confiant(e)"
+
+#: bio_gen.lua
+msgid "trustworthy"
+msgstr "digne de confiance"
+
+#: bio_gen.lua
+msgid "understanding"
+msgstr "compréhensif(ve)"
+
+#: bio_gen.lua
+msgid "vigorous"
+msgstr "vigoureux(se)"
+
+#: bio_gen.lua
+msgid "virtuous"
+msgstr "vertueux(se)"
+
+#: bio_gen.lua
+msgid "was disgusted by life"
+msgstr "fut dégouté(e) de la vie"
+
+#: bio_gen.lua
+msgid "was given a secret map"
+msgstr "reçût une carte secrète"
+
+#: bio_gen.lua
+msgid "was imprisoned on false charges"
+msgstr "fut emprisonné(e) à tort"
+
+#: bio_gen.lua
+msgid "was just passing by, when"
+msgstr "soit en train de se balader, quand"
+
+#: bio_gen.lua
+msgid "was made an offer too good to be true"
+msgstr "reçût une offre trop belle pour être vraie"
+
+#: bio_gen.lua
+msgid "was mistaken for someone else"
+msgstr "fut pris(e) par erreur pour quelqu'un d'autre"
+
+#: bio_gen.lua
+msgid "was persecuted by the intolerant"
+msgstr "fut persécuté(e) par les intolérants"
+
+#: bio_gen.lua
+msgid "was provoked to anger"
+msgstr "fût provoqué(e)"
+
+#: bio_gen.lua
+msgid "wise"
+msgstr "sage"
+
+#: bio_gen.lua
+msgid "witnessed what was supposed to be a secret"
+msgstr "fût témoin de quelque chose qui aurait dû rester secret"
+
+#: bio_gen.lua
+msgid "witty"
+msgstr "spirituel(le)"
+
+#: bio_gen.lua
+msgid "zealous"
+msgstr "zélé(e)"
+
+#: char_tab.lua
+msgid "Biography"
+msgstr "Biographie "
+
+#: char_tab.lua
+msgid "Character"
+msgstr "Personnage"
+
+#: char_tab.lua
+msgid "Days Survived"
+msgstr "Jours survécus "
+
+#: char_tab.lua
+msgid "Health Effects"
+msgstr "Santé"
+
+#: char_tab.lua
+msgid "Lives"
+msgstr "Vies "
+
+#: char_tab.lua
+msgid "Name"
+msgstr "Nom "
+
+#: exile_letter.lua
+msgid "@1 is cut off."
+msgstr ""
+
+#: exile_letter.lua
+msgid "@1 is disowned."
+msgstr ""
+
+#: exile_letter.lua
+msgid "@1 is not fit for civilised lands."
+msgstr ""
+
+#: exile_letter.lua
+msgid "@1 is proscribed."
+msgstr ""
+
+#: exile_letter.lua
+msgid "@1 life is forfeit."
+msgstr ""
+
+#: exile_letter.lua
+msgid "@1 shall live so long as @2 deserves."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Admirals"
+msgstr "des Amiraux"
+
+#: exile_letter.lua
+msgid "All Seeing Eye"
+msgstr "de Ceux qui voient tout"
+
+#: exile_letter.lua
+msgid "Alliance"
+msgstr "de l'Alliance"
+
+#: exile_letter.lua
+msgid "Ancient Curse"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Ancient Exodus"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Anointed One"
+msgstr "de Celui qui a été oint"
+
+#: exile_letter.lua
+msgid "Archanatus"
+msgstr "Archanatus"
+
+#: exile_letter.lua
+msgid "Aseymedius"
+msgstr "Aseymedius"
+
+#: exile_letter.lua
+msgid "Assembly"
+msgstr "de l'Assemblée"
+
+#: exile_letter.lua
+msgid "Bandits"
+msgstr "des Bandits"
+
+#: exile_letter.lua
+msgid "Baneful Blights"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Begone, evildoer."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Bitter Waters"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Blight"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Brotherhood"
+msgstr "de la Fraternité"
+
+#: exile_letter.lua
+msgid "Burning Rock"
+msgstr ""
+
+#: exile_letter.lua
+msgid ""
+"By decree of the @1 of @2: \n"
+"\n"
+" @3 of @4 \n"
+"\n"
+" is hereby sentenced to exile for the crimes of \n"
+"\n"
+" @5 \n"
+"\n"
+" and \n"
+"\n"
+" @6 \n"
+"\n"
+"\n"
+" @7 is hereby banished to the land of @8 \n"
+"\n"
+" The land of the @9 \n"
+"\n"
+msgstr ""
+"Par décret @1 de @2: \n"
+" @3 de @4 \n"
+" est par la présente condamné(e) à l'exil pour \n"
+"\n"
+" @5 \n"
+" et \n"
+" @6 \n"
+"\n"
+" @7 est banni(e) du pays de @9 et envoyé(e) sur les terres de @8. \n"
+"\n"
+" \n"
+"\n"
+
+#: exile_letter.lua
+msgid "Caemandior"
+msgstr "Caemandior"
+
+#: exile_letter.lua
+msgid "Catastrophe"
+msgstr "Catastrophe"
+
+#: exile_letter.lua
+msgid "Ceaseless Withering"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Champion"
+msgstr "du Champion"
+
+#: exile_letter.lua
+msgid "Chief Minister"
+msgstr "du Premier ministre"
+
+#: exile_letter.lua
+msgid "Chiefdom"
+msgstr "de la Chefferie"
+
+#: exile_letter.lua
+msgid "Citizenry"
+msgstr ""
+
+#: exile_letter.lua
+msgid "City State"
+msgstr "de l'État-cité"
+
+#: exile_letter.lua
+msgid "Clan"
+msgstr "du Clan"
+
+#: exile_letter.lua
+msgid "Clan Council"
+msgstr "du Conseil du clan"
+
+#: exile_letter.lua
+msgid "Coalition"
+msgstr "de la Coalition"
+
+#: exile_letter.lua
+msgid "Cold Night"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Collapse"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Commandant"
+msgstr "du Commandant"
+
+#: exile_letter.lua
+msgid "Commander"
+msgstr "du Commandant"
+
+#: exile_letter.lua
+msgid "Company"
+msgstr "de la Compagnie"
+
+#: exile_letter.lua
+msgid "Confederation"
+msgstr "de la Confédération"
+
+#: exile_letter.lua
+msgid "Consul"
+msgstr "du Consul"
+
+#: exile_letter.lua
+msgid "Council"
+msgstr "du Conseil"
+
+#: exile_letter.lua
+msgid "Courts"
+msgstr "des Tribunaux"
+
+#: exile_letter.lua
+msgid "Curse"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Darkness"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Destroyers"
+msgstr "des Destructeurs"
+
+#: exile_letter.lua
+msgid "Dictator"
+msgstr "du Dictateur"
+
+#: exile_letter.lua
+msgid "Dragon King"
+msgstr "du Roi Dragon"
+
+#: exile_letter.lua
+msgid "Duchess"
+msgstr "de la Duchesse"
+
+#: exile_letter.lua
+msgid "Duchy"
+msgstr "du Duché"
+
+#: exile_letter.lua
+msgid "Duke"
+msgstr "du Duc"
+
+#: exile_letter.lua
+msgid "Elders"
+msgstr "des Anciens"
+
+#: exile_letter.lua
+msgid "Emperor"
+msgstr "de l'Empereur"
+
+#: exile_letter.lua
+msgid "Empire"
+msgstr "de l'Empire"
+
+#: exile_letter.lua
+msgid "Empress"
+msgstr "de l'Impératrice"
+
+#: exile_letter.lua
+msgid "Enlightened Ones"
+msgstr "des Illuminés"
+
+#: exile_letter.lua
+msgid "Eshenadios"
+msgstr "Eshenadios"
+
+#: exile_letter.lua
+msgid "Eternal Plague"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Eternal Pyramid"
+msgstr "de la Pyramide Éternelle"
+
+#: exile_letter.lua
+msgid "Even the dogs despise @1."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Everlasting Tempest"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Evil Spirits"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Evil Wind"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Exalted Ruler"
+msgstr "du Haut Commandeur"
+
+#: exile_letter.lua
+msgid "Exarch"
+msgstr "de l'Exarque"
+
+#: exile_letter.lua
+msgid "Fearful Horror"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Federation"
+msgstr "de la Fédération"
+
+#: exile_letter.lua
+msgid "Fiery Breath"
+msgstr ""
+
+#: exile_letter.lua
+msgid "For we are merciful."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Fortune shall be @1 final judge."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Generals"
+msgstr "des Généraux"
+
+#: exile_letter.lua
+msgid "Ghosts"
+msgstr ""
+
+#: exile_letter.lua
+msgid "God King"
+msgstr "du Roi Divin"
+
+#: exile_letter.lua
+msgid "Golden King"
+msgstr "du Roi Doré"
+
+#: exile_letter.lua
+msgid "Great Bleeding"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Great Burning"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Great Calamity"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Great Chieftain"
+msgstr "du Grand chef"
+
+#: exile_letter.lua
+msgid "Great Confusion"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Great Dying"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Great Folly"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Great Leader"
+msgstr "du Grand Leader"
+
+#: exile_letter.lua
+msgid "Great Prophet"
+msgstr "du Grand Prophète"
+
+#: exile_letter.lua
+msgid "Great Sage"
+msgstr "du Grand Sage"
+
+#: exile_letter.lua
+msgid "Grim Fate"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Hateful Sky"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Haunting"
+msgstr ""
+
+#: exile_letter.lua
+msgid "He"
+msgstr "Il"
+
+#: exile_letter.lua
+msgid "Her"
+msgstr "Lui"
+
+#: exile_letter.lua
+msgid "High Judge"
+msgstr "du Haut Magistrat"
+
+#: exile_letter.lua
+msgid "High King"
+msgstr "du Roi Suprême"
+
+#: exile_letter.lua
+msgid "High Priest"
+msgstr "du Grand Prêtre"
+
+#: exile_letter.lua
+msgid "High Priestess"
+msgstr "de la Grande Prêtresse"
+
+#: exile_letter.lua
+msgid "High Queen"
+msgstr "de la Reine Suprême"
+
+#: exile_letter.lua
+msgid "His"
+msgstr "Son"
+
+#: exile_letter.lua
+msgid "Hocheemundis"
+msgstr "Hocheemundis"
+
+#: exile_letter.lua
+msgid "Horde"
+msgstr "de la Horde"
+
+#: exile_letter.lua
+msgid "Howling Dust"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Imperial Phlogistonist"
+msgstr "du Phlogistoniste Impérial"
+
+#: exile_letter.lua
+msgid "Isemendion"
+msgstr "Isemendion"
+
+#: exile_letter.lua
+msgid "It shall be as if @1 were never born."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Jade Queen"
+msgstr "de la Reine de Jade"
+
+#: exile_letter.lua
+msgid "King"
+msgstr "du Roi"
+
+#: exile_letter.lua
+msgid "King's Justice"
+msgstr "du Roi de la Justice"
+
+#: exile_letter.lua
+msgid "Kingdom"
+msgstr "du Royaume"
+
+#: exile_letter.lua
+msgid "Law Givers"
+msgstr "des Législateurs"
+
+#: exile_letter.lua
+msgid "League"
+msgstr "de la Ligue"
+
+#: exile_letter.lua
+msgid "Legion"
+msgstr "de la Légion"
+
+#: exile_letter.lua
+msgid "Let @1 live with the beasts."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Let @1 struggling be without end."
+msgstr "Que la lutte de @1 ne finisse jamais"
+
+#: exile_letter.lua
+msgid "Let fate decide @1 destiny."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Let none come to @1 aid."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Let none dispute it."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Let the barbarians and wild folk have @1."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Let the beasts do with @1 as they wish."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Let this be @1 journey to cleanse @2."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Let this be our kindness to @1."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Liberators"
+msgstr "des Libérateurs"
+
+#: exile_letter.lua
+msgid "Lord"
+msgstr "du Seigneur"
+
+#: exile_letter.lua
+msgid "Lords"
+msgstr "des Seigneurs"
+
+#: exile_letter.lua
+msgid "Lost"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Majestic Leader"
+msgstr "du Chef majestueux"
+
+#: exile_letter.lua
+msgid "Manifested Curses"
+msgstr ""
+
+#: exile_letter.lua
+msgid "May @1 bones bleach in the sun."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May @1 end be swift."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May @1 name be forgotten."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May @1 suffering appease the gods."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May @1 toil in vain."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May @1 wander fruitlessly."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May @1 weeping never cease."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May fortune forgive @1."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May the gods have mercy upon @1."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May the land have pity and bury @1 disgraceful remains."
+msgstr ""
+
+#: exile_letter.lua
+msgid "May the worms feast on @1 flesh."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Merchant Republic"
+msgstr "de la République Marchande"
+
+#: exile_letter.lua
+msgid "Mighty Warriors"
+msgstr "des Redoutables Guerriers"
+
+#: exile_letter.lua
+msgid "Monastic Order"
+msgstr "de l'Ordre monastique"
+
+#: exile_letter.lua
+msgid "Monks"
+msgstr "des Moines"
+
+#: exile_letter.lua
+msgid "Most Highly Exalted Supreme Ruler"
+msgstr "du Plus Haut Commandeur Suprême"
+
+#: exile_letter.lua
+msgid "Mythic Terror"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Nation"
+msgstr "de la Nation"
+
+#: exile_letter.lua
+msgid "Never suffer @1 to return."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Night"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Nobles"
+msgstr "des Nobles"
+
+#: exile_letter.lua
+msgid "Ochymadion"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Oisemondas"
+msgstr "Oisemondas"
+
+#: exile_letter.lua
+msgid "Okaemanadia"
+msgstr "Okaemanadia"
+
+#: exile_letter.lua
+msgid "Old Children"
+msgstr "des Enfants Âgés"
+
+#: exile_letter.lua
+msgid "Old Tales"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Only the righteous belong among us."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Order"
+msgstr "de l'Ordre"
+
+#: exile_letter.lua
+msgid "Oshaemediash"
+msgstr "Oshaemediash"
+
+#: exile_letter.lua
+msgid "Otemanediate"
+msgstr "Otemanediate"
+
+#: exile_letter.lua
+msgid "Otzakantas"
+msgstr "Otzakantas"
+
+#: exile_letter.lua
+msgid "People"
+msgstr "du Peuple"
+
+#: exile_letter.lua
+msgid "Philosopher King"
+msgstr "du Roi Philosophe"
+
+#: exile_letter.lua
+msgid "Pirates"
+msgstr "des Pirates"
+
+#: exile_letter.lua
+msgid "Plague"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Prefect"
+msgstr "du Préfet"
+
+#: exile_letter.lua
+msgid "Presidium"
+msgstr "du Présidium"
+
+#: exile_letter.lua
+msgid "Priestesses"
+msgstr "des Grandes Prêtresses"
+
+#: exile_letter.lua
+msgid "Priests"
+msgstr "des Grands Prêtres"
+
+#: exile_letter.lua
+msgid "Prince"
+msgstr "du Prince"
+
+#: exile_letter.lua
+msgid "Princess"
+msgstr "de la Princesse"
+
+#: exile_letter.lua
+msgid "Principality"
+msgstr "de la Principauté"
+
+#: exile_letter.lua
+msgid "Queen"
+msgstr "de la Reine"
+
+#: exile_letter.lua
+msgid "Regent"
+msgstr "du Régent"
+
+#: exile_letter.lua
+msgid "Republic"
+msgstr "de la République"
+
+#: exile_letter.lua
+msgid "Rumbling Earth"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Sacred Snake-god"
+msgstr "du Dieu-serpent Sacré"
+
+#: exile_letter.lua
+msgid "Sanctum"
+msgstr "du Sanctuaire"
+
+#: exile_letter.lua
+msgid "Scorched Wastes"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Scourge"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Seers"
+msgstr "des Devins"
+
+#: exile_letter.lua
+msgid "Senate"
+msgstr "du Sénat"
+
+#: exile_letter.lua
+msgid "Senators"
+msgstr "des Sénateurs"
+
+#: exile_letter.lua
+msgid "Seneschal"
+msgstr "du Sénéchal"
+
+#: exile_letter.lua
+msgid "Sentence of Exile"
+msgstr "Sentence d'exil"
+
+#: exile_letter.lua
+msgid "Seven Hands"
+msgstr "des Sept Mains"
+
+#: exile_letter.lua
+msgid "Shadows"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Shaman"
+msgstr "du Shaman"
+
+#: exile_letter.lua
+msgid "She"
+msgstr "Elle"
+
+#: exile_letter.lua
+msgid "Sheriff"
+msgstr "du Shérif"
+
+#: exile_letter.lua
+msgid "Sisterhood"
+msgstr "de la Sororité"
+
+#: exile_letter.lua
+msgid "Sleeping Evil"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Smoldering Soil"
+msgstr ""
+
+#: exile_letter.lua
+msgid "So it is written. So it is done."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Spectre"
+msgstr "du Spectre"
+
+#: exile_letter.lua
+msgid "Theocracy"
+msgstr "de la Théocratie"
+
+#: exile_letter.lua
+msgid "This is justice."
+msgstr "Ce n'est que justice."
+
+#: exile_letter.lua
+msgid "Thousand-tongued All-speaker"
+msgstr "des Polyglottes aux cent langues"
+
+#: exile_letter.lua
+msgid "Thus do we cleanse ourselves."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Thus we declare."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Thus we ensure our security."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Towering Tree"
+msgstr "de la Tour Végétale"
+
+#: exile_letter.lua
+msgid "Tribal Chiefs"
+msgstr "des chefs tribaux"
+
+#: exile_letter.lua
+msgid "Tribe"
+msgstr "de la Tribu"
+
+#: exile_letter.lua
+msgid "Tribunal"
+msgstr "du Tribunal"
+
+#: exile_letter.lua
+msgid "Twisted"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Twisted Existence"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Unending Curse"
+msgstr ""
+
+#: exile_letter.lua
+msgid "United Clans"
+msgstr "des Clans unifiés"
+
+#: exile_letter.lua
+msgid "Uzymandeos"
+msgstr "Uzymandeos"
+
+#: exile_letter.lua
+msgid "Viridian Magister"
+msgstr "du Guide Viridin"
+
+#: exile_letter.lua
+msgid "Warlord"
+msgstr "du Seigneur de guerre"
+
+#: exile_letter.lua
+msgid "Warped"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Wazhmindas"
+msgstr "Wazhmindas"
+
+#: exile_letter.lua
+msgid "Wazymdis"
+msgstr "Wazymdis"
+
+#: exile_letter.lua
+msgid "We break no bread with traitors."
+msgstr ""
+
+#: exile_letter.lua
+msgid "We never knew @1."
+msgstr ""
+
+#: exile_letter.lua
+msgid "We wash our hands of @1."
+msgstr ""
+
+#: exile_letter.lua
+msgid "Wise Man"
+msgstr "de l'Homme sage"
+
+#: exile_letter.lua
+msgid "Wise Ones"
+msgstr "des Sages"
+
+#: exile_letter.lua
+msgid "Wise Woman"
+msgstr "de la Femme sage"
+
+#: exile_letter.lua
+msgid "Woeful Shades"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Wrathful Spirits"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Zymenios"
+msgstr "Zymenios"
+
+#: exile_letter.lua
+msgid "abduction"
+msgstr "enlèvement"
+
+#: exile_letter.lua
+msgid "abidingly uncouth comportment"
+msgstr ""
+
+#: exile_letter.lua
+msgid "abusing their station for personal gain"
+msgstr "abus de pouvoir"
+
+#: exile_letter.lua
+msgid "adopting barbarian customs"
+msgstr ""
+
+#: exile_letter.lua
+msgid "aiding an adulterous princess"
+msgstr "avoir aidé une princesse adultère"
+
+#: exile_letter.lua
+msgid "arson"
+msgstr ""
+
+#: exile_letter.lua
+msgid "aspirations to tyranny"
+msgstr ""
+
+#: exile_letter.lua
+msgid "assassination of one who was high-born"
+msgstr "assassinat d'un noble"
+
+#: exile_letter.lua
+msgid "attempted murder"
+msgstr "tentative de meurtre"
+
+#: exile_letter.lua
+msgid "banditry"
+msgstr "banditisme"
+
+#: exile_letter.lua
+msgid "bearing false witness"
+msgstr ""
+
+#: exile_letter.lua
+msgid "befouling the good reputation of our people"
+msgstr ""
+
+#: exile_letter.lua
+msgid "betrayal"
+msgstr "trahison"
+
+#: exile_letter.lua
+msgid "black magic"
+msgstr "magie noire"
+
+#: exile_letter.lua
+msgid "blasphemy"
+msgstr "blasphème"
+
+#: exile_letter.lua
+msgid "breaking the faith"
+msgstr ""
+
+#: exile_letter.lua
+msgid "bribery"
+msgstr ""
+
+#: exile_letter.lua
+msgid "causing the great tragedy that befell us"
+msgstr ""
+
+#: exile_letter.lua
+msgid "cheating at dice"
+msgstr "avoir triché aux dés"
+
+#: exile_letter.lua
+msgid "claiming that the world is not round"
+msgstr "avoir dit que le monde était n'était pas rond"
+
+#: exile_letter.lua
+msgid "claiming that the world is round"
+msgstr "avoir dit que le monde était rond"
+
+#: exile_letter.lua
+msgid "consorting with disreputables"
+msgstr ""
+
+#: exile_letter.lua
+msgid "conspiracy"
+msgstr "conspiration"
+
+#: exile_letter.lua
+msgid "corruption"
+msgstr "corruption"
+
+#: exile_letter.lua
+msgid "cowardice in the face of glory"
+msgstr ""
+
+#: exile_letter.lua
+msgid "cruelty to animals"
+msgstr "cruauté envers les animaux"
+
+#: exile_letter.lua
+msgid "dealing in harmful potions"
+msgstr ""
+
+#: exile_letter.lua
+msgid "deception of those who must be obeyed"
+msgstr ""
+
+#: exile_letter.lua
+msgid "desecration of holy relics"
+msgstr "profanation de relique sacrée"
+
+#: exile_letter.lua
+msgid "disobedience toward rightful authority"
+msgstr ""
+
+#: exile_letter.lua
+msgid "disregard of honor"
+msgstr ""
+
+#: exile_letter.lua
+msgid "drunkenness"
+msgstr "ivresse"
+
+#: exile_letter.lua
+msgid "eating forbidden foods"
+msgstr "avoir mangé de la nourriture interdite"
+
+#: exile_letter.lua
+msgid "embezzlement"
+msgstr ""
+
+#: exile_letter.lua
+msgid "endangering the survival of our people"
+msgstr "avoir mis en péril la survie de notre peuple"
+
+#: exile_letter.lua
+msgid "espionage"
+msgstr "espionnage"
+
+#: exile_letter.lua
+msgid "failing to appear for military service"
+msgstr "ne pas s'être présenté au service militaire"
+
+#: exile_letter.lua
+msgid "failing to venerate the gods"
+msgstr ""
+
+#: exile_letter.lua
+msgid "failure to exercise one's duty"
+msgstr ""
+
+#: exile_letter.lua
+msgid "fakery"
+msgstr ""
+
+#: exile_letter.lua
+msgid "forgery"
+msgstr ""
+
+#: exile_letter.lua
+msgid "forsaking our ancestors"
+msgstr ""
+
+#: exile_letter.lua
+msgid "fraud"
+msgstr "fraude"
+
+#: exile_letter.lua
+msgid "gardening without a permit"
+msgstr "avoir jardiné sans autorisation"
+
+#: exile_letter.lua
+msgid "grave robbing"
+msgstr "cambriolage à main armée"
+
+#: exile_letter.lua
+msgid "gross vanity"
+msgstr ""
+
+#: exile_letter.lua
+msgid "harassment"
+msgstr ""
+
+#: exile_letter.lua
+msgid "her"
+msgstr "lui"
+
+#: exile_letter.lua
+msgid "heresy"
+msgstr "hérésie"
+
+#: exile_letter.lua
+msgid "herself"
+msgstr "elle-même"
+
+#: exile_letter.lua
+msgid "him"
+msgstr "lui"
+
+#: exile_letter.lua
+msgid "himself"
+msgstr "lui-même"
+
+#: exile_letter.lua
+msgid "his"
+msgstr "son"
+
+#: exile_letter.lua
+msgid "hoarding food during famine"
+msgstr "avoir accumulé de la nourriture pendant la famine"
+
+#: exile_letter.lua
+msgid "impersonation of an official"
+msgstr ""
+
+#: exile_letter.lua
+msgid "improper ambition"
+msgstr "ambition inappropriée"
+
+#: exile_letter.lua
+msgid "inciting violence"
+msgstr "incitation à la violence"
+
+#: exile_letter.lua
+msgid "insulting our great leaders"
+msgstr ""
+
+#: exile_letter.lua
+msgid "kidnapping"
+msgstr "kidnapping"
+
+#: exile_letter.lua
+msgid "leading an unauthorised military campaign"
+msgstr "avoir conduit une campagne militaire non autorisée"
+
+#: exile_letter.lua
+msgid "leading the youth astray"
+msgstr "avoir endoctriné la jeunesse"
+
+#: exile_letter.lua
+msgid "marrying outside their caste"
+msgstr "s'être marié(e) en dehors de sa caste"
+
+#: exile_letter.lua
+msgid "mocking all that is good"
+msgstr ""
+
+#: exile_letter.lua
+msgid "murder"
+msgstr "meurtre"
+
+#: exile_letter.lua
+msgid "mutiny"
+msgstr "mutinerie"
+
+#: exile_letter.lua
+msgid "persistent idiocy"
+msgstr ""
+
+#: exile_letter.lua
+msgid "pickpocketing pious pilgrims"
+msgstr ""
+
+#: exile_letter.lua
+msgid "piracy absent a letter of marque"
+msgstr ""
+
+#: exile_letter.lua
+msgid "placing curses upon the innocent"
+msgstr ""
+
+#: exile_letter.lua
+msgid "poaching on royal lands"
+msgstr ""
+
+#: exile_letter.lua
+msgid "possession of stolen goods"
+msgstr ""
+
+#: exile_letter.lua
+msgid "preaching foreign gods"
+msgstr ""
+
+#: exile_letter.lua
+msgid "promoting belief in gravity"
+msgstr "avoir défendu la croyance en la gravité"
+
+#: exile_letter.lua
+msgid "questioning the gloriousness of our ways"
+msgstr ""
+
+#: exile_letter.lua
+msgid "rabble rousing"
+msgstr "incitation à la révolte"
+
+#: exile_letter.lua
+msgid "racketeering"
+msgstr ""
+
+#: exile_letter.lua
+msgid "rebellion"
+msgstr "rébellion"
+
+#: exile_letter.lua
+msgid "refusing to partake in the sacred rituals"
+msgstr ""
+
+#: exile_letter.lua
+msgid "regicide"
+msgstr "régicide"
+
+#: exile_letter.lua
+msgid "rejecting common sense"
+msgstr "avoir abandonné tout sens commun"
+
+#: exile_letter.lua
+msgid "rioting"
+msgstr ""
+
+#: exile_letter.lua
+msgid "robbery"
+msgstr "cambriolage"
+
+#: exile_letter.lua
+msgid "sabotage"
+msgstr "sabotage"
+
+#: exile_letter.lua
+msgid "sedition"
+msgstr "sédition"
+
+#: exile_letter.lua
+msgid "seeking banned knowledge"
+msgstr ""
+
+#: exile_letter.lua
+msgid "shameful conduct"
+msgstr "conduite honteuse"
+
+#: exile_letter.lua
+msgid "shameless acts"
+msgstr ""
+
+#: exile_letter.lua
+msgid "sharing secrets with foreign powers"
+msgstr ""
+
+#: exile_letter.lua
+msgid "sinful living"
+msgstr "vie dépravée"
+
+#: exile_letter.lua
+msgid "slander"
+msgstr ""
+
+#: exile_letter.lua
+msgid "sleeping with unclean creatures"
+msgstr "avoir couché avec de sales créatures"
+
+#: exile_letter.lua
+msgid "smuggling contraband"
+msgstr "trafic de contrebande"
+
+#: exile_letter.lua
+msgid "soliciting assassins to commit murder"
+msgstr ""
+
+#: exile_letter.lua
+msgid "sowing discord among the populace"
+msgstr "avoir semé la discorde au sein du peuple"
+
+#: exile_letter.lua
+msgid "speaking a forbidden tongue"
+msgstr ""
+
+#: exile_letter.lua
+msgid "stealing livestock"
+msgstr ""
+
+#: exile_letter.lua
+msgid "stealing priceless art"
+msgstr "avoir volé une coûteuse oeuvre d'art"
+
+#: exile_letter.lua
+msgid "stubborn foolishness"
+msgstr ""
+
+#: exile_letter.lua
+msgid "subversion"
+msgstr "subversion"
+
+#: exile_letter.lua
+msgid "subverting the course of justice"
+msgstr ""
+
+#: exile_letter.lua
+msgid "tax evasion"
+msgstr "évasion fiscale"
+
+#: exile_letter.lua
+msgid "that of which we shall not speak"
+msgstr "ce dont nous ne devons pas parler"
+
+#: exile_letter.lua
+msgid "touching the forbidden"
+msgstr ""
+
+#: exile_letter.lua
+msgid "treachery"
+msgstr "perfidie"
+
+#: exile_letter.lua
+msgid "treason"
+msgstr "haute trahison"
+
+#: exile_letter.lua
+msgid "trespassing upon the tall tower"
+msgstr ""
+
+#: exile_letter.lua
+msgid "unspeakable acts"
+msgstr "acte innommable"
+
+#: exile_letter.lua
+msgid "usurpation"
+msgstr "usurpation d'identité"
+
+#: exile_letter.lua
+msgid "usury"
+msgstr ""
+
+#: exile_letter.lua
+msgid "vagabondage"
+msgstr "vagabondage"
+
+#: exile_letter.lua
+msgid "vandalism"
+msgstr "vandalisme"
+
+#: exile_letter.lua
+msgid "violating the chastity of the priesthood"
+msgstr "avoir rompu son vœu de chasteté"
+
+#: exile_letter.lua
+msgid "wickedness"
+msgstr ""
+
+#: exile_letter.lua
+msgid "willful sloth"
+msgstr ""
+
+#: exile_letter.lua
+msgid "witchcraft afflicting the fertility of our crops"
+msgstr ""
+
+#: login.lua
+msgid ""
+"Message of the Day:\n"
+"\n"
+msgstr ""
+"Message du jour :\n"
+"\n"
+
+#: login.lua
+msgid "This command prints the login queue for all players."
+msgstr ""
+
+#: login.lua
+msgid "This command shows the current message of the day."
+msgstr "Cette commande montre le message du jour actuel."
+
+#: login.lua
+msgid "login_text"
+msgstr ""
+"  Vous pouvez à peine entendre le son de leur voix lisant la liste de vos crimes, noyé sous les huées plus fortes de vos pairs, mais il est déjà trop tard pour protester de votre innocence.\n"
+"  Vous êtes dépouillé de tous vos biens et recevez un mandat décrivant vos divers crimes et la punition qui doit être infligée, puis vous êtes poussé à travers une porte pour être abandonné sur la terre maudite des Anciens.\n"
+" Ici commence votre"
+
+#: restart.lua
+msgid "@1 gave up the ghost."
+msgstr ""
+
+#: restart.lua
+msgid "Are you sure?"
+msgstr "Êtes vous sûr ?"
+
+#: restart.lua
+msgid "Give up on your current character without leaving a trace. Everything you hold will be lost. Have a new Exile appear in this world in their stead and try your hand at survival again."
+msgstr "Laisser tomber votre personnage actuel sans laisser de traces. Tout ce que vous possédez sera perdu. Un nouvel exilé apparaîtra à sa place avec qui vous pourrez de nouveau vous essayer à la survie."
+
+#: restart.lua
+msgid "POP!"
+msgstr "POP !"
+
+#: restart.lua
+msgid "Restart in: @1 seconds."
+msgstr "Redémarrage dans : @1 secondes"
+
+#: restart.lua
+msgid "Restarting does not leave bones!"
+msgstr "Redémarrer ne laisse pas d'ossements !"
+
+#: restart.lua
+msgid "This command is an alias for /restart. See there for further information."
+msgstr "Cette commande est un alias pour /restart. Voir ici pour plus d'informations."
+
+#: restart.lua
+msgid "You can't use this command more than once per 5 minutes."
+msgstr "Vous ne pouvez pas utiliser cette commande plus d'une fois toutes les 5 minutes."
+
+#: restart.lua
+msgid "You've come to your senses and decided to keep trying"
+msgstr "Vous êtes revenu(e) à la raison et avez décidé de continuer à essayer"
+
+#: restart.lua
+msgid "Your inventory will be deleted."
+msgstr "Votre inventaire va être supprimé."
+
+# used in commented code: Him, Himself, Herself
+#~ msgid "Herself"
+#~ msgstr "Elle-même"
+
+#~ msgid "Himself"
+#~ msgstr "Lui-même"
+
+#~ msgid "Him"
+#~ msgstr "Lui"

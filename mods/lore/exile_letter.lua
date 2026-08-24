@@ -433,12 +433,12 @@ local generate_text = function(player, freshspawn)
 
     --
     letter_text = "<center><b>"..
-        S("By decree of the @1 of @2: @n@n"..
-          " @3 of @4 @n@n"..
-          " is hereby sentenced to exile for the crimes of @n@n"..
-          " @5 @n@n and @n@n @6 @n@n@n"..
-          " @7 is hereby banished to the land of @8 @n@n"..
-          " The land of the @9 @n@n",
+        S("By decree of the @1 of @2: \n\n"..
+          " @3 of @4 \n\n"..
+          " is hereby sentenced to exile for the crimes of \n\n"..
+          " @5 \n\n and \n\n @6 \n\n\n"..
+          " @7 is hereby banished to the land of @8 \n\n"..
+          " The land of the @9 \n\n",
           S(judge), polity_name, your_name, origin_name,
           S(cr1), S(cr2), genderSU[gend],
 
