@@ -2,12 +2,19 @@
 -- Arches
 -- build a wall, knock out a doorway
 
---[[
-    How arching works:
-    each arch has supports in X and Z directions
-    no supports larger than 2 arch nodes wide -> if there would be a third,
-    delete arch in that direction and possibly make falling nodes!
-    whether arch is very long in some direction -> param2 bits 0b00000110.
+--[[  HOW ARCHING WORKS
+    Each node has links in X and Z directions, the upper param2 bits (dirbits)
+    indicate which directions a node (arch or support) is attached to.
+    It is possible to have an arch next to a support, but not linked to it.
+    In this case, removing the support does not affect the arch.
+
+    No arches larger than 2 arch nodes wide -> if there would be a third,
+    delete the linking in that direction and possibly make falling nodes!
+    Note that if an arch node is linked along the X and Z axes, removing
+    the X-axis linking does not cause this arch node to fall.
+
+    The 2 param2 bits corresponding to 2 and 4 indicate whether an arch node's
+    arch is "long" along that axis.
 --]]
 
 local bit = bit
@@ -91,13 +98,14 @@ local supportable = archable
 
 
 --[[  CHECK FALLING NODES
-    We need to store the falling nodes, to have them actually fall
-    This is needed because now creating an arch can make nodes fall
-    but since an arch is created, the arched node does not fall, so the engine
+    We need to store the falling nodes here, to have them actually fall.
+    This is needed because, when creating an arch, it can make nodes fall
+    but the arched node may not fall (because now it's an arch), so the engine
     does not check for falling nodes.
     If we have them fall directly into unlink_arch(), arches may trigger
     remove_arches() which could possibly cause e.g the support that's being
     arched to fall. thus bad.
+    Alternatively, a remove_arches()-inhibiting mehanism could be set up.
     The previous version did not require that as new arches could not make
     existing arches fall.
 --]]
@@ -182,10 +190,8 @@ local function try_arch(pos, node, db1)
     if c1 + c2 < 6 or 7 < c1 + c2 then  -- i lost the game :(
         -- not enough supports, or arch too long
         -- if there are arches, stop arching
-        print('There will need to be things done!')
         if node1.name == archname then unlink_arch(pos1, node1, true, db1) end
         if node2.name == archname then unlink_arch(pos2, node2, true, db2) end
-        print(node1.name == archname, node2.name == archname)
         return
     end
     -- All right, now we can connect!
@@ -236,7 +242,6 @@ end
 
 local function remove_arches(pos)
     local node = core.get_node(pos)
-    print("remove_arches():", core.pos_to_string(pos), node.name)
     local def = core.registered_nodes[node.name]
     if def and def.drop then node.name = def.drop end
     set_names(node)
