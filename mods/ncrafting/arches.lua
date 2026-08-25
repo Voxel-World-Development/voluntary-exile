@@ -158,7 +158,9 @@ local function unlink_arch(pos, node, shall_replace, ...)
             end
         end
     end
-    rec(0, pos, node, ...)
+    if node.name == archname or node.name == supportname then
+        rec(0, pos, node, ...)
+    end
 end
 
 
@@ -247,7 +249,10 @@ local function remove_arches(pos)
     set_names(node)
     local connected_dirbits = {}
     for dirbit, _ in pairs(directions) do
-        if bit.band(node.param2, dirbit) ~= 0 then
+        -- Always remove all surrounding arches from a support,
+        -- for "compatibility" with older versions
+        -- If there is no arch there then it won't have much effect...
+        if node.name == suppportname or bit.band(node.param2, dirbit) ~= 0 then
             connected_dirbits[#connected_dirbits+1] = dirbit
         end
     end
