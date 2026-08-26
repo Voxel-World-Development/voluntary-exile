@@ -5,12 +5,12 @@ Male=Мужчина
 Female=Женщина
 
 # hand.lua
-Your hand=
-Dig / Punch / Stun small animals / Grab animals=
-Split certain blocks=
-Select a place for crafting / Drink=
-You were given a hand!=
-Check your inventory!=
+Your hand=Ваша рука
+Dig / Punch / Stun small animals / Grab animals=Рыть / Ударить / Оглушить маленькое животное / Схватить животное
+Split certain blocks=Разделить некоторые блоки
+Select a place for crafting / Drink=Выбрать место для создания / Выпить
+You were given a hand!=Вам дали руку!
+Check your inventory!=Проверьте ваш инвентарь!
 
 # states.lua
 (mild)=(слабый)

@@ -1,54 +1,54 @@
 # textdomain: crafting
 # api.lua
-@1's @2=
+@1's @2=@2, принадлежащий @1
 Missing required items!=Отсутствуют необходимые предметы!
 
 # groups.lua
 Log=бревно
-Fibrous Plant=волокнистое растение
-Compostable=компост
-Hard Wood=твёрдая древесина
-Woody Plant=древесное растение
-Woodslab=деревянная плита
-Bioluminescent=биолюминесцентное растение
-Pottery=керамика
-Bundleable Fiber=растительные волокна
-Fruit=
-Seed=
-Any empty @1=
+Fibrous Plant=Волокнистое растение
+Compostable=Компост
+Hard Wood=Твёрдая древесина
+Woody Plant=Древесное растение
+Woodslab=Деревянная плита
+Bioluminescent=Биолюминесцентное растение
+Pottery=Керамика
+Bundleable Fiber=Растительные волокна
+Fruit=Фрукт
+Seed=Семя
+Any empty @1=Любой пустой @1
 # hint: unit of item like "Freshwater (Pot)":
 @1 (@2)=@1 (@2)
 Any @1=Материал - @1
 
 # gui/crafting_FS.lua
-Filter=
-Reset=
-Hint=
-Save this=
+Filter=Поиск
+Reset=Начать заново
+Hint=Подсказка
+Save this=Сохранить это
 
 # gui/inventory_FS.lua
 Crafting?=Создание?
 
 # gui/recipe_panel.lua
 @1:=
-Will be crafted @1 times=
-Tool (=
-will not be consumed=
+Will be crafted @1 times=Будет изготовлен @1 раз
+Tool (=Инструмент(
+will not be consumed=не будет потерян
 or=или
 # ex.: "Stick: Craft 5 x 2.":
-@1: Craft @2@3.=
-First, select an item to craft.=
-Not enough room to transfer everything=
+@1: Craft @2@3.=@1: сделать @2 раз по @3
+First, select an item to craft.=Сначала выберите предмет для изготовления.
+Not enough room to transfer everything=Не достаточно места, чтобы всё перенести.
 
 # gui/stations_FS.lua
 Flat, clear Surface=Плоская, свободная поверхность
 You are using: @1=Вы используете: @1
-Crafted by: @1=
+Crafted by: @1=Создатель: @1
 
 # gui/tools_and_types.lua
 Tool used=Инструмент
 
 
 # commented
-Pot=
-Ingredients=
+Pot=Горшок
+Ingredients=Ингридиенты

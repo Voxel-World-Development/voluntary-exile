@@ -4,14 +4,12 @@ Welcome to the tutorial=Willkommen im Tutorial
 Shelter=Unterschlupf
 Crafting=Fertigen
 The Spirit of Exile=Der Geist von Exile
-
 # init.lua
 Welcome to Exile!=Willkommen bei Exile!
 Exile is an original game with unique mechanics@nthat may be unfamiliar to players of other voxel@ngames. It may be difficult to learn.=Exile ist ein Originalspiel mit einzigartiger Mechanik,@ndie Spielern anderer Voxelspiele ungewohnt erscheinen kann.
 Would you like to enter a tutorial mode@nto learn how to play the game?=Würden Sie den Tutorial-Modus betreten wollen,@num zu lernen wie man das Spiel spielt?
 Starting tutorial=Starte das Tutorial
 Stopping tutorial=Stoppe das Tutorial
-
 # nodes.lua
 Tutorial wall=Tutorial-Wand
 Tutorial iron wall=Tutorial - Eiserne Wand
@@ -36,9 +34,9 @@ Keep fires away from water, muddy ground, and anything that can catch on fire.=H
 Dig this plant and right click with an empty hand to open the crafting menu. Craft sticks from the plants.=Graben Sie die Pflanze aus und öffnen Sie das Fertigungsmenü mit einem Rechtsklick mit leerer Hand. Fertigen Sie Stöcke aus den Pflanzen.
 Look in the tools tab and craft a digging stick, which can break the clay blocking the door.=Sehen Sie sich unter dem Werkzeug-Tab um und fertigen Sie einen Grabstock, mit dem Sie den Lehm aufbrechen können, der die Tür blockiert.
 A flat surface to work on allows more crafts.@nCraft an adze to remove the log that's in the way.=Eine flache Arbeitsfläche bietet mehr Fertigungsmöglichkeiten.@nFertigen Sie eine Dechsel, um den Baumstamm zu entfernen, der im Weg ist.
-More crafts come with tools and stations.@nCraft iron ingots for an iron pick to cut the stone covering the exit.=Mehr Fertigungsmöglichkeiten gibt es mit Werkzeugen und Werkbänken.@nFertigen Sie Eisenbarren für eine Eisenspitzhacke, um den Stein zu brechen, der den Ausgang verdeckt.
+More crafts come with tools and stations.@nCraft an iron pick to cut the stone covering the exit.=
 You'll need a ladder here. Put down your adze to make sticks from a log, then combine with the fiber from the pot. The ladder is made in the weaving tab of hand crafting.=Sie brauchen hier eine Leiter. Legen Sie Ihre Dechsel hin, um Stöcke aus einem Stamm zu machen und dann mit den Fasern aus dem Vorratsgefäß zu verbinden. Die Leiter macht man unter dem Weben-Tab bei Handfertigung.
-Some crafts need to be done by cooking with fire or soaking things under a liquid.=Einige Verarbeitungen erfordern Kochen mit Feuer oder das Einweichen von Dingen unter einer Flüssigkeit.
+Some crafts need to be done by cooking with fire or soaking things under a liquid, but they're not covered here.=
 Exile is a challenging game. Failure is normal, and a part of the fun!=Exile ist ein herausforderndes Spiel. Fehlschläge sind normal und Teil des Spaßes!
 Can you jump the gap?=Können Sie über die Lücke springen?
 Do you want to try again?=Möchten Sie es erneut versuchen?
@@ -51,6 +49,11 @@ An informational node=Ein informativer Block
 Exit the tutorial?=Das Tutorial verlassen?
 Exit=Ausgang
 Glowing Transporter Pad=Leuchtende Transporter-Plattform
-
 # overrides.lua
 Disabled in the tutorial=Im Tutorial deaktiviert
+
+
+##### not used anymore #####
+
+More crafts come with tools and stations.@nCraft iron ingots for an iron pick to cut the stone covering the exit.=Mehr Fertigungsmöglichkeiten gibt es mit Werkzeugen und Werkbänken.@nFertigen Sie Eisenbarren für eine Eisenspitzhacke, um den Stein zu brechen, der den Ausgang verdeckt.
+Some crafts need to be done by cooking with fire or soaking things under a liquid.=Einige Verarbeitungen erfordern Kochen mit Feuer oder das Einweichen von Dingen unter einer Flüssigkeit.
