@@ -216,6 +216,20 @@ local function add_setting_button()
     --"image_button[-1,-0.7;0.7,0.7;gear2.png;player_settings;]"
 end
 
+local function add_worldedit_button(player)
+    if core.global_exists("worldedit")
+        and core.get_modpath("worldedit_gui")
+        and core.check_player_privs(player, {worldedit=true}) then
+
+        return table.concat({
+                "style_type[image_button;noclip=true]";
+                "image_button[12.5,-0.75;0.75,0.75;",
+                "inventory_plus_worldedit_gui.png;worldedit_gui;]",
+                "tooltip[worldedit_gui;Edit your World!]"
+            })
+    end
+end
+
 -- Create a dummy inventory with a single slot that prevents players to put
 -- anything into it. Required for `make_main_inv_fs()`.
 local dummy_slot = core.create_detached_inventory(
@@ -261,6 +275,7 @@ function sfinv.make_formspec_for_exile(player, context, content, show_inv)
         "position[0.5,0.5]",
         sfinv.get_nav_fs(player, context, context.nav_titles, context.nav_idx),
         show_inv and sfinv.make_main_inv_fs() or "",
+        add_worldedit_button(player) or "", -- in case Worldedti mod is loaded
         add_setting_button(), -- gets focus, if no suitable element follows!
         content
     }
