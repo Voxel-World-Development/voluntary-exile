@@ -304,6 +304,12 @@ end
 local function place_mortar(itemstack, user, pointed_thing)
     if pointed_thing.type ~= "node" then return end
     local pos = pointed_thing.under
+    -- check protection
+    local meta = core.get_meta(pos)
+    local nailed = meta:get_string("nailed")
+    local pname = user:get_player_name()
+    if nailed ~= "" and pname ~= nailed then return end
+
     local node = core.get_node(pos)
 
     -- For some reason carved bricks without mortar are natural, with are tech
@@ -315,11 +321,22 @@ local function place_mortar(itemstack, user, pointed_thing)
         return
     end
 
-    local pname = user:get_player_name() -- Creative mode, infinite mortar
+    -- function to set the node and keep protection for player pname
+    local function update_node()
+        core.set_node(pos, node) -- Matching node found, set it
+        if nailed ~= "" then  --> keep protection
+            meta:set_string("owner", pname)
+            meta:set_string("nailed", pname)
+            EXILE.infotext_set_new(pos, meta)
+        end
+    end
+
+    -- Creative mode, infinite mortar
     if core.is_player(pname)
         and core.is_creative_enabled(pname)
         or core.check_player_privs(pname, "creative") then
-        core.set_node(pos, node) -- Matching node found, set it
+
+        update_node()  -- Matching node found, set it
         return -- don't modify creative inv
     end
 
@@ -327,8 +344,7 @@ local function place_mortar(itemstack, user, pointed_thing)
     if not newstack then return end -- Not enough mortar for use
     mortar_board_change(newstack, -1)
 
-    core.set_node(pos, node) -- Matching node found, set it
-
+    update_node()  -- Matching node found, set it
     return newstack
 end
 
