@@ -42,8 +42,8 @@ core.register_item(
     "player_api:hand", {
         description = S("Your hand"),
         type = "none",
-        wield_image = "player_hand.png",
-        wield_scale = {x=0.667,y=0.667,z=1.667},
+        wield_image = "player_wield_hand.png",
+        wield_scale = {x=3.0,y=3.0,z=2.0},
         tool_capabilities = {
             full_punch_interval = EXILE.hand_punch_int,
             max_drop_level = EXILE.hand_max_lvl,
@@ -166,10 +166,13 @@ function(player, action, _inventory, inventory_info)
     end
 end)
 
+-- keep wieldhand invisible for others if visible_wielditem is present
 local function ItemTweak()
     if core.global_exists("visible_wielditem") then
         for i in pairs(player_api.skin_colors) do
             visible_wielditem.item_tweaks.names["player_api:hand_"..i] =
+                { scale = 0.000 }
+            visible_wielditem.item_tweaks.names["player_api:wield_hand_"..i] =
                 { scale = 0.000 }
         end
     end

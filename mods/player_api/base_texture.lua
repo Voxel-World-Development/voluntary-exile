@@ -84,10 +84,14 @@ player_api.skin_colors = {
 ---register wieldhand skin variants for each skin texture
 for nm, val in pairs(player_api.skin_colors) do
     local newdef = table.copy(core.registered_items["player_api:hand"])
-    newdef.wield_image = "player_hand.png" ..
-        "^[multiply:" .. val.multiply_color
-    newdef.inventory_image = newdef.wield_image
-    core.register_item("player_api:hand_"..nm, newdef)
+    -- rotating the texture saved 7 of 8kB in the file
+    newdef.wield_image = "player_wield_hand.png^[transformR270" ..
+        "^[multiply:" .. val.multiply_color  -- wieldhand for slot 1
+    newdef.inventory_image = "player_hand.png" ..
+        "^[multiply:" .. val.multiply_color  -- hand in inventory
+    core.register_item("player_api:hand_" .. nm, table.copy(newdef))
+    -- wieldhand for emtpy slots, set in compose_base_texture()
+    core.register_item("player_api:wield_hand_" .. nm, newdef)
 end
 
 function player_api.load_base_texture_table(player)
@@ -153,7 +157,7 @@ function player_api.compose_base_texture(player, def)
     local texture = player_api.colorize_texture(
         player, "skin", "[combine:"..def.canvas_size..":0,0="..def.skin_texture)
     local inv = player:get_inventory()
-    local handstring = "player_api:hand_"..base_texture["skin"]["color"]
+    local handstring = "player_api:wield_hand_"..base_texture["skin"]["color"]
     inv:set_stack("hand", 1, handstring)
 
     local ordered_keys = {}
