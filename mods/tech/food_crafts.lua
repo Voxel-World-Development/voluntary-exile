@@ -510,7 +510,7 @@ local function register_dough(dough_name, size, add_groups, tile,
     if def.groups.cake_dough then
         fermented_def.groups.fermented_cake_dough = 1
     elseif def.groups.bread_dough then
-        fermented_def.groups.bread_dough = 1
+        fermented_def.groups.fermented_bread_dough = 1
     end
 
     -- add/modify with custom groups
