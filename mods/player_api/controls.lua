@@ -80,18 +80,16 @@ local function move_head(player, tilt_up, dtime)
     end
     local head_position = {x=0, y=head_offset, z=0}
     --set the head movement
-    if player.set_bone_override then
-        player:set_bone_override(
-            "Head",
-            { position = { vec = head_position,
-                           absolute = true,
-            },
-              rotation = { vec = head_rotation:apply(math.rad),
-                           absolute = true,
-                           interpolation = dtime * 4 }})
-    else
-        player:set_bone_position("Head", head_position, head_rotation)
-    end
+    player:set_bone_override(
+        "Head",
+        { position = { vec = head_position,
+                       absolute = true,
+                     },
+          rotation = { vec = head_rotation:apply(math.rad),
+                       absolute = true,
+                       interpolation = dtime * 4
+                      }
+        })
 end
 
 local checked = {} -- cache surroundings for players that are still
@@ -277,20 +275,26 @@ local function controls(dtime)
         local model_name = pinfo.model
         local model = model_name and models[model_name]
         if model then -- Detect newly attached player, remove crawl state
+            -- overide position and rotation for "Head" bone
+            local position = {vec = vector.new(0, 6.3, 0), absolute = true}
+            local rotation = {vec = vector.new(0, 0, 0), absolute = true}
+
             if player_attached[name] and player_crawl[name] then
                 toggle_crawl(player, name, false)
-                player:set_bone_position("Head",
-                                         { x=0, y=6.3, z=0 },
-                                         { x=0, y=  0, z=0 })
+                player:set_bone_override("Head", {
+                                                     position = position,
+                                                     rotation = rotation
+                                                 })
             end
             local p_controls = player:get_player_control()
             if not player_attached[name] then
                 -- Is the player dead?
                 if player:get_hp() == 0 then
                     set_anim(player, "lay")
-                    player:set_bone_position("Head",
-                                             { x=0, y=6.3, z=0 },
-                                             { x=0, y=  0, z=0 })
+                    player:set_bone_override("Head", {
+                                                         position = position,
+                                                         rotation = rotation
+                                                     })
                 else
                     local player_pos = player:get_pos()
                     local animation_speed_mod = model.animation_speed or 30
