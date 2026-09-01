@@ -40,9 +40,12 @@ player_recipe.__index = player_recipe
 --[[generate a detailled table associated to the recipe, with following fields:
     result = {
         *`recipe`    - recipe def table
-        *`it_details` - list of items as build in get_items_details function
-        *`craftable` - as in player_recipe.update_state function
+        *`pr_items` - list of items as build in generate_pr_items function
+        *`pr_tool` - tool as build in generate_pr_item function
+        *`unlocked` - `true` if the player knows the recipe
         *`displayed` - true if recipe should be displayed in GUI
+        -- other field can be added later, eg:
+        `craftable` - as in player_recipe.update_state function
     }
 ]]
 -- player state
@@ -408,17 +411,12 @@ player_recipe.get_to_move = get_to_move
 
 -- Recipe lists part ---------------------------------------------------------
 
---[[get a details table of available recipes
+--[[get a detailled table of available player recipes for given crafting type
     *`player_name`is mandatory to get available recipes for that player
-    *`level` is optional: if missing, level condition won't be checked
-    *`itemhash` is option: if present, we add craftable infos
-    *return a table with following format :
-    r_list[i] = {
-        *`recipe`    - recipe def table
-        *`items`     - list of items as build in get_items_details function
-        *`craftable` - as in player_recipe.update_state function
-        *`displayed` - true if recipe should be displayed in GUI
-    }
+    *`ctype` is the crafting type
+    *`sLevel` is optional: if missing, level condition won't be checked
+    * returns a table of player recipes
+    format for them is given in generate_p_recipe
 ]]
 function crafting.get_player_recipes(player_name, ctype, sLevel)
     -- if lists are not generated for player yet

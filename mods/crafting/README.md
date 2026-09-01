@@ -293,8 +293,11 @@ This is meant to have a custom recipe object per player, so we can change crafta
     > Generates a `player_recipe` object from `recipe`
     >* `recipe` is a recipe object after registration
 
-* crafting.**get_player_recipes**(`player_name`, `ctype`)
-    > Returns a list of `player_recipe` table for `ctype` as craft type
+* crafting.**get_player_recipes**(`player_name`, `ctype`, sLevel)
+    >* Returns a list of `player_name`'s recipes matching `ctype` as craft type
+    Recipes are `player_recipe` objects    
+    >* `sLevel` is optional. If not provided, level condition won't be checked
+    
 
 ### Craft (api.lua)
 
