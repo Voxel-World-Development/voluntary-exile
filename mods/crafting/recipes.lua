@@ -41,7 +41,7 @@ player_recipe.__index = player_recipe
     result = {
         *`recipe`    - recipe def table
         *`it_details` - list of items as build in get_items_details function
-        *`craftable` - as in player_recipe.update_craftable_state function
+        *`craftable` - as in player_recipe.update_state function
         *`displayed` - true if recipe should be displayed in GUI
     }
 ]]
@@ -416,7 +416,7 @@ player_recipe.get_to_move = get_to_move
     r_list[i] = {
         *`recipe`    - recipe def table
         *`items`     - list of items as build in get_items_details function
-        *`craftable` - as in player_recipe.update_craftable_state function
+        *`craftable` - as in player_recipe.update_state function
         *`displayed` - true if recipe should be displayed in GUI
     }
 ]]

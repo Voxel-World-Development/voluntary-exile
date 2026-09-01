@@ -275,7 +275,7 @@ local function perform_craft(r, name, inv, listname, outlistname, craft_count, s
     -- if player recipe is new, it needs to be updated
     -- update player_recipe state
     if r.craftable == nil then -- TODO do it anyway in case of ??
-        r:update_craftable_state(crafting.get_item_hash(inv, listname))
+        r:update_state(crafting.get_item_hash(inv, listname))
     end
 
     local player = core.get_player_by_name(name)
