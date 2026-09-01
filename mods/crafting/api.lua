@@ -350,6 +350,7 @@ local function perform_craft(r, name, inv, listname, outlistname, craft_count, s
     local warn = false  -- will tell us if inventory is full
     -- Note: not sure the "ipairs" matters (to have output given first in case of full inventory)
     for _, stack in ipairs(items_to_add) do
+        -- `split_and_add` returns `true` if inventory if too full to receive new items
         warn = split_and_add (stack, inv, outlistname, pos) or warn
     end
     if warn then EXILE.warn_inv_full(player) end
