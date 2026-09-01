@@ -650,6 +650,7 @@ function plant.register_plantlike_seedlings(plant_def)
         props._next_life_stage = get_name(plant_def.name,"seedling", i + 1)
         props.visual_scale = i / nr
         props.groups.seedling = i
+        props.groups.not_in_creative_inventory = nil
         local seedling_name = get_name(plant_def.name,"seedling", i)
         core.register_node(seedling_name, props)
         if plant_def.edible_seedling then
