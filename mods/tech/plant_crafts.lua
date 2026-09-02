@@ -143,6 +143,7 @@ crafting.register_recipe({
         items = {{"group:woody_plant","tech:wattle_loose"}},
         level = 0,
         always_known = true,
+        sound = {name = "tech_stick_craft",  gain = {1, 2}, pitch = {0.9, 1.15}}
 })
 --Grass fibers from fibrous plants
 crafting.register_recipe({
