@@ -124,7 +124,11 @@ local function bagitem_set_description_and_inventory(item, imeta, item_inv, idef
                       -- add slots
                       -- TR: Slots are bag's slot to display filled states
                       -- ex: "Slots: 1 full, 3 partial, 2 empty"
-                      slots = text_colours[3]..S("Slots: @1, @2, @3", slots[1], slots[2], slots[3])
+                      slots = text_colours[3]
+                             .. S("Slots: ")
+                             .. slots[1] .. ", "
+                             .. slots[2] .. ", "
+                             .. slots[3]
                       -- most_popular[1] is an item desc
                       -- most_popular[2] is how much we have in a slot
                       -- most_popular[3] is the stack size for that item
@@ -135,9 +139,9 @@ local function bagitem_set_description_and_inventory(item, imeta, item_inv, idef
                         .. slots
                 -- basic information
                 else
-                    -- no idea why there is a translation here
-                    -- TR: @1, @2 and @3 are numbers
-                    add_string = " "..S("- @1/@2/@3", slots[1], slots[2], slots[3])
+                    add_string = " - ".. slots[1]
+                              .. "/" .. slots[2]
+                              .. "/" .. slots[3]
                 end
             end
             -- set inventory if not empty (full or not)
