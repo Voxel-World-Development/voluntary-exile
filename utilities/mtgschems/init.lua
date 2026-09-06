@@ -4,8 +4,8 @@
 -- Z, Y and X are formatted in increasing order.
 
 local mts_save = function(name, schematic)
-	local s = minetest.serialize_schematic(schematic, "mts", {})
-	local path = minetest.get_modpath("mtgschems") .. "/schematics"
+	local s = core.serialize_schematic(schematic, "mts", {})
+	local path = core.get_modpath("mtgschems") .. "/schematics"
 	local filename = path .. "/" .. name .. ".mts"
 	filename = filename:gsub("\"", "\\\""):gsub("\\", "\\\\")
 	local file, err = io.open(filename, "wb")
@@ -41,8 +41,8 @@ local mts_save_up = function(name, schematic)
 
 	schematic.data = data_up
 
-	local s = minetest.serialize_schematic(schematic, "mts", {})
-	local path = minetest.get_modpath("mtgschems") .. "/schematics"
+	local s = core.serialize_schematic(schematic, "mts", {})
+	local path = core.get_modpath("mtgschems") .. "/schematics"
 	local filename = path .. "/" .. name .. ".mts"
 	filename = filename:gsub("\"", "\\\""):gsub("\\", "\\\\")
 	local file, err = io.open(filename, "wb")

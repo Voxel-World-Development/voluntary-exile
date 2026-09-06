@@ -4,17 +4,17 @@ local aux_held = false
 local sneak_held = false
 
 local function join()
-   chan = minetest.mod_channel_join("exilecsm")
+   chan = core.mod_channel_join("exilecsm")
 end
 
-minetest.register_on_mods_loaded(function()
+core.register_on_mods_loaded(function()
       join()
 end)
 
-minetest.register_on_modchannel_signal(function(channel_name, signal)
+core.register_on_modchannel_signal(function(channel_name, signal)
       if channel_name ~= "exilecsm" then return end
       if signal == 1 then -- join failed, retry
-	 minetest.after(1, join)
+	 core.after(1, join)
       end
       if signal == 0 then
 	 chan:send_all("ENABLE") -- Inform the server we're handling these keys
@@ -62,8 +62,8 @@ local function check_crawl(dtime) -- double tap shift to enter/exit crawl mode
    end
 end
 
-minetest.register_globalstep(function(dtime)
-      player = minetest.localplayer
+core.register_globalstep(function(dtime)
+      player = core.localplayer
       if not player then return end -- don't run until the player is set up
       control = player:get_control()
       use_key(dtime)
