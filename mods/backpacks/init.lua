@@ -177,7 +177,7 @@ local function show_packdump_formspec(pos, playername, itemstack,
     local dump_btn, pack_btn
     local y = 1.3
     if can_dump then
-        dump_btn = "button_exit[2,".. y .. ";4,1;Dump;"
+        dump_btn = "button_exit[0.8,".. y .. ";6,1;Dump;"
         -- TR: Dump the content of your bag to targeted storage
                         .. S("Dump Into Storage")
                         .."]"
@@ -185,7 +185,7 @@ local function show_packdump_formspec(pos, playername, itemstack,
     end
     -- #TODO it seems I can pack even if bag is full
     if can_pack then
-        pack_btn = "button_exit[2,".. y .. ";4,1;Pack;"
+        pack_btn = "button_exit[0.8,".. y .. ";6,1;Pack;"
         -- TR: Move the content of the storage to your bag
                         .. S("Pack Up Storage")
                         .."]"
@@ -196,7 +196,7 @@ local function show_packdump_formspec(pos, playername, itemstack,
     local spec = {
             "formspec_version[3]",
             "size[8," .. y .. "]",
-            "label[1.5,0.75;",
+            "label[0.8,0.75;",
             -- #TODO improve with detailed desc of what is empty etc..
             -- maybe display the content !
             itemstack:get_short_description(),
