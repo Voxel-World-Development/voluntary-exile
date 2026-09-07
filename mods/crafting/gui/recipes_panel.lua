@@ -847,10 +847,23 @@ local function push_recipe(cache, id, player, player_name)
         -- new selection:
         cache.selected_id = id
 
-        -- no crafting from main? -> update inputs in input grid(s):
-        -- 1) push current input items back to "main" and
-        -- 2) pull input items for max output into "input_list"
+        -- no crafting from main? -> update inputs in input grid(s)
+        -- unless there is already enough to craft:
         if cache:get_craft_mode().no_craft_from_main then
+            -- check if there is already input to craft at least 1x
+            local item_hash = cache:get_input_hash()
+            local recipe = p_recipe.recipe
+            local count = recipe:find_max_craftable(item_hash)
+            if count and count > 0 then
+                -- update of recipe panel to show new selection; but keep order
+                cache.FS_recipes = nil
+                cache.to_sort = false
+                return true -- changes: selected recipe
+            end
+
+            -- not enough inputs -> auto-pull
+            -- 1) push current input items back to "main" and
+            -- 2) pull input items for max output into "input_list"
             return_inputs_to_main(player)
 
             -- update all states for p_recipe
@@ -865,9 +878,8 @@ local function push_recipe(cache, id, player, player_name)
 
             -- get max output count, based on what's in "main", now
             local inv = player:get_inventory()
-            local item_hash = crafting.get_item_hash(inv, "main")
-            local recipe = p_recipe.recipe
-            local count = recipe:find_max_craftable(item_hash)
+            item_hash = crafting.get_item_hash(inv, "main")
+            count = recipe:find_max_craftable(item_hash)
             -- If not enough to craft, pull what's available in order to
             -- visualize what's missing - in input grid and info text.
             local allow_partial = nil
@@ -927,7 +939,7 @@ crafting.register_cache_function("push_recipe", push_recipe)
 
 
 -- Checks whether the currently selected recipe can be crafted in the specified
--- quantity and executes its if possible.
+-- quantity and executes it if possible.
 -- NOTE 'qty' is actually an index to choose from the table returned by
 -- get_output_quantities().
 -- Returns true on success, which means changes in inventory, nil otherwise.
