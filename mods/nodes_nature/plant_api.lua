@@ -616,9 +616,7 @@ function plant.get_seedling_base_props(plant_def)
         description = S("Young @1", plant_def.description),
         groups = plant.get_seedling_groups(plant_def),
         _next_life_stage = plantname,
-        on_timer = function(pos, elapsed)
-            return plant.grow_plant(pos, elapsed)
-        end,
+        on_timer = plant.on_timer,
         on_place = function(itemstack, placer, pointed_thing)
             return on_place_plant(itemstack, placer, pointed_thing)
         end,
@@ -681,9 +679,7 @@ function plant.get_plantlike_flowering_props(plant_def)
     base.inventory_image = texture
     base.wield_image = texture
     base.groups = merge_tables(base.groups, {flowering_plant = 1})
-    base.on_timer = function(pos, elapsed)
-        return plant.grow_plant(pos, elapsed)
-    end
+    base.on_timer = plant.on_timer
     base.on_place = function(itemstack, placer, pointed_thing)
         return on_place_plant(itemstack, placer, pointed_thing)
     end

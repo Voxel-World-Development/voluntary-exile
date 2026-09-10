@@ -705,7 +705,7 @@ end
 -- function to be called by `nn.plant.on_timer`
 function nn.plant.grow_plant(pos, node, pdef, meta, pstats)
 		-- easily access our values
-		local e, secs_e, e_full = pstats.elasped, pstats.elapsed_secs, pstats.elapsed_full
+		local e, secs_e, e_full = pstats.elapsed, pstats.elapsed_secs, pstats.elapsed_full
 		local health = pstats.health
 		local c_prog, p_prog = pstats.current_progress, pstats.past_progress
 		-- new values needed
@@ -715,21 +715,20 @@ function nn.plant.grow_plant(pos, node, pdef, meta, pstats)
         -- kill semi-wild in winter, set to wild
         if is_winter() then
             nn.plant.set_to_wild(pos, pdef)
-            nn.plant.kill(pos, true, pdef, meta)
             return
         -- set to wild if we're currently the same name as our type in the specific season
         elseif pdef["_"..seasons.get_season_name()] == pdef.name then
             nn.plant.set_to_wild(pos, pdef)
-            return clear_meta(meta) -- clear meta
+						clear_meta(meta) -- clear meta
+            return "stop"
         end
     end
     -- KILL OR HURT
     if kill_extreme_temp(pos, e, pdef, meta, temp) then
-        return false
+        return
     end
 		-- kill if we on da DEATH bed
     if health <= 0 then
-        nn.plant.kill(pos, true, pdef, meta)
         return
     -- good conditions mechanics
     elseif are_conditions_good(pos, pdef, temp) then
@@ -789,112 +788,3 @@ function nn.plant.grow_plant(pos, node, pdef, meta, pstats)
     growing_side_effects(pos, progress, pdef)
     return true
 end
---[[
-function nn.plant.grow_plant(pos, elapsed_full)
-    local pnode = core.get_node(pos)
-    local pdef = core.registered_nodes[pnode.name]
-    if not pdef then return end -- how was this run???
-    local param2 = pnode.param2
-    if param2 < 63 then return end -- No reason to run on wild plants
-    local meta = core.get_meta(pos)
-    elapsed_full = elapsed_full/nn.plant_base_timer -- convert to cycle
-    local elapsed = elapsed_full + seed_elapsed(meta)
-    local elapsed_secs = elapsed*nn.plant_base_timer
-    local current_progress = current_growth_progress(pos, elapsed_secs, pdef)
-    local past_progress = past_growth_progress(pos, elapsed_secs, pdef)
-    local temp = climate.get_point_temp(pos) -- temperature
-    -- check what our progress should be according to light (will be normal if not artificial light dependent)
-    current_progress = catchup_progress_light(pos, elapsed_secs, current_progress, pdef)
-    -- oh, we ded! not enough light!
-    if not current_progress then
-        nn.plant.kill(pos, false, pdef, meta)
-        -- set growth to prevent sudden growth on light reintroduction
-        meta:set_int("growth", pdef.plant_growing_time)
-        return
-    end
-    -- create health if not found
-    local health = meta:get_int("health")
-    if not meta:get("health") then
-        -- 10% less or more
-        health = base_health * math.random(90,110)/100
-    end
-    -- semi-wild growth mechanics
-    if param2 >= 128 then
-        -- kill semi-wild in winter, set to wild
-        if is_winter() then
-            nn.plant.set_to_wild(pos, pdef)
-            nn.plant.kill(pos, true, pdef, meta)
-            return
-        -- set to wild if we're currently the same name as our type in the specific season
-        elseif pdef["_"..seasons.get_season_name()] == pdef.name then
-            nn.plant.set_to_wild(pos, pdef)
-            return clear_meta(meta) -- clear meta
-        end
-    end
-    -- KILL OR HURT
-    if kill_extreme_temp(pos, elapsed, pdef, meta, temp) then
-        return false
-    end
-    -- kill if we on da DEATH bed
-    if health <= 0 then
-        nn.plant.kill(pos, true, pdef, meta)
-        return
-    -- good conditions mechanics
-    elseif are_conditions_good(pos, pdef, temp) then
-        -- heal up if conditions are good and our health is lower than usual
-        if health < base_health then
-            local chance = math.random()
-            -- 4% chance to recover 2 points, 0.5% chance to recover 3
-            health = health + (chance < 0.04 and 2 or chance < 0.005 and 3 or 1)
-            -- clamp health below base_health
-            health = health > base_health and base_health or health
-        end
-    -- conditions bad, no progress allowed
-    -- calculate damage from temperature if applicable
-    else
-        current_progress = 0
-        local templimits = {max = pdef.plant_temp_range.max, min = pdef.plant_temp_range.min}
-        -- chlorophyll degrades around 70C -- assume max + 20
-        -- ceil rounds up, abs ensures positive integers
-        -- higher temperatures relatively tolerable
-        if temp > templimits.max then
-            health = health - math.ceil(math.abs((temp - templimits.max)/10))
-        -- colder temps not as tolerable
-        elseif temp < templimits.min then
-            health = health - math.ceil(math.abs((temp - templimits.min)/8))
-        -- we just don't like these conditions, we picky
-        else
-            health = health - 1
-        end
-    end
-    -- set health
-    meta:set_int("health", health)
-    -- figure out growth - past progress is calculated in cycles (of plant_base_timer)
-    -- past_progress is set to 1 if negative or 0
-    local progress = current_progress * (past_progress > 0 and past_progress or 1)
-    -- we can't do any growing, return for another loop!
-    if progress == 0 then
-        -- stored elapsed (if greater than maximum possible cycle)
-        if elapsed > 1.1 then
-            -- don't store more to elapsed than need be (subtract from elapsed variable if not a significant change)
-            -- i.e elapsed_full less than maximum possible cycle
-            elapsed = elapsed_full > nn.plant_base_timer * 1.1 and elapsed or elapsed-elapsed_full
-            meta:set_int("elapsed", elapsed)
-        end
-        return true
-    end
-    -- we shant keep growing when we're already fruiting!
-    if not (pdef.groups and pdef.groups.fruiting_plant) then
-        local growing_left = meta:get_int("growth") - progress
-        -- let's play some catchup!
-        if growing_left < 0 then
-            step_through_life_stage(pos, growing_left, elapsed, pdef, meta)
-        -- set growth normally otherwise
-        else
-            meta:set_int("growth", growing_left)
-        end
-    end
-    growing_side_effects(pos, progress, pdef)
-    return true
-end
---]]
