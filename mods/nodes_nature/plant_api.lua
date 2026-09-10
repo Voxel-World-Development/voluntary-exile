@@ -515,6 +515,8 @@ function plant.get_base_props(plant_def)
                 puncher:set_hp(hp-1)
             end
         end or plant_def.on_punch,
+				-- custom function callback
+				plant_on_grow_plant = plant_def.plant_on_grow_plant
     }
     if plant_def.fruit and plant_def.winter_fruit then
         props._dead_fruitless_name = get_name(plant_def.name,"dead_fruitless")
