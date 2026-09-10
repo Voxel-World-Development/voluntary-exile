@@ -1,6 +1,5 @@
-
-----------------------------------------------------------
 --EXILE LETTER
+----------------------------------------------------------
 --[[
     sentence of exile.
     Unique, randomly generated, for each "life".
@@ -8,10 +7,7 @@
 
     Sets the scene for the game.
     Explains why you are there, and where "there" is.
-
-
-]]
-
+--]]
 
 local random = math.random
 local S = lore.S
