@@ -22,546 +22,1362 @@ msgid "she"
 msgstr "ella"
 
 #: bio_gen.lua
+msgctxt "male"
 msgid "Conventional"
 msgstr "Convencional"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Conventional"
+msgstr "Convencional"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Unconventional"
 msgstr "Poco convencional"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Unconventional"
+msgstr "Poco convencional"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Practical"
-msgstr "Práctic@"
+msgstr "Práctico"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Practical"
+msgstr "Práctica"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Imaginative"
-msgstr "Imaginativ@"
+msgstr "Imaginativo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Imaginative"
+msgstr "Imaginativa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Unadventurous"
-msgstr "Poco aventurer@"
+msgstr "Poco aventurero"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Unadventurous"
+msgstr "Poco aventurera"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Adventurous"
-msgstr "Aventurer@"
+msgstr "Aventurero"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Adventurous"
+msgstr "Aventurera"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Traditional"
 msgstr "Tradicional"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Traditional"
+msgstr "Tradicional"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Rebellious"
 msgstr "Rebelde"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Rebellious"
+msgstr "Rebelde"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Organized"
-msgstr "Organizad@"
+msgstr "Organizado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Organized"
+msgstr "Organizada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Disorganized"
-msgstr "Desorganizad@"
+msgstr "Desorganizado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Disorganized"
+msgstr "Desorganizada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Goal-driven"
-msgstr "Orientad@ a objetivos"
+msgstr "Orientado a objetivos"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Goal-driven"
+msgstr "Orientada a objetivos"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Impulsive"
-msgstr "Impulsiv@"
+msgstr "Impulsivo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Impulsive"
+msgstr "Impulsiva"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Dutiful"
 msgstr "Obediente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Dutiful"
+msgstr "Obediente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Careless"
-msgstr "Descuidad@"
+msgstr "Descuidado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Careless"
+msgstr "Descuidada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Precise"
-msgstr "Precis@"
+msgstr "Preciso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Precise"
+msgstr "Precisa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Slapdash"
-msgstr "Chapucer@"
+msgstr "Despreocupado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Slapdash"
+msgstr "Despreocupada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Shy"
-msgstr "Tímid@"
+msgstr "Tímido"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Shy"
+msgstr "Tímida"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Gregarious"
-msgstr "Gregari@"
+msgstr "Gregario"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Gregarious"
+msgstr "Gregaria"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Quiet"
-msgstr "Callad@"
+msgstr "Callado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Quiet"
+msgstr "Callada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Outgoing"
-msgstr "Extrovertid@"
+msgstr "Extrovertido"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Outgoing"
+msgstr "Extrovertida"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Withdrawn"
-msgstr "Retraíd@"
+msgstr "Retraído"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Withdrawn"
+msgstr "Retraída"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Sociable"
 msgstr "Sociable"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Sociable"
+msgstr "Sociable"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Reserved"
-msgstr "Reservad@"
+msgstr "Reservado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Reserved"
+msgstr "Reservada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Expressive"
-msgstr "Expresiv@"
+msgstr "Expresivo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Expressive"
+msgstr "Expresiva"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Pleasant"
 msgstr "Agradable"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Pleasant"
+msgstr "Agradable"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Argumentative"
-msgstr "Contencios@"
+msgstr "Contencioso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Argumentative"
+msgstr "Contenciosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Good-natured"
-msgstr "Bondados@"
+msgstr "Bondadoso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Good-natured"
+msgstr "Bondadosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Critical"
-msgstr "Crític@"
+msgstr "Crítico"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Critical"
+msgstr "Crítica"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Soft-hearted"
-msgstr "Compasiv@"
+msgstr "Compasivo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Soft-hearted"
+msgstr "Compasiva"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Suspicious"
 msgstr "Suspicaz"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Suspicious"
+msgstr "Suspicaz"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Gullible"
-msgstr "Crédul@"
+msgstr "Crédulo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Gullible"
+msgstr "Crédula"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Cynical"
-msgstr "Cínic@"
+msgstr "Cínico"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Cynical"
+msgstr "Cínica"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Calm"
-msgstr "Calmad@"
+msgstr "Calmado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Calm"
+msgstr "Calmada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Neurotic"
-msgstr "Neurótic@"
+msgstr "Neurótico"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Neurotic"
+msgstr "Neurótica"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Steady"
 msgstr "Firme"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Steady"
+msgstr "Firme"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Unstable"
 msgstr "Inestable"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Unstable"
+msgstr "Inestable"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Self-satisfied"
-msgstr "Engreíd@"
+msgstr "Engreído"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Self-satisfied"
+msgstr "Engreída"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Moody"
-msgstr "Malhumorad@"
+msgstr "Malhumorado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Moody"
+msgstr "Malhumorada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Complacent"
 msgstr "Complaciente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Complacent"
+msgstr "Complaciente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Paranoid"
-msgstr "Paranoic@"
+msgstr "Paranoico"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Paranoid"
+msgstr "Paranoica"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "courageous"
-msgstr "valeros@"
+msgstr "valeroso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "courageous"
+msgstr "valerosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "temperate"
-msgstr "comedid@"
+msgstr "comedido"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "temperate"
+msgstr "comedida"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "charitable"
-msgstr "caritativ@"
+msgstr "caritativo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "charitable"
+msgstr "caritativa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "extravagant"
 msgstr "extravagante"
 
 #: bio_gen.lua
-msgid "magnanimous"
-msgstr "magnánim@"
+msgctxt "female"
+msgid "extravagant"
+msgstr "extravagante"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "magnanimous"
+msgstr "magnánimo"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "magnanimous"
+msgstr "magnánima"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "patient"
 msgstr "paciente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "patient"
+msgstr "paciente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "honest"
-msgstr "honest@"
+msgstr "honesto"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "honest"
+msgstr "honesta"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "witty"
-msgstr "ingenios@"
+msgstr "ingenioso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "witty"
+msgstr "ingeniosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "friendly"
-msgstr "amistos@"
+msgstr "amistoso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "friendly"
+msgstr "amistosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "modest"
-msgstr "modest@"
+msgstr "modesto"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "modest"
+msgstr "modesta"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "just"
-msgstr "just@"
+msgstr "justo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "just"
+msgstr "justa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "ambitious"
-msgstr "ambicios@"
+msgstr "ambicioso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "ambitious"
+msgstr "ambiciosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "assertive"
-msgstr "asertiv@"
+msgstr "asertivo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "assertive"
+msgstr "asertiva"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "benevolent"
 msgstr "benevolente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "benevolent"
+msgstr "benevolente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "brave"
 msgstr "valiente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "brave"
+msgstr "valiente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "caring"
-msgstr "generos@"
+msgstr "generoso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "caring"
+msgstr "generosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "chaste"
-msgstr "cast@"
+msgstr "casto"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "chaste"
+msgstr "casta"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "cautious"
-msgstr "precavid@"
+msgstr "precavido"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "cautious"
+msgstr "precavida"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "fastidious"
-msgstr "fastidios@"
+msgstr "fastidioso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "fastidious"
+msgstr "fastidiosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "committed"
-msgstr "comprometid@"
+msgstr "comprometido"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "committed"
+msgstr "comprometida"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "compassionate"
-msgstr "compasiv@"
+msgstr "compasivo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "compassionate"
+msgstr "compasiva"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "confident"
-msgstr "segur@"
+msgstr "seguro"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "confident"
+msgstr "segura"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "considerate"
-msgstr "considerad@"
+msgstr "considerado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "considerate"
+msgstr "considerada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "contented"
-msgstr "satisfech@"
+msgstr "satisfecho"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "contented"
+msgstr "satisfecha"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "cooperative"
-msgstr "cooperativ@"
+msgstr "cooperativo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "cooperative"
+msgstr "cooperativa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "courteous"
 msgstr "cortés"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "courteous"
+msgstr "cortés"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "creative"
-msgstr "creativ@"
+msgstr "creativo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "creative"
+msgstr "creativa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "curious"
-msgstr "curios@"
+msgstr "curioso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "curious"
+msgstr "curiosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "defiant"
 msgstr "desafiante"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "defiant"
+msgstr "desafiante"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "dependable"
 msgstr "fiable"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "dependable"
+msgstr "fiable"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "determined"
-msgstr "decidid@"
+msgstr "decidido"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "determined"
+msgstr "decidida"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "devoted"
-msgstr "devot@"
+msgstr "devoto"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "devoted"
+msgstr "devota"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "diligent"
 msgstr "diligente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "diligent"
+msgstr "diligente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "discerning"
 msgstr "exigente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "discerning"
+msgstr "exigente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "discrete"
-msgstr "discret@"
+msgstr "discreto"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "discrete"
+msgstr "discreta"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "disciplined"
-msgstr "disciplinad@"
+msgstr "disciplinado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "disciplined"
+msgstr "disciplinada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "eloquent"
 msgstr "elocuente"
 
 #: bio_gen.lua
-msgid "empathic"
-msgstr "empátic@"
+msgctxt "female"
+msgid "eloquent"
+msgstr "elocuente"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "empathic"
+msgstr "empático"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "empathic"
+msgstr "empática"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "enthusiastic"
 msgstr "entusiasta"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "enthusiastic"
+msgstr "entusiasta"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "faithful"
 msgstr "fiel"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "faithful"
+msgstr "fiel"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "flexible"
 msgstr "flexible"
 
 #: bio_gen.lua
-msgid "focused"
-msgstr "enfocad@"
+msgctxt "female"
+msgid "flexible"
+msgstr "flexible"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "focused"
+msgstr "enfocado"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "focused"
+msgstr "enfocada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "tolerant"
 msgstr "tolerante"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "tolerant"
+msgstr "tolerante"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "forgiving"
 msgstr "indulgente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "forgiving"
+msgstr "indulgente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "strong"
 msgstr "fuerte"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "strong"
+msgstr "fuerte"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "frugal"
 msgstr "frugal"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "frugal"
+msgstr "frugal"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "gentle"
 msgstr "gentil"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "gentle"
+msgstr "gentil"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "graceful"
 msgstr "elegante"
 
 #: bio_gen.lua
-msgid "grateful"
-msgstr "agradecid@"
+msgctxt "female"
+msgid "graceful"
+msgstr "elegante"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "grateful"
+msgstr "agradecido"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "grateful"
+msgstr "agradecida"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "helpful"
 msgstr "útil"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "helpful"
+msgstr "útil"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "honorable"
 msgstr "honorable"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "honorable"
+msgstr "honorable"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "hopeful"
 msgstr "optimista"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "hopeful"
+msgstr "optimista"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "humble"
 msgstr "humilde"
 
 #: bio_gen.lua
-msgid "comical"
-msgstr "cómic@"
+msgctxt "female"
+msgid "humble"
+msgstr "humilde"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "comical"
+msgstr "cómico"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "comical"
+msgstr "cómica"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "idealistic"
 msgstr "idealista"
 
 #: bio_gen.lua
-msgid "virtuous"
-msgstr "virtuos@"
+msgctxt "female"
+msgid "idealistic"
+msgstr "idealista"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "virtuous"
+msgstr "virtuoso"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "virtuous"
+msgstr "virtuosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "impartial"
 msgstr "imparcial"
 
 #: bio_gen.lua
-msgid "industrious"
-msgstr "industrios@"
+msgctxt "female"
+msgid "impartial"
+msgstr "imparcial"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "industrious"
+msgstr "industrioso"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "industrious"
+msgstr "industriosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "innocent"
 msgstr "inocente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "innocent"
+msgstr "inocente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "joyful"
 msgstr "alegre"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "joyful"
+msgstr "alegre"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "kind"
 msgstr "amable"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "kind"
+msgstr "amable"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "knowledgeable"
-msgstr "erudit@"
+msgstr "erudito"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "knowledgeable"
+msgstr "erudita"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "loving"
-msgstr "afectuos@"
+msgstr "afectuoso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "loving"
+msgstr "afectuosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "loyal"
 msgstr "leal"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "loyal"
+msgstr "leal"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "noble"
 msgstr "noble"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "noble"
+msgstr "noble"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "dignified"
-msgstr "dign@"
+msgstr "digno"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "dignified"
+msgstr "digna"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "merciful"
-msgstr "compasiv@"
+msgstr "compasivo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "merciful"
+msgstr "compasiva"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "moderate"
-msgstr "moderad@"
+msgstr "moderado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "moderate"
+msgstr "moderada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "peaceful"
-msgstr "pacífic@"
+msgstr "pacífico"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "peaceful"
+msgstr "pacífica"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "persistent"
 msgstr "persistente"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "persistent"
+msgstr "persistente"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "prudent"
 msgstr "prudente"
 
 #: bio_gen.lua
-msgid "purposeful"
-msgstr "determinad@"
+msgctxt "female"
+msgid "prudent"
+msgstr "prudente"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "purposeful"
+msgstr "determinado"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "purposeful"
+msgstr "determinada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "reliable"
 msgstr "fiable"
 
 #: bio_gen.lua
-msgid "resolute"
-msgstr "resuelt@"
+msgctxt "female"
+msgid "reliable"
+msgstr "fiable"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "resolute"
+msgstr "resuelto"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "resolute"
+msgstr "resuelta"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "resourceful"
 msgstr "capaz"
 
 #: bio_gen.lua
-msgid "respectful"
-msgstr "respetuos@"
+msgctxt "female"
+msgid "resourceful"
+msgstr "capaz"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "respectful"
+msgstr "respetuoso"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "respectful"
+msgstr "respetuosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "responsible"
 msgstr "responsable"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "responsible"
+msgstr "responsable"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "reverent"
 msgstr "reverente"
 
 #: bio_gen.lua
-msgid "righteous"
-msgstr "correct@"
+msgctxt "female"
+msgid "reverent"
+msgstr "reverente"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "righteous"
+msgstr "correcto"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "righteous"
+msgstr "correcta"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "selfless"
 msgstr "altruista"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "selfless"
+msgstr "altruista"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "sensitive"
 msgstr "susceptible"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "sensitive"
+msgstr "susceptible"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "contemplative"
-msgstr "contemplativ@"
+msgstr "contemplativo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "contemplative"
+msgstr "contemplativa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "sincere"
-msgstr "sincer@"
+msgstr "sincero"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "sincere"
+msgstr "sincera"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "sober"
-msgstr "sobri@"
+msgstr "sobrio"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "sober"
+msgstr "sobria"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "spontaneous"
-msgstr "espontáne@"
+msgstr "espontáneo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "spontaneous"
+msgstr "espontánea"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "steadfast"
 msgstr "inquebrantable"
 
 #: bio_gen.lua
-msgid "tactful"
-msgstr "cautelos@"
+msgctxt "female"
+msgid "steadfast"
+msgstr "inquebrantable"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "tactful"
+msgstr "cauteloso"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "tactful"
+msgstr "cautelosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "thrifty"
 msgstr "frugal"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "thrifty"
+msgstr "frugal"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "tough"
 msgstr "resistente"
 
 #: bio_gen.lua
-msgid "tranquil"
-msgstr "tranquil@"
+msgctxt "female"
+msgid "tough"
+msgstr "resistente"
 
 #: bio_gen.lua
+msgctxt "male"
+msgid "tranquil"
+msgstr "tranquilo"
+
+#: bio_gen.lua
+msgctxt "female"
+msgid "tranquil"
+msgstr "tranquila"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "trusting"
 msgstr "confiado"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "trusting"
+msgstr "confiada"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "trustworthy"
 msgstr "fiable"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "trustworthy"
+msgstr "fiable"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "understanding"
-msgstr "comprensiv@"
+msgstr "comprensivo"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "understanding"
+msgstr "comprensiva"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "vigorous"
-msgstr "vigoros@"
+msgstr "vigoroso"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "vigorous"
+msgstr "vigorosa"
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "wise"
-msgstr "sabi@"
+msgstr "sabio"
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "wise"
+msgstr "sabia"
+
+#: bio_gen.lua
+msgctxt "male"
+msgid "zealous"
+msgstr "entusiasta"
+
+#: bio_gen.lua
+msgctxt "female"
 msgid "zealous"
 msgstr "entusiasta"
 

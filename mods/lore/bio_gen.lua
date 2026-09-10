@@ -18,159 +18,574 @@
 
 local random = math.random
 local S = lore.S
+local SC = EXILE.SC
 local NS = function(s) return s end
+local NSC = function(_c, s) return s end
 ----------------------------------------------------------
 local gender = {
     male   = NS("he"),
     female = NS("she")
 }
+
 -- Big Five
 -- (Try to make sure these are different from virtues!)
 local personality = {
     -- openness
-    NS("Conventional"),
-    NS("Unconventional"),
-    NS("Practical"),
-    NS("Imaginative"),
-    NS("Unadventurous"),
-    NS("Adventurous"),
-    NS("Traditional"),
-    NS("Rebellious"),
+    {
+        male = NSC("male","Conventional"),
+        female = NSC("female","Conventional")
+    },
+    {
+        male = NSC("male","Unconventional"),
+        female = NSC("female","Unconventional")
+    },
+    {
+        male = NSC("male","Practical"),
+        female = NSC("female","Practical")
+    },
+    {
+        male = NSC("male","Imaginative"),
+        female = NSC("female","Imaginative")
+    },
+    {
+        male = NSC("male","Unadventurous"),
+        female = NSC("female","Unadventurous")
+    },
+    {
+        male = NSC("male","Adventurous"),
+        female = NSC("female","Adventurous")
+    },
+    {
+        male = NSC("male","Traditional"),
+        female = NSC("female","Traditional")
+    },
+    {
+        male = NSC("male","Rebellious"),
+        female = NSC("female","Rebellious")
+    },
     -- conscientiousness
-    NS("Organized"),
-    NS("Disorganized"),
-    NS("Goal-driven"),
-    NS("Impulsive"),
-    NS("Dutiful"),
-    NS("Careless"),
-    NS("Precise"),
-    NS("Slapdash"),
+    {
+        male = NSC("male","Organized"),
+        female = NSC("female","Organized")
+    },
+    {
+        male = NSC("male","Disorganized"),
+        female = NSC("female","Disorganized")
+    },
+    {
+        male = NSC("male","Goal-driven"),
+        female = NSC("female","Goal-driven")
+    },
+    {
+        male = NSC("male","Impulsive"),
+        female = NSC("female","Impulsive")
+    },
+    {
+        male = NSC("male","Dutiful"),
+        female = NSC("female","Dutiful")
+    },
+    {
+        male = NSC("male","Careless"),
+        female = NSC("female","Careless")
+    },
+    {
+        male = NSC("male","Precise"),
+        female = NSC("female","Precise")
+    },
+    {
+        male = NSC("male","Slapdash"),
+        female = NSC("female","Slapdash")
+    },
     -- extroversion
-    NS("Shy"),
-    NS("Gregarious"),
-    NS("Quiet"),
-    NS("Outgoing"),
-    NS("Withdrawn"),
-    NS("Sociable"),
-    NS("Reserved"),
-    NS("Expressive"),
+    {
+        male = NSC("male","Shy"),
+        female = NSC("female","Shy")
+    },
+    {
+        male = NSC("male","Gregarious"),
+        female = NSC("female","Gregarious")
+    },
+    {
+        male = NSC("male","Quiet"),
+        female = NSC("female","Quiet")
+    },
+    {
+        male = NSC("male","Outgoing"),
+        female = NSC("female","Outgoing")
+    },
+    {
+        male = NSC("male","Withdrawn"),
+        female = NSC("female","Withdrawn")
+    },
+    {
+        male = NSC("male","Sociable"),
+        female = NSC("female","Sociable")
+    },
+    {
+        male = NSC("male","Reserved"),
+        female = NSC("female","Reserved")
+    },
+    {
+        male = NSC("male","Expressive"),
+        female = NSC("female","Expressive")
+    },
     -- agreeableness
-    NS("Pleasant"),
-    NS("Argumentative"),
-    NS("Good-natured"),
-    NS("Critical"),
-    NS("Soft-hearted"),
-    NS("Suspicious"),
-    NS("Gullible"),
-    NS("Cynical"),
+    {
+        male = NSC("male","Pleasant"),
+        female = NSC("female","Pleasant")
+    },
+    {
+        male = NSC("male","Argumentative"),
+        female = NSC("female","Argumentative")
+    },
+    {
+        male = NSC("male","Good-natured"),
+        female = NSC("female","Good-natured")
+    },
+    {
+        male = NSC("male","Critical"),
+        female = NSC("female","Critical")
+    },
+    {
+        male = NSC("male","Soft-hearted"),
+        female = NSC("female","Soft-hearted")
+    },
+    {
+        male = NSC("male","Suspicious"),
+        female = NSC("female","Suspicious")
+    },
+    {
+        male = NSC("male","Conventional"),
+        female = NSC("female","Conventional")
+    },
+    {
+        male = NSC("male","Gullible"),
+        female = NSC("female","Gullible")
+    },
+    {
+        male = NSC("male","Cynical"),
+        female = NSC("female","Cynical")
+    },
     -- neuroticism
-    NS("Calm"),
-    NS("Neurotic"),
-    NS("Steady"),
-    NS("Unstable"),
-    NS("Self-satisfied"),
-    NS("Moody"),
-    NS("Complacent"),
-    NS("Paranoid")
+    {
+        male = NSC("male","Calm"),
+        female = NSC("female","Calm")
+    },
+    {
+        male = NSC("male","Neurotic"),
+        female = NSC("female","Neurotic")
+    },
+    {
+        male = NSC("male","Steady"),
+        female = NSC("female","Steady")
+    },
+    {
+        male = NSC("male","Unstable"),
+        female = NSC("female","Unstable")
+    },
+    {
+        male = NSC("male","Self-satisfied"),
+        female = NSC("female","Self-satisfied")
+    },
+    {
+        male = NSC("male","Moody"),
+        female = NSC("female","Moody")
+    },
+    {
+        male = NSC("male","Complacent"),
+        female = NSC("female","Complacent")
+    },
+    {
+        male = NSC("male","Paranoid"),
+        female = NSC("female","Paranoid")
+    }
 }
 -- Miscellaneous Virtues
 local virtue = {
-    NS("courageous"),
-    NS("temperate"),
-    NS("charitable"),
-    NS("extravagant"),
-    NS("magnanimous"),
-    NS("patient"),
-    NS("honest"),
-    NS("witty"),
-    NS("friendly"),
-    NS("modest"),
-    NS("just"),
-    NS("ambitious"),
-    NS("assertive"),
-    NS("benevolent"),
-    NS("brave"),
-    NS("caring"),
-    NS("chaste"),
-    NS("cautious"),
-    NS("fastidious"),
-    NS("committed"),
-    NS("compassionate"),
-    NS("confident"),
-    NS("considerate"),
-    NS("contented"),
-    NS("cooperative"),
-    NS("courteous"),
-    NS("creative"),
-    NS("curious"),
-    NS("defiant"),
-    NS("dependable"),
-    NS("determined"),
-    NS("devoted"),
-    NS("diligent"),
-    NS("discerning"),
-    NS("discrete"),
-    NS("disciplined"),
-    NS("eloquent"),
-    NS("empathic"),
-    NS("enthusiastic"),
-    NS("faithful"),
-    NS("flexible"),
-    NS("focused"),
-    NS("tolerant"),
-    NS("forgiving"),
-    NS("strong"),
-    NS("frugal"),
-    NS("gentle"),
-    NS("graceful"),
-    NS("grateful"),
-    NS("helpful"),
-    NS("honorable"),
-    NS("hopeful"),
-    NS("humble"),
-    NS("comical"),
-    NS("idealistic"),
-    NS("virtuous"),
-    NS("impartial"),
-    NS("industrious"),
-    NS("innocent"),
-    NS("joyful"),
-    NS("kind"),
-    NS("knowledgeable"),
-    NS("loving"),
-    NS("loyal"),
-    NS("noble"),
-    NS("dignified"),
-    NS("merciful"),
-    NS("moderate"),
-    NS("peaceful"),
-    NS("persistent"),
-    NS("prudent"),
-    NS("purposeful"),
-    NS("reliable"),
-    NS("resolute"),
-    NS("resourceful"),
-    NS("respectful"),
-    NS("responsible"),
-    NS("reverent"),
-    NS("righteous"),
-    NS("selfless"),
-    NS("sensitive"),
-    NS("contemplative"),
-    NS("sincere"),
-    NS("sober"),
-    NS("spontaneous"),
-    NS("steadfast"),
-    NS("tactful"),
-    NS("thrifty"),
-    NS("tough"),
-    NS("tranquil"),
-    NS("trusting"),
-    NS("trustworthy"),
-    NS("understanding"),
-    NS("vigorous"),
-    NS("wise"),
-    NS("zealous")
+    {
+        male = NSC("male", "courageous"),
+        female = NSC("female", "courageous"),
+    },
+    {
+        male = NSC("male", "temperate"),
+        female = NSC("female", "temperate"),
+    },
+    {
+        male = NSC("male", "charitable"),
+        female = NSC("female", "charitable"),
+    },
+    {
+        male = NSC("male", "extravagant"),
+        female = NSC("female", "extravagant"),
+    },
+    {
+        male = NSC("male", "magnanimous"),
+        female = NSC("female", "magnanimous"),
+    },
+    {
+        male = NSC("male", "patient"),
+        female = NSC("female", "patient"),
+    },
+    {
+        male = NSC("male", "honest"),
+        female = NSC("female", "honest"),
+    },
+    {
+        male = NSC("male", "witty"),
+        female = NSC("female", "witty"),
+    },
+    {
+        male = NSC("male", "friendly"),
+        female = NSC("female", "friendly"),
+    },
+    {
+        male = NSC("male", "modest"),
+        female = NSC("female", "modest"),
+    },
+    {
+        male = NSC("male", "just"),
+        female = NSC("female", "just"),
+    },
+    {
+        male = NSC("male", "ambitious"),
+        female = NSC("female", "ambitious"),
+    },
+    {
+        male = NSC("male", "assertive"),
+        female = NSC("female", "assertive"),
+    },
+    {
+        male = NSC("male", "benevolent"),
+        female = NSC("female", "benevolent"),
+    },
+    {
+        male = NSC("male", "brave"),
+        female = NSC("female", "brave"),
+    },
+    {
+        male = NSC("male", "caring"),
+        female = NSC("female", "caring"),
+    },
+    {
+        male = NSC("male", "chaste"),
+        female = NSC("female", "chaste"),
+    },
+    {
+        male = NSC("male", "cautious"),
+        female = NSC("female", "cautious"),
+    },
+    {
+        male = NSC("male", "fastidious"),
+        female = NSC("female", "fastidious"),
+    },
+    {
+        male = NSC("male", "committed"),
+        female = NSC("female", "committed"),
+    },
+    {
+        male = NSC("male", "compassionate"),
+        female = NSC("female", "compassionate"),
+    },
+    {
+        male = NSC("male", "confident"),
+        female = NSC("female", "confident"),
+    },
+    {
+        male = NSC("male", "considerate"),
+        female = NSC("female", "considerate"),
+    },
+    {
+        male = NSC("male", "contented"),
+        female = NSC("female", "contented"),
+    },
+    {
+        male = NSC("male", "cooperative"),
+        female = NSC("female", "cooperative"),
+    },
+    {
+        male = NSC("male", "courteous"),
+        female = NSC("female", "courteous"),
+    },
+    {
+        male = NSC("male", "creative"),
+        female = NSC("female", "creative"),
+    },
+    {
+        male = NSC("male", "curious"),
+        female = NSC("female", "curious"),
+    },
+    {
+        male = NSC("male", "defiant"),
+        female = NSC("female", "defiant"),
+    },
+    {
+        male = NSC("male", "dependable"),
+        female = NSC("female", "dependable"),
+    },
+    {
+        male = NSC("male", "determined"),
+        female = NSC("female", "determined"),
+    },
+    {
+        male = NSC("male", "devoted"),
+        female = NSC("female", "devoted"),
+    },
+    {
+        male = NSC("male", "diligent"),
+        female = NSC("female", "diligent"),
+    },
+    {
+        male = NSC("male", "discerning"),
+        female = NSC("female", "discerning"),
+    },
+    {
+        male = NSC("male", "discrete"),
+        female = NSC("female", "discrete"),
+    },
+    {
+        male = NSC("male", "disciplined"),
+        female = NSC("female", "disciplined"),
+    },
+    {
+        male = NSC("male", "eloquent"),
+        female = NSC("female", "eloquent"),
+    },
+    {
+        male = NSC("male", "empathic"),
+        female = NSC("female", "empathic"),
+    },
+    {
+        male = NSC("male", "enthusiastic"),
+        female = NSC("female", "enthusiastic"),
+    },
+    {
+        male = NSC("male", "faithful"),
+        female = NSC("female", "faithful"),
+    },
+    {
+        male = NSC("male", "flexible"),
+        female = NSC("female", "flexible"),
+    },
+    {
+        male = NSC("male", "focused"),
+        female = NSC("female", "focused"),
+    },
+    {
+        male = NSC("male", "tolerant"),
+        female = NSC("female", "tolerant"),
+    },
+    {
+        male = NSC("male", "forgiving"),
+        female = NSC("female", "forgiving"),
+    },
+    {
+        male = NSC("male", "strong"),
+        female = NSC("female", "strong"),
+    },
+    {
+        male = NSC("male", "frugal"),
+        female = NSC("female", "frugal"),
+    },
+    {
+        male = NSC("male", "gentle"),
+        female = NSC("female", "gentle"),
+    },
+    {
+        male = NSC("male", "graceful"),
+        female = NSC("female", "graceful"),
+    },
+    {
+        male = NSC("male", "grateful"),
+        female = NSC("female", "grateful"),
+    },
+    {
+        male = NSC("male", "helpful"),
+        female = NSC("female", "helpful"),
+    },
+    {
+        male = NSC("male", "honorable"),
+        female = NSC("female", "honorable"),
+    },
+    {
+        male = NSC("male", "hopeful"),
+        female = NSC("female", "hopeful"),
+    },
+    {
+        male = NSC("male", "humble"),
+        female = NSC("female", "humble"),
+    },
+    {
+        male = NSC("male", "comical"),
+        female = NSC("female", "comical"),
+    },
+    {
+        male = NSC("male", "idealistic"),
+        female = NSC("female", "idealistic"),
+    },
+    {
+        male = NSC("male", "virtuous"),
+        female = NSC("female", "virtuous"),
+    },
+    {
+        male = NSC("male", "impartial"),
+        female = NSC("female", "impartial"),
+    },
+    {
+        male = NSC("male", "industrious"),
+        female = NSC("female", "industrious"),
+    },
+    {
+        male = NSC("male", "innocent"),
+        female = NSC("female", "innocent"),
+    },
+    {
+        male = NSC("male", "joyful"),
+        female = NSC("female", "joyful"),
+    },
+    {
+        male = NSC("male", "kind"),
+        female = NSC("female", "kind"),
+    },
+    {
+        male = NSC("male", "knowledgeable"),
+        female = NSC("female", "knowledgeable"),
+    },
+    {
+        male = NSC("male", "loving"),
+        female = NSC("female", "loving"),
+    },
+    {
+        male = NSC("male", "loyal"),
+        female = NSC("female", "loyal"),
+    },
+    {
+        male = NSC("male", "noble"),
+        female = NSC("female", "noble"),
+    },
+    {
+        male = NSC("male", "dignified"),
+        female = NSC("female", "dignified"),
+    },
+    {
+        male = NSC("male", "merciful"),
+        female = NSC("female", "merciful"),
+    },
+    {
+        male = NSC("male", "moderate"),
+        female = NSC("female", "moderate"),
+    },
+    {
+        male = NSC("male", "peaceful"),
+        female = NSC("female", "peaceful"),
+    },
+    {
+        male = NSC("male", "persistent"),
+        female = NSC("female", "persistent"),
+    },
+    {
+        male = NSC("male", "prudent"),
+        female = NSC("female", "prudent"),
+    },
+    {
+        male = NSC("male", "purposeful"),
+        female = NSC("female", "purposeful"),
+    },
+    {
+        male = NSC("male", "reliable"),
+        female = NSC("female", "reliable"),
+    },
+    {
+        male = NSC("male", "resolute"),
+        female = NSC("female", "resolute"),
+    },
+    {
+        male = NSC("male", "resourceful"),
+        female = NSC("female", "resourceful"),
+    },
+    {
+        male = NSC("male", "respectful"),
+        female = NSC("female", "respectful"),
+    },
+    {
+        male = NSC("male", "responsible"),
+        female = NSC("female", "responsible"),
+    },
+    {
+        male = NSC("male", "reverent"),
+        female = NSC("female", "reverent"),
+    },
+    {
+        male = NSC("male", "righteous"),
+        female = NSC("female", "righteous"),
+    },
+    {
+        male = NSC("male", "selfless"),
+        female = NSC("female", "selfless"),
+    },
+    {
+        male = NSC("male", "sensitive"),
+        female = NSC("female", "sensitive"),
+    },
+    {
+        male = NSC("male", "contemplative"),
+        female = NSC("female", "contemplative"),
+    },
+    {
+        male = NSC("male", "sincere"),
+        female = NSC("female", "sincere"),
+    },
+    {
+        male = NSC("male", "sober"),
+        female = NSC("female", "sober"),
+    },
+    {
+        male = NSC("male", "spontaneous"),
+        female = NSC("female", "spontaneous"),
+    },
+    {
+        male = NSC("male", "steadfast"),
+        female = NSC("female", "steadfast"),
+    },
+    {
+        male = NSC("male", "tactful"),
+        female = NSC("female", "tactful"),
+    },
+    {
+        male = NSC("male", "thrifty"),
+        female = NSC("female", "thrifty"),
+    },
+    {
+        male = NSC("male", "tough"),
+        female = NSC("female", "tough"),
+    },
+    {
+        male = NSC("male", "tranquil"),
+        female = NSC("female", "tranquil"),
+    },
+    {
+        male = NSC("male", "trusting"),
+        female = NSC("female", "trusting"),
+    },
+    {
+        male = NSC("male", "trustworthy"),
+        female = NSC("female", "trustworthy"),
+    },
+    {
+        male = NSC("male", "understanding"),
+        female = NSC("female", "understanding"),
+    },
+    {
+        male = NSC("male", "vigorous"),
+        female = NSC("female", "vigorous"),
+    },
+    {
+        male = NSC("male", "wise"),
+        female = NSC("female", "wise"),
+    },
+    {
+        male = NSC("male", "zealous"),
+        female = NSC("female", "zealous"),
+    },
 }
 -- State of former life:
 -- (Ought to contrast with the world of Exile.)
@@ -345,8 +760,8 @@ lore.generate_bio = function(player)
     local meta = player:get_meta()
     local gend = player_api.get_gender(player)
 
-    local persona   = personality[random(#personality)]
-    local virt      = virtue[random(#virtue)]
+    local persona   = personality[random(#personality)][gend]
+    local virt      = virtue[random(#virtue)][gend]
     local your_name = meta:get_string("char_name")
     local lif       = life[random(#life)]
     local your_woe  = woe[random(#woe)]
@@ -358,7 +773,7 @@ lore.generate_bio = function(player)
         S("\n @1 and @2,"..
           "\n @3 had lived @4 life,"..
           "\n until one day @5 @6....",
-          S(persona), S(virt), your_name, S(lif), S(gender[gend]), S(your_woe))
+          SC(gend, persona), SC(gend, virt), your_name, S(lif), S(gender[gend]), S(your_woe))
     meta:set_string("bio", text)
     return text
 end
