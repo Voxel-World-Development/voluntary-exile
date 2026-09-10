@@ -2,9 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 20:34+0200\n"
-"PO-Revision-Date: 2026-09-10 13:58+0000\n"
-"Last-Translator: \n"
+"POT-Creation-Date: 2026-09-22 04:54+0200\n"
+"PO-Revision-Date: 2026-09-22 04:54+0200\n"
+"Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -2513,6 +2513,14 @@ msgstr "brujería que perjudica nuestras cosechas"
 
 #: login.lua
 msgid ""
+"  You can scarcely hear the sound of them reading the list of your crimes over the louder jeering of your kinsmen, but it's already too late to protest your innocence. \n"
+"  You are stripped of all possessions and given a writ describing your assorted crimes and the punishment that is to be given, and then you are pushed through a gateway to die in the cursed land of the Ancients, as an.."
+msgstr ""
+"Apenas puedes oír cómo leen la lista de tus crímenes por encima de las burlas de tus paisanos, pero ya es demasiado tarde para protestar tu inocencia.\n"
+"Te despojan de todas tus posesiones y te entregan un acta que describe tus crímenes y el castigo que te corresponde. Luego, te empujan a través de un portal para que mueras en la tierra maldita de los Antiguos, como un..."
+
+#: login.lua
+msgid ""
 "Message of the Day:\n"
 "\n"
 msgstr ""
@@ -2526,12 +2534,6 @@ msgstr "Este comando muestra la cola de inicio de sesión para todos los jugador
 #: login.lua
 msgid "This command shows the current message of the day."
 msgstr "Este comando muestra el mensaje del día actual."
-
-#: login.lua
-msgid "login_text"
-msgstr ""
-"Apenas puedes oír cómo leen la lista de tus crímenes por encima de las burlas de tus paisanos, pero ya es demasiado tarde para protestar tu inocencia.\n"
-"Te despojan de todas tus posesiones y te entregan un acta que describe tus crímenes y el castigo que te corresponde. Luego, te empujan a través de un portal para que mueras en la tierra maldita de los Antiguos, como un..."
 
 #: restart.lua
 msgid "@1 gave up the ghost."

@@ -21,7 +21,6 @@ end)
 
 local function loginspec(player)
     local name = player:get_player_name()
-    local logintext = S("login_text")
     local playerinfo = core.get_player_information(name)
 
     if not playerinfo then
@@ -30,21 +29,16 @@ local function loginspec(player)
         return
     end
 
-    local lang_code = playerinfo.lang_code
-    -- Untranslated? Use default
-    if string.match(core.get_translated_string(lang_code, logintext),
-                                                            "login_text") then
+    local logintext = S("  You can scarcely hear the sound of them "..
+                    "reading the list of your crimes over the " ..
+                    "louder jeering of your kinsmen, but it's already "..
+                    "too late to protest your innocence. "..
+                    "\n  You are stripped of all possessions and given "..
+                    "a writ describing your assorted crimes and the "..
+                    "punishment that is to be given, and then you "..
+                    "are pushed through a gateway to die in the "..
+                    "cursed land of the Ancients, as an..")
 
-        logintext =   ( "  You can scarcely hear the sound of them "..
-                        "reading the list of your crimes over the " ..
-                        "louder jeering of your kinsmen, but it's already "..
-                        "too late to protest your innocence. "..
-                        "\n  You are stripped of all possessions and given "..
-                        "a writ describing your assorted crimes and the "..
-                        "punishment that is to be given, and then you "..
-                        "are pushed through a gateway to die in the "..
-                        "cursed land of the Ancients, as an.." )
-    end
 
     local spec = ("formspec_version[3]"..
                   "size[7,7.5]"..

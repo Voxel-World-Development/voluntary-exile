@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 20:34+0200\n"
-"PO-Revision-Date: 2026-09-10 19:14+0200\n"
+"POT-Creation-Date: 2026-09-22 04:54+0200\n"
+"PO-Revision-Date: 2026-09-22 04:54+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -2508,6 +2508,15 @@ msgstr ""
 
 #: login.lua
 msgid ""
+"  You can scarcely hear the sound of them reading the list of your crimes over the louder jeering of your kinsmen, but it's already too late to protest your innocence. \n"
+"  You are stripped of all possessions and given a writ describing your assorted crimes and the punishment that is to be given, and then you are pushed through a gateway to die in the cursed land of the Ancients, as an.."
+msgstr ""
+"  Vous pouvez à peine entendre le son de leur voix lisant la liste de vos crimes, noyé sous les huées plus fortes de vos pairs, mais il est déjà trop tard pour protester de votre innocence.\n"
+"  Vous êtes dépouillé de tous vos biens et recevez un mandat décrivant vos divers crimes et la punition qui doit être infligée, puis vous êtes poussé à travers une porte pour être abandonné sur la terre maudite des Anciens.\n"
+" Ici commence votre.."
+
+#: login.lua
+msgid ""
 "Message of the Day:\n"
 "\n"
 msgstr ""
@@ -2521,13 +2530,6 @@ msgstr ""
 #: login.lua
 msgid "This command shows the current message of the day."
 msgstr "Cette commande montre le message du jour actuel."
-
-#: login.lua
-msgid "login_text"
-msgstr ""
-"  Vous pouvez à peine entendre le son de leur voix lisant la liste de vos crimes, noyé sous les huées plus fortes de vos pairs, mais il est déjà trop tard pour protester de votre innocence.\n"
-"  Vous êtes dépouillé de tous vos biens et recevez un mandat décrivant vos divers crimes et la punition qui doit être infligée, puis vous êtes poussé à travers une porte pour être abandonné sur la terre maudite des Anciens.\n"
-" Ici commence votre"
 
 #: restart.lua
 msgid "@1 gave up the ghost."
