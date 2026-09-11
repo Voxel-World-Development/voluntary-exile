@@ -514,7 +514,7 @@ end
 
 local function past_growth_progress(pos, elapsed, pdef)
     -- only check if above greatest possible time
-    if elapsed > nn.plant_base_timer*1.1 then
+    if elapsed > math.ceil(nn.plant_base_timer*1.1) then
         if pos.y < -15 then
             return progress_underground(pos, elapsed, pdef)
         else
