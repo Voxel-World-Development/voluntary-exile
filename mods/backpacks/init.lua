@@ -42,7 +42,8 @@ local function get_custom_name(imeta, idef, item)
         -- if owner, display it:
         local creator = imeta:get_string('creator')
         if creator ~= "" then
-            -- TODO translation
+            -- TR: @1 is a player's name, @2 is the description of the bag
+            -- ex: Lili's Wowen Bag
             desc = S("@1's @2", creator, desc)
             -- save new built desc
             imeta:set_string("custom_name", desc)
@@ -80,11 +81,15 @@ local function bagitem_set_description_and_inventory(item, imeta, item_inv, idef
         if counts.size == counts.empty then
             -- empty; no items, return empty_name
             imeta:set_string("inv_main","")
-            add_string = " (" .. S("Empty") ..")" -- #TODO to translate
+            -- TR: applies to a backpack
+            -- ex: "Woven Bag (Empty)"
+            add_string = " (" .. S("Empty") ..")"
             -- bag_desc = idef._empty_name
         else
             if counts.size == counts.full then
-                add_string = " (" .. S("Full") ..")" -- #TODO to translate
+                -- TR: applies to a backpack
+                -- ex: "Woven Bag (Full)"
+                add_string = " (" .. S("Full") ..")"
                 -- bag_desc = idef._full_name
             else
                 -- set up text colours that'll be used
@@ -96,8 +101,11 @@ local function bagitem_set_description_and_inventory(item, imeta, item_inv, idef
                 }
                 -- get translated or regular stats
                 local slots = {
+                    -- TR: @1 is the number of full slots of the bag
                     text_colours[1]..(more_info and S("@1 full", counts.full) or counts.full),
+                    -- TR: @1 is the number of partially filled slots of the bag
                     text_colours[2]..(more_info and S("@1 partial", counts.partial) or counts.partial),
+                    -- TR: @1 is the number of empty slots of the bag
                     text_colours[3]..(more_info and S("@1 empty", counts.empty) or counts.empty)
                 }
                 -- more descriptive information wanted
@@ -114,10 +122,21 @@ local function bagitem_set_description_and_inventory(item, imeta, item_inv, idef
                       most_popular[1] = text_colours[4]..(most_popular[1]:get_short_description()
                           or most_popular[1]:get_description())
                       -- add slots
+                      -- TR: Slots are bag's slot to display filled states
+                      -- ex: "Slots: 1 full, 3 partial, 2 empty"
                       slots = text_colours[3]..S("Slots: @1, @2, @3", slots[1], slots[2], slots[3])
-                      add_string = S("@n@1 @2/@3 @n@4", most_popular[1], most_popular[2], most_popular[3], slots)
+                      -- most_popular[1] is an item desc
+                      -- most_popular[2] is how much we have in a slot
+                      -- most_popular[3] is the stack size for that item
+                      -- slots is full/partial/empty infos of the bag
+                      add_string = "\n"
+                        .. most_popular[1] .. " "
+                        .. most_popular[2].."/" .. most_popular[3] .. "\n"
+                        .. slots
                 -- basic information
                 else
+                    -- no idea why there is a translation here
+                    -- TR: @1, @2 and @3 are numbers
                     add_string = " "..S("- @1/@2/@3", slots[1], slots[2], slots[3])
                 end
             end
@@ -159,6 +178,7 @@ local function show_packdump_formspec(pos, playername, itemstack,
     local y = 1.3
     if can_dump then
         dump_btn = "button_exit[2,".. y .. ";4,1;Dump;"
+        -- TR: Dump the content of your bag to targeted storage
                         .. S("Dump Into Storage")
                         .."]"
         y = y + 1.3
@@ -166,6 +186,7 @@ local function show_packdump_formspec(pos, playername, itemstack,
     -- #TODO it seems I can pack even if bag is full
     if can_pack then
         pack_btn = "button_exit[2,".. y .. ";4,1;Pack;"
+        -- TR: Move the content of the storage to your bag
                         .. S("Pack Up Storage")
                         .."]"
         y = y + 1.3
@@ -421,9 +442,13 @@ function backpacks.register_backpack(name, def)
     -- custom "empty_name" and "full_name"
     -- NOTE: they are currently both unused
     if not def._empty_name then
+        -- TR: @1 is the description of the bag
+        -- Ex: "Empty Woven Bag"
         def._empty_name = S("Empty @1", def.description)
     end
     if not def._full_name then
+        -- TR: @1 is the description of the bag
+        -- Ex: "Full Woven Bag"
         def._full_name = S("Full @1",def.description)
     end
 
@@ -437,15 +462,16 @@ function backpacks.register_backpack(name, def)
     if not def._use_tip then
         if def.can_dump then
             if def.can_pack then
-                def._use_tip = "Dump or pack"
+                def._use_tip = S("Dump or pack")
             else
-                def._use_tip = "Pack"
+                def._use_tip = S("Pack")
             end
         end
         -- if at this point a use_tip was affected, translate
         -- #TODO we should probably just have full sentence in translation ?
         if def._use_tip then
-            def._use_tip = S("@1 contents into storage", S(def._use_tip))
+            -- TR: @1 is "Dump or pack" or "Pack"
+            def._use_tip = S("@1 contents into storage", def._use_tip)
         end
     end
 
