@@ -12,6 +12,7 @@ local S = artifacts.S
 --glowing glass
 ------------------------------------
 local moon_glass = {
+    -- TR: description of a Moon Glass block
     description = S("Moon Glass"),
     drawtype = "glasslike",
     tiles = {"artifacts_moon_glass.png"},

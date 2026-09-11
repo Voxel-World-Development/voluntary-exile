@@ -311,8 +311,14 @@ local arch_mother = {
 --Register scultpure
 
 local materials = {
+        -- TR: will be used to describe the material of a sculpture,
+        -- ex: "Moon Glass Sculpture"
         moon_glass = S("Moon Glass"),
+        -- TR: will be used to describe the material of a sculpture,
+        -- ex: "Gold Sculpture"
         gold = S("Gold"),
+        -- TR: will be used to describe the material of a sculpture,
+        -- ex: "Jade Sculpture"
         jade = S("Jade"),
 }
 
@@ -354,6 +360,8 @@ for i in ipairs(list) do
     end
 
     core.register_node("artifacts:sculpture_"..name, {
+            -- TR: @1 is a material:
+            -- ex: "Gold Sculpture"
             description = S("@1 Sculpture", materials[material]),
             tiles = {texture},
             stack_max = EXILE.stack_max_bulky *2,

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 21:26+0200\n"
+"POT-Creation-Date: 2026-09-15 20:19+0200\n"
 "PO-Revision-Date: 2026-09-11 21:26+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -25,6 +25,8 @@ msgstr "[Luftboot] Reisen aus"
 msgid "[airboat] Cruise on"
 msgstr "[Luftboot] Reisen ein"
 
+#. TR: @1 is a material:
+#. ex: "Gold Sculpture"
 #: art.lua
 msgid "@1 Sculpture"
 msgstr "@1skulptur"
@@ -41,14 +43,21 @@ msgstr "Spielstein (schwarz)"
 msgid "Gamepiece (white)"
 msgstr "Spielstein (weiß)"
 
+#. TR: will be used to describe the material of a sculpture,
+#. ex: "Gold Sculpture"
 #: art.lua
 msgid "Gold"
 msgstr "Gold"
 
+#. TR: will be used to describe the material of a sculpture,
+#. ex: "Jade Sculpture"
 #: art.lua
 msgid "Jade"
 msgstr "Jade"
 
+#. TR: description of a Moon Glass block
+#. TR: will be used to describe the material of a sculpture,
+#. ex: "Moon Glass Sculpture"
 #: art.lua materials.lua
 msgid "Moon Glass"
 msgstr "Mondglas"
