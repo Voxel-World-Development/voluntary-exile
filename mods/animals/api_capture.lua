@@ -403,6 +403,8 @@ animals.register_spawnegg = function(name, def, animal)
 
   -- definitions
   def.description = def.description or
+      -- TR: @1 is the animal's description
+      -- ex: "Live Kubwakubwa"
       (animal._desc and S("Live @1",animal._desc)) or name
   -- get inventory_image or convert name into an image string expecting png
   def.inventory_image = def.inventory_image or name:gsub(":","_").."_item.png"

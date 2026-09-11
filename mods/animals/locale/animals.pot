@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 13:29+0200\n"
+"POT-Creation-Date: 2026-09-11 13:45+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,8 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. TR: @1 is the animal's description
+#. ex: "Kubwakubwa Eggs"
 #: api.lua
 msgid "@1 Eggs"
 msgstr ""
@@ -25,6 +27,8 @@ msgstr ""
 msgid "Slaughter the animal"
 msgstr ""
 
+#. TR: @1 is the animal's description
+#. ex: "Live Kubwakubwa"
 #: api_capture.lua
 msgid "Live @1"
 msgstr ""
@@ -49,14 +53,20 @@ msgstr ""
 msgid "large fish"
 msgstr ""
 
+#. TR: @1 is a description
+#. ex: "small bird Carcass" or "fish Carcass"
 #: crafts.lua
 msgid "@1 Carcass"
 msgstr ""
 
+#. TR: @1 is a description
+#. ex: "Cooked small bird" or "Cooked fish"
 #: crafts.lua
 msgid "Cooked @1"
 msgstr ""
 
+#. TR: @1 is a description
+#. ex: "Burned small bird" or "Burned fish"
 #: crafts.lua
 msgid "Burned @1"
 msgstr ""

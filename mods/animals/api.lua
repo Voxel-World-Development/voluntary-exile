@@ -3814,7 +3814,11 @@ function animals.register_egg(def, animal)
     end
 
 
-    def.description = def.description or (animal and animal._desc and S("@1 Eggs",animal._desc)) or name
+    def.description = def.description
+                -- TR: @1 is the animal's description
+                -- ex: "Kubwakubwa Eggs"
+                or (animal and animal._desc and S("@1 Eggs",animal._desc))
+                or name
     def.tiles = def.tiles or {"animals_gundu_eggs.png"}
     def.stack_max = def.stack_max or EXILE.stack_max_medium
     def.drawtype = def.drawtype or "nodebox"

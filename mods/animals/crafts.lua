@@ -139,6 +139,8 @@ for i in ipairs(list) do
 
     --raw
     core.register_node("animals:carcass_"..name, {
+                           -- TR: @1 is a description
+                           -- ex: "small bird Carcass" or "fish Carcass"
                            description = S('@1 Carcass', desc),
                            tiles = {"animals_carcass.png"},
                            drawtype = "nodebox",
@@ -157,6 +159,8 @@ for i in ipairs(list) do
 
     --cooked
     core.register_node("animals:carcass_"..name.. "_cooked", {
+                           -- TR: @1 is a description
+                           -- ex: "Cooked small bird" or "Cooked fish"
                            description = S('Cooked @1', desc),
                            tiles = {"nodes_nature_silt.png"},
                            drawtype = "nodebox",
@@ -175,6 +179,8 @@ for i in ipairs(list) do
 
     --burned
     core.register_node("animals:carcass_"..name.. "_burned", {
+                           -- TR: @1 is a description
+                           -- ex: "Burned small bird" or "Burned fish"
                            description = S('Burned @1', desc),
                            tiles = {"animals_carcass_burned.png"},
                            drawtype = "nodebox",
