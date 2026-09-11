@@ -9,7 +9,7 @@ local S = core.get_translator("sfinv")
 -- If the mod 'worldedit' is present and used, leaving its formspec causes
 -- "sfinv:crafting" to show up, because it is hard-coded in worldedit.
 sfinv.register_page("sfinv:crafting", {
-    title = S("Worldedit"),
+    title = S("Inventory"),
     get = function(self, player, context)
         -- TODO center it
         local fs = "label[1.8,4;"..S('You are back on the inventory formspec\n Click on a tab to continue').. "]"
