@@ -546,6 +546,18 @@ function plant.get_plantlike_mature_props(plant_def)
     return base
 end
 
+-- fruitable meaning it has a flowering and fruiting and fruitless phase
+function plant.get_plantlike_fruitable_props(plant_def)
+		local base = plant.get_plantlike_mature_props(plant_def)
+    base.on_timer = plant.on_timer
+    base.on_place = on_place_plant
+    base.on_construct = plant.start_growing_plant
+    if plant_def.dye_candidate then
+        base.groups.ncrafting_dye_candidate = 1
+    end
+		return base
+end
+
 -- Mature cane plant, seedlings defined elsewhere
 function plant.get_canelike_props(plant_def)
     local base = plant.get_plantlike_mature_props(plant_def)
@@ -673,7 +685,7 @@ function plant.register_plantlike_seedlings(plant_def)
 end
 
 function plant.get_plantlike_flowering_props(plant_def)
-    local base = plant.get_plantlike_props(plant_def)
+    local base = plant.get_plantlike_fruitable_props(plant_def)
     base.description = S("Flowering @1", plant_def.description)
     local texture = get_texture(plant_def.name, "flowering")
     base.tiles = {texture}
@@ -681,16 +693,6 @@ function plant.get_plantlike_flowering_props(plant_def)
     base.inventory_image = texture
     base.wield_image = texture
     base.groups = merge_tables(base.groups, {flowering_plant = 1})
-    base.on_timer = plant.on_timer
-    base.on_place = function(itemstack, placer, pointed_thing)
-        return on_place_plant(itemstack, placer, pointed_thing)
-    end
-    base.on_construct = function(pos)
-        plant.start_growing_plant(pos)
-    end
-    if plant_def.dye_candidate then
-        base.groups.ncrafting_dye_candidate = 1
-    end
     return table.copy(base)
 end
 
@@ -716,7 +718,7 @@ local function fruiting_on_punch(pos, node, puncher, _pointed_thing)
 end
 
 function plant.get_plantlike_fruiting_props(plant_def)
-    local base = plant.get_plantlike_flowering_props(plant_def)
+    local base = plant.get_plantlike_fruitable_props(plant_def)
     base.description = S("Fruiting @1", plant_def.description)
     local texture = get_texture(plant_def.name, "fruiting")
     base.tiles = {texture}
@@ -724,15 +726,9 @@ function plant.get_plantlike_fruiting_props(plant_def)
     base._fruit_name = get_name(plant_def.name, "fruit")
     base.inventory_image = texture
     base.groups.fruiting_plant = 1
-    base.groups.flowering_plant = nil
-    base.groups.mature_flora = 1
     base.groups.ncrafting_dye_candidate = nil
     base.wield_image = texture
     base.on_punch = fruiting_on_punch
-    -- won't set growth meta
-    base.on_construct = function(pos)
-        nn.plant.start_growing_plant(pos)
-    end
     return table.copy(base)
 end
 
@@ -829,13 +825,14 @@ function plant.register_fruit(plant_def)
 end
 
 function plant.get_plantlike_fruitless_props(plant_def)
-    local base = plant.get_plantlike_flowering_props(plant_def)
+    local base = plant.get_plantlike_fruitable_props(plant_def)
     base.description = S("Fruitless @1", plant_def.description)
     local texture = get_texture(plant_def.name, "fruitless")
     base.inventory_image = texture
     base.wield_image = texture
     base._next_life_stage = get_name(plant_def.name,"flowering")
     base.tiles = {texture}
+		base.groups.not_fruiting = 1 -- just to tell the world we aint fruiting yet
     return table.copy(base)
 end
 
