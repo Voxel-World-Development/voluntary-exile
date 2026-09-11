@@ -15,8 +15,6 @@ core.register_on_mods_loaded(function()
         end
 end)
 
-local queue_clear -- forward definition
-
 ------------------------------------------------------------------------------
 -- Login formspecs
 ------------------------------------------------------------------------------
@@ -240,11 +238,6 @@ local waiting = {} -- players with open formspecs
 
 local jumpstart_queue_delay = tonumber(core.settings:get(
                                        "exile_jumpstart_queue_delay")) or 20
-
-function queue_clear(playername) -- actually local, defined above
-    player_queue[playername] = {}
-    if waiting[playername] then waiting[playername]:cancel() end
-end
 
 local function queue_push(player, func_to_run, qname)
     -- Add a thing to run on a player, fifo, formspecs require a delay
