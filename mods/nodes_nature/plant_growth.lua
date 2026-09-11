@@ -710,6 +710,7 @@ function nn.plant.grow_plant(pos, node, pdef, meta, pstats)
 		local c_prog, p_prog = pstats.current_progress, pstats.past_progress
 		-- new values needed
 		local temp = climate.get_point_temp(pos) -- temperature
+		pstats.temp = temp -- add it in case it's looked at after
 		-- semi-wild growth mechanics
     if pstats.growtype == "semi-wild" then
         -- kill semi-wild in winter, set to wild
@@ -760,6 +761,9 @@ function nn.plant.grow_plant(pos, node, pdef, meta, pstats)
     end
 		-- set health
     meta:set_int("health", health)
+		-- update some stats
+		pstats.health = health
+		pstats.current_progress = c_prog
     -- figure out growth - past progress is calculated in cycles (of plant_base_timer)
     -- past_progress is set to 1 if negative or 0
     local progress = c_prog * (p_prog > 0 and p_prog or 1)
