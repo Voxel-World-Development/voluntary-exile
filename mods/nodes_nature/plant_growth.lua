@@ -449,6 +449,13 @@ end
 
 local is_winter = seasons.is_winter
 
+-- get a usuable integer based off of plant's definition
+-- otherwise returns default
+function plant.get_growth_time(pdef)
+		local multiplier = (pdef and pdef.plant_grow_time_decimal or 1)
+		return plant.base_growing_time * multiplier
+end
+
 local function step_through_life_stage(pos, growing_left, elapsed, pdef, meta)
     local pnode = core.get_node(pos) -- plant node
     pdef = pdef or core.registered_nodes[pnode.name]
@@ -458,7 +465,7 @@ local function step_through_life_stage(pos, growing_left, elapsed, pdef, meta)
     local finished -- used to determine if we should erase metadata
     while growing_left < 0 do
         pdef = pdef._next_life_stage and core.registered_nodes[pdef._next_life_stage] or pdef
-        growing_left = growing_left + pdef.plant_growing_time
+        growing_left = growing_left + plant.get_growth_time(pdef)
         -- #TODO: fix non-fruiting/flowering plants having no nodetimer
         -- erases metadata of plants without node timer functionality
         if not pdef.on_timer then
@@ -650,7 +657,7 @@ end
 function plant.start_growing_plant(pos, pdef, meta)
     pdef = pdef or EXILE.get_nodedef(pos)
     if not pdef then return end -- how!
-    local growingtime = pdef.plant_growing_time
+    local growingtime = plant.get_growth_time(pdef)
 		-- calculate node timer
     local nodetime = plant.base_timer
 		-- we can randomize!!
@@ -692,7 +699,7 @@ function plant.on_timer(pos, elapsed_full, node, timeout)
     if not c_progress then
         plant.kill(pos, false, pdef, meta)
         -- set growth to prevent sudden growth on light reintroduction
-        meta:set_int("growth", pdef.plant_growing_time)
+        meta:set_int("growth", plant.get_growth_time(pdef) )
         return
     end
 		-- create health if not found

@@ -192,7 +192,8 @@ function plant.new(def)
         (def.winter_fruit or def.dry_fruit) and true or false
     -- growing mechanics
     def.seedling_number = def.seedling_number or 5 -- number of seedlings the plant has
-    def.growing_time = def.growing_time or nn.plant.base_growing_time
+		-- percentage of `nodes_nature.plant.base_growing_time` to be applied for growing mechanics
+    def.grow_time_decimal = def.grow_time_decimal
     -- season mechanics
     def.seasons = def.seasons or def.seasonal_type
         and seasonal_types[def.seasonal_type] or nil
@@ -493,7 +494,7 @@ function plant.get_base_props(plant_def)
         -- ranges
         plant_temp_range = plant_def.temp_range,
         plant_light_range = plant_def.light_range,
-        plant_growing_time = plant_def.growing_time,
+        plant_grow_time_decimal = plant_def.grow_time_decimal,
         -- soil prefs
         plant_soil_preferences = plant_def.soil_preferences,
 
