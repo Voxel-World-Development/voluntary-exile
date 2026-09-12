@@ -479,7 +479,7 @@ local function calculate_growth_progress(pos, pdef, good_cycles_in, rain_cycles_
         rain_cycles = 1
     end
     local soil = nn.plant.soil_response(pos, pdef)
-    local progress = soil * (good_cycles + rain_cycles * 1.5)
+    local progress = (soil * good_cycles) + (rain_cycles * 2)
     return progress
 end
 
