@@ -81,7 +81,11 @@ end
 function climate.good_time_rain_time(duration, mushroom)
     local good_chunks = 0
     local rain_chunks = 0
-    local chunks = floor(duration / 60)
+		-- permit some rounding (0.9 --> 1)
+    local chunks = floor( (duration / 60) + 0.1)
+		-- not long enough
+		if chunks == 0 then return 0, 0 end
+		-- check past
     for i = 0,chunks,1 do
         local conditions = history(i)
         if conditions == nil then -- we don't have any history!
