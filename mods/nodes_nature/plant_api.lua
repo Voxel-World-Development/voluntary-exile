@@ -192,7 +192,7 @@ function plant.new(def)
         (def.winter_fruit or def.dry_fruit) and true or false
     -- growing mechanics
     def.seedling_number = def.seedling_number or 5 -- number of seedlings the plant has
-    def.growing_time = def.growing_time or nn.plant_base_growing_time
+    def.growing_time = def.growing_time or nn.plant.base_growing_time
     -- season mechanics
     def.seasons = def.seasons or def.seasonal_type
         and seasonal_types[def.seasonal_type] or nil
