@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Exile/climate 0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-12 00:24+0200\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Poedit 3.2.2\n"
+
+#: history.lua
+msgid "Birth"
+msgstr "Ursprungs"
+
+#: history.lua
+msgid "Hunger"
+msgstr "Hungers"
+
+#: history.lua
+msgid "It is the @1 of day @2 of the season of @3, in the year of our exile @4"
+msgstr "Es ist der @1 des Tages @2 der Jahreszeit des @3, im Jahre unseres Exils @4"
+
+#: history.lua
+msgid "Retreat"
+msgstr "Rückzugs"
+
+#: history.lua
+msgid "Thirst"
+msgstr "Dursts"
+
+#: history.lua
+msgid "afternoon"
+msgstr "Nachmittag"
+
+#: history.lua
+msgid "evening"
+msgstr "Abend"
+
+#: history.lua
+msgid "morning"
+msgstr "Morgen"
+
+#: history.lua
+msgid "small hours"
+msgstr "frühe Morgenstunden"
+
+#: temperature.lua
+msgid "Temperature Effect Air"
+msgstr "Temperatureffektluft"
+
+#: temperature.lua
+msgid "Temperature Effect Air (Visible)"
+msgstr "Temperatureffektluft (sichtbar)"
+
+#: temperature.lua
+msgid "Value:"
+msgstr "Wert:"

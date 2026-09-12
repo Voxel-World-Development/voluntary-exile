@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Exile/climate 0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-12 00:24+0200\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Poedit 3.2.2\n"
+
+#: history.lua
+msgid "Birth"
+msgstr "la Naissance"
+
+#: history.lua
+msgid "Hunger"
+msgstr "la Faim"
+
+#: history.lua
+msgid "It is the @1 of day @2 of the season of @3, in the year of our exile @4"
+msgstr "Nous sommes @1 du jour @2 de la saison de @3, dans l'année @4 de votre exil"
+
+#: history.lua
+msgid "Retreat"
+msgstr "la Retraite"
+
+#: history.lua
+msgid "Thirst"
+msgstr "la Soif"
+
+#: history.lua
+msgid "afternoon"
+msgstr "l'après-midi"
+
+#: history.lua
+msgid "evening"
+msgstr "le soir"
+
+#: history.lua
+msgid "morning"
+msgstr "le matin"
+
+#: history.lua
+msgid "small hours"
+msgstr "à l'aube"
+
+#: temperature.lua
+msgid "Temperature Effect Air"
+msgstr ""
+
+#: temperature.lua
+msgid "Temperature Effect Air (Visible)"
+msgstr ""
+
+#: temperature.lua
+msgid "Value:"
+msgstr "Valeur :"

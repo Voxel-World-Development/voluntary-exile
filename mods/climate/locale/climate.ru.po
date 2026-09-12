@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Exile/climate 0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-12 00:24+0200\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit 3.2.2\n"
+
+#: history.lua
+msgid "Birth"
+msgstr "Рождения"
+
+#: history.lua
+msgid "Hunger"
+msgstr "Голода"
+
+#: history.lua
+msgid "It is the @1 of day @2 of the season of @3, in the year of our exile @4"
+msgstr "Это @1 @2 дня сезона @3, в @4 год нашего изгнания"
+
+#: history.lua
+msgid "Retreat"
+msgstr "Отступления"
+
+#: history.lua
+msgid "Thirst"
+msgstr "Жажды"
+
+#: history.lua
+msgid "afternoon"
+msgstr "день"
+
+#: history.lua
+msgid "evening"
+msgstr "вечер"
+
+#: history.lua
+msgid "morning"
+msgstr "утро"
+
+#: history.lua
+msgid "small hours"
+msgstr "ночь"
+
+#: temperature.lua
+msgid "Temperature Effect Air"
+msgstr ""
+
+#: temperature.lua
+msgid "Temperature Effect Air (Visible)"
+msgstr ""
+
+#: temperature.lua
+msgid "Value:"
+msgstr "Значение:"

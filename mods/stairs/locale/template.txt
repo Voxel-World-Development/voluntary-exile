@@ -1,4 +1,0 @@
-# textdomain: stairs
-# init.lua
-Inner @1=
-Outer @1=

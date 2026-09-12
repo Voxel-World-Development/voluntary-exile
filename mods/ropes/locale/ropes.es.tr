@@ -1,8 +1,0 @@
-# textdomain: ropes
-# ladder.lua
-Rope Ladder=Escala
-
-# ropeboxes.lua
-@1 Ropebox @2m=Rollo de Escala de @1, @2m
-Rope=Cuerda
-Wooden=Madera

@@ -1,0 +1,66 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Exile package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Exile 0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-12 00:24+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: history.lua
+msgid "Birth"
+msgstr ""
+
+#: history.lua
+msgid "Thirst"
+msgstr ""
+
+#: history.lua
+msgid "Retreat"
+msgstr ""
+
+#: history.lua
+msgid "Hunger"
+msgstr ""
+
+#: history.lua
+msgid "small hours"
+msgstr ""
+
+#: history.lua
+msgid "evening"
+msgstr ""
+
+#: history.lua
+msgid "afternoon"
+msgstr ""
+
+#: history.lua
+msgid "morning"
+msgstr ""
+
+#: history.lua
+msgid "It is the @1 of day @2 of the season of @3, in the year of our exile @4"
+msgstr ""
+
+#: temperature.lua
+msgid "Value:"
+msgstr ""
+
+#: temperature.lua
+msgid "Temperature Effect Air"
+msgstr ""
+
+#: temperature.lua
+msgid "Temperature Effect Air (Visible)"
+msgstr ""
