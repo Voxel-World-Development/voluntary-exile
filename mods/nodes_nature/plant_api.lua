@@ -544,15 +544,18 @@ end
 function plant.get_plantlike_mature_props(plant_def)
     local base = plant.get_plantlike_props(plant_def)
     base.groups.mature_flora = 1
+		-- add functionality for only_dead_fruit to keep running their code
+		if plant_def.fruit then
+				base.on_construct = plant.start_growing_plant
+				base.on_timer = plant.on_timer
+		end
     return base
 end
 
 -- fruitable meaning it has a flowering and fruiting and fruitless phase
 function plant.get_plantlike_fruitable_props(plant_def)
 		local base = plant.get_plantlike_mature_props(plant_def)
-    base.on_timer = plant.on_timer
     base.on_place = on_place_plant
-    base.on_construct = plant.start_growing_plant
     if plant_def.dye_candidate then
         base.groups.ncrafting_dye_candidate = 1
     end

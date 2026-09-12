@@ -480,11 +480,11 @@ local function step_through_life_stage(pos, growing_left, elapsed, pdef, meta)
     EXILE.switch_node(pos, pnode) -- save meta (incase custom meta is set)
     -- as mentioned above, clear meta of plants without nodetimer functionality
     if finished then return clear_meta(meta, data) end
-    -- if not fruiting, set growing_left (round growing_left)
-    -- otherwise do NOT set growing
-    if not (pdef.groups and pdef.groups.fruiting_plant) then
+    -- if have a next life stage, set growing_left (round growing_left)
+    if pdef._next_life_stage then
         data.fields.growth = tostring(math.floor(growing_left + 0.5))
-    else
+    -- otherwise DELETE that growing
+		else
         data.fields.growth = nil
     end
      -- erase catchup value (as we're done with it for now)
@@ -665,7 +665,7 @@ function plant.start_growing_plant(pos, pdef, meta)
 				-- round it
 				nodetime = math.floor(nodetime * random_deci(plant.randomize_base_timer) + 0.5)
 		end
-    if growingtime and not (pdef.groups and pdef.groups.fruiting_plant) then
+    if growingtime and pdef._next_life_stage then
         meta = meta or core.get_meta(pos)
         meta:set_int("growth", growingtime)
     end
@@ -825,8 +825,8 @@ function plant.grow_plant(pos, node, pdef, meta, pstats)
         end
         return true
     end
-		-- we shant keep growing when we're already fruiting!
-    if not (pdef.groups and pdef.groups.fruiting_plant) then
+		-- keep growing if we have more stages to be
+    if pdef._next_life_stage then
         local growing_left = meta:get_int("growth") - progress
         -- let's play some catchup!
         if growing_left < 0 then
