@@ -209,7 +209,7 @@ local function format_strings(strings, lang_code)
 end
 
 local function update_size(...)
-    local player, whud, fm_view, descriptions, _, lang_code = ...
+    local player, whud, fm_view, descriptions, lang_code = ...
     local sizex, sizey = calculate_size(descriptions, lang_code)
     local y_scale = sizey
     local y_off = 33 + 2 * sizey
@@ -249,8 +249,7 @@ function what_is_this_uwu.show(player, form_view, descs, node_name,
     w.hidden = false
     local info = core.get_player_information(player:get_player_name())
 
-    update_size(player, w, form_view, descs, node_name,
-                item_type, info.lang_code)
+    update_size(player, w, form_view, descs, info.lang_code)
     player:hud_change(w.image, "text", form_view)
 
     local tr_descs = format_strings(descs, info.lang_code)
