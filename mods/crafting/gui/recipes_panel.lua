@@ -764,6 +764,9 @@ do
 
             -- generate all tips
             for _, qty in ipairs(quantities) do
+                -- #TODO replace @2@3 by just @2
+                -- TR: @1:item description, @2@3: calculated amount
+                -- Ex: "Stick: Craft 5 x 2."
                 local tip = S("@1: Craft @2@3.", item_desc, qty, count_text)
                 tool_tips[#tool_tips + 1] = tip
             end

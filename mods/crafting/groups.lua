@@ -221,7 +221,7 @@ local function get_desc(name)
         core.log("warning", "groups.lua:get_desc(): no desciption for groups"
                             .. " in tooltips registered for " .. name)
         -- fallback, e.g. "bread flour" for "bread_flour"
-        desc = S(name:gsub("%_", " ") or "")
+        desc = name:gsub("%_", " ") or ""
     end
     return desc
 end
