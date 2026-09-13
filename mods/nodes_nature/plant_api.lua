@@ -544,11 +544,9 @@ end
 function plant.get_plantlike_mature_props(plant_def)
     local base = plant.get_plantlike_props(plant_def)
     base.groups.mature_flora = 1
-		-- add functionality for only_dead_fruit to keep running their code
-		if plant_def.fruit then
-				base.on_construct = plant.start_growing_plant
-				base.on_timer = plant.on_timer
-		end
+		-- non-fruiting plants also must have running node timers
+		base.on_construct = plant.start_growing_plant
+		base.on_timer = plant.on_timer
     return base
 end
 
