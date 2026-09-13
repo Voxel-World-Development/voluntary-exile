@@ -511,6 +511,19 @@ function crafting.make_crafting_formspec(player, cache)
         output[#output + 1] = trash_fs_safe_this
     end
 
+    -- Optional player's overview (for clothes) ---------------------------
+    if cache.cTabs[cache.sTab] ==  "weaving_frame" then
+        local tex = core.formspec_escape(player_api.get_current_texture(player))
+        local fs = {
+            "style[character; noclip=true]",
+            -- model overview
+            -- (QUESTION: not sure if I keep it: is it too heavy ?)
+            "model[9.4,5.2;1.3,1.95;character;character.b3d;".. tex ..
+                ";-20,160;;true;;]"
+        }
+        output[#output + 1] = table.concat(fs)
+    end
+
     -- Tool types part --------------------------------------------------------
 
     if not cache.FS_tool_panel then
