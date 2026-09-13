@@ -22,12 +22,10 @@ SOFTWARE.
 
 local c_alpha = EXILE.compat_alpha
 
--- This is very risky bc. nothing indicates to artifacts, that their locale is used here
--- In case more translation strings are added, this mod should get it's own textdomain
-local artifacts_S = core.get_translator("artifacts")
+local S = core.get_translator("rings")
 
 core.register_node("rings:antiquorium", {
-    description = artifacts_S("Antiquorium"),
+    description = S("Antiquorium"),
     tiles = {"artifacts_antiquorium.png"},
     stack_max = EXILE.stack_max_bulky *4,
     sounds = nodes_nature.node_sound_glass_defaults(),
@@ -37,7 +35,7 @@ core.register_node("rings:antiquorium", {
 })
 
 core.register_node("rings:moon_glass", {
-    description = artifacts_S("Moon Glass"),
+    description = S("Moon Glass"),
     drawtype = "glasslike",
     tiles = {"artifacts_moon_glass.png"},
     stack_max = EXILE.stack_max_bulky *4,
