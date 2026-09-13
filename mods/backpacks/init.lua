@@ -309,7 +309,12 @@ local after_place_node = function(pos, placer, itemstack, pointed_thing, nmeta, 
     -- compatability for worlds created earlier then v0.3.9
     -- core.get_metadata() deprecated but old maps used it
     -- causes contents of backpacks stored in inventory to be forgotton
-    local stuff = core.deserialize(itemstack:get_metadata())
+    -- Luanti doc (https://api.luanti.org/class-reference/#itemstack) says
+    -- [[
+        -- If you need to access this to maintain backwards compatibility,
+        -- use stack:get_meta():get_string("") instead.
+    -- ]]
+    local stuff = core.deserialize(itemstack:get_meta():get_string(""))
     if stuff then
         local deprecated_inventory = stuff.inventory.main
         -- inv_main will be empty if stuff exists so safe to overwrite
