@@ -126,28 +126,17 @@ function EXILE.show_player_settings(playername, meta)
     core.show_formspec(playername, "player_settings",  get_form(playername, meta))
 end
 
--- permit check for settings by other mods
-local changed_callbacks = {}
--- player, setting name, setting value, meta
-local function setting_changed(player, name, value, meta)
-    for _, func in ipairs(changed_callbacks) do
-        func(player, name, value, meta)
-    end
-end
+-- setting changed event
+-- returns an "event", can be called like a function run registered functions
+-- provides the following values to functions;
+-- player (obj), name (of setting), value (new value), meta (player's meta)
+local setchange = events_api.create("player_setting_change", {global = EXILE})
 
 -- not sure it is good/usefull, but adding global function
 -- to be able to change break_taker setting outside here
-EXILE.setting_changed = setting_changed
+EXILE.setting_changed = setchange.handler
 -- TODO: probably better to define each function in concerned mod
 -- here, my concern is I think setting changed does nothing for breaktaker, but I am not sure...
-
-EXILE.register_on_player_setting_change = function(func)
-    if type(func) ~= "function" then
-        error("EXILE.register_on_player_setting_change: expected function, got type '"..type(func).."'")
-    end
-    -- add func to callbacks
-    changed_callbacks[#changed_callbacks + 1] = func
-end
 
 -- per player maps of function parameters required to apply a delayed change of
 -- a setting
@@ -169,8 +158,7 @@ local function apply_player_settings(player_name)
 
     -- all ok -> apply change, with latest player meta
     local meta = player:get_meta()
-    setting_changed(player, scheduled.name,
-                    scheduled.value, meta)
+		setchange(player, scheduled.name, scheduled.value, meta)
     scheduled_change[player_name] = nil  -- done
 end
 
@@ -188,8 +176,7 @@ local function schedule_settings_changed(player, name, value)
     -- different setting? -> process pending change now,
     if scheduled and scheduled.name ~= name then
         local meta = player:get_meta()
-        setting_changed(player, scheduled.name,
-                        scheduled.value, meta)
+				setchange(player, scheduled.name, scheduled.value, meta)
         scheduled.job:cancel()
         scheduled = nil
     end
@@ -242,7 +229,7 @@ local function process_receive_fields(player, formname, fields)
     if theme_fromnum[num] and theme_fromnum[num] ~= oldtheme then
         meta:set_string("gui_theme", theme_fromnum[num])
         EXILE.apply_gui_theme(player, meta, theme_fromnum[num])
-        setting_changed(player, "gui_theme", theme_fromnum[num], meta)
+        setchange(player, "gui_theme", theme_fromnum[num], meta)
         --#TODO we need to close and reopen here
         EXILE.show_player_settings(name, meta)
         return true
@@ -250,7 +237,7 @@ local function process_receive_fields(player, formname, fields)
     num = tonumber(fields.tempscale)
     if temp_fromnum[num] and temp_fromnum[num] ~= oldtempscale then
         meta:set_string("tempscale", temp_fromnum[num])
-        setting_changed(player, "tempscale", temp_fromnum[num], meta)
+        setchange(player, "tempscale", temp_fromnum[num], meta)
     end
 
     -- setting HUD Opacity
@@ -271,22 +258,22 @@ local function process_receive_fields(player, formname, fields)
     if fields.hud16 then
         meta:set_string("hud16", fields.hud16)
         EXILE.set_hotbar(player, fields.hud16)
-        setting_changed(player, "hud16", tobool(fields.hud16), meta)
+        setchange(player, "hud16", tobool(fields.hud16), meta)
     end
     -- setting numeric stats
     if fields.showstats then
         meta:set_string("hud_show_stats", fields.showstats)
-        setting_changed(player, "hud_show_stats", tobool(fields.showstats), meta)
+        setchange(player, "hud_show_stats", tobool(fields.showstats), meta)
     end
     -- setting Breaktaker pop-up on/off
     if fields.breaktaker then
         meta:set_string("breaktaker", fields.breaktaker)
-        setting_changed(player, "breaktaker", tobool(fields.breaktaker), meta)
+        setchange(player, "breaktaker", tobool(fields.breaktaker), meta)
     end
     -- setting possibility to drop item on full inv
     if fields.invburst then
         meta:set_string("drop_on_full_inv", fields.invburst)
-        setting_changed(player, "drop_on_full_inv", tobool(fields.invburst), meta)
+        setchange(player, "drop_on_full_inv", tobool(fields.invburst), meta)
     end
     -- setting craft mode
     if fields.craftmode then
@@ -295,7 +282,7 @@ local function process_receive_fields(player, formname, fields)
         local mode = craft_mode_fromnum[num]
         if mode and mode ~= old_craft_mode then
             meta:set_string("crafting:mode", mode)
-            setting_changed(player, "crafting:mode", mode, meta)
+            setchange(player, "crafting:mode", mode, meta)
             -- update formspec
             local playername = player:get_player_name()
             core.show_formspec(playername, "player_settings",
@@ -304,16 +291,16 @@ local function process_receive_fields(player, formname, fields)
     end
     if fields.hint_button then
         meta:set_string("crafting:hint_button", fields.hint_button)
-        setting_changed(player, "crafting:hint_button", tobool(fields.hint_button), meta)
+        setchange(player, "crafting:hint_button", tobool(fields.hint_button), meta)
     end
     if fields.recipe_order then
         meta:set_string("crafting:no_reorder", fields.recipe_order)
-        setting_changed(player, "crafting:no_reorder", tobool(fields.recipe_order), meta)
+        setchange(player, "crafting:no_reorder", tobool(fields.recipe_order), meta)
     end
     -- setting music on/off
     if fields.nomusic then
         meta:set_string("disable_music", fields.nomusic)
-        setting_changed(player, "disable_music", tobool(fields.nomusic), meta)
+        setchange(player, "disable_music", tobool(fields.nomusic), meta)
         --[[ #TODO: put music handling into exile_game where it belongs
         (now handled in lore fully instead, what do we do now?)]]
     end
