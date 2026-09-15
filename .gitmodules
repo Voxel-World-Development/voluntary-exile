@@ -8,3 +8,6 @@
 [submodule "mods/mapchunk_shepherd"]
 	path = mods/mapchunk_shepherd
 	url = https://codeberg.org/perfect_city_game_studio/mapchunk_shepherd.git
+[submodule "events_api"]
+	path = mods/events_api
+	url = https://codeberg.org/TPH/events_api
