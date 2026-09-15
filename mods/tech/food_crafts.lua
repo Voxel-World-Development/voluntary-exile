@@ -745,6 +745,7 @@ crafting.register_recipe({
         items = {"nodes_nature:anperla_root"},
         level = 1,
         always_known = true,
+				sound = {name = "tech_peel_craft", gain = {0.4, 0.6}, pitch = {0.85, 1.1}}
 })
 
 --
