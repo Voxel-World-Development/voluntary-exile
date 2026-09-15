@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 03:25+0200\n"
+"POT-Creation-Date: 2026-09-16 01:44+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -489,9 +489,10 @@ msgstr ""
 msgid "Breadmaking"
 msgstr ""
 
-#. TR: please add context
+#. TR: @1 is the description of the block type,
+#. Ex: "dry ground" or "hard stone, masonry, or sandstone"
 #: craft_stations.lua
-msgid "Cannot place here! Needs a whole block of: "
+msgid "Cannot place here! Needs a whole block of: @1."
 msgstr ""
 
 #: craft_stations.lua
@@ -502,6 +503,11 @@ msgstr ""
 msgid "Threshing Spot"
 msgstr ""
 
+#. TR: to be used in "Cannot place here! Needs a whole block of: @1"
+#: craft_stations.lua
+msgid "dry ground"
+msgstr ""
+
 #: craft_stations.lua
 msgid "Weaving Spot"
 msgstr ""
@@ -510,8 +516,18 @@ msgstr ""
 msgid "Grinding Spot"
 msgstr ""
 
+#. TR: to be used in "Cannot place here! Needs a whole block of: @1"
+#: craft_stations.lua
+msgid "hard stone, masonry, or sandstone"
+msgstr ""
+
 #: craft_stations.lua
 msgid "Hammering Spot"
+msgstr ""
+
+#. TR: to be used in "Cannot place here! Needs a whole block of: @1"
+#: craft_stations.lua
+msgid "stone, masonry, tree, or a log"
 msgstr ""
 
 #: craft_stations.lua

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile tech v4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-11 03:25+0200\n"
-"PO-Revision-Date: 2026-08-21 19:44+0200\n"
+"POT-Creation-Date: 2026-09-16 01:44+0200\n"
+"PO-Revision-Date: 2026-09-16 01:44+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -11,7 +11,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 3.0.1\n"
 
 #: backpacks.lua
 msgid "Fabric Bag"
@@ -447,10 +446,11 @@ msgstr "Panadería"
 msgid "Brick Maker's Bench"
 msgstr "Banco Ladrillero"
 
-#. TR: please add context
+#. TR: @1 is the description of the block type,
+#. Ex: "dry ground" or "hard stone, masonry, or sandstone"
 #: craft_stations.lua
-msgid "Cannot place here! Needs a whole block of: "
-msgstr "¡No se puede poner aquí! Necesita un bloque entero de: "
+msgid "Cannot place here! Needs a whole block of: @1."
+msgstr "¡No se puede poner aquí! Necesita un bloque entero de: @1."
 
 #: craft_stations.lua
 msgid "Carpentry Bench"
@@ -571,6 +571,21 @@ msgstr "Espacio para Tejer"
 #: craft_stations.lua
 msgid "Wooden Mortar and Pestle"
 msgstr "Mortero de Madera"
+
+#. TR: to be used in "Cannot place here! Needs a whole block of: @1"
+#: craft_stations.lua
+msgid "dry ground"
+msgstr ""
+
+#. TR: to be used in "Cannot place here! Needs a whole block of: @1"
+#: craft_stations.lua
+msgid "hard stone, masonry, or sandstone"
+msgstr ""
+
+#. TR: to be used in "Cannot place here! Needs a whole block of: @1"
+#: craft_stations.lua
+msgid "stone, masonry, tree, or a log"
+msgstr ""
 
 #: doors.lua
 msgid "Clear Glass Door"

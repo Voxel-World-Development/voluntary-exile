@@ -222,9 +222,10 @@ local function on_place_loclim_spot(itemstack, placer, pointed_thing,
         or (vcheck == true and valid == false) then
 
         core.chat_send_player(
-            -- TR: please add context
+            -- TR: @1 is the description of the block type,
+            -- Ex: "dry ground" or "hard stone, masonry, or sandstone"
             placer:get_player_name(),
-            S("Cannot place here! Needs a whole block of: ")..msg..".")
+            S("Cannot place here! Needs a whole block of: @1.", msg))
 
         if not (core.is_player(placer)
                 and placer:get_player_control().sneak) then
@@ -354,8 +355,9 @@ core.register_node(
         --on_rightclick     = crafting.make_on_rightclick("threshing_spot", 2, { x = 8, y = 3 }),
         on_place = function(itemstack, placer, pointed_thing)
             return
+                -- TR: to be used in "Cannot place here! Needs a whole block of: @1"
                 on_place_loclim_spot(itemstack, placer, pointed_thing, {},
-                                     {}, "dry ground",
+                                     {}, S("dry ground"),
                                      {{'puts_out_fire', 1}}, {})
         end,
         on_punch          = function(pos, _node, _player)
@@ -400,8 +402,9 @@ core.register_node(
         end,
         --on_rightclick = crafting.make_on_rightclick("weaving_frame", 2, { x = 8, y = 3 }),
         on_place = function(itemstack, placer, pointed_thing)
+            -- TR: to be used in "Cannot place here! Needs a whole block of: @1"
             return on_place_loclim_spot(itemstack, placer, pointed_thing, {},
-                                        {}, "dry ground",
+                                        {}, S("dry ground"),
                                         {{'puts_out_fire', 1}}, {})
         end,
         on_punch      = function(pos, _node, _player)
@@ -443,11 +446,12 @@ core.register_node(
         end,
         --on_rightclick = crafting.make_on_rightclick("grinding_stone", 2, { x = 8, y = 3 }),
         on_place = function(itemstack, placer, pointed_thing)
+            -- TR: to be used in "Cannot place here! Needs a whole block of: @1"
             return on_place_loclim_spot(itemstack, placer,
                                         pointed_thing, {{'stone', 1},
                                             {'masonry', 1}, {'boulder', 1}},
                                         {'nodes_nature:sandstone'},
-                                        "hard stone, masonry, or sandstone")
+                                        S("hard stone, masonry, or sandstone"))
         end,
         on_punch      = function(pos, _node, _player)
             core.remove_node(pos)
@@ -488,11 +492,12 @@ core.register_node(
         end,
         --on_rightclick = crafting.make_on_rightclick("hammering_block", 2, { x = 8, y = 3 }),
         on_place = function(itemstack, placer, pointed_thing)
+            -- TR: to be used in "Cannot place here! Needs a whole block of: @1"
             return on_place_loclim_spot(
                 itemstack, placer, pointed_thing,
                 {{'stone', 1}, {'masonry', 1}, {'boulder', 1},
                     {'soft_stone', 1}, {'tree', 1}, {'log', 1}},
-                {}, "stone, masonry, tree, or a log")
+                {}, S("stone, masonry, tree, or a log"))
         end,
         on_punch      = function(pos, _node, _player)
             core.remove_node(pos)
