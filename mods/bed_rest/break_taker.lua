@@ -253,14 +253,12 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 	if formname ~= "bed_rest:break_taker" then -- not our form
 		return false
 	else
-        if fields.breaktaker then
-            local setting = (fields.breaktaker == "false")
-
-            local meta = player:get_meta()
-            meta:set_string("breaktaker", tostring(setting))
-            -- not sure it does something
-            -- copied from exile_game/playersetting.lua
-            EXILE.setting_changed(player, "breaktaker", setting, meta)
+        -- for disabling breaktaker (if checked then will disable)
+				if fields.breaktaker then
+            EXILE.player_setting_set(player, nil, "breaktaker",
+							-- to be set to (will be true if false, false if true,
+							-- this is for disabling the breaktaker)
+							fields.breaktaker == "false")
         end
     end
 end)

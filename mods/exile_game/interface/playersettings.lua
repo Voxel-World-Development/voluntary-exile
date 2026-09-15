@@ -129,14 +129,33 @@ end
 -- setting changed event
 -- returns an "event", can be called like a function run registered functions
 -- provides the following values to functions;
--- player (obj), name (of setting), value (new value), meta (player's meta)
+-- player (obj), name (of setting), value (new setting value), meta (player's meta)
 local setchange = events_api.create("player_setting_change", {global = EXILE})
 
--- not sure it is good/usefull, but adding global function
--- to be able to change break_taker setting outside here
-EXILE.setting_changed = setchange.handler
--- TODO: probably better to define each function in concerned mod
--- here, my concern is I think setting changed does nothing for breaktaker, but I am not sure...
+-- function for changing a player's setting, does not compare old setting
+EXILE.player_setting_set = function(player, meta, name, value)
+		if type(name) ~= "string" then
+				error("EXILE.player_setting_set: given invalid setting name to modify (non-string type), got type '"
+					..type(name).."'")
+		end
+		player = type(player) == "string" and core.get_player_by_name(player) or player
+		-- player error checking
+		if not core.is_player(player) then
+				if type(player) == "string" then
+						error("EXILE.player_setting_set: provided player name ("..player..
+							") is no longer valid - could not find player object "..
+							"- player has either left or name was never valid")
+				end
+				error("EXILE.player_setting_set: invalid non-player given for player argument, got type '"
+					..type(player).."'")
+		end
+		-- get meta if not provided
+		meta = meta or player:get_meta()
+		-- set that setting! (and ensure a string)
+		meta:set_string(name, tostring(value) )
+		-- run event
+		setchange(player, name, value, meta)
+end
 
 -- per player maps of function parameters required to apply a delayed change of
 -- a setting
