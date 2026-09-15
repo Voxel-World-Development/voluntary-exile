@@ -106,7 +106,6 @@ msgid "Crushed Lime"
 msgstr "Chaux concassée"
 
 #: bricks_and_mortar.lua
-#, fuzzy
 msgid "Fill with mortar"
 msgstr "Remplir avec du mortier"
 
@@ -167,15 +166,12 @@ msgid "Loose Roof Tile (unfired)"
 msgstr "Tuile de toit détachées (non cuite)"
 
 #: bricks_and_mortar.lua
-#, fuzzy
-#| msgid "Mortar and Pestle"
 msgid "Mortar board"
-msgstr "mortier"
+msgstr "Planche à Mortier"
 
 #: bricks_and_mortar.lua
-#, fuzzy
 msgid "Place mortar"
-msgstr "placer du mortier"
+msgstr "Placer du mortier"
 
 #: bricks_and_mortar.lua
 msgid "Quicklime"
@@ -1269,7 +1265,7 @@ msgstr "Statut : @1"
 
 #: plant_crafts.lua
 msgid "Plant Fibre"
-msgstr "Fibre végétale"
+msgstr "Fibres végétales"
 
 #: plant_crafts.lua
 msgid "Stick"
@@ -1357,7 +1353,7 @@ msgstr "Marteau en @1"
 
 #: tools.lua
 msgid "Bare Hands"
-msgstr ""
+msgstr "Mains nues"
 
 #: tools.lua
 msgid "Cut any wood"
@@ -1565,23 +1561,8 @@ msgstr "Échelle en bois"
 msgid "Wooden Stairs"
 msgstr "Escalier en bois"
 
-#~ msgid " Glass Bottle"
-#~ msgstr "Bouteille en verre"
-
-#~ msgid " Glass Bottle With "
-#~ msgstr "Bouteille en verre avec"
-
-#~ msgid " Mortar and Pestle"
-#~ msgstr " Mortier et pilon"
-
-#~ msgid "Basalt Mortar and Pestle"
-#~ msgstr "Mortier et pilon en basalte"
-
 #~ msgid "Blocks"
 #~ msgstr "Blocs"
-
-#~ msgid "Bowl of @1 "
-#~ msgstr "Bol de @1 "
 
 #~ msgid "Bricks"
 #~ msgstr "Briques"
@@ -1604,29 +1585,11 @@ msgstr "Escalier en bois"
 #~ msgid "Clear Glass Bottle With Salt Water"
 #~ msgstr "Bouteille en verre transparent avec eau salée"
 
-#~ msgid "Empty "
-#~ msgstr "Vide"
-
-#~ msgid "Granite Mortar and Pestle"
-#~ msgstr "Mortier et pilon en granite"
-
 #~ msgid "Green Glass Bottle With Freshwater"
 #~ msgstr "Bouteille en verre vert avec eau douce"
 
 #~ msgid "Green Glass Bottle With Salt Water"
 #~ msgstr "Bouteille en verre vert avec eau salée"
-
-#~ msgid "Limestone Mortar and Pestle"
-#~ msgstr "Mortier et pilon en calcaire"
-
-#~ msgid "Soup pot"
-#~ msgstr "Marmite de soupe"
-
-#~ msgid "Status: @1 (cooking)"
-#~ msgstr "Statut : @1 (cuisson en cours)"
-
-#~ msgid "Status: @1 (finished)"
-#~ msgstr "Statut : @1 (cuisson terminée)"
 
 #~ msgid "Status: needs a clear glass pane and a wick (coarse fibre)!"
 #~ msgstr "Statut: nécessite un carreau de verre transparent et une mèche (fibre grossière)!"
@@ -1648,9 +1611,3 @@ msgstr "Escalier en bois"
 
 #~ msgid "Wooden Watering Can with Salt Water"
 #~ msgstr "Arrosoir en bois avec eau salée"
-
-#~ msgid "alignment tool"
-#~ msgstr "Outil d'alignement"
-
-#~ msgid "lever"
-#~ msgstr "Levier"

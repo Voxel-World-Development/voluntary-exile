@@ -430,7 +430,6 @@ msgid "Basalt Grinding Stone"
 msgstr "Basaltschleifstein"
 
 #: craft_stations.lua
-#, fuzzy
 msgid "Basalt Mortar and pestle"
 msgstr "Basaltmörser und Stößel"
 
@@ -472,7 +471,6 @@ msgid "Granite Grinding Stone"
 msgstr "Granitschleifstein"
 
 #: craft_stations.lua
-#, fuzzy
 msgid "Granite Mortar and pestle"
 msgstr "Granitmörser und Stößel"
 
@@ -497,7 +495,6 @@ msgid "Limestone Grinding Stone"
 msgstr "Kalksteinschleifstein"
 
 #: craft_stations.lua
-#, fuzzy
 msgid "Limestone Mortar and pestle"
 msgstr "Kalksteinmörser und Stößel"
 
@@ -1548,24 +1545,53 @@ msgstr "Holzleiter"
 msgid "Wooden Stairs"
 msgstr "Holztreppen"
 
-#~ msgid " Mortar and Pestle"
-#~ msgstr " Mörser und Stößel"
+#~ msgid "Blocks"
+#~ msgstr "Blöcke"
 
-#~ msgid "Empty "
-#~ msgstr "Leer "
+#~ msgid "Bricks"
+#~ msgstr "Ziegel"
 
-#, fuzzy
-#~| msgid "Soup Pot"
-#~ msgid "Soup pot"
-#~ msgstr "Suppentopf"
+#~ msgid "Clay Water Pot with Freshwater"
+#~ msgstr "Tonwasserkrug mit Süßwasser"
 
-#~ msgid "Status: @1 (cooking)"
-#~ msgstr "Status: @1 (kochend)"
+#~ msgid "Clay Water Pot with Salt Water"
+#~ msgstr "Tonwasserkrug mit Salzwasser"
 
-#~ msgid "Status: @1 (finished)"
-#~ msgstr "Status: @1 (fertig)"
+#~ msgid "Clay Watering Can with Freshwater"
+#~ msgstr "Tongießkanne mit Süßwasser"
 
-#, fuzzy
-#~| msgid "Stew"
-#~ msgid "Stew pot"
-#~ msgstr "Eintopf"
+#~ msgid "Clay Watering Can with Salt Water"
+#~ msgstr "Tongießkanne mit Salzwasser"
+
+#~ msgid "Clear Glass Bottle With Freshwater"
+#~ msgstr "Klarglasflasche mit Süßwasser"
+
+#~ msgid "Clear Glass Bottle With Salt Water"
+#~ msgstr "Klarglasflasche mit Salzwasser"
+
+#~ msgid "Green Glass Bottle With Freshwater"
+#~ msgstr "Grünglasflasche mit Süßwasser"
+
+#~ msgid "Green Glass Bottle With Salt Water"
+#~ msgstr "Grünglasflasche mit Salzwasser"
+
+#~ msgid "Status: @1 pot"
+#~ msgstr "Status: @1topf"
+
+#~ msgid "Status: @1 pot (cooking)"
+#~ msgstr "Status: @1topf (kochend)"
+
+#~ msgid "Status: @1 pot (finished)"
+#~ msgstr "Status: @1topf (fertig)"
+
+#~ msgid "Wooden Water Pot with Freshwater"
+#~ msgstr "Holzwasserkrug mit Süßwasser"
+
+#~ msgid "Wooden Water Pot with Salt Water"
+#~ msgstr "Holzwasserkrug mit Salzwasser"
+
+#~ msgid "Wooden Watering Can with Freshwater"
+#~ msgstr "Holzgießkanne mit Süßwasser"
+
+#~ msgid "Wooden Watering Can with Salt Water"
+#~ msgstr "Holzgießkanne mit Salzwasser"
