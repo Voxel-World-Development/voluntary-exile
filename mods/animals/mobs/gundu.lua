@@ -197,11 +197,11 @@ local function brain(self)
                 local vel = self.object:get_velocity()
                 vel.y = vel.y+0.2
                 self.object:set_velocity(vel)
-                mobkit.hq_aqua_roam(self,10, random(1, self.max_speed))
+                mobkit.hq_aqua_roam(self,10, EXILE.float_in_range(1, self.max_speed) )
 
             else
                 --no special movement
-                mobkit.hq_aqua_roam(self,5, random(0.5, self.max_speed/2))
+                mobkit.hq_aqua_roam(self,5, EXILE.float_in_range(0.5, self.max_speed/2) )
 
             end
         end

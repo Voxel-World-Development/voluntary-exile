@@ -135,6 +135,11 @@ local function flee_sound(self)
     animals.make_sound(self,'flee','scared')
 end
 
+-- for randomizing sound stuff
+local function in_range(val)
+		return type(val) == "table" and EXILE.float_in_range(val) or val
+end
+
 -- animals.make_sound
 -- based off of mobkit.make_sound
 -- can have a list of strings or tables to use if one or the other does not exist
@@ -163,9 +168,6 @@ function animals.make_sound(self,...)
     spec = table.copy(spec)
     spec.object = self.object
     -- permit randomized ranges for values
-    local function in_range(value)
-        return type(value) == 'table' and value[1]+random()*(value[2]-value[1]) or value
-    end
     spec.gain = in_range(spec.gain)
     spec.fade = in_range(spec.fade)
     spec.pitch = in_range(spec.pitch)
@@ -2093,11 +2095,11 @@ function animals.hq_runfrom(self,prty,tgtobj,scared)
         end
         if exclaim_timer <= 0 then
             animals.make_sound(self,'scared','warn')
-            exclaim_timer = random(37,70)/10
+            exclaim_timer = EXILE.float_in_range(3.7, 7)
         end
         local dist = get_dist(self,tgtobj)
         if dist <= self.warn_distance and scared then
-            run_timer = run_timer + random(1,5)/10
+            run_timer = run_timer + EXILE.float_in_range(0.1, 0.5)
             -- random chance of 0.1 to 0.5 second addition
             if dist <= self.aggression_distance then
                 -- HOLY CLOSE, RUN!!!
