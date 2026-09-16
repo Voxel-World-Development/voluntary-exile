@@ -195,13 +195,31 @@ function EXILE.math_clamp(num,min,max)
     return num
 end
 
-local function value_get_range(value)
-    -- if value is a table and its index 1 and 2 are numbers then
-    -- return a randomized value between them
-    return type(value) == 'table' and type(value[1]) == "number"
-      and type(value[2]) == "number" and
-        (value[1]+math.random()*(value[2]-value[1]) ) or value
+-- calculate for a range between two numbers
+-- accepts decimals unlike math.random
+-- can have `min` be a table - expects number values however
+local function float_in_range(min, max)
+		-- explode table
+		if type(min) == "table" then
+				max = min[2] or min.max
+				min = min[1] or min.min
+		end
+		-- error checking
+		if type(min) ~= "number" then
+				error("EXILE.float_in_range: provided minimum number is NOT a number, got type '"
+					..type(min).."'")
+		end
+		if type(max) ~= "number" then
+				error("EXILE.float_in_range: provided maximum number is NOT a number, got type '"
+					..type(max).."'")
+		end
+		-- due to BEDMAS/PEMDAS/BODMAS;
+		-- the random will multiply the difference before
+		-- its added to the minimum
+		return min + math.random() * (max - min)
 end
+
+EXILE.float_in_range = float_in_range
 
 -- inspired by mobkit's "make_sound"
 -- intended to play both mob sounds and custom sound files
@@ -250,7 +268,7 @@ function EXILE.sound_play(target, spec)
     -- now to randomize each number table value (or stay the same)
     for i,v in pairs(spec) do
         if i ~= "pos" then -- not pos!
-            spec[i] = value_get_range(v)
+            spec[i] = type(v) == "table" and float_in_range(v) or v
         end
     end
     -- to_player and exclude_player customization
