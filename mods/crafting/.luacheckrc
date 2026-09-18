@@ -20,7 +20,7 @@ return {
         "awards",
 
         -- Runtime globals
-        "storage",
+        "storage", "player_api",
 
         -- Testing
         "describe",
