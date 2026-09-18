@@ -1,7 +1,7 @@
 # textdomain: doors
 # init.lua
 Hidden Door Segment="Pan De Porte Cachée"
-You can't open this door,=Vous ne pouvez pas ouvrir cette porte,
+You can't open this door.=Vous ne pouvez pas ouvrir cette porte.
 You do not own this locked door.="Vous n'êtes pas le propriétaire de cette porte verrouillée."
 a locked door="une porte verrouillée"
 You do not own this trapdoor.=Vous n'êtes pas le propriétaire de cette trappe.

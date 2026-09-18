@@ -149,7 +149,7 @@ function doors.door_toggle(pos, node, clicker, itemstack)
     end
 
     if def.protected and core.is_protected(pos, cname) then
-        core.chat_send_player(cname,S("You can't open this door, "),cname)
+        core.chat_send_player(cname,S("You can't open this door."),cname)
         return itemstack
     end
 
