@@ -1,8 +1,0 @@
-# textdomain: doors
-# init.lua
-Hidden Door Segment=Verborgenes Türsegment
-You can't open this door.=Sie können diese Tür nicht öffnen.
-You do not own this locked door.=Diese abgeschlossene Tür gehört Ihnen nicht.
-a locked door=eine abgeschlossene Tür
-You do not own this trapdoor.=Diese Falltür gehört Ihnen nicht.
-a locked trapdoor=eine abgeschlossene Falltür
