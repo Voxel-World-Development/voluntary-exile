@@ -35,7 +35,7 @@ local function log(text)
     core.log("warning", "PLAYER_API: "..text)
 end
 
-local function check_effect_stack(self, stname, sev)
+local function change_effect_stack(self, stname, sev)
     local def = statedefs[stname]
     local pname = self.playername
     if not self:is(stname) then
@@ -53,6 +53,11 @@ local function check_effect_stack(self, stname, sev)
         end
     end
 end
+local function update_all_effect_stacks(self)
+   for k in pairs(self.list) do -- Reload effect stacks
+        change_effect_stack(self, k)
+    end
+end
 
 -- Runs the function callback or callbacks
 local function do_callbacks(self, funcs, statename, old_value)
@@ -68,8 +73,16 @@ local function do_callbacks(self, funcs, statename, old_value)
         if self:get_label(statename) then -- Update the character tab
             player_api.refresh_formspec_states(player)
         end
-        check_effect_stack(self, statename, sev)
+        change_effect_stack(self, statename, sev)
     end
+end
+
+local function do_all_callbacks(self, funcs)
+    if not funcs then funcs = "on_progress" end
+    for stnm in pairs(self.list) do
+        local def = statedefs[stnm]
+        do_callbacks(playerstates[self.playername], def[funcs], stnm)
+        end
 end
 
 -- Displays a HUD message when states change
@@ -129,12 +142,14 @@ local pstate = { -- state query/control object, one per player
 local function add_startup_states(state)
     local meta = core.get_player_by_name(state.playername):get_meta()
     for _, nm in ipairs(startup_states) do
-        if not state:is(nm) then state:add(nm) end
-        -- Load from meta, if present, for backwards compatibility
-        local mname = statedefs[nm].meta_store
-        if mname then
-            if meta:contains(mname) then
-                state:set_progress(nm, meta:get_int(mname))
+        if not state:is(nm) then
+            state:add(nm)
+            -- Load from meta, if present, for backwards compatibility
+            local mname = statedefs[nm].meta_store
+            if mname then
+                if meta:contains(mname) then
+                    state:set_progress(nm, meta:get_int(mname))
+                end
             end
         end
     end
@@ -164,54 +179,86 @@ local function blank_states(pname)
     add_startup_states(newst)
     playerstates[pname] = newst
     pstate.save_states(newst)
+    update_all_effect_stacks(newst)
+    do_all_callbacks(playerstates[pname])
 end
+
+-- Designed for internal use, these functions allow reading a player's states
+--  to a table, and to reset a player to an earlier, stored state after entering
+--  and exiting the tutorial
+function player_api.set_all_states(pname, block)
+    -- if no state "block" specified, just give a blank state
+    if not block then blank_states(pname) return end
+
+    playerstates[pname] = empty_state(pname)
+    playerstates[pname].list = block
+    add_startup_states(playerstates[pname])
+
+    -- Store in meta for backward compat. Will be removed in the future
+    local meta = core.get_player_by_name(pname):get_meta()
+    for stnm, dat in pairs(playerstates[pname].list) do
+        local def = statedefs[stnm]
+        local metaname = def.meta_store
+        if metaname and dat.progress then meta:set_string(stnm, dat.progress) end
+
+        -- And do callbacks to update HUD/effect stacks etc
+        do_callbacks(playerstates[pname], def.on_progress, stnm)
+    end
+end
+function player_api.read_state_block(pname, dump)
+    local states = playerstates[pname]
+    if not states then return end
+    local saveout = {}
+    local meta_states = {}
+
+    for sname, dat in pairs(states.list) do
+        if not statedefs[sname] then -- Not registered anymore?
+            if dat.priority and dat.priority > 0 then
+                saveout[sname] = dat -- Might be from a mod, keep it
+            else
+                states.list[sname] = nil -- No priority? Seems invalid, wipe it
+            end
+        else
+            if statedefs[sname].priority > 0 then
+                saveout[sname] = dat
+                local mname = statedefs[sname].meta_store
+                if mname then -- For player-meta backwards compatibility
+                    meta_states[sname] = mname
+                end
+            end
+        end
+    end
+    return saveout, meta_states
+end
+
 
 -- Load saved states on rejoin, or else create blank object
 local function load_states(pname)
     if not storage:contains(pname.."_st") then blank_states(pname) return end
 
-    local load = core.deserialize(storage:get(pname.."_st"))
-    if load then
-        playerstates[pname] = empty_state(pname)
-        playerstates[pname].list = load
-        add_startup_states(playerstates[pname])
-        for k in pairs(load) do -- Reload effect stacks
-            check_effect_stack(playerstates[pname], k)
-        end
+    local loaded = core.deserialize(storage:get(pname.."_st"))
+    if loaded then player_api.set_all_states(pname, loaded)
     else
         blank_states(pname)
     end
 end
 -- Save out immediately, for important changes that can't be lost on a crash
 function pstate.save_states(self)
-    local saveout = {}
-    -- Player meta backend for core stats, will be removed at a future date
-    -- Allows characters to move to old versions cleanly, for tests/bisects/etc
     local player = core.get_player_by_name(self.playername)
     if not player then playerstates[self.playername] = nil return end
 
-    local meta = player:get_meta()
+    local saveout, meta_save = player_api.read_state_block(self.playername)
 
-    for sname, dat in pairs(self.list) do
-        if not statedefs[sname] then -- Not registered anymore?
-            if dat.priority and dat.priority > 0 then
-                saveout[sname] = dat -- Might be from a mod, keep it
-            else
-                self.list[sname] = nil -- No priority? Seems invalid, wipe it
-            end
-        else
-            if statedefs[sname].priority > 0 then
-                saveout[sname] = dat
-                local mname = statedefs[sname].meta_store
-                if mname then
-                    meta:set_int(mname, dat.progress)
-                end
-            end
-        end
-    end
-        storage:set_string(self.playername.."_st", core.serialize(saveout))
+    storage:set_string(self.playername.."_st", core.serialize(saveout))
     self.time_since_saved = 0
 
+    -- Player meta backend for core stats, will be removed at a future date
+    -- Allows characters to move to old versions cleanly, for tests/bisects/etc
+    local meta = player:get_meta()
+    for nm, mnm in pairs(meta_save) do
+        local val = self:get_progress(nm)
+        meta:set_string(mnm, val)
+    end
 end
 
 -- Used to get the state object for a player, by name or by player object
@@ -354,7 +401,7 @@ function pstate.suppress(self, stname, hide)
         HEALTH.set_effect_stack(self.playername, stname, nil)
     else
         self.list[stname].suppress = nil
-        check_effect_stack(self, stname)
+        change_effect_stack(self, stname)
     end
     -- #TODO: Call HEALTH.update_player_physics here?
     --        Maybe not desirable for slow metabolic changes?
