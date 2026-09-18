@@ -4,11 +4,11 @@ HEALTH.internal_temp_table = {
     [0] = { h_adj = 0, r_adj = 0, mov_adj = 0 },
     --37-38: normal
     [1] = { h_adj = -4, r_adj = -8, mov_adj = -20 },
-    --32-36: hypothermia. malus
-    --38-43: hyperthermia. malus.
+    --32-36: hypothermia. penalty
+    --38-43: hyperthermia. penalty.
     [2] = { h_adj = -8, r_adj = -32, mov_adj = -40 },
-    --26-31: severe hypo. malus no heal
-    --43-47: severe heat stroke. malus no heal
+    --26-31: severe hypo. penalty no heal
+    --43-47: severe heat stroke. penalty no heal
     [3] = { h_adj = -16, r_adj = -64, mov_adj = -80 },
     --<27 death
     -->47 death
@@ -41,7 +41,7 @@ end
 local body = {
     [ 1] = { ["l"] =  -4, ["r"] =  -8, ["m"] = -20 },
     [ 2] = { ["l"] =  -8, ["r"] = -32, ["m"] = -40 },
-    [ 3] = { ["l"] = -16, ["r"] = -64, ["m"] = -80 },
+    [ 3] = { ["l"] = -17, ["r"] = -64, ["m"] = -80 },
     [ 4] = { ["l"] = -10000, ["r"] = -10000, ["m"] = -10000 }, }
 
 player_api.register_state({

@@ -41,6 +41,11 @@ player_api.get_state_by_name(playername) -- or playername
 player_api.is_valid_state(statename) -- returns true if the state is registered
 player_api.insert_state_callback(statename, callback_name, func)
     -- Inserts a new callback to a state, where name is on_timer/on_add/etc
+player_api.read_state_block(pname)
+    -- Reads all states into a serialized string, which can be restored via:
+player_api.set_all_states(pname, block)
+    -- Clear states and restore the block; used by the tutorial upon entry/exit
+    --  Without a block, will clear states to default
 
 [State object]
 -- STATE MANIPULATION --

@@ -27,9 +27,8 @@ player_api.update_equipment_effects = function(player, naked)
     ]]
 
     -- default range, no clothes yet
-    local defaults = HEALTH.get_default_attributes()
-    local temp_min = assert(defaults.clothing_temp_min)
-    local temp_max = assert(defaults.clothing_temp_max)
+    local temp_min = 18 -- 20
+    local temp_max = 32 -- 30
 
     if not player then
         return

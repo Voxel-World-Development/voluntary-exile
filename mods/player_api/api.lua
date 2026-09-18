@@ -220,3 +220,99 @@ end
 function player_api.get_current_texture(player)
     return player_textures[player:get_player_name()][1]
 end
+
+--------------------------------------------------------------------------
+-- Saving and restoring of a player's current traits
+
+-- Position, status, inventory, and finally "complete," which does all three
+-- Optionally clears inventory on read, for convenience
+
+function player_api.get_player_position(player)
+    if not core.is_player(player) then return end
+    local position = {}
+    position.position = player:get_pos()
+    position.velocity = player:get_velocity()
+    position.look_h = player:get_look_horizontal()
+    position.look_v = player:get_look_vertical()
+
+    return position
+end
+function player_api.set_player_position(player, position)
+    if not core.is_player(player) then return end
+    player:set_pos(position.position)
+    player:set_velocity(position.velocity)
+    player:set_look_horizontal(position.look_h)
+    player:set_look_vertical(position.look_v)
+
+    return position
+end
+
+function player_api.get_player_status(player)
+    if not core.is_player(player) then return end
+    local pname = player:get_player_name()
+    local meta = player:get_meta()
+
+    local status = {}
+    status.hp = player:get_hp()
+    status.breath = player:get_breath()
+    status.privs = core.get_player_privs(pname)
+
+    status.stateblock = player_api.read_state_block(pname, true)
+    status.lives = meta:get_string("lives")
+
+    return status
+end
+function player_api.set_player_status(player, status)
+    if not core.is_player(player) then return end
+    local pname = player:get_player_name()
+    local meta = player:get_meta()
+
+    player:set_hp(status.hp)
+    player:set_breath(status.breath)
+    status.privs = core.get_player_privs(pname)
+    core.set_player_privs(pname, status.privs)
+
+    player_api.set_all_states(pname, status.stateblock)
+    meta:set_string("lives", status.lives)
+end
+
+function player_api.get_player_inventory(player, clear)
+    if not core.is_player(player) then return end
+    local inv = player:get_inventory()
+    local invstore = inv:get_lists()
+    for list in pairs(invstore) do -- Clear all inventories
+        for i = 1, #invstore[list] do
+            invstore[list][i] = invstore[list][i]:to_string()
+        end
+        if clear and list ~= "hand" then
+            inv:set_list(list, {})
+        end
+    end
+    if clear then player_api.add_player_hand(player) end
+    return invstore
+end
+function player_api.set_player_inventory(player, invstore)
+    if not core.is_player(player) then return end
+    local inv = player:get_inventory()
+    for list in pairs(invstore) do
+        for i = 1, #invstore[list] do
+            invstore[list][i] = ItemStack(invstore[list][i])
+        end
+    end
+    inv:set_lists(invstore)
+end
+
+function player_api.get_player_complete(player, clear)
+    if not core.is_player(player) then return end
+    local complete = {}
+    complete.pos = player_api.get_player_position(player)
+    complete.status = player_api.get_player_status(player)
+    complete.inv = player_api.get_player_inventory(player, clear)
+    return complete
+end
+function player_api.set_player_complete(player, complete)
+    if not core.is_player(player) then return end
+    player_api.set_player_position(player, complete.pos)
+    player_api.set_player_status(player, complete.status)
+    player_api.set_player_inventory(player, complete.inv)
+end

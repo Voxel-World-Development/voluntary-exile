@@ -34,7 +34,6 @@ function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_tabl
     f_table = type(f_table) == "table" and HEALTH.get_food_stats(f_table)
         or HEALTH.get_food_stats(itemstack)
 
-    local meta = user:get_meta()
     -- set new values
     modify_hp(user,f_table.hp)
     local st = player_api.get_state(user)
@@ -44,8 +43,8 @@ function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_tabl
     st:add_progress("body_temp", f_table.temp)
 
 
-    -- and update malus (need for setting correct physics)
-    HEALTH.quick_physics(user,meta)
+    -- and update penalty (need for setting correct physics)
+    HEALTH.update_player_physics(user)
     --update form so can see change while looking
     sfinv.set_player_inventory_formspec(user)
 
