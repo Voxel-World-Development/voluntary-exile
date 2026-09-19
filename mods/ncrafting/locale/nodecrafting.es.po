@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Exile 0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-19 12:50+0200\n"
+"PO-Revision-Date: 2026-09-19 13:09+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Poedit 3.2.2\n"
+
+#: dyes.lua
+msgid "@1 dye"
+msgstr "tinte @1"
+
+#: dyes.lua
+msgid "@1bundle of @2, @3"
+msgstr "@1manojo de @2, @3"
+
+#: dyes.lua
+msgid "Bundle of plants"
+msgstr "Manojo de plantas"
+
+#: dyes.lua
+msgid "Dump"
+msgstr "Tirar"
+
+#: dyes.lua
+msgid "Dump the dye from the pot?"
+msgstr "¿Tirar el tinte de la vasija?"
+
+#: dyes.lua
+msgid "Dye Pot"
+msgstr "Vasija de tinte"
+
+#: dyes.lua
+msgid "Dyer's Table"
+msgstr "Mesa de tintorero"
+
+#: dyes.lua
+msgid ""
+"Dyer's Table\n"
+"(Used to create dyes)"
+msgstr ""
+"Mesa de tintorero\n"
+"(Usado para crear tintes)"
+
+#: dyes.lua
+msgid "Treated bundle of plants"
+msgstr "Monojo de plantas tratadas"
+
+#: dyes.lua
+msgid "black"
+msgstr "negro"
+
+#: dyes.lua
+msgid "blue"
+msgstr "azul"
+
+#: dyes.lua
+msgid "crimson"
+msgstr "carmesí"
+
+#: dyes.lua
+msgid "green"
+msgstr "verde"
+
+#: dyes.lua
+msgid "indigo"
+msgstr "añil"
+
+#: dyes.lua
+msgid "red"
+msgstr "rojo"
+
+#: dyes.lua
+msgid "treated by burning"
+msgstr "tratado mediante quemado"
+
+#: dyes.lua
+msgid "treated by cooking"
+msgstr "tratado mediante cocción"
+
+#: dyes.lua
+msgid "treated by soaking"
+msgstr "tratado mediante remojo"
+
+#: dyes.lua
+msgid "untreated"
+msgstr "sin tratar"
+
+#: dyes.lua
+msgid "useless "
+msgstr "inútil "
+
+#: dyes.lua
+msgid "yellow"
+msgstr "amarillo"
+
+#: fermentation.lua
+msgid "Fermenting @1"
+msgstr "Fermentando @1"
+
+#: microbial.lua
+msgid "@1 added to the @2"
+msgstr "@1 añadido al @2"

@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Exile 0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-19 12:50+0200\n"
+"PO-Revision-Date: 2026-09-19 13:11+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit 3.2.2\n"
+
+#: dyes.lua
+msgid "@1 dye"
+msgstr "@1 краска"
+
+#: dyes.lua
+msgid "@1bundle of @2, @3"
+msgstr "@1 пучок @2, @3"
+
+#: dyes.lua
+msgid "Bundle of plants"
+msgstr "Пучок растений"
+
+#: dyes.lua
+msgid "Dump"
+msgstr "Вылить"
+
+#: dyes.lua
+msgid "Dump the dye from the pot?"
+msgstr "Вылить краску из горшка?"
+
+#: dyes.lua
+msgid "Dye Pot"
+msgstr "Горшок с краской"
+
+#: dyes.lua
+msgid "Dyer's Table"
+msgstr "Стол красильщика"
+
+#: dyes.lua
+msgid ""
+"Dyer's Table\n"
+"(Used to create dyes)"
+msgstr ""
+"Стол красильщика\n"
+"(Используется для создания красителей)"
+
+#: dyes.lua
+msgid "Treated bundle of plants"
+msgstr "Обработанный пучок растений"
+
+#: dyes.lua
+msgid "black"
+msgstr "черная"
+
+#: dyes.lua
+msgid "blue"
+msgstr "синяя"
+
+#: dyes.lua
+msgid "crimson"
+msgstr "малиновая"
+
+#: dyes.lua
+msgid "green"
+msgstr "зелёная"
+
+#: dyes.lua
+msgid "indigo"
+msgstr "сине-пурпурная"
+
+#: dyes.lua
+msgid "red"
+msgstr "красная"
+
+#: dyes.lua
+msgid "treated by burning"
+msgstr "обработанный сжиганием"
+
+#: dyes.lua
+msgid "treated by cooking"
+msgstr "обработанный варкой"
+
+#: dyes.lua
+msgid "treated by soaking"
+msgstr "обработанный вымачиванием"
+
+#: dyes.lua
+msgid "untreated"
+msgstr "необработанный"
+
+#: dyes.lua
+msgid "useless "
+msgstr "бесполезный "
+
+#: dyes.lua
+msgid "yellow"
+msgstr "желтая"
+
+#: fermentation.lua
+msgid "Fermenting @1"
+msgstr "Ферментация @1"
+
+#: microbial.lua
+msgid "@1 added to the @2"
+msgstr ""
