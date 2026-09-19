@@ -224,24 +224,24 @@ local info = { -- #TODO: set up locales, template.txt etc
     ["dig_key"] = "^  "..S("Press the dig button to pick up or strike things."),
     ["place_key"] = "v  "..S("Press the place button to put things down."),
     ["use_key"] = "◊  "..S("Press the use button to activate items and nodes."..
-                           "@n @n This is E by default on PC, AUX1 or sprint on mobile."),
+                           "\n \n This is E by default on PC, AUX1 or sprint on mobile."),
     ["zoom_key"] = S("Press the zoom key to see the name of what "..
-                     "you're looking at. @n This is Z by default on PC, "..
+                     "you're looking at. \n This is Z by default on PC, "..
                      "and the binoculars or magnifying lens on mobile."),
-    ["crawl"] = S("Double-tap sneak to crouch and get through small spaces.@n"..
-                  "@nIf server lag makes this hard, you can use the"..
+    ["crawl"] = S("Double-tap sneak to crouch and get through small spaces.\n"..
+                  "\nIf server lag makes this hard, you can use the"..
                   " /crouch command, or install exile_csm, the "..
                   "client-side mod to handle controls locally."),
     ["movement"] = S("Loss of energy affects move and jump rate."),
     ["torch"] = S("Drop a torch to see what's below."),
-    ["shelter"] = S("A shelter needs something solid over your head.@n"..
+    ["shelter"] = S("A shelter needs something solid over your head.\n"..
                     "Once completed, this roof will shield against hot or "..
                     "cold weather."),
-    ["shelter_bed"] = S("Build a bed in a sheltered place to restore energy.@n"
-                        .."Better beds restore it faster.@n@n")..
+    ["shelter_bed"] = S("Build a bed in a sheltered place to restore energy.\n"
+                        .."Better beds restore it faster.\n\n")..
                         S("This is a very poor bed and shelter."),
     ["shelter_fire"] = S("Fires create hot air, which will drift away unless "..
-                         "contained.@n"..
+                         "contained.\n"..
                          "It is normally invisible, but is shown here."),
     ["shelter_fire2"] = S("Keep fires away from water, muddy ground, and "..
                           "anything that can catch on fire."),
@@ -250,9 +250,9 @@ local info = { -- #TODO: set up locales, template.txt etc
                       "Craft sticks from the plants."),
     ["crafting2"] = S("Look in the tools tab and craft a digging stick, "..
                       "which can break the clay blocking the door." ),
-    ["crafting3"] = S("A flat surface to work on allows more crafts.@n"..
+    ["crafting3"] = S("A flat surface to work on allows more crafts.\n"..
                       "Craft an adze to remove the log that's in the way."),
-    ["crafting4"] = S("More crafts come with tools and stations.@n"..
+    ["crafting4"] = S("More crafts come with tools and stations.\n"..
                       "Craft an iron pick to cut the stone covering the exit."),
     ["crafting5"] = S("You'll need a ladder here. Put down your adze to make "..
                       "sticks from a log, then combine with the fiber from "..
