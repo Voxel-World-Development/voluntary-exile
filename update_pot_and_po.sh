@@ -4,14 +4,12 @@
 # dealing with verbose option and optional mods argument
 # ----------------------------------------------------------
 OPTIND=1  # Reset in case getopts has been used previously in the shell.
-# Initialize the verbose variable to false by default
-VERBOSE=false
 # default to file name in comment, no line number
 # it is useful to have poEdit sort by file
 FILE_COMMENT="add-location=file"
 
 # Parse the script options (looks for '-v')
-# -v for verbose log
+# -v for verbose log, or set VERBOSE=true as an environment variable
 # -l to display source code file name and line number in comment
 while getopts "vfl" opt; do
     case $opt in
@@ -48,13 +46,14 @@ LOCALE_DIR="locale"
 cd mods/
 
 # Loop through each mods
-for modname in $MODS; do
+for modpath in $MODS; do
     # Remove the trailing slash for cleaner paths (optional)
-    modname="${modname%/}"
+    modpath="${modpath%/}"
+    modname=`grep "name = " $modpath/mod.conf | sed "s/name = //"`
 
     # Check if the directory actually exists before doing anything
-    if [ -d "$modname" ]; then
-        cd $modname
+    if [ -d "$modpath" ]; then
+        cd $modpath
         POT_FILE="$LOCALE_DIR/$modname.pot"
 
         if [ -f "$POT_FILE" ]; then
@@ -88,14 +87,14 @@ for modname in $MODS; do
                      --no-wrap \
                      --output="temp.pot" \
                      `find . -name '*.lua'`
-                     
+
             # Don't update the .pot file if only the date changed
             if diff -I 'POT-Creation-Date:' temp.pot "$POT_FILE" >/dev/null; then 
                 rm temp.pot
-                log "No changes needed in $POT_FILE.\n";     
+                log "No changes needed in $POT_FILE.\n";
             else
                 mv temp.pot "$POT_FILE"
-                log "$POT_FILE updated in $modname!\n";
+                log "$POT_FILE updated in $modpath!\n";
             fi
 
             # I made the choice to performe the update of .po files anyway
@@ -104,7 +103,7 @@ for modname in $MODS; do
             for po_file in $LOCALE_DIR/*.po; do
                 # Check if the file exists to avoid errors if the folder is empty
                 [ -e "$po_file" ] || continue
-                
+
                 log "Updating: $po_file"
                 # msgmerge merges the existing .po file with the new strings from the .pot file
                 # do not save old version of the files
@@ -115,15 +114,15 @@ for modname in $MODS; do
                 msgmerge --update --backup=none --previous --sort-by-file --no-wrap --quiet "$po_file" "$POT_FILE"
             done
 
-            log "PO files update completed in $modname!\n"
+            log "PO files update completed in $modpath!\n"
         # If no .pot file was found for thatm od
         else
-            log "No exitsting .pot file found for $modname, skipping."
+            log "No existing ${modname}.pot file found for $modpath, skipping."
         fi
         cd ..
     else
-        echo "Error: no $modname mod found, skipping."
+        echo "Error: no $modpath mod found, skipping."
     fi
 done
 
-echo "Completed update of existings .pot and .po files."
+echo "Completed update of existing .pot and .po files."
