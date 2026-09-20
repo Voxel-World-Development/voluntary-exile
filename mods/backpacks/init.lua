@@ -383,6 +383,9 @@ local on_dig = function(pos, node, digger, width, height)
         preserve_metadata(pos, node, nil, { new }, imeta)
 
         player_inv:set_stack("main", slot, new)
+        -- now, return protection nail if node was nailed
+        EXILE.protection_on_dig(pos,node,digger,nmeta)
+
         core.remove_node(pos)
         return new
     end
