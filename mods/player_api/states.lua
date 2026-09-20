@@ -70,7 +70,8 @@ local function do_callbacks(self, funcs, statename, old_value)
     end
     if sev ~= old_value then
         local player = core.get_player_by_name(self.playername)
-        if self:get_label(statename) then -- Update the character tab
+        if player and self:get_label(statename) then
+            -- Update the character tab
             player_api.refresh_formspec_states(player)
         end
         change_effect_stack(self, statename, sev)
