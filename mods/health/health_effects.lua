@@ -35,6 +35,7 @@ local vomit_presets = {
 }
 --throw up losing some food and water
 function HEALTH.vomit(player, stname, param )
+    if not core.is_player(player) then return end
     local repeat_min, repeat_max, delay_min, delay_max,
         t_min, t_max, h_min, h_max
     if type(param) == "string" then
@@ -90,6 +91,7 @@ local stagger_presets = {
 -- Stagger, make player hard to control
 --  Takes a string name as above, or a custom table containing the values
 function HEALTH.stagger(player, stname, param)
+    if not core.is_player(player) then return end
     local repeat_min, repeat_max, delay_min, delay_max, stag
     if type(param) == "string" then
         if not stagger_presets[param] then
@@ -135,6 +137,7 @@ local organ_presets = {
 
 --organ failure... time to die...
 function HEALTH.organ_failure(player, stname, param)
+    if not core.is_player(player) then return end
     local repeat_min, repeat_max, delay_min, delay_max, dam_min, dam_max
     if type(param) == "string" then
         if not organ_presets[param] then
@@ -176,6 +179,7 @@ end
 --hallucinate
 function HEALTH.auditory_hallucination(player, stname, repeat_min, repeat_max,
                                        delay_min, delay_max, min_gain, max_gain)
+    if not core.is_player(player) then return end
     if player:get_armor_groups().immortal == 1 then return end
 
     --hear things repeatedly after time

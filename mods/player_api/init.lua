@@ -20,6 +20,7 @@ end
     so we can see changes while looking on opened formspec
     or have correct display on opening (no inventory open callback)]]
 function player_api.refresh_formspec_states(player)
+    if not core.is_player(player) then return end
     --[[since health states are not displayed in every tab,
     refresh sfinv only if this is the active page.
     Avoids unecesseray refresh of crafting formspec.]]
