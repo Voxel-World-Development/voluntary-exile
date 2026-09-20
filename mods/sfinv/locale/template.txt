@@ -1,3 +1,0 @@
-# textdomain:sfinv
-# init.lua
-Crafting=
