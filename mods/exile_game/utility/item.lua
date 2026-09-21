@@ -513,3 +513,33 @@ function EXILE.convert_node_inventory(inventory, inv_name)
     end
     return create_inventory_object(inventory)
 end
+
+
+-- Locate an itemstack in an inventory, used for inv callbacks which specify
+--  the source inv/index, but not the destination, or vice/versa
+--  Listname is optional, and will search only the specified list instead of all
+--  Returns: item index, listname
+function EXILE.find_itemstack(inv, stack, listname)
+    local lindex, lname
+    local function search_list(name, thislist)
+        if not thislist then
+            thislist = inv:get_list(name)
+        end
+        for i = 1, #thislist do
+            if stack:equals(thislist[i]) then
+                lindex = i ; lname = name
+                return true
+            end
+        end
+    end
+
+    if not listname then -- No list specified, search all lists in inv
+        local all = inv:get_lists()
+        for nm, list in pairs(all) do
+            if search_list(nm, list) then break end
+        end
+    else
+        search_list(listname)
+    end
+    return lindex, lname
+end

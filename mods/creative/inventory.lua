@@ -20,6 +20,12 @@ local function init_creative_cache(items)
     return i_cache
 end
 
+local take_funcs = {}
+
+function creative.register_on_take(func, itemname)
+    take_funcs[itemname] = func
+end
+
 function creative.init_creative_inventory(player)
     local player_name = player:get_player_name()
     player_inventory[player_name] = {
@@ -48,11 +54,17 @@ function creative.init_creative_inventory(player)
             on_move = function(_inv, _from_list, _from_index, _to_list,
                                _to_index, _count, _player2)
             end,
-            on_take = function(_inv, _listname, _index, stack, _player2)
+            on_take = function(_inv, _listname, _index, stack, player2)
                 if stack and stack:get_count() > 0 then
                     core.log("action", player_name ..
                              " takes " .. stack:get_name()..
                              " from creative inventory")
+                    local sname = stack:get_name()
+                    if stack and stack:get_count() > 0 then
+                        if take_funcs[sname] then
+                            take_funcs[sname](stack, player2)
+                        end
+                    end
                 end
             end,
                                     }, player_name)

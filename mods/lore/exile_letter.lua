@@ -478,6 +478,20 @@ local function setup_letter(player, imeta)
     return letter_text
 end
 
+local function fix_creative_letter(stack, player)
+    -- find the target
+    local inv = player:get_inventory()
+    local index = EXILE.find_itemstack(inv, stack, "main")
+    if not index then return end -- Couldn't find it?
+
+    local meta = stack:get_meta()
+    meta:set_string("creator", player:get_player_name())
+    setup_letter(player, meta)
+
+    inv:set_stack("main", index, stack)
+end
+creative.register_on_take(fix_creative_letter, "lore:exile_letter")
+
 -----------------------------------------------
 local after_place = function(pos, placer, itemstack, _pt, nmeta, imeta)
     nmeta = nmeta or core.get_meta(pos)
