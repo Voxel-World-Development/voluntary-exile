@@ -137,16 +137,12 @@ msgid "Limestone"
 msgstr "Calcaire"
 
 #: bricks_and_mortar.lua
-#, fuzzy
-#| msgid "Loose Bricks"
 msgid "Loose Brick Slab"
-msgstr "Briques détachées"
+msgstr "Dalle de briques déscellées"
 
 #: bricks_and_mortar.lua
-#, fuzzy
-#| msgid "Loose Bricks"
 msgid "Loose Brick Stair"
-msgstr "Briques détachées"
+msgstr "Escalier de briques déscellées"
 
 #: bricks_and_mortar.lua
 msgid "Loose Bricks"
@@ -166,7 +162,7 @@ msgstr "Tuile de toit détachées (non cuite)"
 
 #: bricks_and_mortar.lua
 msgid "Mortar board"
-msgstr "Planche à Mortier"
+msgstr "Planche à mortier"
 
 #: bricks_and_mortar.lua
 msgid "Place mortar"
@@ -868,16 +864,12 @@ msgid "Black Bread"
 msgstr "Pain noir"
 
 #: food_crafts.lua
-#, fuzzy
-#| msgid "bread dough"
 msgid "Bread Dough"
-msgstr "pâte à pain"
+msgstr "Pâte à pain"
 
 #: food_crafts.lua
-#, fuzzy
-#| msgid "bread flour"
 msgid "Bread Flour"
-msgstr "farine à pain"
+msgstr "Farine à pain"
 
 #: food_crafts.lua
 msgid "Burned Anperla"
@@ -896,16 +888,12 @@ msgid "Burnt Rhuya Flour"
 msgstr "Farine de Rhuya brûlée"
 
 #: food_crafts.lua
-#, fuzzy
-#| msgid "cake dough"
 msgid "Cake Dough"
-msgstr "pâte à gâteau"
+msgstr "Pâte à gâteau"
 
 #: food_crafts.lua
-#, fuzzy
-#| msgid "cake flour"
 msgid "Cake Flour"
-msgstr "farine à gâteau"
+msgstr "Farine à gâteau"
 
 #: food_crafts.lua
 msgid "Cooked Anperla Tuber"
@@ -927,7 +915,7 @@ msgstr "Farine de Barshocha traitée"
 #, fuzzy
 #| msgid "dough"
 msgid "Dough"
-msgstr "pâte"
+msgstr "Pâte"
 
 #. TR: used in Fermented Doughs, ex: "Fermented Maraka Dough"
 #: food_crafts.lua
@@ -935,10 +923,8 @@ msgid "Fermented @1"
 msgstr "@1 fermentée"
 
 #: food_crafts.lua
-#, fuzzy
-#| msgid "flour"
 msgid "Flour"
-msgstr "farine"
+msgstr "Farine"
 
 #: food_crafts.lua
 msgid "Fluffy Unleavened Bread"
@@ -1508,7 +1494,7 @@ msgstr "Torche"
 
 #: ucsigns.lua
 msgid "@1 Sign"
-msgstr ""
+msgstr "Panneau en @1"
 
 #: ucsigns.lua
 msgid "Iron Sign"
@@ -1516,11 +1502,11 @@ msgstr "Panneau d'acier"
 
 #: ucsigns.lua
 msgid "Oiled Sign"
-msgstr ""
+msgstr "Panneau huilé"
 
 #: ucsigns.lua
 msgid "Signs"
-msgstr ""
+msgstr "Panneaux"
 
 #: waterworking.lua
 msgid "Clay Water Pot"
