@@ -13,6 +13,14 @@ local base_fuel = 60
 local light_power = 8
 local temp = 2
 local heat = 450
+local fuel_step = 65535 / base_fuel
+
+local function fuel_to_wear(fuel)
+    return 65535 - (fuel * fuel_step)
+end
+local function wear_to_fuel(wear)
+    return math.round((65535 - wear) / fuel_step)
+end
 
 -------------------------------------------
 --save usage into inventory, to prevent infinite torch supply
@@ -25,13 +33,10 @@ local on_dig = function(pos, node, digger)
     end
 
     local fuel = meta:get_int("fuel")
-    --round off fuel numbers for better stacking: 10-15 = 10
-    --16-20 = 20, lean a bit towards reducing fuel for balance
-    fuel = math.floor((fuel+4)/10)*10
 
-    local new_stack = ItemStack("tech:torch")
-    local stack_meta = new_stack:get_meta()
-    stack_meta:set_int("fuel", fuel)
+    local new_stack = ItemStack("tech:torch_lit")
+    local wear = fuel_to_wear(fuel)
+    new_stack:set_wear(wear)
 
     EXILE.protection_on_dig(pos, node, digger, meta)
 
@@ -53,13 +58,14 @@ end
 
 local after_place_node = function(pos, _placer, itemstack, _pt, nmeta, imeta)
     nmeta = nmeta or core.get_meta(pos)
-    imeta = imeta or itemstack:get_meta()
+    --imeta = imeta or itemstack:get_meta()
     --[[if item placed had a "fuel" meta value,
     --  then override node's one by this one ]]
     --[[#TODO question: should we delete that in on_construct
     -- and only put it-- here ? Else, the "or base_fuel" seems useless
     -- because done on on_construct which is called before after_place_node.]]--
-    local fuel = tonumber(imeta:get("fuel")) or base_fuel
+    --local fuel = tonumber(imeta:get("fuel")) or base_fuel
+    local fuel = wear_to_fuel(itemstack:get_wear())
     nmeta:set_int("fuel", fuel)
 end
 
@@ -361,7 +367,7 @@ local function register_torch_node (name, given_def)
         on_dig = on_dig,
 
         _use_tip = S("Use as fire starter"),
-        _on_use_item = function(player, wielded_item, pointed_thing)
+        _on_use_item = function(player, _wielded_item, pointed_thing)
             inferno.use_item_firelighter(player, pointed_thing)
         end,
 
@@ -405,29 +411,14 @@ local function register_torch_node (name, given_def)
     core.register_node(name, def)
 end
 
--- base item + floor torch definition
-register_torch_node("tech:torch", {
-    mesh = "torch_floor.obj",
-    selection_box = {
-        type = "wallmounted",
-        wall_bottom = {-1/8, -1/2, -1/8, 1/8, 2/16, 1/8},
-    },
-
-    description = S("Torch"),
-    inventory_image = "tech_torch_on_floor.png",
-    wield_image = "tech_torch_on_floor.png",
-    stack_max = EXILE.stack_max_medium,
-    liquids_pointable = false,
-
-    on_drop = function(itemstack, dropper, pos)
+local function torch_drop(itemstack, dropper, pos)
         on_throw(itemstack, dropper, pos)
         if not EXILE.player_in_creative(dropper) then
             itemstack:take_item()
             return itemstack
         end
-    end,
-
-    on_place = function(itemstack, placer, pointed_thing)
+end
+local function torch_place(itemstack, placer, pointed_thing)
         local under = pointed_thing.under
         local above = pointed_thing.above
 
@@ -462,7 +453,25 @@ register_torch_node("tech:torch", {
         itemstack:set_name("tech:torch")
 
         return itemstack
-    end,
+    end
+
+-- base item + floor torch definition
+register_torch_node("tech:torch", {
+    mesh = "torch_floor.obj",
+    selection_box = {
+        type = "wallmounted",
+        wall_bottom = {-1/8, -1/2, -1/8, 1/8, 2/16, 1/8},
+    },
+
+    description = S("Torch"),
+    inventory_image = "tech_torch_on_floor.png",
+    wield_image = "tech_torch_on_floor.png",
+    stack_max = EXILE.stack_max_medium,
+    liquids_pointable = false,
+
+    on_drop = torch_drop, -- Only here so existing lit torches don't break
+    on_place = torch_place,-- New lit torches are tools, see below
+
 })
 
 -- torch on a wall
@@ -483,6 +492,33 @@ register_torch_node("tech:torch_ceiling", {
         wall_top = {-1/8, -1/16, -5/16, 1/8, 1/2, 1/8},
     },
     groups = {not_in_creative_inventory = 1},
+})
+
+------------------------------------------
+-- Torch, lit and held
+core.register_tool("tech:torch_lit", {
+    description = S("Torch"),
+    inventory_image = "tech_torch_on_floor.png",
+    wield_image = "tech_torch_on_floor.png",
+    liquids_pointable = false,
+    drop = "tech:torch",
+
+    on_drop = torch_drop,
+    on_place = torch_place,
+    after_place_node = after_place_node,
+        on_construct = function(pos)
+            --duration of burn
+            local meta = core.get_meta(pos)
+            meta:set_int("fuel", base_fuel)
+            --fire effects..
+            core.get_node_timer(pos):start(
+                math.random(base_burn_rate-1,base_burn_rate+1))
+        end,
+    _use_tip = S("Use as fire starter"),
+    _on_use_item = function(player, _wielded_item, pointed_thing)
+        inferno.use_item_firelighter(player, pointed_thing)
+    end,
+
 })
 
 
