@@ -345,10 +345,61 @@ function core.is_protected(pos, name, pos_meta)
     return old_is_protected(pos, name, pos_meta)
 end
 
+-- Protected walls in a laggy environment require either
+-- `node_dig_prediction = ""` to prevent passing or a mechanism to move player
+-- back to where they were punching the node, since a client lets them move
+-- before core.node_dig() fails.
+local player_last_punch = {}
+if not core.is_singleplayer() then
+    core.register_on_punchnode(function(pos, node, digger)
+        if core.is_player(digger) then
+            local name = digger:get_player_name()
+            local last_punch = {
+                                   node_pos = pos,
+                                   time = core.get_us_time(),
+                                   pos = digger:get_pos()
+                               }
+            player_last_punch[name] = last_punch
+        end
+    end)
+end
+
+-- clear a player's entry in player_last_punch when the player leaves
+-- `player`: ObjectRef of a player
+-- `timeout`: boolean, true for timeout
+local function clear_last_punch(player, timeout)
+    if not core.is_singleplayer() and core.is_player(player) then
+        local name = player:get_player_name()
+        player_last_punch[name] = nil
+    end
+end
+core.register_on_leaveplayer(clear_last_punch)
+
 local old_node_dig = core.node_dig
 function core.node_dig(pos, node, digger)
     -- Return protection nail if node was nailed
     EXILE.protection_on_dig(pos,node,digger)
+
+    -- prevent lag-based passing through protected walls
+    local fix_digger_pos
+    if not core.is_singleplayer() then
+        fix_digger_pos = function ()
+            if not core.is_player(digger) then return end
+
+            local name = digger:get_player_name()
+            local last_punch = player_last_punch[name]
+            if not last_punch then return end
+
+            local time = core.get_us_time()
+            -- last_punch data valid for digging at pos, just now?
+            if pos == last_punch.node_pos
+                and time - last_punch.time < 5000000 then  -- 5 secs
+
+                digger:setpos(last_punch.pos)
+            end
+        end
+    end
+
     if core.is_player(digger)
         and not EXILE.player_in_creative(digger) then
 
@@ -372,11 +423,19 @@ function core.node_dig(pos, node, digger)
         end
         if full then
             if EXILE.stop_on_inv_full(digger) then
+                if fix_digger_pos then
+                    fix_digger_pos()
+                end
                 return false
             end
         end
     end
-    return old_node_dig(pos, node, digger)
+
+    local removed = old_node_dig(pos, node, digger)
+    if false == removed and fix_digger_pos then
+        fix_digger_pos()
+    end
+    return removed
 end
 
 -- Transfer metadata from node to item and back.
