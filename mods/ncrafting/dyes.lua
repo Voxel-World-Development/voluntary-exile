@@ -415,7 +415,7 @@ core.register_node(
                 {0.3125, 0.125, -0.5, 0.4375, 0.1875, 0.5}, -- Plank5
             }
         },
-        groups = {flammable = 1, temp_pass = 1, dig_immediate=3},
+        groups = {flammable = 1, temp_pass = 1, dig_immediate=3, falling_node=1},
         --sounds = nodes_nature.node_sound_stone_defaults(),
         on_dig = function(pos, node, digger)
             local inv = core.get_meta(pos):get_inventory()
