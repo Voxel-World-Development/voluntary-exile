@@ -3,15 +3,15 @@ msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-11 20:34+0200\n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
+"PO-Revision-Date: 2026-09-10 19:14+0200\n"
+"Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.0.1\n"
 
 #: bio_gen.lua
 msgid ""
@@ -775,7 +775,7 @@ msgstr "intelligent(e)"
 
 #: bio_gen.lua
 msgid "lashed out"
-msgstr "devitn violent(e)"
+msgstr "devint violent(e)"
 
 #: bio_gen.lua
 msgid "learned the meaning of life"
@@ -915,7 +915,7 @@ msgstr "résolu(e)"
 
 #: bio_gen.lua
 msgid "resourceful"
-msgstr " plein(e) de ressources"
+msgstr "plein(e) de ressources"
 
 #: bio_gen.lua
 msgid "respectful"
@@ -1127,7 +1127,7 @@ msgstr "zélé(e)"
 
 #: char_tab.lua
 msgid "Biography"
-msgstr "Biographie "
+msgstr "Biographie"
 
 #: char_tab.lua
 msgid "Character"
@@ -1143,11 +1143,11 @@ msgstr "Santé"
 
 #: char_tab.lua
 msgid "Lives"
-msgstr "Vies "
+msgstr "Vies"
 
 #: char_tab.lua
 msgid "Name"
-msgstr "Nom "
+msgstr "Nom"
 
 #: exile_letter.lua
 msgid "@1 is cut off."
@@ -1616,7 +1616,7 @@ msgstr ""
 
 #: exile_letter.lua
 msgid "Let @1 struggling be without end."
-msgstr "Que la lutte de @1 ne finisse jamais"
+msgstr "Que la lutte de @1 ne finisse jamais."
 
 #: exile_letter.lua
 msgid "Let fate decide @1 destiny."
@@ -2547,7 +2547,7 @@ msgstr "POP !"
 
 #: restart.lua
 msgid "Restart in: @1 seconds."
-msgstr "Redémarrage dans : @1 secondes"
+msgstr "Redémarrage dans : @1 secondes."
 
 #: restart.lua
 msgid "Restarting does not leave bones!"
