@@ -2573,8 +2573,8 @@ msgstr "Votre inventaire va être supprimé."
 #~ msgid "Herself"
 #~ msgstr "Elle-même"
 
-#~ msgid "Himself"
-#~ msgstr "Lui-même"
-
 #~ msgid "Him"
 #~ msgstr "Lui"
+
+#~ msgid "Himself"
+#~ msgstr "Lui-même"

@@ -2577,8 +2577,8 @@ msgstr "Tu inventario será eliminado."
 #~ msgid "Herself"
 #~ msgstr "A sí misma"
 
-#~ msgid "Himself"
-#~ msgstr "A sí mismo"
-
 #~ msgid "Him"
 #~ msgstr "Él"
+
+#~ msgid "Himself"
+#~ msgstr "A sí mismo"

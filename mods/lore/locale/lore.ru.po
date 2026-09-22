@@ -2584,8 +2584,8 @@ msgstr "Ваш инвентарь будет удален."
 #~ msgid "Herself"
 #~ msgstr "Сама"
 
-#~ msgid "Himself"
-#~ msgstr "Сам"
-
 #~ msgid "Him"
 #~ msgstr "Ему"
+
+#~ msgid "Himself"
+#~ msgstr "Сам"
