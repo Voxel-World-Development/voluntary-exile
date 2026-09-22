@@ -141,15 +141,10 @@ end
 core.register_on_joinplayer(function(plr)
     update_creative_attributes(plr, nil, true)
 end)
--- anything relating to player api such as equiping clothing or going into beds changes the hand back
--- run on a delay so that the changes that change comfort temp on start don't cause this to run
--- this changes whenever the player respawns, so serves as an alternative to register_on_respawnplayer lol
-core.after(1, function()
-    HEALTH.register_on_stat_change(function(player, name, _value, _meta)
-        if name == "clothing_temp_max" or name == "clothing_temp_min" then
-            update_creative_attributes(player, nil, nil, true)
-        end
-    end)
+
+-- check if we're in creative, add creative-ness if so
+core.register_on_respawnplayer(function(plr)
+    update_creative_attributes(plr, nil, true)
 end)
 
 core.register_privilege(
