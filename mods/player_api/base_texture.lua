@@ -158,7 +158,12 @@ function player_api.compose_base_texture(player, def)
         player, "skin", "[combine:"..def.canvas_size..":0,0="..def.skin_texture)
     local inv = player:get_inventory()
     local handstring = "player_api:wield_hand_"..base_texture["skin"]["color"]
-    inv:set_stack("hand", 1, handstring)
+    -- add a hand only if I didn't already had one. Else, leave the one we have
+    -- it can be a creative hand when we run that
+    -- don't modify "hand" inventory if unneeded
+    if inv:is_empty("hand") then
+        inv:set_stack("hand", 1, handstring)
+    end
 
     local ordered_keys = {}
 
