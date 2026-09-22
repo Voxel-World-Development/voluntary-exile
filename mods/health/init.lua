@@ -506,6 +506,9 @@ function HEALTH.update_player_physics(player)
     local mov = stats.move
     local jum = stats.jump
 
+    stats.clothing_temp_min = 20
+    stats.clothing_temp_max = 30
+
     -- Player states effect list
     local pname = player:get_player_name()
     local stack = effect_stack[pname] or {}
@@ -514,6 +517,9 @@ function HEALTH.update_player_physics(player)
             stats[k] = stats[k] + v
         end
     end
+    local meta = player:get_meta()
+    meta:set_string("clothing_temp_min", stats.clothing_temp_min)
+    meta:set_string("clothing_temp_max", stats.clothing_temp_max)
 
     if not bed_rest.player[pname] then
         --split physics from hunger etc from that from health effects
