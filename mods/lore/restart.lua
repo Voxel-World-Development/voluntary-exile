@@ -47,7 +47,7 @@ local function killplayer(name)
     end
     player:set_hp(1) -- for players who hit the death formspec bug
     -- See core issues, #11523
-    if not EXILE.player_in_creative(player) then
+    if EXILE.player_in_creative(player) then
         -- Don't remove inventory from creative mode players, just kill 'em
         player:set_hp(0)
         return
