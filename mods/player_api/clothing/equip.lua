@@ -48,6 +48,9 @@ local function generate_shiftclick_ring()
     return table.concat(ring)
 end
 
+-- localization
+local trash_can = EXILE.get_detached_trash
+
 -- Generate the page container
 local clothing_page = {
     title = S("Clothing"),
@@ -106,6 +109,10 @@ local clothing_page = {
                 formspec[#formspec + 1] ="list[current_player;new_hand_backup;"
                                         .. "0.8," .. (inv_y - 1.25) .. ";1,1;]"
             end
+
+        -- trash
+        -- outside the formspec on the right
+        formspec[#formspec + 1] = trash_can()
 
         -- call a function making a size[11.4,10.0] formspec with that content and adding tabs if needed
         return sfinv.make_formspec_for_exile(player, context,
