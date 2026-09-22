@@ -16,6 +16,8 @@ local c_color= "#3d5a74" -- craftable color
 local u_color = "#482d2d" -- uncraftable color
 local p_color = "#5a553c"-- possible color
 
+local get_trash = EXILE.get_detached_trash
+
 -- input inventory to use for crafting (player setting)
 --[[ format of table is :
     `id` = index in dropdown
@@ -503,7 +505,8 @@ function crafting.make_crafting_formspec(player, cache)
 
     -- Trash ------------------------------------------------------------------
 
-    output[#output + 1] = storage.make_trash_formpec(0.4, 5.8)
+    -- outside the formspec on the right
+    output[#output + 1] = get_trash()
 
     -- Optional player's overview (for clothes) ---------------------------
     if cache.cTabs[cache.sTab] ==  "weaving_frame" then

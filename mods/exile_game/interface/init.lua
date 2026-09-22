@@ -177,3 +177,24 @@ function EXILE.warn_message(player_name, ...)
         core.sound_play("failure", {to_player = player_name})
     end
 end
+
+-- trash formspec used in inventory formspec
+-- x,y is the container's position
+-- default to 11.6, 7.8 for sfinv formspec
+function EXILE.get_detached_trash(x, y)
+    x = x or 11.6
+    y = y or 7.8
+    return table.concat({
+        -- position: outside sfinv formspec, on the right
+         "container[".. tostring(x) .. "," .. tostring(y) .."]",
+        -- inventory slot
+        "style_type[list;noclip=true]",
+        "list[detached:creative_trash;main;0,0;1,1;]",
+        "style_type[list;noclip=false]", -- for future lists
+        -- background image
+        "style_type[image;noclip=true]",
+        "image[0.07,0.13;0.8,0.8;creative_trash_icon.png]",
+        "style_type[image;noclip=false]", -- for future images
+        "container_end[]"
+    })
+end
