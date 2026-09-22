@@ -45,10 +45,15 @@ local long_bits = {
 local basename -- the basic node name for the arch we're currently working with
 local archname
 local supportname
+-- This finction only works correctly on arch or support nodes, if they
+-- have the base node as drop!
+-- TODO: don't rely on this behaviour
 local function set_names(node)
-    basename = node.name
-    archname = node.name.."_arch"
-    supportname = node.name.."_arch_support"
+    local def = core.registered_nodes[node.name]
+    local name = def and def.drop or node.name
+    basename = name
+    archname = name .. "_arch"
+    supportname = name .. "_arch_support"
 end
 
 local supports = {} -- tracks which supports we've built, see below
@@ -131,8 +136,7 @@ end
 -- Set shall_replace to false if you want the initial node not to be converted
 -- to a falling node (e.g if that node was dug)
 local function unlink_arch(pos, node, shall_replace, ...)
-    local rec
-    function rec(iter_count, pos, node, ...)
+    local function rec(iter_count, pos, node, ...)
         if iter_count > 5 then return end
         for _, dirbit in ipairs({...}) do
             local rm_bits = dirbit + rev_dirbits[dirbit] + long_bits[dirbit]
@@ -245,14 +249,13 @@ end
 local function remove_arches(pos)
     local node = core.get_node(pos)
     local def = core.registered_nodes[node.name]
-    if def and def.drop then node.name = def.drop end
     set_names(node)
     local connected_dirbits = {}
     for dirbit, _ in pairs(directions) do
         -- Always remove all surrounding arches from a support,
         -- for "compatibility" with older versions
         -- If there is no arch there then it won't have much effect...
-        if node.name == suppportname or bit.band(node.param2, dirbit) ~= 0 then
+        if node.name == supportname or bit.band(node.param2, dirbit) ~= 0 then
             connected_dirbits[#connected_dirbits+1] = dirbit
         end
     end
