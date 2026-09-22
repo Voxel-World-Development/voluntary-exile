@@ -199,6 +199,7 @@ function player_api.set_all_states(pname, block)
     local meta = core.get_player_by_name(pname):get_meta()
     for stnm, dat in pairs(playerstates[pname].list) do
         local def = statedefs[stnm]
+        if not def then error("Cannot find state: "..stnm) end
         local metaname = def.meta_store
         if metaname and dat.progress then meta:set_string(stnm, dat.progress) end
 
@@ -206,7 +207,7 @@ function player_api.set_all_states(pname, block)
         do_callbacks(playerstates[pname], def.on_progress, stnm)
     end
 end
-function player_api.read_state_block(pname, dump)
+function player_api.read_state_block(pname)
     local states = playerstates[pname]
     if not states then return end
     local saveout = {}

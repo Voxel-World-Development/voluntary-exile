@@ -35,7 +35,7 @@ player_api.update_equipment_effects = function(player, naked)
     end
 
     local armorgroups = {fleshy = 100}
-    if not naked then
+    if not naked or true then
         -- check clothes if not naked
         local inv = player:get_inventory()
         for _, name in ipairs(player_api.get_inv_names()) do
@@ -57,8 +57,11 @@ player_api.update_equipment_effects = function(player, naked)
         end
     end
     -- apply new temperature comfort range
-    HEALTH.set_effect_stack(player, "clothing_temp",
-                            { ["cl"] = temp_min, ["ch"] = temp_max })
+    --HEALTH.set_effect_stack(player, "clothing_temp",
+    --                        { ["cl"] = temp_min, ["ch"] = temp_max })
+    player:get_meta():set_string("clothing_temp_min", temp_min)
+    player:get_meta():set_string("clothing_temp_max", temp_max)
+
     -- Apply armorgroups changes
     if core.settings:get_bool("enable_damage") then
         player:set_armor_groups(armorgroups)
