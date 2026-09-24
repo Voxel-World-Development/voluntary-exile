@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-19 19:28+0200\n"
-"PO-Revision-Date: 2026-09-19 19:37+0200\n"
+"PO-Revision-Date: 2026-09-24 22:02+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -175,6 +175,8 @@ msgid ""
 "More crafts come with tools and stations.\n"
 "Craft an iron pick to cut the stone covering the exit."
 msgstr ""
+"Mehr Fertigungsmöglichkeiten gibt es mit Werkzeugen und Werkbänken.\n"
+"Fertigen Sie eine Eisenhacke, um den Stein zu brechen, der den Ausgang verdeckt."
 
 #: nodes.lua
 msgid "New players will typically die several times before learning how to survive. Try to enjoy your character's adventure, even if it ends in disaster."
@@ -212,7 +214,7 @@ msgstr "Sand"
 
 #: nodes.lua
 msgid "Some crafts need to be done by cooking with fire or soaking things under a liquid, but they're not covered here."
-msgstr ""
+msgstr "Einige Herstellungsverfahren erfordern Kochen mit Feuer oder Einweichen unter einer Flüssigkeit, aber diese werden hier nicht behandelt."
 
 #: nodes.lua
 msgid "This is a very poor bed and shelter."
