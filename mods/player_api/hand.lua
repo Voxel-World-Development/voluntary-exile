@@ -172,8 +172,6 @@ local function ItemTweak()
         for i in pairs(player_api.skin_colors) do
             visible_wielditem.item_tweaks.names["player_api:hand_"..i] =
                 { scale = 0.000 }
-            visible_wielditem.item_tweaks.names["player_api:wield_hand_"..i] =
-                { scale = 0.000 }
         end
     end
 end

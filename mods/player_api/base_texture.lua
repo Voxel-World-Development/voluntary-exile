@@ -89,9 +89,9 @@ for nm, val in pairs(player_api.skin_colors) do
         "^[multiply:" .. val.multiply_color  -- wieldhand for slot 1
     newdef.inventory_image = "player_hand.png" ..
         "^[multiply:" .. val.multiply_color  -- hand in inventory
-    core.register_item("player_api:hand_" .. nm, table.copy(newdef))
-    -- wieldhand for emtpy slots, set in compose_base_texture()
-    core.register_item("player_api:wield_hand_" .. nm, newdef)
+    core.register_item("player_api:hand_" .. nm, newdef)
+    -- alias for people that had the player_api:wield_and already
+    core.register_alias("player_api:wield_hand_" .. nm, "player_api:hand_" .. nm)
 end
 
 function player_api.load_base_texture_table(player)
@@ -157,7 +157,7 @@ function player_api.compose_base_texture(player, def)
     local texture = player_api.colorize_texture(
         player, "skin", "[combine:"..def.canvas_size..":0,0="..def.skin_texture)
     local inv = player:get_inventory()
-    local handstring = "player_api:wield_hand_"..base_texture["skin"]["color"]
+    local handstring = "player_api:hand_"..base_texture["skin"]["color"]
     -- add a hand only if I didn't already had one. Else, leave the one we have
     -- it can be a creative hand when we run that
     -- don't modify "hand" inventory if unneeded
