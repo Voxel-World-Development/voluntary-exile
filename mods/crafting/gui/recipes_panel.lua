@@ -450,7 +450,6 @@ do
         if pr.count and pr.count > 1 then
             t[#t+1] = S("Will be crafted @1 times", tostring(pr.count))
                     .. "\n"
-            -- TODO put in translation
         end
         -- add recipe's tool info if needed
         if pr.pr_tool then
@@ -494,8 +493,6 @@ do
         local btn_coords =
         tostring( x + 0.1 ) .. ','..
         tostring( y + 0.1 )
-        -- TODO issue doesn't dsplay count if not item image
-        -- TODO dcide if I modify count or put an overlay for max... but then, how ? label ?
 
         -- multiple craft overlay
         if cache.qty ~=1
