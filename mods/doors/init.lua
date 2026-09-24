@@ -170,20 +170,20 @@ function doors.door_toggle(pos, node, clicker, itemstack)
                 end
             end
 
-            core.chat_send_player(cname, "You unbar the door.")
+            core.chat_send_player(cname, S("You unbar the door."))
             if not def.protected then -- unprotected only gets temporary owner
                 meta:set_string("owner", "")
             end
         else
             core.chat_send_player(cname,
-                                  "This door is barred from the inside.")
+                                  S("This door is barred from the inside."))
         end
         return
     end
     if itemstack and itemstack:get_name() == "tech:stick" then
         if cdir == node.param2 and state == 0 then
             meta:set_int("barred", 1)
-            core.chat_send_player(cname, "You bar the door.")
+            core.chat_send_player(cname, S("You bar the door."))
             if not (EXILE.player_in_creative(clicker)) then
                 itemstack:take_item()
             end
@@ -494,7 +494,7 @@ function doors.trapdoor_toggle(pos, node, clicker)
     local def = core.registered_nodes[node.name]
     local cname = clicker:get_player_name()
     if def.protected and core.is_protected(pos, cname) then
-        core.chat_send_player(cname,"You can't open this door, ",cname)
+        core.chat_send_player(cname,S("You can't open this door."),cname)
         return false
     end
 
@@ -535,7 +535,7 @@ function doors.register_trapdoor(name, def)
     def.on_rightclick = function(pos, node, clicker, itemstack, _pointed_thing)
         local cname = clicker:get_player_name()
         if def.protected and core.is_protected(pos, cname) then
-            core.chat_send_player(cname,"You can't open this door, ",cname)
+            core.chat_send_player(cname,S("You can't open this door."),cname)
             return itemstack
         end
 

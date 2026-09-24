@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 00:38+0200\n"
+"POT-Creation-Date: 2026-09-24 19:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,6 +23,18 @@ msgstr ""
 
 #: init.lua
 msgid "You can't open this door."
+msgstr ""
+
+#: init.lua
+msgid "You unbar the door."
+msgstr ""
+
+#: init.lua
+msgid "This door is barred from the inside."
+msgstr ""
+
+#: init.lua
+msgid "You bar the door."
 msgstr ""
 
 #: init.lua

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 00:38+0200\n"
-"PO-Revision-Date: 2026-09-19 00:44+0200\n"
+"POT-Creation-Date: 2026-09-24 19:48+0200\n"
+"PO-Revision-Date: 2026-09-24 21:48+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -18,6 +18,14 @@ msgid "Hidden Door Segment"
 msgstr "Segmento de Puerta Oculta"
 
 #: init.lua
+msgid "This door is barred from the inside."
+msgstr ""
+
+#: init.lua
+msgid "You bar the door."
+msgstr ""
+
+#: init.lua
 msgid "You can't open this door."
 msgstr "No puedes abrir esta puerta."
 
@@ -28,6 +36,10 @@ msgstr "Esta puerta cerrada no te pertenece."
 #: init.lua
 msgid "You do not own this trapdoor."
 msgstr "Esta trampilla no te pertenece."
+
+#: init.lua
+msgid "You unbar the door."
+msgstr ""
 
 #: init.lua
 msgid "a locked door"
