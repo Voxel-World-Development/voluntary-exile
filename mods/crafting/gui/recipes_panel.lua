@@ -418,7 +418,7 @@ do
     -- and may be used by mods
     --]]
     local function FS_display_recipe (cache, pr, x, y, craft_count)
-        local form_table={}
+        local fs={}
         -- place recipe
         local id = pr.recipe.id
         local bg_coords =  tostring(x) ..",".. y
@@ -426,7 +426,7 @@ do
         -- set background image
         local bg_image = cache:get_craft_mode().get_r_cbg(cache, pr)
         if bg_image then
-            form_table[#form_table + 1] = "image[" .. bg_coords .. ";1,1;" .. bg_image .. "]"
+            fs[#fs + 1] = "image[" .. bg_coords .. ";1,1;" .. bg_image .. "]"
         end
 
         -- Add button image
@@ -448,7 +448,7 @@ do
         -- if there is a _display field set for this recipe, use it
         if pr.recipe._display then
             -- get fake "inventory image" and display it
-            form_table[#form_table + 1] = tofstring({
+            fs[#fs + 1] = tofstring({
                 "style_type[image_button;border=false;bgimg_middle=]",
                 "image_button[",
                 btn_coords,
@@ -462,7 +462,7 @@ do
             if display_count > 1 then -- don't display if 0 or 1
                 local label_coords = tostring( x + 0.2 ) .. ","
                                 .. tostring( y + 0.75 )
-                form_table[#form_table + 1] = "label["
+                fs[#fs + 1] = "label["
                                         .. label_coords ..";"
                                         .. tostring(display_count) .. "]"
             end
@@ -471,7 +471,7 @@ do
             if display_count ~= o_count then
                 display_o:set_count(display_count)
             end
-            form_table[#form_table + 1] = tofstring({
+            fs[#fs + 1] = tofstring({
                 "style_type[item_image_button;border=false;bgimg_middle=]",
                 "item_image_button[",
                 btn_coords,
@@ -483,14 +483,14 @@ do
             })
         end
 
-        form_table[#form_table + 1] = tofstring({
+        fs[#fs + 1] = tofstring({
             "tooltip[sResult_",
             id,
             ";",
             generate_tool_tip(pr, craft_count),
             "]"
             })
-        return  tofstring(form_table)
+        return  tofstring(fs)
     end
 
     -- generates recipe_panel formspec at an offset defined by `x` and `y`
