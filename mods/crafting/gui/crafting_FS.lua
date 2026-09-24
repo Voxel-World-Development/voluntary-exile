@@ -825,7 +825,6 @@ function crafting.close_crafting_formspec(player, cache)
     -- switch recipe hints off if hints' button is enabled
     cache.possible_hint = cache.hint_btn ~= true
     cache.input_filter = false -- disable filter
-    cache.qty = 1 -- back to "Single" craft
     -- reset recipes panel and item_hashes for next opening
     cache:reset_recipes() -- needed after getting back the inputs
     -- no updates to the cache while formspec is closed

@@ -2,7 +2,7 @@
 
 -- The following identifier and related code _may_ be obsolete since
 -- replacement of checkboxes for 'single' 'stack' 'maximum' by craft buttons:
--- p_recipe.count, cache.qty, get_craft_count(), recipe.no_max,
+-- p_recipe.count, get_craft_count(), recipe.no_max,
 -- process_max_label(), the corresponding code in FS_display_recipe() with
 -- display_count which was to display the output count in front of all recipes.
 
@@ -107,30 +107,9 @@ local function calculate_stack_input(item)
     return math.floor(stack_size / per_input)
 end
 
- -- TODO maybe improve dealing with cache.item_hash
- -- get craft count matching with cache.qty setting
-local function get_craft_count(cache, r, item_hash)
-    local qty = cache.qty
-    local recipe = r.recipe
-    if not qty then
-        core.log("warning", "cache.qty is not given in 'get_craft_count' function, 1 is used by default")
+-- always returns 1 since cache.qty is now always 1...
+local function get_craft_count(_cache, _r, _item_hash)
         return 1
-    -- only one requested? Max not allowed ? return 1
-        elseif qty == 1 or recipe.no_max then
-        return 1
-    end
-    -- more then single requested? find maxif all_possible
-    -- case of nil itemhash will be made in find_max_craftable function
-    -- #TODO I could reuse current state if present..
-    local max_count = recipe:find_max_craftable(item_hash)
-
-    if qty == 2 then -- stack requested so adjust max to max for stack.
-        local stack_count = calculate_stack_input(recipe.output)
-        if max_count > stack_count then
-            max_count = stack_count
-        end
-    end
-    return max_count
 end
 
 -- TODO pass as player_recipe function, so it can update on various change, like change of input, list, etc
@@ -494,14 +473,6 @@ do
         tostring( x + 0.1 ) .. ','..
         tostring( y + 0.1 )
 
-        -- multiple craft overlay
-        if cache.qty ~=1
-                and (pr.craftable or pr.possible) then
-            if not pr.count then -- TODO shouldn't happen
-                core.log("no pr.count for ".. pr.recipe.output .. ", shouldn't happen")
-                pr.count = get_craft_count(cache,pr, cache.item_hash)
-            end
-        end
         -- copy of output to be displayed
         local display_o = ItemStack(pr.recipe.output)
         local o_count = display_o:get_count()
