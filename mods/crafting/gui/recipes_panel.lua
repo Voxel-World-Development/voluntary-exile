@@ -82,11 +82,11 @@ end
 local function update_list_input_state(r_table, item_hash, criteria)
     -- #TODO go back to unchecked list in that case ?
     if not item_hash then
-        core.log("in 'crafting.recipe_list_update' : item_hash is missing") -- #TODO better check
+        core.log("in crafting: in 'update_list_input_state' : item_hash is missing") -- #TODO better check
         return
     end
     if not r_table or type(r_table) ~= "table" then
-        core.log("recipe list to update is missing or wrong format in crafting.list_update_craftable_state")
+        core.log("in crafting: in 'update_list_input_state' : recipe list to update is missing or wrong format")
         return
     end
     if criteria ~= "possible" then
