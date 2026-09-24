@@ -1,10 +1,20 @@
 -- #TODO -----------------------------------------------------------------------
 
--- The following identifier and related code _may_ be obsolete since
--- replacement of checkboxes for 'single' 'stack' 'maximum' by craft buttons:
--- p_recipe.count, get_craft_count(), recipe.no_max,
--- process_max_label(), the corresponding code in FS_display_recipe() with
--- display_count which was to display the output count in front of all recipes.
+-- `p_recipe.count` and `recipe.no_max` are unused in current v4
+-- since deletion of 'single' 'stack' 'maximum' chekboxes.
+-- HOWEVER, there are still used in alternative UI
+-- that may be ported as mod or option here.
+--
+-- `p_recipe.count` is used to update the output ItemStack count
+-- in case of request of multiple craft.
+-- if nil, value 1 will be used
+-- Example:
+--  the recipe's output is Stick 2
+--  the craft count (stored in pr.count) is 3
+--  the recipe button will display 6
+--
+-- `recipe.no_max` = true is used to forbid max craft of tools or items
+-- it is useful for mods/UI that permit max craft,
 
 -- GLOBALS --------------------------------------------------------------------
 
@@ -107,51 +117,6 @@ local function calculate_stack_input(item)
     return math.floor(stack_size / per_input)
 end
 
--- always returns 1 since cache.qty is now always 1...
-local function get_craft_count(_cache, _r, _item_hash)
-        return 1
-end
-
--- TODO pass as player_recipe function, so it can update on various change, like change of input, list, etc
- -- updates r.count on player_recipe
-local function process_max_label (cache, r_lists)
-    if not r_lists then
-        r_lists = {cache.recipes}
-    end
-    if type(r_lists) ~= "table" then
-        core.log ("in process_max_label in crafting, r_lists is not a table")
-        return
-    end
-    for _, r_list in pairs(r_lists) do
-        for _, r in pairs(r_list) do
-            if r.craftable then
-                if not cache.item_hash then -- shoudln't happen
-                    -- unless I forgot to reset recipes states somewhere
-                    core.log("warning", "cache.item_hash is nil in process_max_label. "
-                    .."It shouldn't happen since recipe has a state")
-                    cache.item_hash = cache:get_input_hash()
-                end
-                r.count = get_craft_count(cache, r, cache.item_hash)
-            elseif r.possible then
-                if not cache.possible_hash then -- shoudln't happen
-                    -- unless I forgot to reset recipes states somewhere
-                    core.log("warning", "cache.possible_hash is nil in process_max_label. "
-                    .."It shouldn't happen since recipe has a state")
-                    cache.possible_hash = cache:get_input_hash("total")
-                end
-                r.count = get_craft_count(cache, r, cache.possible_hash)
-            else
-                r.count = nil
-            end
-        end
-    end
-    -- TODO better way to refresh recipes panel ?
-    cache.FS_recipes = nil
-    return true -- need to redo formspec ?
-end
-
-crafting.register_cache_function("process_max_label", process_max_label)
-
 --gets unlockeds recipes for that craft tab for that player
 local function get_craft_tab_player_recipes(cache)
     local player_name =  cache.player_name
@@ -178,7 +143,6 @@ local function reset_recipes_states(cache, criteria)
 end
 
 -- updates one recipe state
--- #TODO recipe.count could be updated in update_state I guesss
 local function update_recipe_state(cache, p_recipe, criteria)
     if criteria ~= "possible" then -- craftable by default
         if not cache.item_hash then
@@ -186,17 +150,12 @@ local function update_recipe_state(cache, p_recipe, criteria)
         end
         -- updates craftable state
         p_recipe:update_state(cache.item_hash)
-        -- update count label
-        p_recipe.count = get_craft_count(cache, p_recipe, cache.item_hash)
     else -- "possible"
         if not cache.possible_hash then
             cache.possible_hash = cache:get_input_hash("total")
         end
         p_recipe:update_state(cache.possible_hash, "possible")
-        -- update count label
-        p_recipe.count = get_craft_count(cache, p_recipe, cache.possible_hash)
     end
-
 end
 
 --[[ updates recipes states.
@@ -216,8 +175,6 @@ local function update_recipes_states(cache)
     else -- reset possible state
         reset_recipes_states(cache, "possible")
     end
-    -- update count label
-    process_max_label (cache)
 end
 
 crafting.register_cache_function("update_recipes_states", update_recipes_states)
@@ -425,7 +382,7 @@ do
         local t = {
             esc(item_desc .. "\n")
         }
-        -- add indicator of number is stack or max
+        -- add a tooltip over the recipe's image if we want a preview of multiple crafts
         if pr.count and pr.count > 1 then
             t[#t+1] = S("Will be crafted @1 times", tostring(pr.count))
                     .. "\n"

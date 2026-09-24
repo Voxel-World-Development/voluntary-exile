@@ -241,9 +241,6 @@ local function pick_input_items(pr, inv, lists, count, criteria, allow_partial)
     -- TODO check if useful
     if not count then count = 1 end
 
-    --meant to display a "x count" everywhere
-    pr.count = count
-
     -- TODO better check
     if type(lists) == "string" then
         lists = {lists}
