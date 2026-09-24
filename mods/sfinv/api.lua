@@ -222,7 +222,7 @@ local function add_worldedit_button(player)
         and core.check_player_privs(player, {worldedit=true}) then
 
         return table.concat({
-                "style_type[image_button;noclip=true]";
+                "style[worldedit_gui;noclip=true]";
                 "image_button[12.5,-0.75;0.75,0.75;",
                 "inventory_plus_worldedit_gui.png;worldedit_gui;]",
                 "tooltip[worldedit_gui;Edit your World!]"
