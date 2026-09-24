@@ -28,7 +28,6 @@ local max_raise_count = 20 -- max steps a severity can go in one raise/lower
 
 -- Internationalization
 local S = player_api.S
-local health_S = core.get_translator("health")
 
 
 local function log(text)
