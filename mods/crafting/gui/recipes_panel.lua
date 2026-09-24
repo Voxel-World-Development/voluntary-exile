@@ -445,6 +445,7 @@ do
             display_count = o_count * craft_count
         end
 
+        -- if there is a _display field set for this recipe, use it
         if pr.recipe._display then
             -- get fake "inventory image" and display it
             form_table[#form_table + 1] = tofstring({
@@ -458,13 +459,14 @@ do
                 ';]'
             })
             -- add a label with the output number
-            if display_count > 1 then -- don't display if 0
+            if display_count > 1 then -- don't display if 0 or 1
                 local label_coords = tostring( x + 0.2 ) .. ','
                                 .. tostring( y + 0.75 )
                 form_table[#form_table + 1] = "label["
                                         .. label_coords ..";"
                                         .. tostring(display_count) .. "]"
             end
+        -- else, use output field to get the image
         else
             if display_count ~= o_count then
                 display_o:set_count(display_count)
