@@ -411,24 +411,34 @@ do
     -- Display individual recipe slot
     -- Returns associated formspec string
     --[[
-    -- `craft_count` is the requested craft count, if any is set
+    -- x,y is the position of background image
+    -- `size` (optional) is the width/height of the recipe's slot
+            1 is the default if nothing is provided
+    -- `craft_count` (optional) is the requested craft count
     -- if not provided, behavior will be as if it was 1.
-    -- it is unused in current v4's main code
+    -- it is unused in current v4's main game
     -- HOWEVER, it is currently used in alternative UI
     -- and may be used by mods
     --]]
-    local function FS_display_recipe (cache, pr, x, y, craft_count)
+    local function FS_display_recipe (cache, pr, x, y, size, craft_count)
+        -- initiate size parameters
+        size = size or 1 -- width/height of the background
+        local GAP = 0.1 -- button padding
+        local btn_size = size - (GAP * 2) -- width/height of the button
+        -- initiate formspec
         local fs={}
+
         -- get proper coords
-        local bg_coords =  tostring(x) ..",".. y
-        local btn_coords =
-        tostring( x + 0.1 ) .. ","..
-        tostring( y + 0.1 )
+        local bg_coords =  x .."," ..y
+        local btn_coords = tostring(x + GAP) .. "," .. tostring(y + GAP)
 
         -- set background image
         local bg_image = cache:get_craft_mode().get_r_cbg(cache, pr)
         if bg_image then
-            fs[#fs + 1] = "image[" .. bg_coords .. ";1,1;" .. bg_image .. "]"
+            fs[#fs + 1] = "image["
+                                    .. bg_coords .. ";"
+                                    .. size .. "," .. size ..";"
+                                    .. bg_image .. "]"
         end
 
         -- Add button image
@@ -452,7 +462,7 @@ do
                 "style_type[image_button;border=false;bgimg_middle=]",
                 "image_button[",
                 btn_coords,
-                ";.8,.8;",
+                ";" .. btn_size .. "," .. btn_size .. ";",
                 esc(pr.recipe._display),
                 ";sResult_",
                 id,
@@ -460,10 +470,13 @@ do
             })
             -- add a label with the output number
             if display_count > 1 then -- don't display if 0 or 1
-                local label_coords = tostring( x + 0.2 ) .. ","
-                                .. tostring( y + 0.75 )
+                -- padding is scaled with btn_size
+                -- 0,05 x padding with btn_size 0.8
+                -- 0,15 y padding with btn_size  0.8
+                local x_label =  x + GAP + 0.0625 * btn_size
+                local y_label =  y + GAP + btn_size - 0.1625 * btn_size
                 fs[#fs + 1] = "label["
-                                        .. label_coords ..";"
+                                        .. x_label .."," .. y_label ..";"
                                         .. tostring(display_count) .. "]"
             end
         -- else, use output field to get the image
@@ -475,7 +488,7 @@ do
                 "style_type[item_image_button;border=false;bgimg_middle=]",
                 "item_image_button[",
                 btn_coords,
-                ";.8,.8;",
+                ";" .. btn_size .. "," .. btn_size .. ";",
                 display_o:to_string(),
                 ";sResult_",
                 id,
