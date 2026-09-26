@@ -274,7 +274,8 @@ crafting.get_replacement = get_replacement
 local function perform_craft(r, name, inv, listname, outlistname, craft_count, sound)
     -- if player recipe is new, it needs to be updated
     -- update player_recipe state
-    if r.craftable == nil then -- TODO do it anyway in case of ??
+    -- TODO: should we refresh in all cases, in case of ??
+    if r.craftable == nil then
         r:update_state(crafting.get_item_hash(inv, listname))
     end
 
@@ -381,9 +382,12 @@ local function get_sound (recipe, ctype)
     return sound
 end
 
---[[ In external mod
-* Will try to take itemsfrom `listname` and put output in the `outlistname` list in `inv`.
+--[[ Was in external mod but heavily modified.
+Compatibility not ensured.
+* Will try to take items from `listname` and put the recipe's output in the `outlistname` list in `inv`.
 *`recipe` is a player recipe, as in get_all function, or a registered recipe
+* `ctype` is the crafting type
+* `count` is the number of crafts we want to do
 * Returns true on success.
 ]]
 -- ctype needs for sound TODO improve
