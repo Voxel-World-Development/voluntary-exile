@@ -270,6 +270,62 @@ end
 crafting.give_replacement = give_replacement
 crafting.get_replacement = get_replacement
 
+-- Get output items to give to the player, including replacements
+-- This is also used to display a preview for the player
+-- `recipe_def` is a recipe definition, not a player_recipe
+local function get_outputs(recipe_def, name, inv, founditems, craft_count)
+    local items_to_add = {} -- item to add in inventory later
+
+    -- create outputs items and add them to `items_to_add` table
+    -- TODO keep meta when keeping pots ? in replacement ?
+    local output
+    if recipe_def.output_func then --if custom output function is here
+        output = recipe_def.output_func()
+    else
+        output = recipe_def.output
+    end
+    if output then
+        -- convert string to ItemStack
+        output = ItemStack(output)
+        -- apply craft count
+        output:set_count(output:get_count() * craft_count)
+        -- set creator tag and infotext
+        set_output_meta(output, name)
+        -- adds it to the list to add
+        items_to_add[1] = output
+    end
+
+    -- generate replacement table if needed
+    local replace = recipe_def.replace
+
+    -- old formats:
+    local give_back = give_replacement(replace, craft_count)
+    -- add replacement items if present
+    if give_back then
+        for _,item in pairs(give_back) do
+            table.insert (items_to_add, item)
+        end
+    end
+
+    -- Check founditems and see if some of them need to be replaced
+    -- NOTE: we used to take and replace at the same time
+    -- But then, it didn't allow us to do a preview of the outputs
+    for source, s_items in pairs(founditems) do
+        for _, stack in pairs(s_items) do
+            -- get replacement if needed
+            if stack:get_count() > 0  then
+                local replacement = get_replacement(replace, stack)
+                if replacement then
+                    table.insert (items_to_add, replacement)
+                end
+            end
+        end
+    end
+    return items_to_add
+end
+
+crafting.get_outputs = get_outputs
+
 
 local function perform_craft(r, name, inv, listname, outlistname, craft_count, sound)
     -- if player recipe is new, it needs to be updated
@@ -291,56 +347,18 @@ local function perform_craft(r, name, inv, listname, outlistname, craft_count, s
     -- get list of items required for the recipe (if found)
     local founditems = r:pick_input_items(inv, listname, craft_count)
     if not founditems then
-        core.log ("recipe " .. recipe.output .. "couldn't be crafted")
+        core.log ("recipe " .. recipe.output .. " couldn't be crafted")
         return false
     end
 
     -- Removes item present in founditems from inventories ---------------------
     -- And add output and replacement (if needed) in `items_to_add` table
-    local items_to_add = {} -- item to add in inventory later
+    local items_to_add = get_outputs(recipe, name, inv, founditems, craft_count)
 
-    -- create outputs items and add them to `items_to_add` table
-    -- TODO keep meta when keeping pots ? in replacement ?
-    local output
-    if recipe.output_func then --if custom output function is here
-        output = recipe.output_func()
-    else
-        output = recipe.output
-    end
-    if output then
-        -- convert string to ItemStack
-        output = ItemStack(output)
-        -- apply craft count
-        output:set_count(output:get_count() * craft_count)
-        -- set creator tag and infotext
-        set_output_meta(output, name)
-        -- adds it to the list to add
-        items_to_add[1] = output
-    end
-
-    -- generate replacement table if needed
-    local replace = recipe.replace
-
-    -- old formats:
-    local give_back = give_replacement(replace, craft_count)
-    -- add replacement items if present
-    if give_back then
-        for _,item in pairs(give_back) do
-            table.insert (items_to_add, item)
-        end
-    end
-
-    -- Take founditems from inventory and replaces them if need
+    -- Take founditems from inventory
     for source, s_items in pairs(founditems) do
         for _,item in pairs(s_items) do
-            local took = inv:remove_item(source, item)
-            -- replace if needed
-            if took:get_count() > 0  then
-                local replacement = get_replacement(replace, took)
-                if replacement then
-                    table.insert (items_to_add, replacement)
-                end
-            end
+            inv:remove_item(source, item)
         end
     end
 
