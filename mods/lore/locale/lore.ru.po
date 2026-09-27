@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 04:54+0200\n"
-"PO-Revision-Date: 2026-09-22 04:54+0200\n"
+"POT-Creation-Date: 2026-09-29 02:31+0200\n"
+"PO-Revision-Date: 2026-09-22 09:15+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -13,11 +13,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.2.2\n"
 
-#: bio_gen.lua exile_letter.lua
+#: bio_gen.lua
 msgid "he"
 msgstr "он"
 
-#: bio_gen.lua exile_letter.lua
+#: bio_gen.lua
 msgid "she"
 msgstr "она"
 
@@ -2026,196 +2026,488 @@ msgid "She"
 msgstr "Она"
 
 #: exile_letter.lua
-msgid "her"
-msgstr "ее"
+#, fuzzy
+msgctxt "male"
+msgid "May his name be forgotten."
+msgstr "Пусть имя его будет забыто."
 
 #: exile_letter.lua
-msgid "him"
-msgstr "ему"
+#, fuzzy
+msgctxt "female"
+msgid "May her name be forgotten."
+msgstr "Пусть имя ее будет забыто."
 
 #: exile_letter.lua
-msgid "Her"
-msgstr "Ее"
+#, fuzzy
+msgctxt "male"
+msgid "He is proscribed."
+msgstr "Он под запретом."
 
 #: exile_letter.lua
-msgid "His"
-msgstr "Его"
+#, fuzzy
+msgctxt "female"
+msgid "She is proscribed."
+msgstr "Она под запретом."
 
 #: exile_letter.lua
-msgid "his"
-msgstr "его"
+#, fuzzy
+msgctxt "male"
+msgid "Never suffer him to return."
+msgstr "Никогда не позволяйте ему вернуться."
 
 #: exile_letter.lua
-msgid "himself"
-msgstr "сам"
+#, fuzzy
+msgctxt "female"
+msgid "Never suffer her to return."
+msgstr "Никогда не позволяйте ее вернуться."
 
 #: exile_letter.lua
-msgid "herself"
-msgstr "сама"
+#, fuzzy
+msgctxt "male"
+msgid "May the gods have mercy upon him."
+msgstr "Пусть боги будут милостивы к ему."
 
 #: exile_letter.lua
-msgid "May @1 name be forgotten."
-msgstr "Пусть имя @1 будет забыто."
+#, fuzzy
+msgctxt "female"
+msgid "May the gods have mercy upon her."
+msgstr "Пусть боги будут милостивы к ее."
 
 #: exile_letter.lua
-msgid "@1 is proscribed."
-msgstr "@1 под запретом."
+#, fuzzy
+msgctxt "male"
+msgid "Let none come to his aid."
+msgstr "Пусть никто не придет на помощь его."
 
 #: exile_letter.lua
-msgid "Never suffer @1 to return."
-msgstr "Никогда не позволяйте @1 вернуться."
+#, fuzzy
+msgctxt "female"
+msgid "Let none come to her aid."
+msgstr "Пусть никто не придет на помощь ее."
 
 #: exile_letter.lua
-msgid "May the gods have mercy upon @1."
-msgstr "Пусть боги будут милостивы к @1."
+#, fuzzy
+msgctxt "male"
+msgid "May his weeping never cease."
+msgstr "Пусть плач его никогда не прекратится."
 
 #: exile_letter.lua
-msgid "Let none come to @1 aid."
-msgstr "Пусть никто не придет на помощь @1."
+#, fuzzy
+msgctxt "female"
+msgid "May her weeping never cease."
+msgstr "Пусть плач ее никогда не прекратится."
 
 #: exile_letter.lua
-msgid "May @1 weeping never cease."
-msgstr "Пусть плач @1 никогда не прекратится."
+#, fuzzy
+msgctxt "male"
+msgid "His life is forfeit."
+msgstr "Жизнь Его потеряна."
 
 #: exile_letter.lua
-msgid "@1 life is forfeit."
-msgstr "Жизнь @1 потеряна."
+#, fuzzy
+msgctxt "female"
+msgid "Her life is forfeit."
+msgstr "Жизнь Ее потеряна."
 
 #: exile_letter.lua
-msgid "It shall be as if @1 were never born."
-msgstr "Будет так, как будто @1 никогда не рождался."
+#, fuzzy
+msgctxt "male"
+msgid "It shall be as if he were never born."
+msgstr "Будет так, как будто он никогда не рождался."
 
 #: exile_letter.lua
-msgid "May @1 end be swift."
-msgstr "Пусть конец @1 будет быстрым."
+#, fuzzy
+msgctxt "female"
+msgid "It shall be as if she were never born."
+msgstr "Будет так, как будто она никогда не рождался."
 
 #: exile_letter.lua
-msgid "May fortune forgive @1."
-msgstr "Пусть судьба простит @1."
+#, fuzzy
+msgctxt "male"
+msgid "May his end be swift."
+msgstr "Пусть конец его будет быстрым."
 
 #: exile_letter.lua
-msgid "@1 shall live so long as @2 deserves."
-msgstr "Пусть @1 живет столько, сколько заслуживает @2."
+#, fuzzy
+msgctxt "female"
+msgid "May her end be swift."
+msgstr "Пусть конец ее будет быстрым."
 
 #: exile_letter.lua
-msgid "Let the beasts do with @1 as they wish."
-msgstr "Пусть звери поступают с @1 как хотят."
+#, fuzzy
+msgctxt "male"
+msgid "May fortune forgive him."
+msgstr "Пусть судьба простит ему."
 
 #: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "May fortune forgive her."
+msgstr "Пусть судьба простит ее."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "He shall live so long as he deserves."
+msgstr "Пусть он живет столько, сколько заслуживает он."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "She shall live so long as she deserves."
+msgstr "Пусть она живет столько, сколько заслуживает она."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "Let the beasts do with him as they wish."
+msgstr "Пусть звери поступают с ему как хотят."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "Let the beasts do with her as they wish."
+msgstr "Пусть звери поступают с ее как хотят."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
 msgid "This is justice."
 msgstr "Такова справедливость."
 
 #: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "This is justice."
+msgstr "Такова справедливость."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
 msgid "Let none dispute it."
 msgstr "Пусть никто не оспаривает это."
 
 #: exile_letter.lua
-msgid "May @1 wander fruitlessly."
-msgstr "Пусть @1 бесплодно скитается."
+#, fuzzy
+msgctxt "female"
+msgid "Let none dispute it."
+msgstr "Пусть никто не оспаривает это."
 
 #: exile_letter.lua
-msgid "May @1 bones bleach in the sun."
-msgstr "Пусть кости @1 белеют на солнце."
+#, fuzzy
+msgctxt "male"
+msgid "May he wander fruitlessly."
+msgstr "Пусть он бесплодно скитается."
 
 #: exile_letter.lua
-msgid "May the worms feast on @1 flesh."
-msgstr "Пусть черви пируют на плоти @1."
+#, fuzzy
+msgctxt "female"
+msgid "May she wander fruitlessly."
+msgstr "Пусть она бесплодно скитается."
 
 #: exile_letter.lua
-msgid "May @1 suffering appease the gods."
-msgstr "Пусть страдания @1 умиротворят богов."
+#, fuzzy
+msgctxt "male"
+msgid "May his bones bleach in the sun."
+msgstr "Пусть кости его белеют на солнце."
 
 #: exile_letter.lua
-msgid "Let @1 struggling be without end."
-msgstr "Пусть борьба @1 будет без конца."
+#, fuzzy
+msgctxt "female"
+msgid "May her bones bleach in the sun."
+msgstr "Пусть кости ее белеют на солнце."
 
 #: exile_letter.lua
-msgid "Let fate decide @1 destiny."
-msgstr "Пусть судьба решит @1 судьбу."
+#, fuzzy
+msgctxt "male"
+msgid "May the worms feast on his flesh."
+msgstr "Пусть черви пируют на плоти его."
 
 #: exile_letter.lua
-msgid "May the land have pity and bury @1 disgraceful remains."
-msgstr "Пусть земля сжалится и похоронит @1 позорные останки."
+#, fuzzy
+msgctxt "female"
+msgid "May the worms feast on her flesh."
+msgstr "Пусть черви пируют на плоти ее."
 
 #: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "May his suffering appease the gods."
+msgstr "Пусть страдания его умиротворят богов."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "May her suffering appease the gods."
+msgstr "Пусть страдания ее умиротворят богов."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "Let his struggling be without end."
+msgstr "Пусть борьба его будет без конца."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "Let her struggling be without end."
+msgstr "Пусть борьба ее будет без конца."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "Let fate decide his destiny."
+msgstr "Пусть судьба решит его судьбу."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "Let fate decide her destiny."
+msgstr "Пусть судьба решит ее судьбу."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "May the land have pity and bury his disgraceful remains."
+msgstr "Пусть земля сжалится и похоронит его позорные останки."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "May the land have pity and bury her disgraceful remains."
+msgstr "Пусть земля сжалится и похоронит ее позорные останки."
+
+#: exile_letter.lua
+msgctxt "male"
 msgid "Thus we declare."
 msgstr "Так мы заявляем."
 
 #: exile_letter.lua
+msgctxt "female"
+msgid "Thus we declare."
+msgstr "Так мы заявляем."
+
+#: exile_letter.lua
+msgctxt "male"
 msgid "For we are merciful."
 msgstr "Ибо мы милосердны."
 
 #: exile_letter.lua
-msgid "Let this be our kindness to @1."
-msgstr "Пусть это будет нашей добротой к @1."
+msgctxt "female"
+msgid "For we are merciful."
+msgstr "Ибо мы милосердны."
 
 #: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "Let this be our kindness to him."
+msgstr "Пусть это будет нашей добротой к ему."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "Let this be our kindness to her."
+msgstr "Пусть это будет нашей добротой к ее."
+
+#: exile_letter.lua
+msgctxt "male"
 msgid "Begone, evildoer."
 msgstr "Прочь, злодей."
 
 #: exile_letter.lua
+msgctxt "female"
+msgid "Begone, evildoer."
+msgstr "Прочь, злодей."
+
+#: exile_letter.lua
+msgctxt "male"
 msgid "Thus do we cleanse ourselves."
 msgstr "Так мы очищаем себя."
 
 #: exile_letter.lua
-msgid "We wash our hands of @1."
-msgstr "Мы умываем руки от @1."
+msgctxt "female"
+msgid "Thus do we cleanse ourselves."
+msgstr "Так мы очищаем себя."
 
 #: exile_letter.lua
-msgid "Fortune shall be @1 final judge."
-msgstr "Фортуна будет окончательным судьей @1."
+#, fuzzy
+msgctxt "male"
+msgid "We wash our hands of him."
+msgstr "Мы умываем руки от ему."
 
 #: exile_letter.lua
-msgid "@1 is disowned."
-msgstr "От @1 отрекаются."
+#, fuzzy
+msgctxt "female"
+msgid "We wash our hands of her."
+msgstr "Мы умываем руки от ее."
 
 #: exile_letter.lua
-msgid "We never knew @1."
-msgstr "Мы никогда не знали @1."
+#, fuzzy
+msgctxt "male"
+msgid "Fortune shall be his final judge."
+msgstr "Фортуна будет окончательным судьей его."
 
 #: exile_letter.lua
-msgid "@1 is cut off."
-msgstr "@1 отрезанный ломоть."
+#, fuzzy
+msgctxt "female"
+msgid "Fortune shall be her final judge."
+msgstr "Фортуна будет окончательным судьей ее."
 
 #: exile_letter.lua
-msgid "Let @1 live with the beasts."
-msgstr "Пусть @1 живет со зверями."
+#, fuzzy
+msgctxt "male"
+msgid "He is disowned."
+msgstr "От он отрекаются."
 
 #: exile_letter.lua
-msgid "Let the barbarians and wild folk have @1."
-msgstr "Пусть варвары и дикие люди получат @1."
+#, fuzzy
+msgctxt "female"
+msgid "She is disowned."
+msgstr "От она отрекаются."
 
 #: exile_letter.lua
-msgid "@1 is not fit for civilised lands."
-msgstr "@1 не годится для цивилизованных земель."
+#, fuzzy
+msgctxt "male"
+msgid "We never knew him."
+msgstr "Мы никогда не знали ему."
 
 #: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "We never knew her."
+msgstr "Мы никогда не знали ее."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "He is cut off."
+msgstr "он отрезанный ломоть."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "She is cut off."
+msgstr "Она отрезанный ломоть."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "Let him live with the beasts."
+msgstr "Пусть ему живет со зверями."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "Let her live with the beasts."
+msgstr "Пусть ее живет со зверями."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "Let the barbarians and wild folk have him."
+msgstr "Пусть варвары и дикие люди получат ему."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "Let the barbarians and wild folk have her."
+msgstr "Пусть варвары и дикие люди получат ее."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "He is not fit for civilised lands."
+msgstr "Он не годится для цивилизованных земель."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "She is not fit for civilised lands."
+msgstr "Она не годится для цивилизованных земель."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
 msgid "Thus we ensure our security."
 msgstr "Так мы обеспечиваем свою безопасность."
 
 #: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "Thus we ensure our security."
+msgstr "Так мы обеспечиваем свою безопасность."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
 msgid "Only the righteous belong among us."
 msgstr "Среди нас есть только праведники."
 
 #: exile_letter.lua
-msgid "May @1 toil in vain."
-msgstr "Пусть @1 трудится напрасно."
+#, fuzzy
+msgctxt "female"
+msgid "Only the righteous belong among us."
+msgstr "Среди нас есть только праведники."
 
 #: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "May he toil in vain."
+msgstr "Пусть он трудится напрасно."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "May she toil in vain."
+msgstr "Пусть она трудится напрасно."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
 msgid "So it is written. So it is done."
 msgstr "Так написано. Так и есть."
 
 #: exile_letter.lua
-msgid "Even the dogs despise @1."
-msgstr "Даже собаки презирают @1."
+#, fuzzy
+msgctxt "female"
+msgid "So it is written. So it is done."
+msgstr "Так написано. Так и есть."
 
 #: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "Even the dogs despise him."
+msgstr "Даже собаки презирают ему."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "Even the dogs despise her."
+msgstr "Даже собаки презирают ее."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
 msgid "We break no bread with traitors."
 msgstr "Мы не преломляем хлеб с предателями."
 
 #: exile_letter.lua
-msgid "Let this be @1 journey to cleanse @2."
-msgstr "Пусть это будет путешествие @1, чтобы очистить @2."
+#, fuzzy
+msgctxt "female"
+msgid "We break no bread with traitors."
+msgstr "Мы не преломляем хлеб с предателями."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "male"
+msgid "Let this be his journey to cleanse himself."
+msgstr "Пусть это будет путешествие его, чтобы очистить сам."
+
+#: exile_letter.lua
+#, fuzzy
+msgctxt "female"
+msgid "Let this be her journey to cleanse herself."
+msgstr "Пусть это будет путешествие ее, чтобы очистить сама."
 
 #: exile_letter.lua
 msgid "Ochymadion"
@@ -2582,6 +2874,9 @@ msgstr "Откажитесь от своего текущего персонаж
 msgid "This command is an alias for /restart. See there for further information."
 msgstr "Эта команда является псевдонимом команды /restart. Дополнительную информацию см. там."
 
+#~ msgid "Her"
+#~ msgstr "Ее"
+
 #~ msgid "Herself"
 #~ msgstr "Сама"
 
@@ -2590,3 +2885,21 @@ msgstr "Эта команда является псевдонимом коман
 
 #~ msgid "Himself"
 #~ msgstr "Сам"
+
+#~ msgid "His"
+#~ msgstr "Его"
+
+#~ msgid "her"
+#~ msgstr "ее"
+
+#~ msgid "herself"
+#~ msgstr "сама"
+
+#~ msgid "him"
+#~ msgstr "ему"
+
+#~ msgid "himself"
+#~ msgstr "сам"
+
+#~ msgid "his"
+#~ msgstr "его"

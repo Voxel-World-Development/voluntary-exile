@@ -11,7 +11,9 @@
 
 local random = math.random
 local S = lore.S
+local SC = EXILE.SC
 local NS = function(s) return s end
+local NSC = function(_c, s) return s end
 
 ----------------------------------------------------------
 local judger = {
@@ -250,68 +252,179 @@ local crime2 = {
     NS("promoting belief in gravity")
 }
 
--- woe upon ye
-local woe = {}
 local genderSU = {male = S("He"),  female = S("She") } -- subjective + uppercase
-local genderSL = {male = S("he"),  female = S("she") } -- subjective + lowercase
--- not used: local genderOU = {male = S("Him"), female = S("Her") } -- objective  + uppercase
-local genderOL = {male = S("him"), female = S("her") } -- objective  + lowercase
-local genderPU = {male = S("His"), female = S("Her") } -- possessive + uppercase
-local genderPL = {male = S("his"), female = S("her") } -- possessive + lowercase
--- not used: local genderRU = {male = S("Himself"),
---                  female = S("Herself")} -- reflexive  + uppercase
-local genderRL = {male = S("himself"),
-                  female = S("herself")} -- reflexive  + lowercase
-local populate_woe = function(player)
-    local gend = player_api.get_gender(player)
-    return {
-        S("May @1 name be forgotten.", genderPL[gend]),
-        S("@1 is proscribed.", genderSU[gend]),
-        S("Never suffer @1 to return.", genderOL[gend]),
-        S("May the gods have mercy upon @1.", genderOL[gend]),
-        S("Let none come to @1 aid.", genderPL[gend]),
-        S("May @1 weeping never cease.", genderPL[gend]),
-        S("@1 life is forfeit.", genderPU[gend]),
-        S("It shall be as if @1 were never born.", genderSL[gend]),
-        S("May @1 end be swift.", genderPL[gend]),
-        S("May fortune forgive @1.", genderOL[gend]),
-        S("@1 shall live so long as @2 deserves.", genderSU[gend], genderSL[gend]),
-        S("Let the beasts do with @1 as they wish.", genderOL[gend]),
-        S("This is justice."),
-        S("Let none dispute it."),
-        S("May @1 wander fruitlessly.", genderSL[gend]),
-        S("May @1 bones bleach in the sun.", genderPL[gend]),
-        S("May the worms feast on @1 flesh.", genderPL[gend]),
-        S("May @1 suffering appease the gods.", genderPL[gend]),
-        S("Let @1 struggling be without end.", genderPL[gend]),
-        S("Let fate decide @1 destiny.", genderPL[gend]),
-        S("May the land have pity and bury @1 disgraceful remains.",
-          genderPL[gend]),
-        S("Thus we declare."),
-        S("For we are merciful."),
-        S("Let this be our kindness to @1.", genderOL[gend]),
-        S("Begone, evildoer."),
-        S("Thus do we cleanse ourselves."),
-        S("We wash our hands of @1.", genderOL[gend]),
-        -- Perhaps a reference to Pontius Pilate
-        S("Fortune shall be @1 final judge.", genderPL[gend]),
-        S("@1 is disowned.", genderSU[gend]),
-        S("We never knew @1.", genderOL[gend]),
-        S("@1 is cut off.", genderSU[gend]),
-        S("Let @1 live with the beasts.", genderOL[gend]),
-        S("Let the barbarians and wild folk have @1.", genderOL[gend]),
-        S("@1 is not fit for civilised lands.", genderSU[gend]),
-        S("Thus we ensure our security."),
-        -- Perhaps a reference to Sheev Palpatine
-        S("Only the righteous belong among us."),
-        S("May @1 toil in vain.", genderSL[gend]),
-        S("So it is written. So it is done."),
-        -- Now a reference to Cecil B. DeMille
-        S("Even the dogs despise @1.", genderOL[gend]),
-        S("We break no bread with traitors."),
-        S("Let this be @1 journey to cleanse @2.", genderPL[gend], genderRL[gend])
-    }
-end
+local woe = {
+    {
+        male = NSC("male", "May his name be forgotten."),
+        female = NSC("female", "May her name be forgotten."),
+    },
+    {
+        male = NSC("male", "He is proscribed."),
+        female = NSC("female", "She is proscribed."),
+    },
+    {
+        male = NSC("male", "Never suffer him to return."),
+        female = NSC("female", "Never suffer her to return."),
+    },
+    {
+        male = NSC("male", "May the gods have mercy upon him."),
+        female = NSC("female", "May the gods have mercy upon her."),
+    },
+    {
+        male = NSC("male", "Let none come to his aid."),
+        female = NSC("female", "Let none come to her aid."),
+    },
+    {
+        male = NSC("male", "May his weeping never cease."),
+        female = NSC("female", "May her weeping never cease."),
+    },
+    {
+        male = NSC("male", "His life is forfeit."),
+        female = NSC("female", "Her life is forfeit."),
+    },
+    {
+        male = NSC("male", "It shall be as if he were never born."),
+        female = NSC("female", "It shall be as if she were never born."),
+    },
+    {
+        male = NSC("male", "May his end be swift."),
+        female = NSC("female", "May her end be swift."),
+    },
+    {
+        male = NSC("male", "May fortune forgive him."),
+        female = NSC("female", "May fortune forgive her."),
+    },
+    {
+        male = NSC("male", "He shall live so long as he deserves."),
+        female = NSC("female", "She shall live so long as she deserves."),
+    },
+    {
+        male = NSC("male", "Let the beasts do with him as they wish."),
+        female = NSC("female", "Let the beasts do with her as they wish."),
+    },
+    {
+        male = NSC("male", "This is justice."),
+        female = NSC("female", "This is justice."),
+    },
+    {
+        male = NSC("male", "Let none dispute it."),
+        female = NSC("female", "Let none dispute it."),
+    },
+    {
+        male = NSC("male", "May he wander fruitlessly."),
+        female = NSC("female", "May she wander fruitlessly."),
+    },
+    {
+        male = NSC("male", "May his bones bleach in the sun."),
+        female = NSC("female", "May her bones bleach in the sun."),
+    },
+    {
+        male = NSC("male", "May the worms feast on his flesh."),
+        female = NSC("female", "May the worms feast on her flesh."),
+    },
+    {
+        male = NSC("male", "May his suffering appease the gods."),
+        female = NSC("female", "May her suffering appease the gods."),
+    },
+    {
+        male = NSC("male", "Let his struggling be without end."),
+        female = NSC("female", "Let her struggling be without end."),
+    },
+    {
+        male = NSC("male", "Let fate decide his destiny."),
+        female = NSC("female", "Let fate decide her destiny."),
+    },
+    {
+        male = NSC("male" ,
+            "May the land have pity and bury his disgraceful remains."),
+        female = NSC("female",
+            "May the land have pity and bury her disgraceful remains."),
+    },
+    {
+        male = NSC("male","Thus we declare."),
+        female = NSC("female", "Thus we declare."),
+    },
+    {
+        male = NSC("male", "For we are merciful."),
+        female = NSC("female", "For we are merciful."),
+    },
+    {
+        male = NSC("male", "Let this be our kindness to him."),
+        female = NSC("female", "Let this be our kindness to her."),
+    },
+    {
+        male = NSC("male", "Begone, evildoer."),
+        female = NSC("female", "Begone, evildoer."),
+    },
+    {
+        male = NSC("male", "Thus do we cleanse ourselves."),
+        female = NSC("female", "Thus do we cleanse ourselves."),
+    },
+    {
+        male = NSC("male", "We wash our hands of him."),
+        female = NSC("female", "We wash our hands of her."),
+    },
+    -- Perhaps a reference to Pontius Pilate
+    {
+        male = NSC("male", "Fortune shall be his final judge."),
+        female = NSC("female", "Fortune shall be her final judge."),
+    },
+    {
+        male = NSC("male", "He is disowned."),
+        female = NSC("female", "She is disowned."),
+    },
+    {
+        male = NSC("male", "We never knew him."),
+        female = NSC("female", "We never knew her."),
+    },
+    {
+        male = NSC("male", "He is cut off."),
+        female = NSC("female", "She is cut off."),
+    },
+    {
+        male = NSC("male", "Let him live with the beasts."),
+        female = NSC("female", "Let her live with the beasts."),
+    },
+    {
+        male = NSC("male", "Let the barbarians and wild folk have him."),
+        female = NSC("female", "Let the barbarians and wild folk have her."),
+    },
+    {
+        male = NSC("male", "He is not fit for civilised lands."),
+        female = NSC("female", "She is not fit for civilised lands."),
+    },
+    {
+        male = NSC("male", "Thus we ensure our security."),
+        female = NSC("female", "Thus we ensure our security."),
+    },
+    -- Perhaps a reference to Sheev Palpatine
+    {
+        male = NSC("male", "Only the righteous belong among us."),
+        female = NSC("female", "Only the righteous belong among us."),
+    },
+    {
+        male = NSC("male", "May he toil in vain."),
+        female = NSC("female", "May she toil in vain."),
+    },
+    {
+        male = NSC("male", "So it is written. So it is done."),
+        female = NSC("female", "So it is written. So it is done."),
+    },
+    -- Now a reference to Cecil B. DeMille
+    {
+        male = NSC("male", "Even the dogs despise him."),
+        female = NSC("female", "Even the dogs despise her."),
+    },
+    {
+        male = NSC("male", "We break no bread with traitors."),
+        female = NSC("female", "We break no bread with traitors."),
+    },
+    {
+        male = NSC("male", "Let this be his journey to cleanse himself."),
+        female = NSC("female", "Let this be her journey to cleanse herself."),
+    },
+}
+
 -- Various corruptions of "Ozymandias"
 local exile = {
     NS("Ochymadion"),
@@ -398,13 +511,12 @@ local generate_text = function(player, freshspawn)
     local meta = player:get_meta()
     local your_name   = meta:get_string("char_name")
     local gend        = player_api.get_gender(player)
-    woe               = populate_woe(player)
     local judge       = judger[random(#judger)]
     local origin_name = lore.generate_name(4)
     local polity_name = lore.generate_name(5)
     local cr1         = crime1[random(#crime1)]
     local cr2         = crime2[random(#crime2)]
-    local your_woe    = woe[random(#woe)]
+    local your_woe    = SC(gend, woe[random(#woe)][gend])
     local exile_land  = exile[random(#exile)]
     local terror      = mythic_terror[random(#mythic_terror)]
     if freshspawn then
@@ -437,9 +549,8 @@ local generate_text = function(player, freshspawn)
           " The land of the @9 \n\n",
           S(judge), polity_name, your_name, origin_name,
           S(cr1), S(cr2), genderSU[gend],
-
           S(exile_land), S(terror))..
-        "<i>"..your_woe
+        "<i>".. your_woe
 
     return letter_text
 end
