@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 02:31+0200\n"
-"PO-Revision-Date: 2026-09-22 09:15+0200\n"
+"POT-Creation-Date: 2026-09-29 02:42+0200\n"
+"PO-Revision-Date: 2026-09-29 02:42+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -11,7 +11,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 3.2.2\n"
 
 #: bio_gen.lua
 msgid "he"
@@ -2014,14 +2013,6 @@ msgid "promoting belief in gravity"
 msgstr ""
 
 #: exile_letter.lua
-msgid "He"
-msgstr ""
-
-#: exile_letter.lua
-msgid "She"
-msgstr ""
-
-#: exile_letter.lua
 msgctxt "male"
 msgid "May his name be forgotten."
 msgstr ""
@@ -2683,24 +2674,63 @@ msgstr ""
 msgid "Lost"
 msgstr ""
 
+#. TR:
+#. @1 is "of a person" like "of the Queen" or "of the King"
+#. @2 is the country's name, random generated name
+#: exile_letter.lua
+msgid "By decree of the @1 of @2:"
+msgstr ""
+
+#. TR:
+#. @1 is player's name
+#. @2 is my origin name, random generated name
+#: exile_letter.lua
+msgid " @1 of @2"
+msgstr ""
+
+#. TR: male version of the text
+#. @1 is a crime, ex: "treason"
+#. @2 is a second crime, ex: leading the youth astray"
+#. @3 is exile land's name, ex: "Ochymadion"
 #: exile_letter.lua
 msgid ""
-"By decree of the @1 of @2: \n"
-"\n"
-" @3 of @4 \n"
-"\n"
 " is hereby sentenced to exile for the crimes of \n"
 "\n"
-" @5 \n"
+" @1 \n"
 "\n"
 " and \n"
 "\n"
-" @6 \n"
+" @2 \n"
 "\n"
 "\n"
-" @7 is hereby banished to the land of @8 \n"
+" He is hereby banished to the land of @3 \n"
 "\n"
-" The land of the @9 \n"
+msgstr ""
+
+#. TR: female version of the text
+#. @1 is a crime, ex: "treason"
+#. @2 is a second crime, ex: leading the youth astray"
+#. @3 is exile land's name, ex: "Ochymadion"
+#: exile_letter.lua
+msgid ""
+" is hereby sentenced to exile for the crimes of \n"
+"\n"
+" @1 \n"
+"\n"
+" and \n"
+"\n"
+" @2 \n"
+"\n"
+"\n"
+" She is hereby banished to the land of @3 \n"
+"\n"
+msgstr ""
+
+#. TR: @1 is what happend here, ex: "Great Calamity"
+#. previous text is: "X is hereby banished to the land of Y"
+#: exile_letter.lua
+msgid ""
+" The land of the @1 \n"
 "\n"
 msgstr ""
 

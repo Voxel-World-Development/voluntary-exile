@@ -2018,14 +2018,6 @@ msgid "promoting belief in gravity"
 msgstr "Förderung des Glaubens an die Schwerkraft"
 
 #: exile_letter.lua
-msgid "He"
-msgstr "Er"
-
-#: exile_letter.lua
-msgid "She"
-msgstr "Sie"
-
-#: exile_letter.lua
 msgctxt "male"
 msgid "May his name be forgotten."
 msgstr "Möge sein Name vergessen werden."
@@ -2687,42 +2679,88 @@ msgstr "Verzerrten"
 msgid "Lost"
 msgstr "Verlorenen"
 
+#. TR:
+#. @1 is "of a person" like "of the Queen" or "of the King"
+#. @2 is the country's name, random generated name
+#: exile_letter.lua
+msgid "By decree of the @1 of @2:"
+msgstr "Nach dem Dekret von @1 von @2:"
+
+#. TR:
+#. @1 is player's name
+#. @2 is my origin name, random generated name
+#: exile_letter.lua
+msgid " @1 of @2"
+msgstr " @1 von @2"
+
+#. TR: male version of the text
+#. @1 is a crime, ex: "treason"
+#. @2 is a second crime, ex: leading the youth astray"
+#. @3 is exile land's name, ex: "Ochymadion"
 #: exile_letter.lua
 msgid ""
-"By decree of the @1 of @2: \n"
-"\n"
-" @3 of @4 \n"
-"\n"
 " is hereby sentenced to exile for the crimes of \n"
 "\n"
-" @5 \n"
+" @1 \n"
 "\n"
 " and \n"
 "\n"
-" @6 \n"
+" @2 \n"
 "\n"
 "\n"
-" @7 is hereby banished to the land of @8 \n"
-"\n"
-" The land of the @9 \n"
+" He is hereby banished to the land of @3 \n"
 "\n"
 msgstr ""
-"Nach dem Dekret von @1 von @2:\n"
-"\n"
-" @3 von @4 \n"
-"\n"
 " wird hiermit für die folgenden Verbrechen zum Exil verurteilt: \n"
 "\n"
-" @5 \n"
+" @1 \n"
 "\n"
 " und \n"
 "\n"
-" @6 \n"
+" @2 \n"
 "\n"
 "\n"
-" @7 wird hiermit zum Lande von @8 verbannt. \n"
+" Er wird hiermit zum Lande von @3 verbannt. \n"
 "\n"
-" Dem Land des @9. \n"
+
+#. TR: female version of the text
+#. @1 is a crime, ex: "treason"
+#. @2 is a second crime, ex: leading the youth astray"
+#. @3 is exile land's name, ex: "Ochymadion"
+#: exile_letter.lua
+msgid ""
+" is hereby sentenced to exile for the crimes of \n"
+"\n"
+" @1 \n"
+"\n"
+" and \n"
+"\n"
+" @2 \n"
+"\n"
+"\n"
+" She is hereby banished to the land of @3 \n"
+"\n"
+msgstr ""
+" wird hiermit für die folgenden Verbrechen zum Exil verurteilt: \n"
+"\n"
+" @1 \n"
+"\n"
+" und \n"
+"\n"
+" @2 \n"
+"\n"
+"\n"
+" Sie wird hiermit zum Lande von @3 verbannt. \n"
+"\n"
+
+#. TR: @1 is what happend here, ex: "Great Calamity"
+#. previous text is: "X is hereby banished to the land of Y"
+#: exile_letter.lua
+msgid ""
+" The land of the @1 \n"
+"\n"
+msgstr ""
+" Dem Land des @1. \n"
 "\n"
 
 #: exile_letter.lua
@@ -2791,6 +2829,9 @@ msgstr "Ihren Spielercharakter aufgeben, ohne eine Spur zu hinterlassen. Alles, 
 msgid "This command is an alias for /restart. See there for further information."
 msgstr "Dieser Befehl ist ein Alias für /restart. Siehe dort für weitere Informationen."
 
+#~ msgid "He"
+#~ msgstr "Er"
+
 #~ msgid "Her"
 #~ msgstr "Ihr"
 
@@ -2805,6 +2846,9 @@ msgstr "Dieser Befehl ist ein Alias für /restart. Siehe dort für weitere Infor
 
 #~ msgid "His"
 #~ msgstr "Sein"
+
+#~ msgid "She"
+#~ msgstr "Sie"
 
 #~ msgid "her"
 #~ msgstr "ihr"

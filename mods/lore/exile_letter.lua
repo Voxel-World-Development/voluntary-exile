@@ -252,7 +252,6 @@ local crime2 = {
     NS("promoting belief in gravity")
 }
 
-local genderSU = {male = S("He"),  female = S("She") } -- subjective + uppercase
 local woe = {
     {
         male = NSC("male", "May his name be forgotten."),
@@ -541,16 +540,42 @@ local generate_text = function(player, freshspawn)
 
     --
     letter_text = "<center><b>"..
-        S("By decree of the @1 of @2: \n\n"..
-          " @3 of @4 \n\n"..
-          " is hereby sentenced to exile for the crimes of \n\n"..
-          " @5 \n\n and \n\n @6 \n\n\n"..
-          " @7 is hereby banished to the land of @8 \n\n"..
-          " The land of the @9 \n\n",
-          S(judge), polity_name, your_name, origin_name,
-          S(cr1), S(cr2), genderSU[gend],
-          S(exile_land), S(terror))..
-        "<i>".. your_woe
+        -- TR:
+        -- @1 is "of a person" like "of the Queen" or "of the King"
+        -- @2 is the country's name, random generated name
+        S("By decree of the @1 of @2:", S(judge), polity_name) .. " \n\n" ..
+        -- TR:
+        -- @1 is player's name
+        -- @2 is my origin name, random generated name
+        S(" @1 of @2", your_name, origin_name) .. "\n\n"
+    if gend == "male" then
+        letter_text = letter_text ..
+            -- TR: male version of the text
+            -- @1 is a crime, ex: "treason"
+            -- @2 is a second crime, ex: leading the youth astray"
+            -- @3 is exile land's name, ex: "Ochymadion"
+              S(
+              " is hereby sentenced to exile for the crimes of \n\n"..
+              " @1 \n\n and \n\n @2 \n\n\n"..
+              " He is hereby banished to the land of @3 \n\n",
+              S(cr1), S(cr2), S(exile_land))
+      else --shoulde be "female"
+          letter_text = letter_text ..
+              -- TR: female version of the text
+              -- @1 is a crime, ex: "treason"
+              -- @2 is a second crime, ex: leading the youth astray"
+              -- @3 is exile land's name, ex: "Ochymadion"
+                S(
+                " is hereby sentenced to exile for the crimes of \n\n"..
+                " @1 \n\n and \n\n @2 \n\n\n"..
+                " She is hereby banished to the land of @3 \n\n",
+                S(cr1), S(cr2), S(exile_land))
+      end
+      letter_text = letter_text
+            -- TR: @1 is what happend here, ex: "Great Calamity"
+            -- previous text is: "X is hereby banished to the land of Y"
+            ..  S(" The land of the @1 \n\n", S(terror))
+            .. "<i>".. your_woe
 
     return letter_text
 end

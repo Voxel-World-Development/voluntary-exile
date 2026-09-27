@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 02:31+0200\n"
-"PO-Revision-Date: 2026-09-22 09:15+0200\n"
+"POT-Creation-Date: 2026-09-29 02:42+0200\n"
+"PO-Revision-Date: 2026-09-29 02:42+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -11,7 +11,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 3.2.2\n"
 
 #: bio_gen.lua
 msgid "he"
@@ -2018,14 +2017,6 @@ msgid "promoting belief in gravity"
 msgstr "пропаганда веры в гравитацию"
 
 #: exile_letter.lua
-msgid "He"
-msgstr "Он"
-
-#: exile_letter.lua
-msgid "She"
-msgstr "Она"
-
-#: exile_letter.lua
 #, fuzzy
 msgctxt "male"
 msgid "May his name be forgotten."
@@ -2761,41 +2752,86 @@ msgstr "Искривленный"
 msgid "Lost"
 msgstr "Потерянные"
 
+#. TR:
+#. @1 is "of a person" like "of the Queen" or "of the King"
+#. @2 is the country's name, random generated name
+#: exile_letter.lua
+msgid "By decree of the @1 of @2:"
+msgstr "По постановлению @1 из @2:"
+
+#. TR:
+#. @1 is player's name
+#. @2 is my origin name, random generated name
+#: exile_letter.lua
+msgid " @1 of @2"
+msgstr " @1 из @2"
+
+#. TR: male version of the text
+#. @1 is a crime, ex: "treason"
+#. @2 is a second crime, ex: leading the youth astray"
+#. @3 is exile land's name, ex: "Ochymadion"
 #: exile_letter.lua
 msgid ""
-"By decree of the @1 of @2: \n"
-"\n"
-" @3 of @4 \n"
-"\n"
 " is hereby sentenced to exile for the crimes of \n"
 "\n"
-" @5 \n"
+" @1 \n"
 "\n"
 " and \n"
 "\n"
-" @6 \n"
+" @2 \n"
 "\n"
 "\n"
-" @7 is hereby banished to the land of @8 \n"
-"\n"
-" The land of the @9 \n"
+" He is hereby banished to the land of @3 \n"
 "\n"
 msgstr ""
-"По постановлению @1 из @2: \n"
-"\n"
-" @3 из @4 \n"
-"\n"
 " настоящим приговаривается к изгнанию за преступления \n"
 "\n"
-" @5 \n"
+" @1 \n"
 "\n"
 " и \n"
 "\n"
-" @6 \n"
+" @2 \n"
 "\n"
-" @7 настоящим изгоняется в землю @8 \n"
+" Он настоящим изгоняется в землю @3 \n"
 "\n"
-" Земля - @9 \n"
+
+#. TR: female version of the text
+#. @1 is a crime, ex: "treason"
+#. @2 is a second crime, ex: leading the youth astray"
+#. @3 is exile land's name, ex: "Ochymadion"
+#: exile_letter.lua
+msgid ""
+" is hereby sentenced to exile for the crimes of \n"
+"\n"
+" @1 \n"
+"\n"
+" and \n"
+"\n"
+" @2 \n"
+"\n"
+"\n"
+" She is hereby banished to the land of @3 \n"
+"\n"
+msgstr ""
+" настоящим приговаривается к изгнанию за преступления \n"
+"\n"
+" @1 \n"
+"\n"
+" и \n"
+"\n"
+" @2 \n"
+"\n"
+" Она настоящим изгоняется в землю @3 \n"
+"\n"
+
+#. TR: @1 is what happend here, ex: "Great Calamity"
+#. previous text is: "X is hereby banished to the land of Y"
+#: exile_letter.lua
+msgid ""
+" The land of the @1 \n"
+"\n"
+msgstr ""
+" Земля - @1 \n"
 "\n"
 
 #: exile_letter.lua
@@ -2874,6 +2910,9 @@ msgstr "Откажитесь от своего текущего персонаж
 msgid "This command is an alias for /restart. See there for further information."
 msgstr "Эта команда является псевдонимом команды /restart. Дополнительную информацию см. там."
 
+#~ msgid "He"
+#~ msgstr "Он"
+
 #~ msgid "Her"
 #~ msgstr "Ее"
 
@@ -2888,6 +2927,9 @@ msgstr "Эта команда является псевдонимом коман
 
 #~ msgid "His"
 #~ msgstr "Его"
+
+#~ msgid "She"
+#~ msgstr "Она"
 
 #~ msgid "her"
 #~ msgstr "ее"
