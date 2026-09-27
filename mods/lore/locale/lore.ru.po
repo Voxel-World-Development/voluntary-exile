@@ -13,385 +13,225 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.2.2\n"
 
-#: bio_gen.lua
-msgid ""
-"\n"
-" @1 and @2,\n"
-" @3 had lived @4 life,\n"
-" until one day @5 @6...."
-msgstr ""
-"\n"
-" @3 @5 человек @1 и @2,\n"
-" который прожил @4 жизнь,\n"
-" но однажды @6...."
+#: bio_gen.lua exile_letter.lua
+msgid "he"
+msgstr "он"
 
-#: bio_gen.lua
-msgid "Adventurous"
-msgstr "авантюрный"
-
-#: bio_gen.lua
-msgid "Argumentative"
-msgstr "спорный"
-
-#: bio_gen.lua
-msgid "Calm"
-msgstr "спокойный"
-
-#: bio_gen.lua
-msgid "Careless"
-msgstr "небрежный"
-
-#: bio_gen.lua
-msgid "Complacent"
-msgstr "самодовольный"
+#: bio_gen.lua exile_letter.lua
+msgid "she"
+msgstr "она"
 
 #: bio_gen.lua
 msgid "Conventional"
 msgstr "обычный"
 
 #: bio_gen.lua
-msgid "Critical"
-msgstr "критичный"
-
-#: bio_gen.lua
-msgid "Cynical"
-msgstr "циничный"
-
-#: bio_gen.lua
-msgid "Disorganized"
-msgstr "дезорганизованный"
-
-#: bio_gen.lua
-msgid "Dutiful"
-msgstr "послушный"
-
-#: bio_gen.lua
-msgid "Expressive"
-msgstr "экспрессивный"
-
-#: bio_gen.lua
-msgid "Goal-driven"
-msgstr "целеустремленный"
-
-#: bio_gen.lua
-msgid "Good-natured"
-msgstr "добродушный"
-
-#: bio_gen.lua
-msgid "Gregarious"
-msgstr "разговорчивый"
-
-#: bio_gen.lua
-msgid "Gullible"
-msgstr "доверчивый"
-
-#: bio_gen.lua
-msgid "Imaginative"
-msgstr "воображаемый"
-
-#: bio_gen.lua
-msgid "Impulsive"
-msgstr "импульсивный"
-
-#: bio_gen.lua
-msgid "Moody"
-msgstr "унылый"
-
-#: bio_gen.lua
-msgid "Neurotic"
-msgstr "нервный"
-
-#: bio_gen.lua
-msgid "Organized"
-msgstr "организованный"
-
-#: bio_gen.lua
-msgid "Outgoing"
-msgstr "общительный"
-
-#: bio_gen.lua
-msgid "Paranoid"
-msgstr "параноидальный"
-
-#: bio_gen.lua
-msgid "Pleasant"
-msgstr "приятный"
+msgid "Unconventional"
+msgstr "нетрадиционный"
 
 #: bio_gen.lua
 msgid "Practical"
 msgstr "практичный"
 
 #: bio_gen.lua
-msgid "Precise"
-msgstr "точный"
-
-#: bio_gen.lua
-msgid "Quiet"
-msgstr "тихий"
-
-#: bio_gen.lua
-msgid "Rebellious"
-msgstr "бунтарь"
-
-#: bio_gen.lua
-msgid "Reserved"
-msgstr "сдержанный"
-
-#: bio_gen.lua
-msgid "Self-satisfied"
-msgstr "самоудовлетворенный"
-
-#: bio_gen.lua
-msgid "Shy"
-msgstr "застенчивый"
-
-#: bio_gen.lua
-msgid "Slapdash"
-msgstr "небрежный"
-
-#: bio_gen.lua
-msgid "Sociable"
-msgstr "коммуникабельный"
-
-#: bio_gen.lua
-msgid "Soft-hearted"
-msgstr "мягкосердечный"
-
-#: bio_gen.lua
-msgid "Steady"
-msgstr "стабильный"
-
-#: bio_gen.lua
-msgid "Suspicious"
-msgstr "подозрительный"
-
-#: bio_gen.lua
-msgid "Traditional"
-msgstr "традиционный"
+msgid "Imaginative"
+msgstr "воображаемый"
 
 #: bio_gen.lua
 msgid "Unadventurous"
 msgstr "неприхотливый"
 
 #: bio_gen.lua
-msgid "Unconventional"
-msgstr "нетрадиционный"
+msgid "Adventurous"
+msgstr "авантюрный"
 
 #: bio_gen.lua
-msgid "Unstable"
-msgstr "нестабильный"
+msgid "Traditional"
+msgstr "традиционный"
+
+#: bio_gen.lua
+msgid "Rebellious"
+msgstr "бунтарь"
+
+#: bio_gen.lua
+msgid "Organized"
+msgstr "организованный"
+
+#: bio_gen.lua
+msgid "Disorganized"
+msgstr "дезорганизованный"
+
+#: bio_gen.lua
+msgid "Goal-driven"
+msgstr "целеустремленный"
+
+#: bio_gen.lua
+msgid "Impulsive"
+msgstr "импульсивный"
+
+#: bio_gen.lua
+msgid "Dutiful"
+msgstr "послушный"
+
+#: bio_gen.lua
+msgid "Careless"
+msgstr "небрежный"
+
+#: bio_gen.lua
+msgid "Precise"
+msgstr "точный"
+
+#: bio_gen.lua
+msgid "Slapdash"
+msgstr "небрежный"
+
+#: bio_gen.lua
+msgid "Shy"
+msgstr "застенчивый"
+
+#: bio_gen.lua
+msgid "Gregarious"
+msgstr "разговорчивый"
+
+#: bio_gen.lua
+msgid "Quiet"
+msgstr "тихий"
+
+#: bio_gen.lua
+msgid "Outgoing"
+msgstr "общительный"
 
 #: bio_gen.lua
 msgid "Withdrawn"
 msgstr "замкнутый"
 
 #: bio_gen.lua
-msgid "a boring"
-msgstr "скучную"
+msgid "Sociable"
+msgstr "коммуникабельный"
 
 #: bio_gen.lua
-msgid "a comfortable"
-msgstr "комфортную"
+msgid "Reserved"
+msgstr "сдержанный"
 
 #: bio_gen.lua
-msgid "a communal"
-msgstr "общинную"
+msgid "Expressive"
+msgstr "экспрессивный"
 
 #: bio_gen.lua
-msgid "a constricted"
-msgstr "ограниченную"
+msgid "Pleasant"
+msgstr "приятный"
 
 #: bio_gen.lua
-msgid "a dissipated"
-msgstr "рассеянную"
+msgid "Argumentative"
+msgstr "спорный"
 
 #: bio_gen.lua
-msgid "a dissolute"
-msgstr "беспутную"
+msgid "Good-natured"
+msgstr "добродушный"
 
 #: bio_gen.lua
-msgid "a dull"
-msgstr "тусклую"
+msgid "Critical"
+msgstr "критичный"
 
 #: bio_gen.lua
-msgid "a family centred"
-msgstr "семейную"
+msgid "Soft-hearted"
+msgstr "мягкосердечный"
 
 #: bio_gen.lua
-msgid "a frustrated"
-msgstr "расстроенную"
+msgid "Suspicious"
+msgstr "подозрительный"
 
 #: bio_gen.lua
-msgid "a good"
-msgstr "хорошую"
+msgid "Gullible"
+msgstr "доверчивый"
 
 #: bio_gen.lua
-msgid "a happy"
-msgstr "счастливую"
+msgid "Cynical"
+msgstr "циничный"
 
 #: bio_gen.lua
-msgid "a hardworking"
-msgstr "трудолюбивую"
+msgid "Calm"
+msgstr "спокойный"
 
 #: bio_gen.lua
-msgid "a homely"
-msgstr "домашнюю"
+msgid "Neurotic"
+msgstr "нервный"
 
 #: bio_gen.lua
-msgid "a humdrum"
-msgstr "заурядную"
+msgid "Steady"
+msgstr "стабильный"
 
 #: bio_gen.lua
-msgid "a long-suffering"
-msgstr "многострадальную"
+msgid "Unstable"
+msgstr "нестабильный"
 
 #: bio_gen.lua
-msgid "a low-born"
-msgstr "низкорожденную"
+msgid "Self-satisfied"
+msgstr "самоудовлетворенный"
 
 #: bio_gen.lua
-msgid "a mediocre"
-msgstr "посредственную"
+msgid "Moody"
+msgstr "унылый"
 
 #: bio_gen.lua
-msgid "a misspent"
-msgstr "расточительную"
+msgid "Complacent"
+msgstr "самодовольный"
 
 #: bio_gen.lua
-msgid "a mournful"
-msgstr "скорбную"
+msgid "Paranoid"
+msgstr "параноидальный"
 
 #: bio_gen.lua
-msgid "a narrow-horizoned"
-msgstr "узкогоризонтную"
+msgid "courageous"
+msgstr "мужественный"
 
 #: bio_gen.lua
-msgid "a normal"
-msgstr "нормальную"
+msgid "temperate"
+msgstr "умеренный"
 
 #: bio_gen.lua
-msgid "a patriotic"
-msgstr "патриотическую"
+msgid "charitable"
+msgstr "благотворительный"
 
 #: bio_gen.lua
-msgid "a pleasant"
-msgstr "приятную"
+msgid "extravagant"
+msgstr "экстравагантный"
 
 #: bio_gen.lua
-msgid "a restricted"
-msgstr "закрытую"
+msgid "magnanimous"
+msgstr "великодушный"
 
 #: bio_gen.lua
-msgid "a satisfied"
-msgstr "довольную"
+msgid "patient"
+msgstr "терпеливый"
 
 #: bio_gen.lua
-msgid "a self-centred"
-msgstr "эгоцентричную"
+msgid "honest"
+msgstr "честный"
 
 #: bio_gen.lua
-msgid "a selfless"
-msgstr "бескорыстную"
+msgid "witty"
+msgstr "остроумный"
 
 #: bio_gen.lua
-msgid "a slave-like"
-msgstr "рабскую"
+msgid "friendly"
+msgstr "дружелюбный"
 
 #: bio_gen.lua
-msgid "a slothful"
-msgstr "ленивую"
+msgid "modest"
+msgstr "скромный"
 
 #: bio_gen.lua
-msgid "a soft"
-msgstr "мягкую"
-
-#: bio_gen.lua
-msgid "a solitary"
-msgstr "одинокую"
-
-#: bio_gen.lua
-msgid "a sorrowful"
-msgstr "печальную"
-
-#: bio_gen.lua
-msgid "a strange"
-msgstr "странную"
-
-#: bio_gen.lua
-msgid "a well respected"
-msgstr "уважаемую"
+msgid "just"
+msgstr "просто"
 
 #: bio_gen.lua
 msgid "ambitious"
 msgstr "амбициозный"
 
 #: bio_gen.lua
-msgid "an aristocratic"
-msgstr "аристократическую"
-
-#: bio_gen.lua
-msgid "an average"
-msgstr "среднюю"
-
-#: bio_gen.lua
-msgid "an easy"
-msgstr "лёгкую"
-
-#: bio_gen.lua
-msgid "an eccentric"
-msgstr "эксцентричную"
-
-#: bio_gen.lua
-msgid "an empty"
-msgstr "пустую"
-
-#: bio_gen.lua
-msgid "an enjoyable"
-msgstr "привлекательную"
-
-#: bio_gen.lua
-msgid "an honorable"
-msgstr "благородную"
-
-#: bio_gen.lua
-msgid "an indulgent"
-msgstr "снисходительную"
-
-#: bio_gen.lua
-msgid "an oddball"
-msgstr "чудаковатую"
-
-#: bio_gen.lua
-msgid "an overburdened"
-msgstr "перегруженную"
-
-#: bio_gen.lua
-msgid "an uneventful"
-msgstr "неинтересную"
-
-#: bio_gen.lua
-msgid "an unfulfilling"
-msgstr "неудовлетворенную"
-
-#: bio_gen.lua
-msgid "an unremarkable"
-msgstr "непримечательную"
-
-#: bio_gen.lua
-msgid "an upstanding"
-msgstr "достойную"
-
-#: bio_gen.lua
 msgid "assertive"
 msgstr "напористый"
-
-#: bio_gen.lua
-msgid "ate some odd beans"
-msgstr "съел несколько странных бобов"
-
-#: bio_gen.lua
-msgid "became obsessed"
-msgstr "стал одержимым"
 
 #: bio_gen.lua
 msgid "benevolent"
@@ -402,48 +242,24 @@ msgid "brave"
 msgstr "храбрый"
 
 #: bio_gen.lua
-msgid "built a perpetual-motion machine"
-msgstr "построил вечный двигатель"
-
-#: bio_gen.lua
-msgid "bungled a sure thing"
-msgstr "провалил дело"
-
-#: bio_gen.lua
 msgid "caring"
 msgstr "заботливый"
-
-#: bio_gen.lua
-msgid "cautious"
-msgstr "осторожный"
-
-#: bio_gen.lua
-msgid "charitable"
-msgstr "благотворительный"
 
 #: bio_gen.lua
 msgid "chaste"
 msgstr "целомудренный"
 
 #: bio_gen.lua
-msgid "chose the wrong path"
-msgstr "выбрал неправильный путь"
+msgid "cautious"
+msgstr "осторожный"
 
 #: bio_gen.lua
-msgid "chose to live differently"
-msgstr "решил жить по-другому"
-
-#: bio_gen.lua
-msgid "comical"
-msgstr "комичный"
+msgid "fastidious"
+msgstr "привередливый"
 
 #: bio_gen.lua
 msgid "committed"
 msgstr "преданный"
-
-#: bio_gen.lua
-msgid "committed a simple indiscretion"
-msgstr "совершил простую неосторожность"
 
 #: bio_gen.lua
 msgid "compassionate"
@@ -458,24 +274,12 @@ msgid "considerate"
 msgstr "внимательный"
 
 #: bio_gen.lua
-msgid "contemplative"
-msgstr "созерцательный"
-
-#: bio_gen.lua
 msgid "contented"
 msgstr "довольный"
 
 #: bio_gen.lua
 msgid "cooperative"
 msgstr "кооперативный"
-
-#: bio_gen.lua
-msgid "couldn't take it anymore"
-msgstr "не мог больше терпеть"
-
-#: bio_gen.lua
-msgid "courageous"
-msgstr "мужественный"
 
 #: bio_gen.lua
 msgid "courteous"
@@ -488,14 +292,6 @@ msgstr "творческий"
 #: bio_gen.lua
 msgid "curious"
 msgstr "любопытный"
-
-#: bio_gen.lua
-msgid "decided love was dead"
-msgstr "решил, что любовь умерла"
-
-#: bio_gen.lua
-msgid "decided not live that way anymore"
-msgstr "решил больше так не жить"
 
 #: bio_gen.lua
 msgid "defiant"
@@ -514,18 +310,6 @@ msgid "devoted"
 msgstr "преданный"
 
 #: bio_gen.lua
-msgid "did what it took to feed the family"
-msgstr "делал все, чтобы прокормить семью"
-
-#: bio_gen.lua
-msgid "did what needed to be done"
-msgstr "делал то, что нужно было делать"
-
-#: bio_gen.lua
-msgid "dignified"
-msgstr "достойный"
-
-#: bio_gen.lua
 msgid "diligent"
 msgstr "прилежный"
 
@@ -534,24 +318,12 @@ msgid "discerning"
 msgstr "проницательный"
 
 #: bio_gen.lua
-msgid "disciplined"
-msgstr "дисциплинированный"
-
-#: bio_gen.lua
-msgid "discovered a great passion"
-msgstr "открыл для себя великую страсть"
-
-#: bio_gen.lua
-msgid "discovered a long-lost relative"
-msgstr "обнаружил давно потерянного родственника"
-
-#: bio_gen.lua
-msgid "discovered a secret chamber"
-msgstr "обнаружил секретную камеру"
-
-#: bio_gen.lua
 msgid "discrete"
 msgstr "разборчивый"
+
+#: bio_gen.lua
+msgid "disciplined"
+msgstr "дисциплинированный"
 
 #: bio_gen.lua
 msgid "eloquent"
@@ -562,40 +334,12 @@ msgid "empathic"
 msgstr "эмпатический"
 
 #: bio_gen.lua
-msgid "ended up on the wrong side of history"
-msgstr "оказался не на той стороне истории"
-
-#: bio_gen.lua
 msgid "enthusiastic"
 msgstr "восторженный"
 
 #: bio_gen.lua
-msgid "extravagant"
-msgstr "экстравагантный"
-
-#: bio_gen.lua
 msgid "faithful"
 msgstr "верный"
-
-#: bio_gen.lua
-msgid "fastidious"
-msgstr "привередливый"
-
-#: bio_gen.lua
-msgid "fell in love"
-msgstr "влюбился"
-
-#: bio_gen.lua
-msgid "fell into despair"
-msgstr "впал в отчаяние"
-
-#: bio_gen.lua
-msgid "fell on hard times"
-msgstr "пережил трудные времена"
-
-#: bio_gen.lua
-msgid "felt like the world didn't care"
-msgstr "чувствовал, что миру все равно"
 
 #: bio_gen.lua
 msgid "flexible"
@@ -606,72 +350,24 @@ msgid "focused"
 msgstr "сосредоточенный"
 
 #: bio_gen.lua
-msgid "followed bad advice"
-msgstr "последовал плохому совету"
+msgid "tolerant"
+msgstr "терпимый"
 
 #: bio_gen.lua
 msgid "forgiving"
 msgstr "прощающий"
 
 #: bio_gen.lua
-msgid "fought for justice"
-msgstr "боролся за справедливость"
-
-#: bio_gen.lua
-msgid "found a bird that could predict the future"
-msgstr "нашел птицу, которая могла предсказывать будущее"
-
-#: bio_gen.lua
-msgid "found a new way to make a living"
-msgstr "нашел новый способ зарабатывать на жизнь"
-
-#: bio_gen.lua
-msgid "found a source of great joy"
-msgstr "нашел источник великой радости"
-
-#: bio_gen.lua
-msgid "friendly"
-msgstr "дружелюбный"
+msgid "strong"
+msgstr "сильный"
 
 #: bio_gen.lua
 msgid "frugal"
 msgstr "экономный"
 
 #: bio_gen.lua
-msgid "gave in to temptation"
-msgstr "поддался искушению"
-
-#: bio_gen.lua
-msgid "gave up everything for love"
-msgstr "отказался от всего ради любви"
-
-#: bio_gen.lua
 msgid "gentle"
 msgstr "нежный"
-
-#: bio_gen.lua
-msgid "got caught"
-msgstr "попался"
-
-#: bio_gen.lua
-msgid "got caught up in someone else's mess"
-msgstr "оказался втянутым в чужие неприятности"
-
-#: bio_gen.lua
-msgid "got in too deep"
-msgstr "забрался слишком глубоко"
-
-#: bio_gen.lua
-msgid "got involved with a travelling magician"
-msgstr "связался со странствующим фокусником"
-
-#: bio_gen.lua
-msgid "got mixed up in a love triangle"
-msgstr "запутался в любовном треугольнике"
-
-#: bio_gen.lua
-msgid "got snitched on"
-msgstr "настучал"
 
 #: bio_gen.lua
 msgid "graceful"
@@ -682,52 +378,8 @@ msgid "grateful"
 msgstr "благодарный"
 
 #: bio_gen.lua
-msgid "had a daughter"
-msgstr "родила дочь"
-
-#: bio_gen.lua
-msgid "had a dream that explained everything"
-msgstr "увидел сон, который все объяснил"
-
-#: bio_gen.lua
-msgid "had a great idea"
-msgstr "задумал отличную идею"
-
-#: bio_gen.lua
-msgid "had a momentary lapse of judgement"
-msgstr "допустил кратковременный промах в рассуждениях"
-
-#: bio_gen.lua
-msgid "had a son"
-msgstr "родила сына"
-
-#: bio_gen.lua
-msgid "had an accident"
-msgstr "попал в аварию"
-
-#: bio_gen.lua
-msgid "had an affair"
-msgstr "завел роман"
-
-#: bio_gen.lua
-msgid "had an epiphany"
-msgstr "прозрел"
-
-#: bio_gen.lua
-msgid "had too much to drink"
-msgstr "слишком много выпил"
-
-#: bio_gen.lua exile_letter.lua
-msgid "he"
-msgstr "он"
-
-#: bio_gen.lua
 msgid "helpful"
 msgstr "полезный"
-
-#: bio_gen.lua
-msgid "honest"
-msgstr "честный"
 
 #: bio_gen.lua
 msgid "honorable"
@@ -742,8 +394,16 @@ msgid "humble"
 msgstr "скромный"
 
 #: bio_gen.lua
+msgid "comical"
+msgstr "комичный"
+
+#: bio_gen.lua
 msgid "idealistic"
 msgstr "идеалистичный"
+
+#: bio_gen.lua
+msgid "virtuous"
+msgstr "добродетельный"
 
 #: bio_gen.lua
 msgid "impartial"
@@ -762,36 +422,12 @@ msgid "joyful"
 msgstr "радостный"
 
 #: bio_gen.lua
-msgid "just"
-msgstr "просто"
-
-#: bio_gen.lua
 msgid "kind"
 msgstr "добрый"
 
 #: bio_gen.lua
 msgid "knowledgeable"
 msgstr "знающий"
-
-#: bio_gen.lua
-msgid "lashed out"
-msgstr "разозлился"
-
-#: bio_gen.lua
-msgid "learned the meaning of life"
-msgstr "узнал смысл жизни"
-
-#: bio_gen.lua
-msgid "learned the truth too late"
-msgstr "слишком поздно узнал правду"
-
-#: bio_gen.lua
-msgid "lost all hope"
-msgstr "потерял всякую надежду"
-
-#: bio_gen.lua
-msgid "lost control"
-msgstr "потерял контроль"
 
 #: bio_gen.lua
 msgid "loving"
@@ -802,60 +438,20 @@ msgid "loyal"
 msgstr "верный"
 
 #: bio_gen.lua
-msgid "made a bad bargain"
-msgstr "заключил плохую сделку"
+msgid "noble"
+msgstr "благородный"
 
 #: bio_gen.lua
-msgid "made a deal with the wrong people"
-msgstr "заключил сделку не с теми людьми"
-
-#: bio_gen.lua
-msgid "made a few minor changes"
-msgstr "сделал несколько незначительных изменений"
-
-#: bio_gen.lua
-msgid "made one bad decision"
-msgstr "принял одно неверное решение"
-
-#: bio_gen.lua
-msgid "magnanimous"
-msgstr "великодушный"
+msgid "dignified"
+msgstr "достойный"
 
 #: bio_gen.lua
 msgid "merciful"
 msgstr "милосердный"
 
 #: bio_gen.lua
-msgid "met a man with two heads"
-msgstr "встретил человека с двумя головами"
-
-#: bio_gen.lua
-msgid "misjudged the situation entirely"
-msgstr "совершенно неправильно оценил ситуацию"
-
-#: bio_gen.lua
 msgid "moderate"
 msgstr "умеренный"
-
-#: bio_gen.lua
-msgid "modest"
-msgstr "скромный"
-
-#: bio_gen.lua
-msgid "noble"
-msgstr "благородный"
-
-#: bio_gen.lua
-msgid "offended a powerful man"
-msgstr "обидел влиятельного человека"
-
-#: bio_gen.lua
-msgid "offended a powerful woman"
-msgstr "обидел влиятельную женщину"
-
-#: bio_gen.lua
-msgid "patient"
-msgstr "терпеливый"
 
 #: bio_gen.lua
 msgid "peaceful"
@@ -866,44 +462,12 @@ msgid "persistent"
 msgstr "стойкий"
 
 #: bio_gen.lua
-msgid "picked a fight with the wrong people"
-msgstr "затеял драку не с теми людьми"
-
-#: bio_gen.lua
-msgid "picked the losing side"
-msgstr "выбрал сторону проигравших"
-
-#: bio_gen.lua
-msgid "provoked the jealousy a rival"
-msgstr "вызвал ревность соперника"
-
-#: bio_gen.lua
 msgid "prudent"
 msgstr "благоразумный"
 
 #: bio_gen.lua
 msgid "purposeful"
 msgstr "целеустремлённый"
-
-#: bio_gen.lua
-msgid "put everything toward the cause"
-msgstr "вкладывал все силы в дело"
-
-#: bio_gen.lua
-msgid "raged against the machine"
-msgstr "выступал против машины"
-
-#: bio_gen.lua
-msgid "received a vision from the other side"
-msgstr "получил видение с того света"
-
-#: bio_gen.lua
-msgid "refused to conform"
-msgstr "отказался соответствовать"
-
-#: bio_gen.lua
-msgid "refused to hide anymore"
-msgstr "отказался скрываться"
 
 #: bio_gen.lua
 msgid "reliable"
@@ -934,26 +498,6 @@ msgid "righteous"
 msgstr "праведный"
 
 #: bio_gen.lua
-msgid "rose up against the oppressor"
-msgstr "восстал против угнетателя"
-
-#: bio_gen.lua
-msgid "said one wrong thing"
-msgstr "сказал одну неправильную вещь"
-
-#: bio_gen.lua
-msgid "saw a fantastic opportunity"
-msgstr "увидел фантастическую возможность"
-
-#: bio_gen.lua
-msgid "saw a ghost"
-msgstr "увидел призрака"
-
-#: bio_gen.lua
-msgid "saw things others did not see"
-msgstr "видел то, чего не видели другие"
-
-#: bio_gen.lua
 msgid "selfless"
 msgstr "бескорыстный"
 
@@ -961,89 +505,33 @@ msgstr "бескорыстный"
 msgid "sensitive"
 msgstr "чуткий"
 
-#: bio_gen.lua exile_letter.lua
-msgid "she"
-msgstr "она"
+#: bio_gen.lua
+msgid "contemplative"
+msgstr "созерцательный"
 
 #: bio_gen.lua
 msgid "sincere"
 msgstr "искренний"
 
 #: bio_gen.lua
-msgid "snapped"
-msgstr "сорвался"
-
-#: bio_gen.lua
 msgid "sober"
 msgstr "трезвый"
-
-#: bio_gen.lua
-msgid "sold out and got swindled"
-msgstr "продался и был обманут"
-
-#: bio_gen.lua
-msgid "spoke truth to power"
-msgstr "говорил правду властям"
 
 #: bio_gen.lua
 msgid "spontaneous"
 msgstr "спонтанный"
 
 #: bio_gen.lua
-msgid "started something too big"
-msgstr "начал что-то слишком большое"
-
-#: bio_gen.lua
 msgid "steadfast"
 msgstr "непоколебимый"
-
-#: bio_gen.lua
-msgid "stood up for the truth"
-msgstr "отстаивал правду"
-
-#: bio_gen.lua
-msgid "strong"
-msgstr "сильный"
 
 #: bio_gen.lua
 msgid "tactful"
 msgstr "тактичный"
 
 #: bio_gen.lua
-msgid "temperate"
-msgstr "умеренный"
-
-#: bio_gen.lua
-msgid "thought life needed shaking up"
-msgstr "решил, что жизнь нуждается в переменах"
-
-#: bio_gen.lua
-msgid "thought no one would notice"
-msgstr "думал, что никто не заметит."
-
-#: bio_gen.lua
 msgid "thrifty"
 msgstr "бережливый"
-
-#: bio_gen.lua
-msgid "tolerant"
-msgstr "терпимый"
-
-#: bio_gen.lua
-msgid "took a chance to grab power"
-msgstr "воспользовался шансом захватить власть"
-
-#: bio_gen.lua
-msgid "took a gamble"
-msgstr "рискнул"
-
-#: bio_gen.lua
-msgid "took a stand"
-msgstr "занял позицию"
-
-#: bio_gen.lua
-msgid "took up a new hobby"
-msgstr "занялся новым хобби"
 
 #: bio_gen.lua
 msgid "tough"
@@ -1052,10 +540,6 @@ msgstr "крепкий"
 #: bio_gen.lua
 msgid "tranquil"
 msgstr "спокойный"
-
-#: bio_gen.lua
-msgid "tried to learn the flute"
-msgstr "пытался научиться играть на флейте"
 
 #: bio_gen.lua
 msgid "trusting"
@@ -1074,56 +558,588 @@ msgid "vigorous"
 msgstr "энергичный"
 
 #: bio_gen.lua
-msgid "virtuous"
-msgstr "добродетельный"
+msgid "wise"
+msgstr "мудрый"
 
 #: bio_gen.lua
-msgid "was disgusted by life"
-msgstr "испытывал отвращение к жизни"
+msgid "zealous"
+msgstr "ревностный"
 
 #: bio_gen.lua
-msgid "was given a secret map"
-msgstr "получил секретную карту"
+msgid "a good"
+msgstr "хорошую"
 
 #: bio_gen.lua
-msgid "was imprisoned on false charges"
-msgstr "был заключен в тюрьму по ложному обвинению"
+msgid "a happy"
+msgstr "счастливую"
 
 #: bio_gen.lua
-msgid "was just passing by, when"
-msgstr "проходил мимо, когда"
+msgid "a pleasant"
+msgstr "приятную"
+
+#: bio_gen.lua
+msgid "an enjoyable"
+msgstr "привлекательную"
+
+#: bio_gen.lua
+msgid "a boring"
+msgstr "скучную"
+
+#: bio_gen.lua
+msgid "an uneventful"
+msgstr "неинтересную"
+
+#: bio_gen.lua
+msgid "a mediocre"
+msgstr "посредственную"
+
+#: bio_gen.lua
+msgid "a dull"
+msgstr "тусклую"
+
+#: bio_gen.lua
+msgid "a humdrum"
+msgstr "заурядную"
+
+#: bio_gen.lua
+msgid "a comfortable"
+msgstr "комфортную"
+
+#: bio_gen.lua
+msgid "a satisfied"
+msgstr "довольную"
+
+#: bio_gen.lua
+msgid "a soft"
+msgstr "мягкую"
+
+#: bio_gen.lua
+msgid "an easy"
+msgstr "лёгкую"
+
+#: bio_gen.lua
+msgid "a normal"
+msgstr "нормальную"
+
+#: bio_gen.lua
+msgid "an average"
+msgstr "среднюю"
+
+#: bio_gen.lua
+msgid "an unremarkable"
+msgstr "непримечательную"
+
+#: bio_gen.lua
+msgid "a restricted"
+msgstr "закрытую"
+
+#: bio_gen.lua
+msgid "a narrow-horizoned"
+msgstr "узкогоризонтную"
+
+#: bio_gen.lua
+msgid "a homely"
+msgstr "домашнюю"
+
+#: bio_gen.lua
+msgid "a constricted"
+msgstr "ограниченную"
+
+#: bio_gen.lua
+msgid "a frustrated"
+msgstr "расстроенную"
+
+#: bio_gen.lua
+msgid "an empty"
+msgstr "пустую"
+
+#: bio_gen.lua
+msgid "an unfulfilling"
+msgstr "неудовлетворенную"
+
+#: bio_gen.lua
+msgid "a sorrowful"
+msgstr "печальную"
+
+#: bio_gen.lua
+msgid "a mournful"
+msgstr "скорбную"
+
+#: bio_gen.lua
+msgid "a long-suffering"
+msgstr "многострадальную"
+
+#: bio_gen.lua
+msgid "an overburdened"
+msgstr "перегруженную"
+
+#: bio_gen.lua
+msgid "a hardworking"
+msgstr "трудолюбивую"
+
+#: bio_gen.lua
+msgid "a slave-like"
+msgstr "рабскую"
+
+#: bio_gen.lua
+msgid "a family centred"
+msgstr "семейную"
+
+#: bio_gen.lua
+msgid "a communal"
+msgstr "общинную"
+
+#: bio_gen.lua
+msgid "a self-centred"
+msgstr "эгоцентричную"
+
+#: bio_gen.lua
+msgid "a selfless"
+msgstr "бескорыстную"
+
+#: bio_gen.lua
+msgid "a solitary"
+msgstr "одинокую"
+
+#: bio_gen.lua
+msgid "a low-born"
+msgstr "низкорожденную"
+
+#: bio_gen.lua
+msgid "an aristocratic"
+msgstr "аристократическую"
+
+#: bio_gen.lua
+msgid "a well respected"
+msgstr "уважаемую"
+
+#: bio_gen.lua
+msgid "an upstanding"
+msgstr "достойную"
+
+#: bio_gen.lua
+msgid "a patriotic"
+msgstr "патриотическую"
+
+#: bio_gen.lua
+msgid "an honorable"
+msgstr "благородную"
+
+#: bio_gen.lua
+msgid "a dissipated"
+msgstr "рассеянную"
+
+#: bio_gen.lua
+msgid "a dissolute"
+msgstr "беспутную"
+
+#: bio_gen.lua
+msgid "a slothful"
+msgstr "ленивую"
+
+#: bio_gen.lua
+msgid "an indulgent"
+msgstr "снисходительную"
+
+#: bio_gen.lua
+msgid "a misspent"
+msgstr "расточительную"
+
+#: bio_gen.lua
+msgid "an eccentric"
+msgstr "эксцентричную"
+
+#: bio_gen.lua
+msgid "an oddball"
+msgstr "чудаковатую"
+
+#: bio_gen.lua
+msgid "a strange"
+msgstr "странную"
+
+#: bio_gen.lua
+msgid "made a bad bargain"
+msgstr "заключил плохую сделку"
+
+#: bio_gen.lua
+msgid "made a deal with the wrong people"
+msgstr "заключил сделку не с теми людьми"
+
+#: bio_gen.lua
+msgid "sold out and got swindled"
+msgstr "продался и был обманут"
 
 #: bio_gen.lua
 msgid "was made an offer too good to be true"
 msgstr "получил предложение, слишком хорошее, чтобы быть правдой"
 
 #: bio_gen.lua
-msgid "was mistaken for someone else"
-msgstr "был принят за другого человека"
+msgid "saw a fantastic opportunity"
+msgstr "увидел фантастическую возможность"
 
 #: bio_gen.lua
-msgid "was persecuted by the intolerant"
-msgstr "подвергся преследованиям со стороны нетерпимых людей"
+msgid "took a gamble"
+msgstr "рискнул"
+
+#: bio_gen.lua
+msgid "found a new way to make a living"
+msgstr "нашел новый способ зарабатывать на жизнь"
+
+#: bio_gen.lua
+msgid "lost all hope"
+msgstr "потерял всякую надежду"
+
+#: bio_gen.lua
+msgid "fell into despair"
+msgstr "впал в отчаяние"
+
+#: bio_gen.lua
+msgid "discovered a great passion"
+msgstr "открыл для себя великую страсть"
+
+#: bio_gen.lua
+msgid "found a source of great joy"
+msgstr "нашел источник великой радости"
 
 #: bio_gen.lua
 msgid "was provoked to anger"
 msgstr "был спровоцирован на гнев"
 
 #: bio_gen.lua
-msgid "wise"
-msgstr "мудрый"
+msgid "lashed out"
+msgstr "разозлился"
+
+#: bio_gen.lua
+msgid "snapped"
+msgstr "сорвался"
+
+#: bio_gen.lua
+msgid "couldn't take it anymore"
+msgstr "не мог больше терпеть"
+
+#: bio_gen.lua
+msgid "decided love was dead"
+msgstr "решил, что любовь умерла"
+
+#: bio_gen.lua
+msgid "felt like the world didn't care"
+msgstr "чувствовал, что миру все равно"
+
+#: bio_gen.lua
+msgid "was disgusted by life"
+msgstr "испытывал отвращение к жизни"
+
+#: bio_gen.lua
+msgid "became obsessed"
+msgstr "стал одержимым"
+
+#: bio_gen.lua
+msgid "stood up for the truth"
+msgstr "отстаивал правду"
+
+#: bio_gen.lua
+msgid "spoke truth to power"
+msgstr "говорил правду властям"
+
+#: bio_gen.lua
+msgid "took a stand"
+msgstr "занял позицию"
+
+#: bio_gen.lua
+msgid "picked a fight with the wrong people"
+msgstr "затеял драку не с теми людьми"
+
+#: bio_gen.lua
+msgid "raged against the machine"
+msgstr "выступал против машины"
+
+#: bio_gen.lua
+msgid "fought for justice"
+msgstr "боролся за справедливость"
+
+#: bio_gen.lua
+msgid "put everything toward the cause"
+msgstr "вкладывал все силы в дело"
+
+#: bio_gen.lua
+msgid "rose up against the oppressor"
+msgstr "восстал против угнетателя"
+
+#: bio_gen.lua
+msgid "was persecuted by the intolerant"
+msgstr "подвергся преследованиям со стороны нетерпимых людей"
+
+#: bio_gen.lua
+msgid "refused to conform"
+msgstr "отказался соответствовать"
+
+#: bio_gen.lua
+msgid "refused to hide anymore"
+msgstr "отказался скрываться"
+
+#: bio_gen.lua
+msgid "chose to live differently"
+msgstr "решил жить по-другому"
+
+#: bio_gen.lua
+msgid "saw things others did not see"
+msgstr "видел то, чего не видели другие"
+
+#: bio_gen.lua
+msgid "decided not live that way anymore"
+msgstr "решил больше так не жить"
+
+#: bio_gen.lua
+msgid "thought life needed shaking up"
+msgstr "решил, что жизнь нуждается в переменах"
+
+#: bio_gen.lua
+msgid "made a few minor changes"
+msgstr "сделал несколько незначительных изменений"
+
+#: bio_gen.lua
+msgid "had an epiphany"
+msgstr "прозрел"
+
+#: bio_gen.lua
+msgid "took up a new hobby"
+msgstr "занялся новым хобби"
+
+#: bio_gen.lua
+msgid "got in too deep"
+msgstr "забрался слишком глубоко"
+
+#: bio_gen.lua
+msgid "chose the wrong path"
+msgstr "выбрал неправильный путь"
+
+#: bio_gen.lua
+msgid "thought no one would notice"
+msgstr "думал, что никто не заметит."
+
+#: bio_gen.lua
+msgid "got caught"
+msgstr "попался"
+
+#: bio_gen.lua
+msgid "got snitched on"
+msgstr "настучал"
+
+#: bio_gen.lua
+msgid "bungled a sure thing"
+msgstr "провалил дело"
+
+#: bio_gen.lua
+msgid "fell on hard times"
+msgstr "пережил трудные времена"
+
+#: bio_gen.lua
+msgid "did what needed to be done"
+msgstr "делал то, что нужно было делать"
+
+#: bio_gen.lua
+msgid "did what it took to feed the family"
+msgstr "делал все, чтобы прокормить семью"
+
+#: bio_gen.lua
+msgid "picked the losing side"
+msgstr "выбрал сторону проигравших"
+
+#: bio_gen.lua
+msgid "took a chance to grab power"
+msgstr "воспользовался шансом захватить власть"
+
+#: bio_gen.lua
+msgid "ended up on the wrong side of history"
+msgstr "оказался не на той стороне истории"
+
+#: bio_gen.lua
+msgid "offended a powerful man"
+msgstr "обидел влиятельного человека"
+
+#: bio_gen.lua
+msgid "offended a powerful woman"
+msgstr "обидел влиятельную женщину"
+
+#: bio_gen.lua
+msgid "provoked the jealousy a rival"
+msgstr "вызвал ревность соперника"
+
+#: bio_gen.lua
+msgid "was just passing by, when"
+msgstr "проходил мимо, когда"
+
+#: bio_gen.lua
+msgid "had an accident"
+msgstr "попал в аварию"
+
+#: bio_gen.lua
+msgid "was mistaken for someone else"
+msgstr "был принят за другого человека"
+
+#: bio_gen.lua
+msgid "was imprisoned on false charges"
+msgstr "был заключен в тюрьму по ложному обвинению"
+
+#: bio_gen.lua
+msgid "got caught up in someone else's mess"
+msgstr "оказался втянутым в чужие неприятности"
 
 #: bio_gen.lua
 msgid "witnessed what was supposed to be a secret"
 msgstr "стал свидетелем того, что должно было быть тайной"
 
 #: bio_gen.lua
-msgid "witty"
-msgstr "остроумный"
+msgid "made one bad decision"
+msgstr "принял одно неверное решение"
 
 #: bio_gen.lua
-msgid "zealous"
-msgstr "ревностный"
+msgid "said one wrong thing"
+msgstr "сказал одну неправильную вещь"
+
+#: bio_gen.lua
+msgid "gave in to temptation"
+msgstr "поддался искушению"
+
+#: bio_gen.lua
+msgid "had a momentary lapse of judgement"
+msgstr "допустил кратковременный промах в рассуждениях"
+
+#: bio_gen.lua
+msgid "started something too big"
+msgstr "начал что-то слишком большое"
+
+#: bio_gen.lua
+msgid "lost control"
+msgstr "потерял контроль"
+
+#: bio_gen.lua
+msgid "followed bad advice"
+msgstr "последовал плохому совету"
+
+#: bio_gen.lua
+msgid "had too much to drink"
+msgstr "слишком много выпил"
+
+#: bio_gen.lua
+msgid "learned the truth too late"
+msgstr "слишком поздно узнал правду"
+
+#: bio_gen.lua
+msgid "committed a simple indiscretion"
+msgstr "совершил простую неосторожность"
+
+#: bio_gen.lua
+msgid "had a great idea"
+msgstr "задумал отличную идею"
+
+#: bio_gen.lua
+msgid "misjudged the situation entirely"
+msgstr "совершенно неправильно оценил ситуацию"
+
+#: bio_gen.lua
+msgid "fell in love"
+msgstr "влюбился"
+
+#: bio_gen.lua
+msgid "had an affair"
+msgstr "завел роман"
+
+#: bio_gen.lua
+msgid "gave up everything for love"
+msgstr "отказался от всего ради любви"
+
+#: bio_gen.lua
+msgid "had a son"
+msgstr "родила сына"
+
+#: bio_gen.lua
+msgid "had a daughter"
+msgstr "родила дочь"
+
+#: bio_gen.lua
+msgid "discovered a long-lost relative"
+msgstr "обнаружил давно потерянного родственника"
+
+#: bio_gen.lua
+msgid "got mixed up in a love triangle"
+msgstr "запутался в любовном треугольнике"
+
+#: bio_gen.lua
+msgid "got involved with a travelling magician"
+msgstr "связался со странствующим фокусником"
+
+#: bio_gen.lua
+msgid "met a man with two heads"
+msgstr "встретил человека с двумя головами"
+
+#: bio_gen.lua
+msgid "found a bird that could predict the future"
+msgstr "нашел птицу, которая могла предсказывать будущее"
+
+#: bio_gen.lua
+msgid "ate some odd beans"
+msgstr "съел несколько странных бобов"
+
+#: bio_gen.lua
+msgid "tried to learn the flute"
+msgstr "пытался научиться играть на флейте"
+
+#: bio_gen.lua
+msgid "was given a secret map"
+msgstr "получил секретную карту"
+
+#: bio_gen.lua
+msgid "discovered a secret chamber"
+msgstr "обнаружил секретную камеру"
+
+#: bio_gen.lua
+msgid "saw a ghost"
+msgstr "увидел призрака"
+
+#: bio_gen.lua
+msgid "received a vision from the other side"
+msgstr "получил видение с того света"
+
+#: bio_gen.lua
+msgid "had a dream that explained everything"
+msgstr "увидел сон, который все объяснил"
+
+#: bio_gen.lua
+msgid "built a perpetual-motion machine"
+msgstr "построил вечный двигатель"
+
+#: bio_gen.lua
+msgid "learned the meaning of life"
+msgstr "узнал смысл жизни"
+
+#: bio_gen.lua
+msgid ""
+"\n"
+" @1 and @2,\n"
+" @3 had lived @4 life,\n"
+" until one day @5 @6...."
+msgstr ""
+"\n"
+" @3 @5 человек @1 и @2,\n"
+" который прожил @4 жизнь,\n"
+" но однажды @6...."
+
+#: char_tab.lua
+msgid "Health Effects"
+msgstr "Воздействие на здоровье"
+
+#: char_tab.lua
+msgid "Name"
+msgstr "Имя"
+
+#: char_tab.lua
+msgid "Days Survived"
+msgstr "Дней выживания"
+
+#: char_tab.lua
+msgid "Lives"
+msgstr "Жизни"
 
 #: char_tab.lua
 msgid "Biography"
@@ -1133,109 +1149,1325 @@ msgstr "Биография"
 msgid "Character"
 msgstr "Характер"
 
-#: char_tab.lua
-msgid "Days Survived"
-msgstr "Дней выживания"
-
-#: char_tab.lua
-msgid "Health Effects"
-msgstr "Воздействие на здоровье"
-
-#: char_tab.lua
-msgid "Lives"
-msgstr "Жизни"
-
-#: char_tab.lua
-msgid "Name"
-msgstr "Имя"
+#: exile_letter.lua
+msgid "King"
+msgstr "Короля"
 
 #: exile_letter.lua
-msgid "@1 is cut off."
-msgstr "@1 отрезанный ломоть."
+msgid "Queen"
+msgstr "Королевы"
 
 #: exile_letter.lua
-msgid "@1 is disowned."
-msgstr "От @1 отрекаются."
+msgid "Emperor"
+msgstr "Императора"
 
 #: exile_letter.lua
-msgid "@1 is not fit for civilised lands."
-msgstr "@1 не годится для цивилизованных земель."
+msgid "Empress"
+msgstr "Императрицы"
 
 #: exile_letter.lua
-msgid "@1 is proscribed."
-msgstr "@1 под запретом."
+msgid "Exalted Ruler"
+msgstr "Возвышенного правителя"
 
 #: exile_letter.lua
-msgid "@1 life is forfeit."
-msgstr "Жизнь @1 потеряна."
+msgid "Majestic Leader"
+msgstr "Величественного лидера"
 
 #: exile_letter.lua
-msgid "@1 shall live so long as @2 deserves."
-msgstr "Пусть @1 живет столько, сколько заслуживает @2."
+msgid "High King"
+msgstr "Верховного короля"
 
 #: exile_letter.lua
-msgid "Admirals"
-msgstr "Адмиралов"
+msgid "High Queen"
+msgstr "Верховной королевы"
 
 #: exile_letter.lua
-msgid "All Seeing Eye"
-msgstr "Всевидящего глаза"
+msgid "Nobles"
+msgstr "Дворян"
 
 #: exile_letter.lua
-msgid "Alliance"
-msgstr "Альянса"
+msgid "Lords"
+msgstr "Лордов"
 
 #: exile_letter.lua
-msgid "Ancient Curse"
-msgstr "Древнее проклятие"
+msgid "Duke"
+msgstr "Герцога"
 
 #: exile_letter.lua
-msgid "Ancient Exodus"
-msgstr "Древний исход"
+msgid "Duchess"
+msgstr "Герцогини"
 
 #: exile_letter.lua
-msgid "Anointed One"
-msgstr "Помазанника"
+msgid "Lord"
+msgstr "Лорда"
 
 #: exile_letter.lua
-msgid "Archanatus"
-msgstr "Арханатус"
+msgid "Most Highly Exalted Supreme Ruler"
+msgstr "Высокочтимого Верховного Правителя"
 
 #: exile_letter.lua
-msgid "Aseymedius"
-msgstr "Асеймедиус"
+msgid "Great Leader"
+msgstr "Великого лидера"
 
 #: exile_letter.lua
-msgid "Assembly"
-msgstr "Собрания"
+msgid "Golden King"
+msgstr "Золотого короля"
 
 #: exile_letter.lua
-msgid "Bandits"
-msgstr "Разбойников"
+msgid "Jade Queen"
+msgstr "Нефритовой королевы"
 
 #: exile_letter.lua
-msgid "Baneful Blights"
-msgstr "Проклятые ожоги"
+msgid "Prince"
+msgstr "Принца"
 
 #: exile_letter.lua
-msgid "Begone, evildoer."
-msgstr "Прочь, злодей."
+msgid "Princess"
+msgstr "Принцессы"
 
 #: exile_letter.lua
-msgid "Bitter Waters"
-msgstr "Горькие воды"
+msgid "Regent"
+msgstr "Регента"
 
 #: exile_letter.lua
-msgid "Blight"
-msgstr "Облик"
+msgid "Dictator"
+msgstr "Диктатора"
+
+#: exile_letter.lua
+msgid "High Judge"
+msgstr "Высокого судьи"
+
+#: exile_letter.lua
+msgid "Tribunal"
+msgstr "Трибунала"
+
+#: exile_letter.lua
+msgid "Council"
+msgstr "Совета"
+
+#: exile_letter.lua
+msgid "Courts"
+msgstr "Суда"
+
+#: exile_letter.lua
+msgid "Presidium"
+msgstr "Президиума"
+
+#: exile_letter.lua
+msgid "Law Givers"
+msgstr "Законодателей"
+
+#: exile_letter.lua
+msgid "King's Justice"
+msgstr "Королевского правосудия"
+
+#: exile_letter.lua
+msgid "Sheriff"
+msgstr "Шерифа"
+
+#: exile_letter.lua
+msgid "Exarch"
+msgstr "Экзарха"
+
+#: exile_letter.lua
+msgid "Prefect"
+msgstr "Префекта"
+
+#: exile_letter.lua
+msgid "Seneschal"
+msgstr "Сенешаля"
 
 #: exile_letter.lua
 msgid "Brotherhood"
 msgstr "Братства"
 
 #: exile_letter.lua
+msgid "Sisterhood"
+msgstr "Сестринства"
+
+#: exile_letter.lua
+msgid "High Priest"
+msgstr "Верховного жреца"
+
+#: exile_letter.lua
+msgid "High Priestess"
+msgstr "Верховной жрицы"
+
+#: exile_letter.lua
+msgid "Great Prophet"
+msgstr "Великого пророка"
+
+#: exile_letter.lua
+msgid "Anointed One"
+msgstr "Помазанника"
+
+#: exile_letter.lua
+msgid "God King"
+msgstr "Царя-бога"
+
+#: exile_letter.lua
+msgid "Philosopher King"
+msgstr "Короля-философа"
+
+#: exile_letter.lua
+msgid "Seers"
+msgstr "Провидцев"
+
+#: exile_letter.lua
+msgid "Sanctum"
+msgstr "Санктума"
+
+#: exile_letter.lua
+msgid "Order"
+msgstr "Ордена"
+
+#: exile_letter.lua
+msgid "Monks"
+msgstr "Монахов"
+
+#: exile_letter.lua
+msgid "Priests"
+msgstr "Жрецов"
+
+#: exile_letter.lua
+msgid "Priestesses"
+msgstr "Жриц"
+
+#: exile_letter.lua
+msgid "Enlightened Ones"
+msgstr "Просветленных"
+
+#: exile_letter.lua
+msgid "Great Sage"
+msgstr "Великих мудрецов"
+
+#: exile_letter.lua
+msgid "Shaman"
+msgstr "Шамана"
+
+#: exile_letter.lua
+msgid "Elders"
+msgstr "Старейшин"
+
+#: exile_letter.lua
+msgid "Wise Ones"
+msgstr "Мудрых людей"
+
+#: exile_letter.lua
+msgid "Clan Council"
+msgstr "Совета клана"
+
+#: exile_letter.lua
+msgid "Tribal Chiefs"
+msgstr "Вождей племени"
+
+#: exile_letter.lua
+msgid "Great Chieftain"
+msgstr "Великого вождя"
+
+#: exile_letter.lua
+msgid "United Clans"
+msgstr "Объединенных кланов"
+
+#: exile_letter.lua
+msgid "Wise Man"
+msgstr "Мудрого мужчины"
+
+#: exile_letter.lua
+msgid "Wise Woman"
+msgstr "Мудрой женщины"
+
+#: exile_letter.lua
+msgid "Citizenry"
+msgstr "Граждан"
+
+#: exile_letter.lua
+msgid "People"
+msgstr "Народа"
+
+#: exile_letter.lua
+msgid "Senate"
+msgstr "Сената"
+
+#: exile_letter.lua
+msgid "Consul"
+msgstr "Консула"
+
+#: exile_letter.lua
+msgid "Senators"
+msgstr "Сенаторов"
+
+#: exile_letter.lua
+msgid "Assembly"
+msgstr "Собрания"
+
+#: exile_letter.lua
+msgid "Chief Minister"
+msgstr "Главного министра"
+
+#: exile_letter.lua
+msgid "City State"
+msgstr "Города-штата"
+
+#: exile_letter.lua
+msgid "Empire"
+msgstr "Империи"
+
+#: exile_letter.lua
+msgid "Kingdom"
+msgstr "Королевства"
+
+#: exile_letter.lua
+msgid "Principality"
+msgstr "Княжества"
+
+#: exile_letter.lua
+msgid "Duchy"
+msgstr "Герцогства"
+
+#: exile_letter.lua
+msgid "Republic"
+msgstr "Республики"
+
+#: exile_letter.lua
+msgid "League"
+msgstr "Лиги"
+
+#: exile_letter.lua
+msgid "Confederation"
+msgstr "Конфедерации"
+
+#: exile_letter.lua
+msgid "Federation"
+msgstr "Федерации"
+
+#: exile_letter.lua
+msgid "Alliance"
+msgstr "Альянса"
+
+#: exile_letter.lua
+msgid "Coalition"
+msgstr "Коалиции"
+
+#: exile_letter.lua
+msgid "Nation"
+msgstr "Нации"
+
+#: exile_letter.lua
+msgid "Clan"
+msgstr "Клана"
+
+#: exile_letter.lua
+msgid "Chiefdom"
+msgstr "Вождества"
+
+#: exile_letter.lua
+msgid "Tribe"
+msgstr "Племени"
+
+#: exile_letter.lua
+msgid "Monastic Order"
+msgstr "Монашеского ордена"
+
+#: exile_letter.lua
+msgid "Merchant Republic"
+msgstr "Купеческой республики"
+
+#: exile_letter.lua
+msgid "Theocracy"
+msgstr "Теократии"
+
+#: exile_letter.lua
+msgid "Generals"
+msgstr "Генералов"
+
+#: exile_letter.lua
+msgid "Champion"
+msgstr "Чемпионов"
+
+#: exile_letter.lua
+msgid "Mighty Warriors"
+msgstr "Могучих воинов"
+
+#: exile_letter.lua
+msgid "Admirals"
+msgstr "Адмиралов"
+
+#: exile_letter.lua
+msgid "Legion"
+msgstr "Легионов"
+
+#: exile_letter.lua
+msgid "Commander"
+msgstr "Командиров"
+
+#: exile_letter.lua
+msgid "Commandant"
+msgstr "Комендантов"
+
+#: exile_letter.lua
+msgid "Warlord"
+msgstr "Военачальников"
+
+#: exile_letter.lua
+msgid "Pirates"
+msgstr "Пиратов"
+
+#: exile_letter.lua
+msgid "Bandits"
+msgstr "Разбойников"
+
+#: exile_letter.lua
+msgid "Company"
+msgstr "Компании"
+
+#: exile_letter.lua
+msgid "Horde"
+msgstr "Орды"
+
+#: exile_letter.lua
+msgid "Liberators"
+msgstr "Освободителей"
+
+#: exile_letter.lua
+msgid "Destroyers"
+msgstr "Разрушителей"
+
+#: exile_letter.lua
+msgid "All Seeing Eye"
+msgstr "Всевидящего глаза"
+
+#: exile_letter.lua
+msgid "Old Children"
+msgstr "Старых детей"
+
+#: exile_letter.lua
+msgid "Spectre"
+msgstr "Спектров"
+
+#: exile_letter.lua
+msgid "Dragon King"
+msgstr "Короля драконов"
+
+#: exile_letter.lua
+msgid "Seven Hands"
+msgstr "Семирукого"
+
+#: exile_letter.lua
+msgid "Imperial Phlogistonist"
+msgstr "Имперского флогистониста"
+
+#: exile_letter.lua
+msgid "Sacred Snake-god"
+msgstr "Священного бога-змея"
+
+#: exile_letter.lua
+msgid "Eternal Pyramid"
+msgstr "Вечной пирамиды"
+
+#: exile_letter.lua
+msgid "Towering Tree"
+msgstr "Башенного дерева"
+
+#: exile_letter.lua
+msgid "Viridian Magister"
+msgstr "Виридианского Магистра"
+
+#: exile_letter.lua
+msgid "Thousand-tongued All-speaker"
+msgstr "Тысячеязыкого Вседержителя"
+
+#: exile_letter.lua
+msgid "treason"
+msgstr "измену"
+
+#: exile_letter.lua
+msgid "betrayal"
+msgstr "предательство"
+
+#: exile_letter.lua
+msgid "murder"
+msgstr "убийство"
+
+#: exile_letter.lua
+msgid "heresy"
+msgstr "ересь"
+
+#: exile_letter.lua
+msgid "blasphemy"
+msgstr "богохульство"
+
+#: exile_letter.lua
+msgid "regicide"
+msgstr "цареубийство"
+
+#: exile_letter.lua
+msgid "conspiracy"
+msgstr "заговор"
+
+#: exile_letter.lua
+msgid "kidnapping"
+msgstr "похищение"
+
+#: exile_letter.lua
+msgid "corruption"
+msgstr "коррупцию"
+
+#: exile_letter.lua
+msgid "abduction"
+msgstr "похищение"
+
+#: exile_letter.lua
+msgid "subversion"
+msgstr "диверсию"
+
+#: exile_letter.lua
+msgid "mutiny"
+msgstr "мятеж"
+
+#: exile_letter.lua
+msgid "rebellion"
+msgstr "восстание"
+
+#: exile_letter.lua
+msgid "usurpation"
+msgstr "узурпацию"
+
+#: exile_letter.lua
+msgid "espionage"
+msgstr "шпионаж"
+
+#: exile_letter.lua
+msgid "sabotage"
+msgstr "саботаж"
+
+#: exile_letter.lua
+msgid "treachery"
+msgstr "предательство"
+
+#: exile_letter.lua
+msgid "sedition"
+msgstr "мятеж"
+
+#: exile_letter.lua
+msgid "leading the youth astray"
+msgstr "сбивание молодежи с пути"
+
+#: exile_letter.lua
+msgid "smuggling contraband"
+msgstr "доставку контрабанды"
+
+#: exile_letter.lua
+msgid "vagabondage"
+msgstr "бродяжничество"
+
+#: exile_letter.lua
+msgid "banditry"
+msgstr "бандитизм"
+
+#: exile_letter.lua
+msgid "piracy absent a letter of marque"
+msgstr "пиратство, без каперского свидетельства"
+
+#: exile_letter.lua
+msgid "drunkenness"
+msgstr "пьянство"
+
+#: exile_letter.lua
+msgid "sinful living"
+msgstr "греховная жизнь"
+
+#: exile_letter.lua
+msgid "rabble rousing"
+msgstr "буйный разгул"
+
+#: exile_letter.lua
+msgid "inciting violence"
+msgstr "подстрекательство к насилию"
+
+#: exile_letter.lua
+msgid "unspeakable acts"
+msgstr "невыразимые поступки"
+
+#: exile_letter.lua
+msgid "that of which we shall not speak"
+msgstr "то, о чем мы не будем говорить"
+
+#: exile_letter.lua
+msgid "endangering the survival of our people"
+msgstr "поступок ставящий под угрозу выживание нашего народа"
+
+#: exile_letter.lua
+msgid "causing the great tragedy that befell us"
+msgstr "поступок поставивший под угрозу выживание нашего народа, повлекший великую трагедию, постигшую нас"
+
+#: exile_letter.lua
+msgid "refusing to partake in the sacred rituals"
+msgstr "отказ от участия в священных ритуалах"
+
+#: exile_letter.lua
+msgid "shameless acts"
+msgstr "бесстыдные поступки"
+
+#: exile_letter.lua
+msgid "willful sloth"
+msgstr "умышленную лень"
+
+#: exile_letter.lua
+msgid "preaching foreign gods"
+msgstr "проповедь чужих богов"
+
+#: exile_letter.lua
+msgid "gross vanity"
+msgstr "грубое тщеславие"
+
+#: exile_letter.lua
+msgid "wickedness"
+msgstr "нечестие"
+
+#: exile_letter.lua
+msgid "assassination of one who was high-born"
+msgstr "убийство высокопоставленного лица"
+
+#: exile_letter.lua
+msgid "sharing secrets with foreign powers"
+msgstr "обмен секретами с иностранными державами"
+
+#: exile_letter.lua
+msgid "black magic"
+msgstr "чёрную магия"
+
+#: exile_letter.lua
+msgid "witchcraft afflicting the fertility of our crops"
+msgstr "колдовство, нарушающее плодородие наших посевов"
+
+#: exile_letter.lua
+msgid "placing curses upon the innocent"
+msgstr "наложение проклятий на невинных"
+
+#: exile_letter.lua
+msgid "shameful conduct"
+msgstr "постыдное поведение"
+
+#: exile_letter.lua
+msgid "cowardice in the face of glory"
+msgstr "трусость перед лицом славы"
+
+#: exile_letter.lua
+msgid "tax evasion"
+msgstr "уклонение от уплаты налогов"
+
+#: exile_letter.lua
+msgid "abusing their station for personal gain"
+msgstr "злоупотребление своим положением ради личной выгоды"
+
+#: exile_letter.lua
+msgid "desecration of holy relics"
+msgstr "осквернение святых реликвий"
+
+#: exile_letter.lua
+msgid "subverting the course of justice"
+msgstr "подрыв правосудия"
+
+#: exile_letter.lua
+msgid "robbery"
+msgstr "грабеж"
+
+#: exile_letter.lua
+msgid "attempted murder"
+msgstr "покушение на убийство"
+
+#: exile_letter.lua
+msgid "grave robbing"
+msgstr "ограбление могилы"
+
+#: exile_letter.lua
+msgid "cruelty to animals"
+msgstr "жестокое обращение с животными"
+
+#: exile_letter.lua
+msgid "eating forbidden foods"
+msgstr "употребление запрещенных продуктов"
+
+#: exile_letter.lua
+msgid "embezzlement"
+msgstr "растрату"
+
+#: exile_letter.lua
+msgid "questioning the gloriousness of our ways"
+msgstr "сомнение в прославленности наших путей"
+
+#: exile_letter.lua
+msgid "bearing false witness"
+msgstr "лжесвидетельство"
+
+#: exile_letter.lua
+msgid "deception of those who must be obeyed"
+msgstr "обман тех, кому следует повиноваться"
+
+#: exile_letter.lua
+msgid "fraud"
+msgstr "мошенничество"
+
+#: exile_letter.lua
+msgid "fakery"
+msgstr "подделку"
+
+#: exile_letter.lua
+msgid "consorting with disreputables"
+msgstr "общение с непорядочными людьми"
+
+#: exile_letter.lua
+msgid "trespassing upon the tall tower"
+msgstr "вторжение в высокую башню"
+
+#: exile_letter.lua
+msgid "poaching on royal lands"
+msgstr "браконьерство на королевских землях"
+
+#: exile_letter.lua
+msgid "impersonation of an official"
+msgstr "выдачу себя за официальное лицо"
+
+#: exile_letter.lua
+msgid "insulting our great leaders"
+msgstr "оскорбление наших великих лидеров"
+
+#: exile_letter.lua
+msgid "disobedience toward rightful authority"
+msgstr "неповиновение законной власти"
+
+#: exile_letter.lua
+msgid "dealing in harmful potions"
+msgstr "торговлю вредными зельями"
+
+#: exile_letter.lua
+msgid "pickpocketing pious pilgrims"
+msgstr "грабеж благочестивых паломников"
+
+#: exile_letter.lua
+msgid "possession of stolen goods"
+msgstr "владение крадеными вещами"
+
+#: exile_letter.lua
+msgid "rioting"
+msgstr "бунт"
+
+#: exile_letter.lua
+msgid "racketeering"
+msgstr "рэкет"
+
+#: exile_letter.lua
+msgid "arson"
+msgstr "поджог"
+
+#: exile_letter.lua
+msgid "soliciting assassins to commit murder"
+msgstr "подстрекательство убийц к совершению убийства"
+
+#: exile_letter.lua
+msgid "stealing livestock"
+msgstr "кражу скота"
+
+#: exile_letter.lua
+msgid "usury"
+msgstr "ростовщичество"
+
+#: exile_letter.lua
+msgid "aspirations to tyranny"
+msgstr "стремление к тирании"
+
+#: exile_letter.lua
+msgid "improper ambition"
+msgstr "неподобающее честолюбие"
+
+#: exile_letter.lua
+msgid "failing to venerate the gods"
+msgstr "непочитание богов"
+
+#: exile_letter.lua
+msgid "vandalism"
+msgstr "вандализм"
+
+#: exile_letter.lua
+msgid "abidingly uncouth comportment"
+msgstr "постоянное нелюдимое поведение"
+
+#: exile_letter.lua
+msgid "adopting barbarian customs"
+msgstr "принятие варварских обычаев"
+
+#: exile_letter.lua
+msgid "speaking a forbidden tongue"
+msgstr "разговоры на запрещенном языке"
+
+#: exile_letter.lua
+msgid "harassment"
+msgstr "притеснение"
+
+#: exile_letter.lua
+msgid "forgery"
+msgstr "подлог"
+
+#: exile_letter.lua
+msgid "bribery"
+msgstr "взяточничество"
+
+#: exile_letter.lua
+msgid "forsaking our ancestors"
+msgstr "оставление наших предков"
+
+#: exile_letter.lua
+msgid "mocking all that is good"
+msgstr "насмешку над всем хорошим"
+
+#: exile_letter.lua
+msgid "stubborn foolishness"
+msgstr "упрямую глупость"
+
+#: exile_letter.lua
+msgid "persistent idiocy"
+msgstr "стойкий идиотизм"
+
+#: exile_letter.lua
+msgid "failure to exercise one's duty"
+msgstr "неисполнение своего долга"
+
+#: exile_letter.lua
+msgid "disregard of honor"
+msgstr "пренебрежение честью"
+
+#: exile_letter.lua
+msgid "breaking the faith"
+msgstr "нарушение веры"
+
+#: exile_letter.lua
+msgid "touching the forbidden"
+msgstr "прикосновение к запретному"
+
+#: exile_letter.lua
+msgid "seeking banned knowledge"
+msgstr "поиск запретных знаний"
+
+#: exile_letter.lua
+msgid "slander"
+msgstr "клевета"
+
+#: exile_letter.lua
+msgid "rejecting common sense"
+msgstr "отказ от здравого смысла"
+
+#: exile_letter.lua
+msgid "failing to appear for military service"
+msgstr "неявку на военную службу"
+
+#: exile_letter.lua
+msgid "hoarding food during famine"
+msgstr "запасение едой во время голода"
+
+#: exile_letter.lua
+msgid "befouling the good reputation of our people"
+msgstr "порчу доброй репутации нашего народа"
+
+#: exile_letter.lua
+msgid "sowing discord among the populace"
+msgstr "сеяние раздора среди населения"
+
+#: exile_letter.lua
+msgid "sleeping with unclean creatures"
+msgstr "сон с нечистыми существами"
+
+#: exile_letter.lua
+msgid "violating the chastity of the priesthood"
+msgstr "нарушение целомудрия священства"
+
+#: exile_letter.lua
+msgid "marrying outside their caste"
+msgstr "женитьбу вне своей касты"
+
+#: exile_letter.lua
+msgid "cheating at dice"
+msgstr "обман при игре в кости"
+
+#: exile_letter.lua
+msgid "gardening without a permit"
+msgstr "садоводство без разрешения"
+
+#: exile_letter.lua
+msgid "stealing priceless art"
+msgstr "кражу бесценных произведений искусства"
+
+#: exile_letter.lua
+msgid "aiding an adulterous princess"
+msgstr "помощь прелюбодействующей принцессе"
+
+#: exile_letter.lua
+msgid "leading an unauthorised military campaign"
+msgstr "ведение несанкционированной военной кампании"
+
+#: exile_letter.lua
+msgid "claiming that the world is round"
+msgstr "утверждение, что мир круглый"
+
+#: exile_letter.lua
+msgid "claiming that the world is not round"
+msgstr "утверждение, что мир не круглый"
+
+#: exile_letter.lua
+msgid "promoting belief in gravity"
+msgstr "пропаганда веры в гравитацию"
+
+#: exile_letter.lua
+msgid "He"
+msgstr "Он"
+
+#: exile_letter.lua
+msgid "She"
+msgstr "Она"
+
+#: exile_letter.lua
+msgid "her"
+msgstr "ее"
+
+#: exile_letter.lua
+msgid "him"
+msgstr "ему"
+
+#: exile_letter.lua
+msgid "Her"
+msgstr "Ее"
+
+#: exile_letter.lua
+msgid "His"
+msgstr "Его"
+
+#: exile_letter.lua
+msgid "his"
+msgstr "его"
+
+#: exile_letter.lua
+msgid "himself"
+msgstr "сам"
+
+#: exile_letter.lua
+msgid "herself"
+msgstr "сама"
+
+#: exile_letter.lua
+msgid "May @1 name be forgotten."
+msgstr "Пусть имя @1 будет забыто."
+
+#: exile_letter.lua
+msgid "@1 is proscribed."
+msgstr "@1 под запретом."
+
+#: exile_letter.lua
+msgid "Never suffer @1 to return."
+msgstr "Никогда не позволяйте @1 вернуться."
+
+#: exile_letter.lua
+msgid "May the gods have mercy upon @1."
+msgstr "Пусть боги будут милостивы к @1."
+
+#: exile_letter.lua
+msgid "Let none come to @1 aid."
+msgstr "Пусть никто не придет на помощь @1."
+
+#: exile_letter.lua
+msgid "May @1 weeping never cease."
+msgstr "Пусть плач @1 никогда не прекратится."
+
+#: exile_letter.lua
+msgid "@1 life is forfeit."
+msgstr "Жизнь @1 потеряна."
+
+#: exile_letter.lua
+msgid "It shall be as if @1 were never born."
+msgstr "Будет так, как будто @1 никогда не рождался."
+
+#: exile_letter.lua
+msgid "May @1 end be swift."
+msgstr "Пусть конец @1 будет быстрым."
+
+#: exile_letter.lua
+msgid "May fortune forgive @1."
+msgstr "Пусть судьба простит @1."
+
+#: exile_letter.lua
+msgid "@1 shall live so long as @2 deserves."
+msgstr "Пусть @1 живет столько, сколько заслуживает @2."
+
+#: exile_letter.lua
+msgid "Let the beasts do with @1 as they wish."
+msgstr "Пусть звери поступают с @1 как хотят."
+
+#: exile_letter.lua
+msgid "This is justice."
+msgstr "Такова справедливость."
+
+#: exile_letter.lua
+msgid "Let none dispute it."
+msgstr "Пусть никто не оспаривает это."
+
+#: exile_letter.lua
+msgid "May @1 wander fruitlessly."
+msgstr "Пусть @1 бесплодно скитается."
+
+#: exile_letter.lua
+msgid "May @1 bones bleach in the sun."
+msgstr "Пусть кости @1 белеют на солнце."
+
+#: exile_letter.lua
+msgid "May the worms feast on @1 flesh."
+msgstr "Пусть черви пируют на плоти @1."
+
+#: exile_letter.lua
+msgid "May @1 suffering appease the gods."
+msgstr "Пусть страдания @1 умиротворят богов."
+
+#: exile_letter.lua
+msgid "Let @1 struggling be without end."
+msgstr "Пусть борьба @1 будет без конца."
+
+#: exile_letter.lua
+msgid "Let fate decide @1 destiny."
+msgstr "Пусть судьба решит @1 судьбу."
+
+#: exile_letter.lua
+msgid "May the land have pity and bury @1 disgraceful remains."
+msgstr "Пусть земля сжалится и похоронит @1 позорные останки."
+
+#: exile_letter.lua
+msgid "Thus we declare."
+msgstr "Так мы заявляем."
+
+#: exile_letter.lua
+msgid "For we are merciful."
+msgstr "Ибо мы милосердны."
+
+#: exile_letter.lua
+msgid "Let this be our kindness to @1."
+msgstr "Пусть это будет нашей добротой к @1."
+
+#: exile_letter.lua
+msgid "Begone, evildoer."
+msgstr "Прочь, злодей."
+
+#: exile_letter.lua
+msgid "Thus do we cleanse ourselves."
+msgstr "Так мы очищаем себя."
+
+#: exile_letter.lua
+msgid "We wash our hands of @1."
+msgstr "Мы умываем руки от @1."
+
+#: exile_letter.lua
+msgid "Fortune shall be @1 final judge."
+msgstr "Фортуна будет окончательным судьей @1."
+
+#: exile_letter.lua
+msgid "@1 is disowned."
+msgstr "От @1 отрекаются."
+
+#: exile_letter.lua
+msgid "We never knew @1."
+msgstr "Мы никогда не знали @1."
+
+#: exile_letter.lua
+msgid "@1 is cut off."
+msgstr "@1 отрезанный ломоть."
+
+#: exile_letter.lua
+msgid "Let @1 live with the beasts."
+msgstr "Пусть @1 живет со зверями."
+
+#: exile_letter.lua
+msgid "Let the barbarians and wild folk have @1."
+msgstr "Пусть варвары и дикие люди получат @1."
+
+#: exile_letter.lua
+msgid "@1 is not fit for civilised lands."
+msgstr "@1 не годится для цивилизованных земель."
+
+#: exile_letter.lua
+msgid "Thus we ensure our security."
+msgstr "Так мы обеспечиваем свою безопасность."
+
+#: exile_letter.lua
+msgid "Only the righteous belong among us."
+msgstr "Среди нас есть только праведники."
+
+#: exile_letter.lua
+msgid "May @1 toil in vain."
+msgstr "Пусть @1 трудится напрасно."
+
+#: exile_letter.lua
+msgid "So it is written. So it is done."
+msgstr "Так написано. Так и есть."
+
+#: exile_letter.lua
+msgid "Even the dogs despise @1."
+msgstr "Даже собаки презирают @1."
+
+#: exile_letter.lua
+msgid "We break no bread with traitors."
+msgstr "Мы не преломляем хлеб с предателями."
+
+#: exile_letter.lua
+msgid "Let this be @1 journey to cleanse @2."
+msgstr "Пусть это будет путешествие @1, чтобы очистить @2."
+
+#: exile_letter.lua
+msgid "Ochymadion"
+msgstr "Очимадион"
+
+#: exile_letter.lua
+msgid "Aseymedius"
+msgstr "Асеймедиус"
+
+#: exile_letter.lua
+msgid "Eshenadios"
+msgstr "Эшенадиос"
+
+#: exile_letter.lua
+msgid "Uzymandeos"
+msgstr "Узимандеос"
+
+#: exile_letter.lua
+msgid "Isemendion"
+msgstr "Исемендион"
+
+#: exile_letter.lua
+msgid "Zymenios"
+msgstr "Зимениос"
+
+#: exile_letter.lua
+msgid "Hocheemundis"
+msgstr "Хохимундис"
+
+#: exile_letter.lua
+msgid "Otemanediate"
+msgstr "Отемандиат"
+
+#: exile_letter.lua
+msgid "Oisemondas"
+msgstr "Ойсемондас"
+
+#: exile_letter.lua
+msgid "Wazymdis"
+msgstr "Вазимдис"
+
+#: exile_letter.lua
+msgid "Wazhmindas"
+msgstr "Важминдас"
+
+#: exile_letter.lua
+msgid "Okaemanadia"
+msgstr "Окаэманадия"
+
+#: exile_letter.lua
+msgid "Caemandior"
+msgstr "Каемандиор"
+
+#: exile_letter.lua
+msgid "Oshaemediash"
+msgstr "Ошаэмедиаш"
+
+#: exile_letter.lua
+msgid "Otzakantas"
+msgstr "Отзакантас"
+
+#: exile_letter.lua
+msgid "Archanatus"
+msgstr "Арханатус"
+
+#: exile_letter.lua
+msgid "Great Calamity"
+msgstr "Великое бедствие"
+
+#: exile_letter.lua
+msgid "Collapse"
+msgstr "Крах"
+
+#: exile_letter.lua
+msgid "Unending Curse"
+msgstr "Нескончаемое проклятие"
+
+#: exile_letter.lua
+msgid "Ancient Curse"
+msgstr "Древнее проклятие"
+
+#: exile_letter.lua
+msgid "Manifested Curses"
+msgstr "Проявленные проклятия"
+
+#: exile_letter.lua
+msgid "Curse"
+msgstr "Проклятие"
+
+#: exile_letter.lua
+msgid "Catastrophe"
+msgstr "Катастрофа"
+
+#: exile_letter.lua
+msgid "Great Dying"
+msgstr "Великая смерть"
+
+#: exile_letter.lua
+msgid "Mythic Terror"
+msgstr "Мифический ужас"
+
+#: exile_letter.lua
+msgid "Cold Night"
+msgstr "Холодная ночь"
+
+#: exile_letter.lua
+msgid "Night"
+msgstr "Ночь"
+
+#: exile_letter.lua
+msgid "Darkness"
+msgstr "Тьма"
+
+#: exile_letter.lua
+msgid "Shadows"
+msgstr "Тень"
+
+#: exile_letter.lua
+msgid "Woeful Shades"
+msgstr "Ужасные тени"
+
+#: exile_letter.lua
+msgid "Scourge"
+msgstr "Бич"
+
+#: exile_letter.lua
+msgid "Plague"
+msgstr "Чума"
+
+#: exile_letter.lua
+msgid "Eternal Plague"
+msgstr "Вечная чума"
+
+#: exile_letter.lua
+msgid "Sleeping Evil"
+msgstr "Спящее зло"
+
+#: exile_letter.lua
+msgid "Fiery Breath"
+msgstr "Огненное дыхание"
+
+#: exile_letter.lua
+msgid "Great Burning"
+msgstr "Великое горение"
+
+#: exile_letter.lua
+msgid "Great Bleeding"
+msgstr "Великое кровотечение"
+
+#: exile_letter.lua
+msgid "Baneful Blights"
+msgstr "Проклятые ожоги"
+
+#: exile_letter.lua
+msgid "Blight"
+msgstr "Облик"
+
+#: exile_letter.lua
+msgid "Ceaseless Withering"
+msgstr "Бесконечное увядание"
+
+#: exile_letter.lua
+msgid "Ancient Exodus"
+msgstr "Древний исход"
+
+#: exile_letter.lua
+msgid "Fearful Horror"
+msgstr "Страшный ужас"
+
+#: exile_letter.lua
+msgid "Evil Spirits"
+msgstr "Злые духи"
+
+#: exile_letter.lua
+msgid "Ghosts"
+msgstr "Призраки"
+
+#: exile_letter.lua
+msgid "Haunting"
+msgstr "Призрачный"
+
+#: exile_letter.lua
+msgid "Wrathful Spirits"
+msgstr "Гневные духи"
+
+#: exile_letter.lua
+msgid "Grim Fate"
+msgstr "Мрачная судьба"
+
+#: exile_letter.lua
+msgid "Rumbling Earth"
+msgstr "Грохочущая земля"
+
+#: exile_letter.lua
+msgid "Scorched Wastes"
+msgstr "Выжженные пустоши"
+
+#: exile_letter.lua
 msgid "Burning Rock"
 msgstr "Горящая скала"
+
+#: exile_letter.lua
+msgid "Smoldering Soil"
+msgstr "Тлеющая почва"
+
+#: exile_letter.lua
+msgid "Great Folly"
+msgstr "Великая глупость"
+
+#: exile_letter.lua
+msgid "Old Tales"
+msgstr "Старые сказки"
+
+#: exile_letter.lua
+msgid "Evil Wind"
+msgstr "Злой ветер"
+
+#: exile_letter.lua
+msgid "Bitter Waters"
+msgstr "Горькие воды"
+
+#: exile_letter.lua
+msgid "Everlasting Tempest"
+msgstr "Вечный шторм"
+
+#: exile_letter.lua
+msgid "Howling Dust"
+msgstr "Воющая пыль"
+
+#: exile_letter.lua
+msgid "Hateful Sky"
+msgstr "Ненавистное небо"
+
+#: exile_letter.lua
+msgid "Great Confusion"
+msgstr "Великое смятение"
+
+#: exile_letter.lua
+msgid "Twisted Existence"
+msgstr "Искаженное существование"
+
+#: exile_letter.lua
+msgid "Twisted"
+msgstr "Искаженние"
+
+#: exile_letter.lua
+msgid "Warped"
+msgstr "Искривленный"
+
+#: exile_letter.lua
+msgid "Lost"
+msgstr "Потерянные"
 
 #: exile_letter.lua
 msgid ""
@@ -1275,1240 +2507,8 @@ msgstr ""
 "\n"
 
 #: exile_letter.lua
-msgid "Caemandior"
-msgstr "Каемандиор"
-
-#: exile_letter.lua
-msgid "Catastrophe"
-msgstr "Катастрофа"
-
-#: exile_letter.lua
-msgid "Ceaseless Withering"
-msgstr "Бесконечное увядание"
-
-#: exile_letter.lua
-msgid "Champion"
-msgstr "Чемпионов"
-
-#: exile_letter.lua
-msgid "Chief Minister"
-msgstr "Главного министра"
-
-#: exile_letter.lua
-msgid "Chiefdom"
-msgstr "Вождества"
-
-#: exile_letter.lua
-msgid "Citizenry"
-msgstr "Граждан"
-
-#: exile_letter.lua
-msgid "City State"
-msgstr "Города-штата"
-
-#: exile_letter.lua
-msgid "Clan"
-msgstr "Клана"
-
-#: exile_letter.lua
-msgid "Clan Council"
-msgstr "Совета клана"
-
-#: exile_letter.lua
-msgid "Coalition"
-msgstr "Коалиции"
-
-#: exile_letter.lua
-msgid "Cold Night"
-msgstr "Холодная ночь"
-
-#: exile_letter.lua
-msgid "Collapse"
-msgstr "Крах"
-
-#: exile_letter.lua
-msgid "Commandant"
-msgstr "Комендантов"
-
-#: exile_letter.lua
-msgid "Commander"
-msgstr "Командиров"
-
-#: exile_letter.lua
-msgid "Company"
-msgstr "Компании"
-
-#: exile_letter.lua
-msgid "Confederation"
-msgstr "Конфедерации"
-
-#: exile_letter.lua
-msgid "Consul"
-msgstr "Консула"
-
-#: exile_letter.lua
-msgid "Council"
-msgstr "Совета"
-
-#: exile_letter.lua
-msgid "Courts"
-msgstr "Суда"
-
-#: exile_letter.lua
-msgid "Curse"
-msgstr "Проклятие"
-
-#: exile_letter.lua
-msgid "Darkness"
-msgstr "Тьма"
-
-#: exile_letter.lua
-msgid "Destroyers"
-msgstr "Разрушителей"
-
-#: exile_letter.lua
-msgid "Dictator"
-msgstr "Диктатора"
-
-#: exile_letter.lua
-msgid "Dragon King"
-msgstr "Короля драконов"
-
-#: exile_letter.lua
-msgid "Duchess"
-msgstr "Герцогини"
-
-#: exile_letter.lua
-msgid "Duchy"
-msgstr "Герцогства"
-
-#: exile_letter.lua
-msgid "Duke"
-msgstr "Герцога"
-
-#: exile_letter.lua
-msgid "Elders"
-msgstr "Старейшин"
-
-#: exile_letter.lua
-msgid "Emperor"
-msgstr "Императора"
-
-#: exile_letter.lua
-msgid "Empire"
-msgstr "Империи"
-
-#: exile_letter.lua
-msgid "Empress"
-msgstr "Императрицы"
-
-#: exile_letter.lua
-msgid "Enlightened Ones"
-msgstr "Просветленных"
-
-#: exile_letter.lua
-msgid "Eshenadios"
-msgstr "Эшенадиос"
-
-#: exile_letter.lua
-msgid "Eternal Plague"
-msgstr "Вечная чума"
-
-#: exile_letter.lua
-msgid "Eternal Pyramid"
-msgstr "Вечной пирамиды"
-
-#: exile_letter.lua
-msgid "Even the dogs despise @1."
-msgstr "Даже собаки презирают @1."
-
-#: exile_letter.lua
-msgid "Everlasting Tempest"
-msgstr "Вечный шторм"
-
-#: exile_letter.lua
-msgid "Evil Spirits"
-msgstr "Злые духи"
-
-#: exile_letter.lua
-msgid "Evil Wind"
-msgstr "Злой ветер"
-
-#: exile_letter.lua
-msgid "Exalted Ruler"
-msgstr "Возвышенного правителя"
-
-#: exile_letter.lua
-msgid "Exarch"
-msgstr "Экзарха"
-
-#: exile_letter.lua
-msgid "Fearful Horror"
-msgstr "Страшный ужас"
-
-#: exile_letter.lua
-msgid "Federation"
-msgstr "Федерации"
-
-#: exile_letter.lua
-msgid "Fiery Breath"
-msgstr "Огненное дыхание"
-
-#: exile_letter.lua
-msgid "For we are merciful."
-msgstr "Ибо мы милосердны."
-
-#: exile_letter.lua
-msgid "Fortune shall be @1 final judge."
-msgstr "Фортуна будет окончательным судьей @1."
-
-#: exile_letter.lua
-msgid "Generals"
-msgstr "Генералов"
-
-#: exile_letter.lua
-msgid "Ghosts"
-msgstr "Призраки"
-
-#: exile_letter.lua
-msgid "God King"
-msgstr "Царя-бога"
-
-#: exile_letter.lua
-msgid "Golden King"
-msgstr "Золотого короля"
-
-#: exile_letter.lua
-msgid "Great Bleeding"
-msgstr "Великое кровотечение"
-
-#: exile_letter.lua
-msgid "Great Burning"
-msgstr "Великое горение"
-
-#: exile_letter.lua
-msgid "Great Calamity"
-msgstr "Великое бедствие"
-
-#: exile_letter.lua
-msgid "Great Chieftain"
-msgstr "Великого вождя"
-
-#: exile_letter.lua
-msgid "Great Confusion"
-msgstr "Великое смятение"
-
-#: exile_letter.lua
-msgid "Great Dying"
-msgstr "Великая смерть"
-
-#: exile_letter.lua
-msgid "Great Folly"
-msgstr "Великая глупость"
-
-#: exile_letter.lua
-msgid "Great Leader"
-msgstr "Великого лидера"
-
-#: exile_letter.lua
-msgid "Great Prophet"
-msgstr "Великого пророка"
-
-#: exile_letter.lua
-msgid "Great Sage"
-msgstr "Великих мудрецов"
-
-#: exile_letter.lua
-msgid "Grim Fate"
-msgstr "Мрачная судьба"
-
-#: exile_letter.lua
-msgid "Hateful Sky"
-msgstr "Ненавистное небо"
-
-#: exile_letter.lua
-msgid "Haunting"
-msgstr "Призрачный"
-
-#: exile_letter.lua
-msgid "He"
-msgstr "Он"
-
-#: exile_letter.lua
-msgid "Her"
-msgstr "Ее"
-
-#: exile_letter.lua
-msgid "High Judge"
-msgstr "Высокого судьи"
-
-#: exile_letter.lua
-msgid "High King"
-msgstr "Верховного короля"
-
-#: exile_letter.lua
-msgid "High Priest"
-msgstr "Верховного жреца"
-
-#: exile_letter.lua
-msgid "High Priestess"
-msgstr "Верховной жрицы"
-
-#: exile_letter.lua
-msgid "High Queen"
-msgstr "Верховной королевы"
-
-#: exile_letter.lua
-msgid "His"
-msgstr "Его"
-
-#: exile_letter.lua
-msgid "Hocheemundis"
-msgstr "Хохимундис"
-
-#: exile_letter.lua
-msgid "Horde"
-msgstr "Орды"
-
-#: exile_letter.lua
-msgid "Howling Dust"
-msgstr "Воющая пыль"
-
-#: exile_letter.lua
-msgid "Imperial Phlogistonist"
-msgstr "Имперского флогистониста"
-
-#: exile_letter.lua
-msgid "Isemendion"
-msgstr "Исемендион"
-
-#: exile_letter.lua
-msgid "It shall be as if @1 were never born."
-msgstr "Будет так, как будто @1 никогда не рождался."
-
-#: exile_letter.lua
-msgid "Jade Queen"
-msgstr "Нефритовой королевы"
-
-#: exile_letter.lua
-msgid "King"
-msgstr "Короля"
-
-#: exile_letter.lua
-msgid "King's Justice"
-msgstr "Королевского правосудия"
-
-#: exile_letter.lua
-msgid "Kingdom"
-msgstr "Королевства"
-
-#: exile_letter.lua
-msgid "Law Givers"
-msgstr "Законодателей"
-
-#: exile_letter.lua
-msgid "League"
-msgstr "Лиги"
-
-#: exile_letter.lua
-msgid "Legion"
-msgstr "Легионов"
-
-#: exile_letter.lua
-msgid "Let @1 live with the beasts."
-msgstr "Пусть @1 живет со зверями."
-
-#: exile_letter.lua
-msgid "Let @1 struggling be without end."
-msgstr "Пусть борьба @1 будет без конца."
-
-#: exile_letter.lua
-msgid "Let fate decide @1 destiny."
-msgstr "Пусть судьба решит @1 судьбу."
-
-#: exile_letter.lua
-msgid "Let none come to @1 aid."
-msgstr "Пусть никто не придет на помощь @1."
-
-#: exile_letter.lua
-msgid "Let none dispute it."
-msgstr "Пусть никто не оспаривает это."
-
-#: exile_letter.lua
-msgid "Let the barbarians and wild folk have @1."
-msgstr "Пусть варвары и дикие люди получат @1."
-
-#: exile_letter.lua
-msgid "Let the beasts do with @1 as they wish."
-msgstr "Пусть звери поступают с @1 как хотят."
-
-#: exile_letter.lua
-msgid "Let this be @1 journey to cleanse @2."
-msgstr "Пусть это будет путешествие @1, чтобы очистить @2."
-
-#: exile_letter.lua
-msgid "Let this be our kindness to @1."
-msgstr "Пусть это будет нашей добротой к @1."
-
-#: exile_letter.lua
-msgid "Liberators"
-msgstr "Освободителей"
-
-#: exile_letter.lua
-msgid "Lord"
-msgstr "Лорда"
-
-#: exile_letter.lua
-msgid "Lords"
-msgstr "Лордов"
-
-#: exile_letter.lua
-msgid "Lost"
-msgstr "Потерянные"
-
-#: exile_letter.lua
-msgid "Majestic Leader"
-msgstr "Величественного лидера"
-
-#: exile_letter.lua
-msgid "Manifested Curses"
-msgstr "Проявленные проклятия"
-
-#: exile_letter.lua
-msgid "May @1 bones bleach in the sun."
-msgstr "Пусть кости @1 белеют на солнце."
-
-#: exile_letter.lua
-msgid "May @1 end be swift."
-msgstr "Пусть конец @1 будет быстрым."
-
-#: exile_letter.lua
-msgid "May @1 name be forgotten."
-msgstr "Пусть имя @1 будет забыто."
-
-#: exile_letter.lua
-msgid "May @1 suffering appease the gods."
-msgstr "Пусть страдания @1 умиротворят богов."
-
-#: exile_letter.lua
-msgid "May @1 toil in vain."
-msgstr "Пусть @1 трудится напрасно."
-
-#: exile_letter.lua
-msgid "May @1 wander fruitlessly."
-msgstr "Пусть @1 бесплодно скитается."
-
-#: exile_letter.lua
-msgid "May @1 weeping never cease."
-msgstr "Пусть плач @1 никогда не прекратится."
-
-#: exile_letter.lua
-msgid "May fortune forgive @1."
-msgstr "Пусть судьба простит @1."
-
-#: exile_letter.lua
-msgid "May the gods have mercy upon @1."
-msgstr "Пусть боги будут милостивы к @1."
-
-#: exile_letter.lua
-msgid "May the land have pity and bury @1 disgraceful remains."
-msgstr "Пусть земля сжалится и похоронит @1 позорные останки."
-
-#: exile_letter.lua
-msgid "May the worms feast on @1 flesh."
-msgstr "Пусть черви пируют на плоти @1."
-
-#: exile_letter.lua
-msgid "Merchant Republic"
-msgstr "Купеческой республики"
-
-#: exile_letter.lua
-msgid "Mighty Warriors"
-msgstr "Могучих воинов"
-
-#: exile_letter.lua
-msgid "Monastic Order"
-msgstr "Монашеского ордена"
-
-#: exile_letter.lua
-msgid "Monks"
-msgstr "Монахов"
-
-#: exile_letter.lua
-msgid "Most Highly Exalted Supreme Ruler"
-msgstr "Высокочтимого Верховного Правителя"
-
-#: exile_letter.lua
-msgid "Mythic Terror"
-msgstr "Мифический ужас"
-
-#: exile_letter.lua
-msgid "Nation"
-msgstr "Нации"
-
-#: exile_letter.lua
-msgid "Never suffer @1 to return."
-msgstr "Никогда не позволяйте @1 вернуться."
-
-#: exile_letter.lua
-msgid "Night"
-msgstr "Ночь"
-
-#: exile_letter.lua
-msgid "Nobles"
-msgstr "Дворян"
-
-#: exile_letter.lua
-msgid "Ochymadion"
-msgstr "Очимадион"
-
-#: exile_letter.lua
-msgid "Oisemondas"
-msgstr "Ойсемондас"
-
-#: exile_letter.lua
-msgid "Okaemanadia"
-msgstr "Окаэманадия"
-
-#: exile_letter.lua
-msgid "Old Children"
-msgstr "Старых детей"
-
-#: exile_letter.lua
-msgid "Old Tales"
-msgstr "Старые сказки"
-
-#: exile_letter.lua
-msgid "Only the righteous belong among us."
-msgstr "Среди нас есть только праведники."
-
-#: exile_letter.lua
-msgid "Order"
-msgstr "Ордена"
-
-#: exile_letter.lua
-msgid "Oshaemediash"
-msgstr "Ошаэмедиаш"
-
-#: exile_letter.lua
-msgid "Otemanediate"
-msgstr "Отемандиат"
-
-#: exile_letter.lua
-msgid "Otzakantas"
-msgstr "Отзакантас"
-
-#: exile_letter.lua
-msgid "People"
-msgstr "Народа"
-
-#: exile_letter.lua
-msgid "Philosopher King"
-msgstr "Короля-философа"
-
-#: exile_letter.lua
-msgid "Pirates"
-msgstr "Пиратов"
-
-#: exile_letter.lua
-msgid "Plague"
-msgstr "Чума"
-
-#: exile_letter.lua
-msgid "Prefect"
-msgstr "Префекта"
-
-#: exile_letter.lua
-msgid "Presidium"
-msgstr "Президиума"
-
-#: exile_letter.lua
-msgid "Priestesses"
-msgstr "Жриц"
-
-#: exile_letter.lua
-msgid "Priests"
-msgstr "Жрецов"
-
-#: exile_letter.lua
-msgid "Prince"
-msgstr "Принца"
-
-#: exile_letter.lua
-msgid "Princess"
-msgstr "Принцессы"
-
-#: exile_letter.lua
-msgid "Principality"
-msgstr "Княжества"
-
-#: exile_letter.lua
-msgid "Queen"
-msgstr "Королевы"
-
-#: exile_letter.lua
-msgid "Regent"
-msgstr "Регента"
-
-#: exile_letter.lua
-msgid "Republic"
-msgstr "Республики"
-
-#: exile_letter.lua
-msgid "Rumbling Earth"
-msgstr "Грохочущая земля"
-
-#: exile_letter.lua
-msgid "Sacred Snake-god"
-msgstr "Священного бога-змея"
-
-#: exile_letter.lua
-msgid "Sanctum"
-msgstr "Санктума"
-
-#: exile_letter.lua
-msgid "Scorched Wastes"
-msgstr "Выжженные пустоши"
-
-#: exile_letter.lua
-msgid "Scourge"
-msgstr "Бич"
-
-#: exile_letter.lua
-msgid "Seers"
-msgstr "Провидцев"
-
-#: exile_letter.lua
-msgid "Senate"
-msgstr "Сената"
-
-#: exile_letter.lua
-msgid "Senators"
-msgstr "Сенаторов"
-
-#: exile_letter.lua
-msgid "Seneschal"
-msgstr "Сенешаля"
-
-#: exile_letter.lua
 msgid "Sentence of Exile"
 msgstr "Приговор изгнания"
-
-#: exile_letter.lua
-msgid "Seven Hands"
-msgstr "Семирукого"
-
-#: exile_letter.lua
-msgid "Shadows"
-msgstr "Тень"
-
-#: exile_letter.lua
-msgid "Shaman"
-msgstr "Шамана"
-
-#: exile_letter.lua
-msgid "She"
-msgstr "Она"
-
-#: exile_letter.lua
-msgid "Sheriff"
-msgstr "Шерифа"
-
-#: exile_letter.lua
-msgid "Sisterhood"
-msgstr "Сестринства"
-
-#: exile_letter.lua
-msgid "Sleeping Evil"
-msgstr "Спящее зло"
-
-#: exile_letter.lua
-msgid "Smoldering Soil"
-msgstr "Тлеющая почва"
-
-#: exile_letter.lua
-msgid "So it is written. So it is done."
-msgstr "Так написано. Так и есть."
-
-#: exile_letter.lua
-msgid "Spectre"
-msgstr "Спектров"
-
-#: exile_letter.lua
-msgid "Theocracy"
-msgstr "Теократии"
-
-#: exile_letter.lua
-msgid "This is justice."
-msgstr "Такова справедливость."
-
-#: exile_letter.lua
-msgid "Thousand-tongued All-speaker"
-msgstr "Тысячеязыкого Вседержителя"
-
-#: exile_letter.lua
-msgid "Thus do we cleanse ourselves."
-msgstr "Так мы очищаем себя."
-
-#: exile_letter.lua
-msgid "Thus we declare."
-msgstr "Так мы заявляем."
-
-#: exile_letter.lua
-msgid "Thus we ensure our security."
-msgstr "Так мы обеспечиваем свою безопасность."
-
-#: exile_letter.lua
-msgid "Towering Tree"
-msgstr "Башенного дерева"
-
-#: exile_letter.lua
-msgid "Tribal Chiefs"
-msgstr "Вождей племени"
-
-#: exile_letter.lua
-msgid "Tribe"
-msgstr "Племени"
-
-#: exile_letter.lua
-msgid "Tribunal"
-msgstr "Трибунала"
-
-#: exile_letter.lua
-msgid "Twisted"
-msgstr "Искаженние"
-
-#: exile_letter.lua
-msgid "Twisted Existence"
-msgstr "Искаженное существование"
-
-#: exile_letter.lua
-msgid "Unending Curse"
-msgstr "Нескончаемое проклятие"
-
-#: exile_letter.lua
-msgid "United Clans"
-msgstr "Объединенных кланов"
-
-#: exile_letter.lua
-msgid "Uzymandeos"
-msgstr "Узимандеос"
-
-#: exile_letter.lua
-msgid "Viridian Magister"
-msgstr "Виридианского Магистра"
-
-#: exile_letter.lua
-msgid "Warlord"
-msgstr "Военачальников"
-
-#: exile_letter.lua
-msgid "Warped"
-msgstr "Искривленный"
-
-#: exile_letter.lua
-msgid "Wazhmindas"
-msgstr "Важминдас"
-
-#: exile_letter.lua
-msgid "Wazymdis"
-msgstr "Вазимдис"
-
-#: exile_letter.lua
-msgid "We break no bread with traitors."
-msgstr "Мы не преломляем хлеб с предателями."
-
-#: exile_letter.lua
-msgid "We never knew @1."
-msgstr "Мы никогда не знали @1."
-
-#: exile_letter.lua
-msgid "We wash our hands of @1."
-msgstr "Мы умываем руки от @1."
-
-#: exile_letter.lua
-msgid "Wise Man"
-msgstr "Мудрого мужчины"
-
-#: exile_letter.lua
-msgid "Wise Ones"
-msgstr "Мудрых людей"
-
-#: exile_letter.lua
-msgid "Wise Woman"
-msgstr "Мудрой женщины"
-
-#: exile_letter.lua
-msgid "Woeful Shades"
-msgstr "Ужасные тени"
-
-#: exile_letter.lua
-msgid "Wrathful Spirits"
-msgstr "Гневные духи"
-
-#: exile_letter.lua
-msgid "Zymenios"
-msgstr "Зимениос"
-
-#: exile_letter.lua
-msgid "abduction"
-msgstr "похищение"
-
-#: exile_letter.lua
-msgid "abidingly uncouth comportment"
-msgstr "постоянное нелюдимое поведение"
-
-#: exile_letter.lua
-msgid "abusing their station for personal gain"
-msgstr "злоупотребление своим положением ради личной выгоды"
-
-#: exile_letter.lua
-msgid "adopting barbarian customs"
-msgstr "принятие варварских обычаев"
-
-#: exile_letter.lua
-msgid "aiding an adulterous princess"
-msgstr "помощь прелюбодействующей принцессе"
-
-#: exile_letter.lua
-msgid "arson"
-msgstr "поджог"
-
-#: exile_letter.lua
-msgid "aspirations to tyranny"
-msgstr "стремление к тирании"
-
-#: exile_letter.lua
-msgid "assassination of one who was high-born"
-msgstr "убийство высокопоставленного лица"
-
-#: exile_letter.lua
-msgid "attempted murder"
-msgstr "покушение на убийство"
-
-#: exile_letter.lua
-msgid "banditry"
-msgstr "бандитизм"
-
-#: exile_letter.lua
-msgid "bearing false witness"
-msgstr "лжесвидетельство"
-
-#: exile_letter.lua
-msgid "befouling the good reputation of our people"
-msgstr "порчу доброй репутации нашего народа"
-
-#: exile_letter.lua
-msgid "betrayal"
-msgstr "предательство"
-
-#: exile_letter.lua
-msgid "black magic"
-msgstr "чёрную магия"
-
-#: exile_letter.lua
-msgid "blasphemy"
-msgstr "богохульство"
-
-#: exile_letter.lua
-msgid "breaking the faith"
-msgstr "нарушение веры"
-
-#: exile_letter.lua
-msgid "bribery"
-msgstr "взяточничество"
-
-#: exile_letter.lua
-msgid "causing the great tragedy that befell us"
-msgstr "поступок поставивший под угрозу выживание нашего народа, повлекший великую трагедию, постигшую нас"
-
-#: exile_letter.lua
-msgid "cheating at dice"
-msgstr "обман при игре в кости"
-
-#: exile_letter.lua
-msgid "claiming that the world is not round"
-msgstr "утверждение, что мир не круглый"
-
-#: exile_letter.lua
-msgid "claiming that the world is round"
-msgstr "утверждение, что мир круглый"
-
-#: exile_letter.lua
-msgid "consorting with disreputables"
-msgstr "общение с непорядочными людьми"
-
-#: exile_letter.lua
-msgid "conspiracy"
-msgstr "заговор"
-
-#: exile_letter.lua
-msgid "corruption"
-msgstr "коррупцию"
-
-#: exile_letter.lua
-msgid "cowardice in the face of glory"
-msgstr "трусость перед лицом славы"
-
-#: exile_letter.lua
-msgid "cruelty to animals"
-msgstr "жестокое обращение с животными"
-
-#: exile_letter.lua
-msgid "dealing in harmful potions"
-msgstr "торговлю вредными зельями"
-
-#: exile_letter.lua
-msgid "deception of those who must be obeyed"
-msgstr "обман тех, кому следует повиноваться"
-
-#: exile_letter.lua
-msgid "desecration of holy relics"
-msgstr "осквернение святых реликвий"
-
-#: exile_letter.lua
-msgid "disobedience toward rightful authority"
-msgstr "неповиновение законной власти"
-
-#: exile_letter.lua
-msgid "disregard of honor"
-msgstr "пренебрежение честью"
-
-#: exile_letter.lua
-msgid "drunkenness"
-msgstr "пьянство"
-
-#: exile_letter.lua
-msgid "eating forbidden foods"
-msgstr "употребление запрещенных продуктов"
-
-#: exile_letter.lua
-msgid "embezzlement"
-msgstr "растрату"
-
-#: exile_letter.lua
-msgid "endangering the survival of our people"
-msgstr "поступок ставящий под угрозу выживание нашего народа"
-
-#: exile_letter.lua
-msgid "espionage"
-msgstr "шпионаж"
-
-#: exile_letter.lua
-msgid "failing to appear for military service"
-msgstr "неявку на военную службу"
-
-#: exile_letter.lua
-msgid "failing to venerate the gods"
-msgstr "непочитание богов"
-
-#: exile_letter.lua
-msgid "failure to exercise one's duty"
-msgstr "неисполнение своего долга"
-
-#: exile_letter.lua
-msgid "fakery"
-msgstr "подделку"
-
-#: exile_letter.lua
-msgid "forgery"
-msgstr "подлог"
-
-#: exile_letter.lua
-msgid "forsaking our ancestors"
-msgstr "оставление наших предков"
-
-#: exile_letter.lua
-msgid "fraud"
-msgstr "мошенничество"
-
-#: exile_letter.lua
-msgid "gardening without a permit"
-msgstr "садоводство без разрешения"
-
-#: exile_letter.lua
-msgid "grave robbing"
-msgstr "ограбление могилы"
-
-#: exile_letter.lua
-msgid "gross vanity"
-msgstr "грубое тщеславие"
-
-#: exile_letter.lua
-msgid "harassment"
-msgstr "притеснение"
-
-#: exile_letter.lua
-msgid "her"
-msgstr "ее"
-
-#: exile_letter.lua
-msgid "heresy"
-msgstr "ересь"
-
-#: exile_letter.lua
-msgid "herself"
-msgstr "сама"
-
-#: exile_letter.lua
-msgid "him"
-msgstr "ему"
-
-#: exile_letter.lua
-msgid "himself"
-msgstr "сам"
-
-#: exile_letter.lua
-msgid "his"
-msgstr "его"
-
-#: exile_letter.lua
-msgid "hoarding food during famine"
-msgstr "запасение едой во время голода"
-
-#: exile_letter.lua
-msgid "impersonation of an official"
-msgstr "выдачу себя за официальное лицо"
-
-#: exile_letter.lua
-msgid "improper ambition"
-msgstr "неподобающее честолюбие"
-
-#: exile_letter.lua
-msgid "inciting violence"
-msgstr "подстрекательство к насилию"
-
-#: exile_letter.lua
-msgid "insulting our great leaders"
-msgstr "оскорбление наших великих лидеров"
-
-#: exile_letter.lua
-msgid "kidnapping"
-msgstr "похищение"
-
-#: exile_letter.lua
-msgid "leading an unauthorised military campaign"
-msgstr "ведение несанкционированной военной кампании"
-
-#: exile_letter.lua
-msgid "leading the youth astray"
-msgstr "сбивание молодежи с пути"
-
-#: exile_letter.lua
-msgid "marrying outside their caste"
-msgstr "женитьбу вне своей касты"
-
-#: exile_letter.lua
-msgid "mocking all that is good"
-msgstr "насмешку над всем хорошим"
-
-#: exile_letter.lua
-msgid "murder"
-msgstr "убийство"
-
-#: exile_letter.lua
-msgid "mutiny"
-msgstr "мятеж"
-
-#: exile_letter.lua
-msgid "persistent idiocy"
-msgstr "стойкий идиотизм"
-
-#: exile_letter.lua
-msgid "pickpocketing pious pilgrims"
-msgstr "грабеж благочестивых паломников"
-
-#: exile_letter.lua
-msgid "piracy absent a letter of marque"
-msgstr "пиратство, без каперского свидетельства"
-
-#: exile_letter.lua
-msgid "placing curses upon the innocent"
-msgstr "наложение проклятий на невинных"
-
-#: exile_letter.lua
-msgid "poaching on royal lands"
-msgstr "браконьерство на королевских землях"
-
-#: exile_letter.lua
-msgid "possession of stolen goods"
-msgstr "владение крадеными вещами"
-
-#: exile_letter.lua
-msgid "preaching foreign gods"
-msgstr "проповедь чужих богов"
-
-#: exile_letter.lua
-msgid "promoting belief in gravity"
-msgstr "пропаганда веры в гравитацию"
-
-#: exile_letter.lua
-msgid "questioning the gloriousness of our ways"
-msgstr "сомнение в прославленности наших путей"
-
-#: exile_letter.lua
-msgid "rabble rousing"
-msgstr "буйный разгул"
-
-#: exile_letter.lua
-msgid "racketeering"
-msgstr "рэкет"
-
-#: exile_letter.lua
-msgid "rebellion"
-msgstr "восстание"
-
-#: exile_letter.lua
-msgid "refusing to partake in the sacred rituals"
-msgstr "отказ от участия в священных ритуалах"
-
-#: exile_letter.lua
-msgid "regicide"
-msgstr "цареубийство"
-
-#: exile_letter.lua
-msgid "rejecting common sense"
-msgstr "отказ от здравого смысла"
-
-#: exile_letter.lua
-msgid "rioting"
-msgstr "бунт"
-
-#: exile_letter.lua
-msgid "robbery"
-msgstr "грабеж"
-
-#: exile_letter.lua
-msgid "sabotage"
-msgstr "саботаж"
-
-#: exile_letter.lua
-msgid "sedition"
-msgstr "мятеж"
-
-#: exile_letter.lua
-msgid "seeking banned knowledge"
-msgstr "поиск запретных знаний"
-
-#: exile_letter.lua
-msgid "shameful conduct"
-msgstr "постыдное поведение"
-
-#: exile_letter.lua
-msgid "shameless acts"
-msgstr "бесстыдные поступки"
-
-#: exile_letter.lua
-msgid "sharing secrets with foreign powers"
-msgstr "обмен секретами с иностранными державами"
-
-#: exile_letter.lua
-msgid "sinful living"
-msgstr "греховная жизнь"
-
-#: exile_letter.lua
-msgid "slander"
-msgstr "клевета"
-
-#: exile_letter.lua
-msgid "sleeping with unclean creatures"
-msgstr "сон с нечистыми существами"
-
-#: exile_letter.lua
-msgid "smuggling contraband"
-msgstr "доставку контрабанды"
-
-#: exile_letter.lua
-msgid "soliciting assassins to commit murder"
-msgstr "подстрекательство убийц к совершению убийства"
-
-#: exile_letter.lua
-msgid "sowing discord among the populace"
-msgstr "сеяние раздора среди населения"
-
-#: exile_letter.lua
-msgid "speaking a forbidden tongue"
-msgstr "разговоры на запрещенном языке"
-
-#: exile_letter.lua
-msgid "stealing livestock"
-msgstr "кражу скота"
-
-#: exile_letter.lua
-msgid "stealing priceless art"
-msgstr "кражу бесценных произведений искусства"
-
-#: exile_letter.lua
-msgid "stubborn foolishness"
-msgstr "упрямую глупость"
-
-#: exile_letter.lua
-msgid "subversion"
-msgstr "диверсию"
-
-#: exile_letter.lua
-msgid "subverting the course of justice"
-msgstr "подрыв правосудия"
-
-#: exile_letter.lua
-msgid "tax evasion"
-msgstr "уклонение от уплаты налогов"
-
-#: exile_letter.lua
-msgid "that of which we shall not speak"
-msgstr "то, о чем мы не будем говорить"
-
-#: exile_letter.lua
-msgid "touching the forbidden"
-msgstr "прикосновение к запретному"
-
-#: exile_letter.lua
-msgid "treachery"
-msgstr "предательство"
-
-#: exile_letter.lua
-msgid "treason"
-msgstr "измену"
-
-#: exile_letter.lua
-msgid "trespassing upon the tall tower"
-msgstr "вторжение в высокую башню"
-
-#: exile_letter.lua
-msgid "unspeakable acts"
-msgstr "невыразимые поступки"
-
-#: exile_letter.lua
-msgid "usurpation"
-msgstr "узурпацию"
-
-#: exile_letter.lua
-msgid "usury"
-msgstr "ростовщичество"
-
-#: exile_letter.lua
-msgid "vagabondage"
-msgstr "бродяжничество"
-
-#: exile_letter.lua
-msgid "vandalism"
-msgstr "вандализм"
-
-#: exile_letter.lua
-msgid "violating the chastity of the priesthood"
-msgstr "нарушение целомудрия священства"
-
-#: exile_letter.lua
-msgid "wickedness"
-msgstr "нечестие"
-
-#: exile_letter.lua
-msgid "willful sloth"
-msgstr "умышленную лень"
-
-#: exile_letter.lua
-msgid "witchcraft afflicting the fertility of our crops"
-msgstr "колдовство, нарушающее плодородие наших посевов"
 
 #: login.lua
 msgid ""
@@ -2535,24 +2535,16 @@ msgstr ""
 "\n"
 
 #: login.lua
-msgid "This command prints the login queue for all players."
-msgstr ""
-
-#: login.lua
 msgid "This command shows the current message of the day."
 msgstr "Эта команда показывает текущее сообщение дня."
+
+#: login.lua
+msgid "This command prints the login queue for all players."
+msgstr ""
 
 #: restart.lua
 msgid "@1 gave up the ghost."
 msgstr "@1 отказался от призрака."
-
-#: restart.lua
-msgid "Are you sure?"
-msgstr "Вы уверены?"
-
-#: restart.lua
-msgid "Give up on your current character without leaving a trace. Everything you hold will be lost. Have a new Exile appear in this world in their stead and try your hand at survival again."
-msgstr "Откажитесь от своего текущего персонажа, не оставив ни малейшего следа. Все, чем вы владеете, будет потеряно. Вместо них в этом мире появится новый Изгнанник, и вы сможете снова попробовать свои силы в выживании."
 
 #: restart.lua
 msgid "POP!"
@@ -2563,24 +2555,32 @@ msgid "Restart in: @1 seconds."
 msgstr "Перезапуск через: @1 секунд."
 
 #: restart.lua
-msgid "Restarting does not leave bones!"
-msgstr "Перезапуск не оставляет костей!"
-
-#: restart.lua
-msgid "This command is an alias for /restart. See there for further information."
-msgstr "Эта команда является псевдонимом команды /restart. Дополнительную информацию см. там."
+msgid "You've come to your senses and decided to keep trying"
+msgstr "Вы одумались и решили продолжить попытки."
 
 #: restart.lua
 msgid "You can't use this command more than once per 5 minutes."
 msgstr "Эту команду можно использовать не чаще одного раза в 5 минут."
 
 #: restart.lua
-msgid "You've come to your senses and decided to keep trying"
-msgstr "Вы одумались и решили продолжить попытки."
+msgid "Restarting does not leave bones!"
+msgstr "Перезапуск не оставляет костей!"
 
 #: restart.lua
 msgid "Your inventory will be deleted."
 msgstr "Ваш инвентарь будет удален."
+
+#: restart.lua
+msgid "Are you sure?"
+msgstr "Вы уверены?"
+
+#: restart.lua
+msgid "Give up on your current character without leaving a trace. Everything you hold will be lost. Have a new Exile appear in this world in their stead and try your hand at survival again."
+msgstr "Откажитесь от своего текущего персонажа, не оставив ни малейшего следа. Все, чем вы владеете, будет потеряно. Вместо них в этом мире появится новый Изгнанник, и вы сможете снова попробовать свои силы в выживании."
+
+#: restart.lua
+msgid "This command is an alias for /restart. See there for further information."
+msgstr "Эта команда является псевдонимом команды /restart. Дополнительную информацию см. там."
 
 #~ msgid "Herself"
 #~ msgstr "Сама"

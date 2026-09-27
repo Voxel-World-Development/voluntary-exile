@@ -13,385 +13,225 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.2.2\n"
 
-#: bio_gen.lua
-msgid ""
-"\n"
-" @1 and @2,\n"
-" @3 had lived @4 life,\n"
-" until one day @5 @6...."
-msgstr ""
-"\n"
-" @1 y @2,\n"
-" @3 había vivido @4 vida,\n"
-" hasta que un día @5 @6...."
+#: bio_gen.lua exile_letter.lua
+msgid "he"
+msgstr "el"
 
-#: bio_gen.lua
-msgid "Adventurous"
-msgstr "Aventurer@"
-
-#: bio_gen.lua
-msgid "Argumentative"
-msgstr "Contencios@"
-
-#: bio_gen.lua
-msgid "Calm"
-msgstr "Calmad@"
-
-#: bio_gen.lua
-msgid "Careless"
-msgstr "Descuidad@"
-
-#: bio_gen.lua
-msgid "Complacent"
-msgstr "Complaciente"
+#: bio_gen.lua exile_letter.lua
+msgid "she"
+msgstr "ella"
 
 #: bio_gen.lua
 msgid "Conventional"
 msgstr "Convencional"
 
 #: bio_gen.lua
-msgid "Critical"
-msgstr "Crític@"
-
-#: bio_gen.lua
-msgid "Cynical"
-msgstr "Cínic@"
-
-#: bio_gen.lua
-msgid "Disorganized"
-msgstr "Desorganizad@"
-
-#: bio_gen.lua
-msgid "Dutiful"
-msgstr "Obediente"
-
-#: bio_gen.lua
-msgid "Expressive"
-msgstr "Expresiv@"
-
-#: bio_gen.lua
-msgid "Goal-driven"
-msgstr "Orientad@ a objetivos"
-
-#: bio_gen.lua
-msgid "Good-natured"
-msgstr "Bondados@"
-
-#: bio_gen.lua
-msgid "Gregarious"
-msgstr "Gregari@"
-
-#: bio_gen.lua
-msgid "Gullible"
-msgstr "Crédul@"
-
-#: bio_gen.lua
-msgid "Imaginative"
-msgstr "Imaginativ@"
-
-#: bio_gen.lua
-msgid "Impulsive"
-msgstr "Impulsiv@"
-
-#: bio_gen.lua
-msgid "Moody"
-msgstr "Malhumorad@"
-
-#: bio_gen.lua
-msgid "Neurotic"
-msgstr "Neurótic@"
-
-#: bio_gen.lua
-msgid "Organized"
-msgstr "Organizad@"
-
-#: bio_gen.lua
-msgid "Outgoing"
-msgstr "Extrovertid@"
-
-#: bio_gen.lua
-msgid "Paranoid"
-msgstr "Paranoic@"
-
-#: bio_gen.lua
-msgid "Pleasant"
-msgstr "Agradable"
+msgid "Unconventional"
+msgstr "Poco convencional"
 
 #: bio_gen.lua
 msgid "Practical"
 msgstr "Práctic@"
 
 #: bio_gen.lua
-msgid "Precise"
-msgstr "Precis@"
-
-#: bio_gen.lua
-msgid "Quiet"
-msgstr "Callad@"
-
-#: bio_gen.lua
-msgid "Rebellious"
-msgstr "Rebelde"
-
-#: bio_gen.lua
-msgid "Reserved"
-msgstr "Reservad@"
-
-#: bio_gen.lua
-msgid "Self-satisfied"
-msgstr "Engreíd@"
-
-#: bio_gen.lua
-msgid "Shy"
-msgstr "Tímid@"
-
-#: bio_gen.lua
-msgid "Slapdash"
-msgstr "Chapucer@"
-
-#: bio_gen.lua
-msgid "Sociable"
-msgstr "Sociable"
-
-#: bio_gen.lua
-msgid "Soft-hearted"
-msgstr "Compasiv@"
-
-#: bio_gen.lua
-msgid "Steady"
-msgstr "Firme"
-
-#: bio_gen.lua
-msgid "Suspicious"
-msgstr "Suspicaz"
-
-#: bio_gen.lua
-msgid "Traditional"
-msgstr "Tradicional"
+msgid "Imaginative"
+msgstr "Imaginativ@"
 
 #: bio_gen.lua
 msgid "Unadventurous"
 msgstr "Poco aventurer@"
 
 #: bio_gen.lua
-msgid "Unconventional"
-msgstr "Poco convencional"
+msgid "Adventurous"
+msgstr "Aventurer@"
 
 #: bio_gen.lua
-msgid "Unstable"
-msgstr "Inestable"
+msgid "Traditional"
+msgstr "Tradicional"
+
+#: bio_gen.lua
+msgid "Rebellious"
+msgstr "Rebelde"
+
+#: bio_gen.lua
+msgid "Organized"
+msgstr "Organizad@"
+
+#: bio_gen.lua
+msgid "Disorganized"
+msgstr "Desorganizad@"
+
+#: bio_gen.lua
+msgid "Goal-driven"
+msgstr "Orientad@ a objetivos"
+
+#: bio_gen.lua
+msgid "Impulsive"
+msgstr "Impulsiv@"
+
+#: bio_gen.lua
+msgid "Dutiful"
+msgstr "Obediente"
+
+#: bio_gen.lua
+msgid "Careless"
+msgstr "Descuidad@"
+
+#: bio_gen.lua
+msgid "Precise"
+msgstr "Precis@"
+
+#: bio_gen.lua
+msgid "Slapdash"
+msgstr "Chapucer@"
+
+#: bio_gen.lua
+msgid "Shy"
+msgstr "Tímid@"
+
+#: bio_gen.lua
+msgid "Gregarious"
+msgstr "Gregari@"
+
+#: bio_gen.lua
+msgid "Quiet"
+msgstr "Callad@"
+
+#: bio_gen.lua
+msgid "Outgoing"
+msgstr "Extrovertid@"
 
 #: bio_gen.lua
 msgid "Withdrawn"
 msgstr "Retraíd@"
 
 #: bio_gen.lua
-msgid "a boring"
-msgstr "una aburrida"
+msgid "Sociable"
+msgstr "Sociable"
 
 #: bio_gen.lua
-msgid "a comfortable"
-msgstr "una confortable"
+msgid "Reserved"
+msgstr "Reservad@"
 
 #: bio_gen.lua
-msgid "a communal"
-msgstr "una comunal"
+msgid "Expressive"
+msgstr "Expresiv@"
 
 #: bio_gen.lua
-msgid "a constricted"
-msgstr "una oprimida"
+msgid "Pleasant"
+msgstr "Agradable"
 
 #: bio_gen.lua
-msgid "a dissipated"
-msgstr "una disoluta"
+msgid "Argumentative"
+msgstr "Contencios@"
 
 #: bio_gen.lua
-msgid "a dissolute"
-msgstr "una depravada"
+msgid "Good-natured"
+msgstr "Bondados@"
 
 #: bio_gen.lua
-msgid "a dull"
-msgstr "una sosa"
+msgid "Critical"
+msgstr "Crític@"
 
 #: bio_gen.lua
-msgid "a family centred"
-msgstr "una familiar"
+msgid "Soft-hearted"
+msgstr "Compasiv@"
 
 #: bio_gen.lua
-msgid "a frustrated"
-msgstr "una frustrada"
+msgid "Suspicious"
+msgstr "Suspicaz"
 
 #: bio_gen.lua
-msgid "a good"
-msgstr "una buena"
+msgid "Gullible"
+msgstr "Crédul@"
 
 #: bio_gen.lua
-msgid "a happy"
-msgstr "una feliz"
+msgid "Cynical"
+msgstr "Cínic@"
 
 #: bio_gen.lua
-msgid "a hardworking"
-msgstr "una laboriosa"
+msgid "Calm"
+msgstr "Calmad@"
 
 #: bio_gen.lua
-msgid "a homely"
-msgstr "una hogareña"
+msgid "Neurotic"
+msgstr "Neurótic@"
 
 #: bio_gen.lua
-msgid "a humdrum"
-msgstr "una monótona"
+msgid "Steady"
+msgstr "Firme"
 
 #: bio_gen.lua
-msgid "a long-suffering"
-msgstr "una sufrida"
+msgid "Unstable"
+msgstr "Inestable"
 
 #: bio_gen.lua
-msgid "a low-born"
-msgstr "una humilde"
+msgid "Self-satisfied"
+msgstr "Engreíd@"
 
 #: bio_gen.lua
-msgid "a mediocre"
-msgstr "una mediocre"
+msgid "Moody"
+msgstr "Malhumorad@"
 
 #: bio_gen.lua
-msgid "a misspent"
-msgstr "una malgastada"
+msgid "Complacent"
+msgstr "Complaciente"
 
 #: bio_gen.lua
-msgid "a mournful"
-msgstr "una epenada"
+msgid "Paranoid"
+msgstr "Paranoic@"
 
 #: bio_gen.lua
-msgid "a narrow-horizoned"
-msgstr "una intolerante"
+msgid "courageous"
+msgstr "valeros@"
 
 #: bio_gen.lua
-msgid "a normal"
-msgstr "una normal"
+msgid "temperate"
+msgstr "comedid@"
 
 #: bio_gen.lua
-msgid "a patriotic"
-msgstr "una patriótica"
+msgid "charitable"
+msgstr "caritativ@"
 
 #: bio_gen.lua
-msgid "a pleasant"
-msgstr "una placentera"
+msgid "extravagant"
+msgstr "extravagante"
 
 #: bio_gen.lua
-msgid "a restricted"
-msgstr "una restringida"
+msgid "magnanimous"
+msgstr "magnánim@"
 
 #: bio_gen.lua
-msgid "a satisfied"
-msgstr "una satisfecha"
+msgid "patient"
+msgstr "paciente"
 
 #: bio_gen.lua
-msgid "a self-centred"
-msgstr "una egoísta"
+msgid "honest"
+msgstr "honest@"
 
 #: bio_gen.lua
-msgid "a selfless"
-msgstr "una abnegada"
+msgid "witty"
+msgstr "ingenios@"
 
 #: bio_gen.lua
-msgid "a slave-like"
-msgstr "una esclavizada"
+msgid "friendly"
+msgstr "amistos@"
 
 #: bio_gen.lua
-msgid "a slothful"
-msgstr "una vaga"
+msgid "modest"
+msgstr "modest@"
 
 #: bio_gen.lua
-msgid "a soft"
-msgstr "una suave"
-
-#: bio_gen.lua
-msgid "a solitary"
-msgstr "una solitaria"
-
-#: bio_gen.lua
-msgid "a sorrowful"
-msgstr "una triste"
-
-#: bio_gen.lua
-msgid "a strange"
-msgstr "una extraña"
-
-#: bio_gen.lua
-msgid "a well respected"
-msgstr "una bien respetada"
+msgid "just"
+msgstr "just@"
 
 #: bio_gen.lua
 msgid "ambitious"
 msgstr "ambicios@"
 
 #: bio_gen.lua
-msgid "an aristocratic"
-msgstr "una aristocrática"
-
-#: bio_gen.lua
-msgid "an average"
-msgstr "una corriente"
-
-#: bio_gen.lua
-msgid "an easy"
-msgstr "una fácil"
-
-#: bio_gen.lua
-msgid "an eccentric"
-msgstr "una excéntrica"
-
-#: bio_gen.lua
-msgid "an empty"
-msgstr "una vacía"
-
-#: bio_gen.lua
-msgid "an enjoyable"
-msgstr "una agradable"
-
-#: bio_gen.lua
-msgid "an honorable"
-msgstr "una honorable"
-
-#: bio_gen.lua
-msgid "an indulgent"
-msgstr "una indulgente"
-
-#: bio_gen.lua
-msgid "an oddball"
-msgstr "una rara"
-
-#: bio_gen.lua
-msgid "an overburdened"
-msgstr "una sobrecargada"
-
-#: bio_gen.lua
-msgid "an uneventful"
-msgstr "una tranquila"
-
-#: bio_gen.lua
-msgid "an unfulfilling"
-msgstr "una insatisfactoria"
-
-#: bio_gen.lua
-msgid "an unremarkable"
-msgstr "una ordinaria"
-
-#: bio_gen.lua
-msgid "an upstanding"
-msgstr "una noble"
-
-#: bio_gen.lua
 msgid "assertive"
 msgstr "asertiv@"
-
-#: bio_gen.lua
-msgid "ate some odd beans"
-msgstr "comió unas judías extrañas"
-
-#: bio_gen.lua
-msgid "became obsessed"
-msgstr "se volvió obsesionad@"
 
 #: bio_gen.lua
 msgid "benevolent"
@@ -402,48 +242,24 @@ msgid "brave"
 msgstr "valiente"
 
 #: bio_gen.lua
-msgid "built a perpetual-motion machine"
-msgstr "creó una máquina de movimiento perpetuo"
-
-#: bio_gen.lua
-msgid "bungled a sure thing"
-msgstr "arruinó una apuesta segura"
-
-#: bio_gen.lua
 msgid "caring"
 msgstr "generos@"
-
-#: bio_gen.lua
-msgid "cautious"
-msgstr "precavid@"
-
-#: bio_gen.lua
-msgid "charitable"
-msgstr "caritativ@"
 
 #: bio_gen.lua
 msgid "chaste"
 msgstr "cast@"
 
 #: bio_gen.lua
-msgid "chose the wrong path"
-msgstr "eligió el camino equivocado"
+msgid "cautious"
+msgstr "precavid@"
 
 #: bio_gen.lua
-msgid "chose to live differently"
-msgstr "eligió vivir de forma diferente"
-
-#: bio_gen.lua
-msgid "comical"
-msgstr "cómic@"
+msgid "fastidious"
+msgstr "fastidios@"
 
 #: bio_gen.lua
 msgid "committed"
 msgstr "comprometid@"
-
-#: bio_gen.lua
-msgid "committed a simple indiscretion"
-msgstr "cometió una simple indiscreción"
 
 #: bio_gen.lua
 msgid "compassionate"
@@ -458,24 +274,12 @@ msgid "considerate"
 msgstr "considerad@"
 
 #: bio_gen.lua
-msgid "contemplative"
-msgstr "contemplativ@"
-
-#: bio_gen.lua
 msgid "contented"
 msgstr "satisfech@"
 
 #: bio_gen.lua
 msgid "cooperative"
 msgstr "cooperativ@"
-
-#: bio_gen.lua
-msgid "couldn't take it anymore"
-msgstr "no pudo aguantarlo más"
-
-#: bio_gen.lua
-msgid "courageous"
-msgstr "valeros@"
 
 #: bio_gen.lua
 msgid "courteous"
@@ -488,14 +292,6 @@ msgstr "creativ@"
 #: bio_gen.lua
 msgid "curious"
 msgstr "curios@"
-
-#: bio_gen.lua
-msgid "decided love was dead"
-msgstr "decidió que el amor había muerto"
-
-#: bio_gen.lua
-msgid "decided not live that way anymore"
-msgstr "decidió no seguir viviendo así"
 
 #: bio_gen.lua
 msgid "defiant"
@@ -514,18 +310,6 @@ msgid "devoted"
 msgstr "devot@"
 
 #: bio_gen.lua
-msgid "did what it took to feed the family"
-msgstr "hizo lo necesario para alimentar a la familia"
-
-#: bio_gen.lua
-msgid "did what needed to be done"
-msgstr "hizo lo que tenía que hacer"
-
-#: bio_gen.lua
-msgid "dignified"
-msgstr "dign@"
-
-#: bio_gen.lua
 msgid "diligent"
 msgstr "diligente"
 
@@ -534,24 +318,12 @@ msgid "discerning"
 msgstr "exigente"
 
 #: bio_gen.lua
-msgid "disciplined"
-msgstr "disciplinad@"
-
-#: bio_gen.lua
-msgid "discovered a great passion"
-msgstr "descubrió una gran pasión"
-
-#: bio_gen.lua
-msgid "discovered a long-lost relative"
-msgstr "descubrió a un pariente perdido"
-
-#: bio_gen.lua
-msgid "discovered a secret chamber"
-msgstr "descubrió una cámara secreta"
-
-#: bio_gen.lua
 msgid "discrete"
 msgstr "discret@"
+
+#: bio_gen.lua
+msgid "disciplined"
+msgstr "disciplinad@"
 
 #: bio_gen.lua
 msgid "eloquent"
@@ -562,40 +334,12 @@ msgid "empathic"
 msgstr "empátic@"
 
 #: bio_gen.lua
-msgid "ended up on the wrong side of history"
-msgstr "terminó en el lado equivocado de la historia"
-
-#: bio_gen.lua
 msgid "enthusiastic"
 msgstr "entusiasta"
 
 #: bio_gen.lua
-msgid "extravagant"
-msgstr "extravagante"
-
-#: bio_gen.lua
 msgid "faithful"
 msgstr "fiel"
-
-#: bio_gen.lua
-msgid "fastidious"
-msgstr "fastidios@"
-
-#: bio_gen.lua
-msgid "fell in love"
-msgstr "se enamoró"
-
-#: bio_gen.lua
-msgid "fell into despair"
-msgstr "cayó en la desesperación"
-
-#: bio_gen.lua
-msgid "fell on hard times"
-msgstr "pasó por momentos difíciles"
-
-#: bio_gen.lua
-msgid "felt like the world didn't care"
-msgstr "sentía que al mundo no le importaba"
 
 #: bio_gen.lua
 msgid "flexible"
@@ -606,72 +350,24 @@ msgid "focused"
 msgstr "enfocad@"
 
 #: bio_gen.lua
-msgid "followed bad advice"
-msgstr "siguió un mal consejo"
+msgid "tolerant"
+msgstr "tolerante"
 
 #: bio_gen.lua
 msgid "forgiving"
 msgstr "indulgente"
 
 #: bio_gen.lua
-msgid "fought for justice"
-msgstr "luchó por la justicia"
-
-#: bio_gen.lua
-msgid "found a bird that could predict the future"
-msgstr "encontró un pájaro clarividente"
-
-#: bio_gen.lua
-msgid "found a new way to make a living"
-msgstr "encontró una nueva forma de ganarse la vida"
-
-#: bio_gen.lua
-msgid "found a source of great joy"
-msgstr "encontró un motivo de gran alegría"
-
-#: bio_gen.lua
-msgid "friendly"
-msgstr "amistos@"
+msgid "strong"
+msgstr "fuerte"
 
 #: bio_gen.lua
 msgid "frugal"
 msgstr "frugal"
 
 #: bio_gen.lua
-msgid "gave in to temptation"
-msgstr "cedió a la tentación"
-
-#: bio_gen.lua
-msgid "gave up everything for love"
-msgstr "lo dejó todo por amor"
-
-#: bio_gen.lua
 msgid "gentle"
 msgstr "gentil"
-
-#: bio_gen.lua
-msgid "got caught"
-msgstr "fue atrapado"
-
-#: bio_gen.lua
-msgid "got caught up in someone else's mess"
-msgstr "se vio envuelto en el lío de otra persona"
-
-#: bio_gen.lua
-msgid "got in too deep"
-msgstr "se metió en un lío"
-
-#: bio_gen.lua
-msgid "got involved with a travelling magician"
-msgstr "salió con un mago ambulante"
-
-#: bio_gen.lua
-msgid "got mixed up in a love triangle"
-msgstr "acabó en un triángulo amoroso"
-
-#: bio_gen.lua
-msgid "got snitched on"
-msgstr "fue delatado"
 
 #: bio_gen.lua
 msgid "graceful"
@@ -682,52 +378,8 @@ msgid "grateful"
 msgstr "agradecid@"
 
 #: bio_gen.lua
-msgid "had a daughter"
-msgstr "tuvo una hija"
-
-#: bio_gen.lua
-msgid "had a dream that explained everything"
-msgstr "tuvo un sueño que lo explicaba todo"
-
-#: bio_gen.lua
-msgid "had a great idea"
-msgstr "tuvo una gran idea"
-
-#: bio_gen.lua
-msgid "had a momentary lapse of judgement"
-msgstr "tuvo un lapsus momentáneo de juicio"
-
-#: bio_gen.lua
-msgid "had a son"
-msgstr "tuvo un hijo"
-
-#: bio_gen.lua
-msgid "had an accident"
-msgstr "tuvo un accidente"
-
-#: bio_gen.lua
-msgid "had an affair"
-msgstr "tuvo un lío amoroso"
-
-#: bio_gen.lua
-msgid "had an epiphany"
-msgstr "tuvo una revelación"
-
-#: bio_gen.lua
-msgid "had too much to drink"
-msgstr "bebió demasiado"
-
-#: bio_gen.lua exile_letter.lua
-msgid "he"
-msgstr "el"
-
-#: bio_gen.lua
 msgid "helpful"
 msgstr "útil"
-
-#: bio_gen.lua
-msgid "honest"
-msgstr "honest@"
 
 #: bio_gen.lua
 msgid "honorable"
@@ -742,8 +394,16 @@ msgid "humble"
 msgstr "humilde"
 
 #: bio_gen.lua
+msgid "comical"
+msgstr "cómic@"
+
+#: bio_gen.lua
 msgid "idealistic"
 msgstr "idealista"
+
+#: bio_gen.lua
+msgid "virtuous"
+msgstr "virtuos@"
 
 #: bio_gen.lua
 msgid "impartial"
@@ -762,36 +422,12 @@ msgid "joyful"
 msgstr "alegre"
 
 #: bio_gen.lua
-msgid "just"
-msgstr "just@"
-
-#: bio_gen.lua
 msgid "kind"
 msgstr "amable"
 
 #: bio_gen.lua
 msgid "knowledgeable"
 msgstr "erudit@"
-
-#: bio_gen.lua
-msgid "lashed out"
-msgstr "malgastó el dinero"
-
-#: bio_gen.lua
-msgid "learned the meaning of life"
-msgstr "aprendió el significado de la vida"
-
-#: bio_gen.lua
-msgid "learned the truth too late"
-msgstr "aprendió la verdad demasiado tarde"
-
-#: bio_gen.lua
-msgid "lost all hope"
-msgstr "perdió toda la esperanza"
-
-#: bio_gen.lua
-msgid "lost control"
-msgstr "perdió el control"
 
 #: bio_gen.lua
 msgid "loving"
@@ -802,60 +438,20 @@ msgid "loyal"
 msgstr "leal"
 
 #: bio_gen.lua
-msgid "made a bad bargain"
-msgstr "hizo un mal negocio"
+msgid "noble"
+msgstr "noble"
 
 #: bio_gen.lua
-msgid "made a deal with the wrong people"
-msgstr "hizo un trato con la gente equivocada"
-
-#: bio_gen.lua
-msgid "made a few minor changes"
-msgstr "hizo algunos pequeños cambios"
-
-#: bio_gen.lua
-msgid "made one bad decision"
-msgstr "tomó una mala decisión"
-
-#: bio_gen.lua
-msgid "magnanimous"
-msgstr "magnánim@"
+msgid "dignified"
+msgstr "dign@"
 
 #: bio_gen.lua
 msgid "merciful"
 msgstr "compasiv@"
 
 #: bio_gen.lua
-msgid "met a man with two heads"
-msgstr "conoció a un hombre con dos cabezas"
-
-#: bio_gen.lua
-msgid "misjudged the situation entirely"
-msgstr "juzgó la situación completamente mal"
-
-#: bio_gen.lua
 msgid "moderate"
 msgstr "moderad@"
-
-#: bio_gen.lua
-msgid "modest"
-msgstr "modest@"
-
-#: bio_gen.lua
-msgid "noble"
-msgstr "noble"
-
-#: bio_gen.lua
-msgid "offended a powerful man"
-msgstr "ofendió a un hombre poderoso"
-
-#: bio_gen.lua
-msgid "offended a powerful woman"
-msgstr "ofendió a una mujer poderosa"
-
-#: bio_gen.lua
-msgid "patient"
-msgstr "paciente"
 
 #: bio_gen.lua
 msgid "peaceful"
@@ -866,44 +462,12 @@ msgid "persistent"
 msgstr "persistente"
 
 #: bio_gen.lua
-msgid "picked a fight with the wrong people"
-msgstr "se peleó con la gente equivocada"
-
-#: bio_gen.lua
-msgid "picked the losing side"
-msgstr "eligió el bando perdedor"
-
-#: bio_gen.lua
-msgid "provoked the jealousy a rival"
-msgstr "provocó los celos de un rival"
-
-#: bio_gen.lua
 msgid "prudent"
 msgstr "prudente"
 
 #: bio_gen.lua
 msgid "purposeful"
 msgstr "determinad@"
-
-#: bio_gen.lua
-msgid "put everything toward the cause"
-msgstr "lo dió todo  por la causa"
-
-#: bio_gen.lua
-msgid "raged against the machine"
-msgstr "se enfureció contra la máquina"
-
-#: bio_gen.lua
-msgid "received a vision from the other side"
-msgstr "recibió una visión desde el otro lado"
-
-#: bio_gen.lua
-msgid "refused to conform"
-msgstr "se negó a conformarse"
-
-#: bio_gen.lua
-msgid "refused to hide anymore"
-msgstr "se negó a seguir escondid@"
 
 #: bio_gen.lua
 msgid "reliable"
@@ -934,26 +498,6 @@ msgid "righteous"
 msgstr "correct@"
 
 #: bio_gen.lua
-msgid "rose up against the oppressor"
-msgstr "se alzó contra la opresión"
-
-#: bio_gen.lua
-msgid "said one wrong thing"
-msgstr "dijo algo inapropiado"
-
-#: bio_gen.lua
-msgid "saw a fantastic opportunity"
-msgstr "vió una oportunidad fantástica"
-
-#: bio_gen.lua
-msgid "saw a ghost"
-msgstr "vió un fantasma"
-
-#: bio_gen.lua
-msgid "saw things others did not see"
-msgstr "vio cosas que los otros no vieron"
-
-#: bio_gen.lua
 msgid "selfless"
 msgstr "altruista"
 
@@ -961,89 +505,33 @@ msgstr "altruista"
 msgid "sensitive"
 msgstr "susceptible"
 
-#: bio_gen.lua exile_letter.lua
-msgid "she"
-msgstr "ella"
+#: bio_gen.lua
+msgid "contemplative"
+msgstr "contemplativ@"
 
 #: bio_gen.lua
 msgid "sincere"
 msgstr "sincer@"
 
 #: bio_gen.lua
-msgid "snapped"
-msgstr "se quebró"
-
-#: bio_gen.lua
 msgid "sober"
 msgstr "sobri@"
-
-#: bio_gen.lua
-msgid "sold out and got swindled"
-msgstr "vendió todo y fue estafad@"
-
-#: bio_gen.lua
-msgid "spoke truth to power"
-msgstr "dijo la verdad al poder"
 
 #: bio_gen.lua
 msgid "spontaneous"
 msgstr "espontáne@"
 
 #: bio_gen.lua
-msgid "started something too big"
-msgstr "empezó algo demasiado grande"
-
-#: bio_gen.lua
 msgid "steadfast"
 msgstr "inquebrantable"
-
-#: bio_gen.lua
-msgid "stood up for the truth"
-msgstr "defendió la verdad"
-
-#: bio_gen.lua
-msgid "strong"
-msgstr "fuerte"
 
 #: bio_gen.lua
 msgid "tactful"
 msgstr "cautelos@"
 
 #: bio_gen.lua
-msgid "temperate"
-msgstr "comedid@"
-
-#: bio_gen.lua
-msgid "thought life needed shaking up"
-msgstr "pensó que la vida necesitaba un cambio"
-
-#: bio_gen.lua
-msgid "thought no one would notice"
-msgstr "pensó que nadie se daría cuenta"
-
-#: bio_gen.lua
 msgid "thrifty"
 msgstr "frugal"
-
-#: bio_gen.lua
-msgid "tolerant"
-msgstr "tolerante"
-
-#: bio_gen.lua
-msgid "took a chance to grab power"
-msgstr "aprovechó la oportunidad para hacerse con el poder"
-
-#: bio_gen.lua
-msgid "took a gamble"
-msgstr "tomó un riesgo"
-
-#: bio_gen.lua
-msgid "took a stand"
-msgstr "se posicionó"
-
-#: bio_gen.lua
-msgid "took up a new hobby"
-msgstr "empezó un nuevo pasatiempo"
 
 #: bio_gen.lua
 msgid "tough"
@@ -1052,10 +540,6 @@ msgstr "resistente"
 #: bio_gen.lua
 msgid "tranquil"
 msgstr "tranquil@"
-
-#: bio_gen.lua
-msgid "tried to learn the flute"
-msgstr "intentó aprender la flauta"
 
 #: bio_gen.lua
 msgid "trusting"
@@ -1074,56 +558,588 @@ msgid "vigorous"
 msgstr "vigoros@"
 
 #: bio_gen.lua
-msgid "virtuous"
-msgstr "virtuos@"
+msgid "wise"
+msgstr "sabi@"
 
 #: bio_gen.lua
-msgid "was disgusted by life"
-msgstr "le repugnaba la vida"
+msgid "zealous"
+msgstr "entusiasta"
 
 #: bio_gen.lua
-msgid "was given a secret map"
-msgstr "recibió un mapa secreto"
+msgid "a good"
+msgstr "una buena"
 
 #: bio_gen.lua
-msgid "was imprisoned on false charges"
-msgstr "fue encarcelado por cargos falsos"
+msgid "a happy"
+msgstr "una feliz"
 
 #: bio_gen.lua
-msgid "was just passing by, when"
-msgstr "estaba de paso, cuando"
+msgid "a pleasant"
+msgstr "una placentera"
+
+#: bio_gen.lua
+msgid "an enjoyable"
+msgstr "una agradable"
+
+#: bio_gen.lua
+msgid "a boring"
+msgstr "una aburrida"
+
+#: bio_gen.lua
+msgid "an uneventful"
+msgstr "una tranquila"
+
+#: bio_gen.lua
+msgid "a mediocre"
+msgstr "una mediocre"
+
+#: bio_gen.lua
+msgid "a dull"
+msgstr "una sosa"
+
+#: bio_gen.lua
+msgid "a humdrum"
+msgstr "una monótona"
+
+#: bio_gen.lua
+msgid "a comfortable"
+msgstr "una confortable"
+
+#: bio_gen.lua
+msgid "a satisfied"
+msgstr "una satisfecha"
+
+#: bio_gen.lua
+msgid "a soft"
+msgstr "una suave"
+
+#: bio_gen.lua
+msgid "an easy"
+msgstr "una fácil"
+
+#: bio_gen.lua
+msgid "a normal"
+msgstr "una normal"
+
+#: bio_gen.lua
+msgid "an average"
+msgstr "una corriente"
+
+#: bio_gen.lua
+msgid "an unremarkable"
+msgstr "una ordinaria"
+
+#: bio_gen.lua
+msgid "a restricted"
+msgstr "una restringida"
+
+#: bio_gen.lua
+msgid "a narrow-horizoned"
+msgstr "una intolerante"
+
+#: bio_gen.lua
+msgid "a homely"
+msgstr "una hogareña"
+
+#: bio_gen.lua
+msgid "a constricted"
+msgstr "una oprimida"
+
+#: bio_gen.lua
+msgid "a frustrated"
+msgstr "una frustrada"
+
+#: bio_gen.lua
+msgid "an empty"
+msgstr "una vacía"
+
+#: bio_gen.lua
+msgid "an unfulfilling"
+msgstr "una insatisfactoria"
+
+#: bio_gen.lua
+msgid "a sorrowful"
+msgstr "una triste"
+
+#: bio_gen.lua
+msgid "a mournful"
+msgstr "una epenada"
+
+#: bio_gen.lua
+msgid "a long-suffering"
+msgstr "una sufrida"
+
+#: bio_gen.lua
+msgid "an overburdened"
+msgstr "una sobrecargada"
+
+#: bio_gen.lua
+msgid "a hardworking"
+msgstr "una laboriosa"
+
+#: bio_gen.lua
+msgid "a slave-like"
+msgstr "una esclavizada"
+
+#: bio_gen.lua
+msgid "a family centred"
+msgstr "una familiar"
+
+#: bio_gen.lua
+msgid "a communal"
+msgstr "una comunal"
+
+#: bio_gen.lua
+msgid "a self-centred"
+msgstr "una egoísta"
+
+#: bio_gen.lua
+msgid "a selfless"
+msgstr "una abnegada"
+
+#: bio_gen.lua
+msgid "a solitary"
+msgstr "una solitaria"
+
+#: bio_gen.lua
+msgid "a low-born"
+msgstr "una humilde"
+
+#: bio_gen.lua
+msgid "an aristocratic"
+msgstr "una aristocrática"
+
+#: bio_gen.lua
+msgid "a well respected"
+msgstr "una bien respetada"
+
+#: bio_gen.lua
+msgid "an upstanding"
+msgstr "una noble"
+
+#: bio_gen.lua
+msgid "a patriotic"
+msgstr "una patriótica"
+
+#: bio_gen.lua
+msgid "an honorable"
+msgstr "una honorable"
+
+#: bio_gen.lua
+msgid "a dissipated"
+msgstr "una disoluta"
+
+#: bio_gen.lua
+msgid "a dissolute"
+msgstr "una depravada"
+
+#: bio_gen.lua
+msgid "a slothful"
+msgstr "una vaga"
+
+#: bio_gen.lua
+msgid "an indulgent"
+msgstr "una indulgente"
+
+#: bio_gen.lua
+msgid "a misspent"
+msgstr "una malgastada"
+
+#: bio_gen.lua
+msgid "an eccentric"
+msgstr "una excéntrica"
+
+#: bio_gen.lua
+msgid "an oddball"
+msgstr "una rara"
+
+#: bio_gen.lua
+msgid "a strange"
+msgstr "una extraña"
+
+#: bio_gen.lua
+msgid "made a bad bargain"
+msgstr "hizo un mal negocio"
+
+#: bio_gen.lua
+msgid "made a deal with the wrong people"
+msgstr "hizo un trato con la gente equivocada"
+
+#: bio_gen.lua
+msgid "sold out and got swindled"
+msgstr "vendió todo y fue estafad@"
 
 #: bio_gen.lua
 msgid "was made an offer too good to be true"
 msgstr "recibió una oferta demasiado buena para ser verdad"
 
 #: bio_gen.lua
-msgid "was mistaken for someone else"
-msgstr "fue confundido con otra persona"
+msgid "saw a fantastic opportunity"
+msgstr "vió una oportunidad fantástica"
 
 #: bio_gen.lua
-msgid "was persecuted by the intolerant"
-msgstr "fue perseguid@ por los intolerantes"
+msgid "took a gamble"
+msgstr "tomó un riesgo"
+
+#: bio_gen.lua
+msgid "found a new way to make a living"
+msgstr "encontró una nueva forma de ganarse la vida"
+
+#: bio_gen.lua
+msgid "lost all hope"
+msgstr "perdió toda la esperanza"
+
+#: bio_gen.lua
+msgid "fell into despair"
+msgstr "cayó en la desesperación"
+
+#: bio_gen.lua
+msgid "discovered a great passion"
+msgstr "descubrió una gran pasión"
+
+#: bio_gen.lua
+msgid "found a source of great joy"
+msgstr "encontró un motivo de gran alegría"
 
 #: bio_gen.lua
 msgid "was provoked to anger"
 msgstr "fue incitad@ al odio"
 
 #: bio_gen.lua
-msgid "wise"
-msgstr "sabi@"
+msgid "lashed out"
+msgstr "malgastó el dinero"
+
+#: bio_gen.lua
+msgid "snapped"
+msgstr "se quebró"
+
+#: bio_gen.lua
+msgid "couldn't take it anymore"
+msgstr "no pudo aguantarlo más"
+
+#: bio_gen.lua
+msgid "decided love was dead"
+msgstr "decidió que el amor había muerto"
+
+#: bio_gen.lua
+msgid "felt like the world didn't care"
+msgstr "sentía que al mundo no le importaba"
+
+#: bio_gen.lua
+msgid "was disgusted by life"
+msgstr "le repugnaba la vida"
+
+#: bio_gen.lua
+msgid "became obsessed"
+msgstr "se volvió obsesionad@"
+
+#: bio_gen.lua
+msgid "stood up for the truth"
+msgstr "defendió la verdad"
+
+#: bio_gen.lua
+msgid "spoke truth to power"
+msgstr "dijo la verdad al poder"
+
+#: bio_gen.lua
+msgid "took a stand"
+msgstr "se posicionó"
+
+#: bio_gen.lua
+msgid "picked a fight with the wrong people"
+msgstr "se peleó con la gente equivocada"
+
+#: bio_gen.lua
+msgid "raged against the machine"
+msgstr "se enfureció contra la máquina"
+
+#: bio_gen.lua
+msgid "fought for justice"
+msgstr "luchó por la justicia"
+
+#: bio_gen.lua
+msgid "put everything toward the cause"
+msgstr "lo dió todo  por la causa"
+
+#: bio_gen.lua
+msgid "rose up against the oppressor"
+msgstr "se alzó contra la opresión"
+
+#: bio_gen.lua
+msgid "was persecuted by the intolerant"
+msgstr "fue perseguid@ por los intolerantes"
+
+#: bio_gen.lua
+msgid "refused to conform"
+msgstr "se negó a conformarse"
+
+#: bio_gen.lua
+msgid "refused to hide anymore"
+msgstr "se negó a seguir escondid@"
+
+#: bio_gen.lua
+msgid "chose to live differently"
+msgstr "eligió vivir de forma diferente"
+
+#: bio_gen.lua
+msgid "saw things others did not see"
+msgstr "vio cosas que los otros no vieron"
+
+#: bio_gen.lua
+msgid "decided not live that way anymore"
+msgstr "decidió no seguir viviendo así"
+
+#: bio_gen.lua
+msgid "thought life needed shaking up"
+msgstr "pensó que la vida necesitaba un cambio"
+
+#: bio_gen.lua
+msgid "made a few minor changes"
+msgstr "hizo algunos pequeños cambios"
+
+#: bio_gen.lua
+msgid "had an epiphany"
+msgstr "tuvo una revelación"
+
+#: bio_gen.lua
+msgid "took up a new hobby"
+msgstr "empezó un nuevo pasatiempo"
+
+#: bio_gen.lua
+msgid "got in too deep"
+msgstr "se metió en un lío"
+
+#: bio_gen.lua
+msgid "chose the wrong path"
+msgstr "eligió el camino equivocado"
+
+#: bio_gen.lua
+msgid "thought no one would notice"
+msgstr "pensó que nadie se daría cuenta"
+
+#: bio_gen.lua
+msgid "got caught"
+msgstr "fue atrapado"
+
+#: bio_gen.lua
+msgid "got snitched on"
+msgstr "fue delatado"
+
+#: bio_gen.lua
+msgid "bungled a sure thing"
+msgstr "arruinó una apuesta segura"
+
+#: bio_gen.lua
+msgid "fell on hard times"
+msgstr "pasó por momentos difíciles"
+
+#: bio_gen.lua
+msgid "did what needed to be done"
+msgstr "hizo lo que tenía que hacer"
+
+#: bio_gen.lua
+msgid "did what it took to feed the family"
+msgstr "hizo lo necesario para alimentar a la familia"
+
+#: bio_gen.lua
+msgid "picked the losing side"
+msgstr "eligió el bando perdedor"
+
+#: bio_gen.lua
+msgid "took a chance to grab power"
+msgstr "aprovechó la oportunidad para hacerse con el poder"
+
+#: bio_gen.lua
+msgid "ended up on the wrong side of history"
+msgstr "terminó en el lado equivocado de la historia"
+
+#: bio_gen.lua
+msgid "offended a powerful man"
+msgstr "ofendió a un hombre poderoso"
+
+#: bio_gen.lua
+msgid "offended a powerful woman"
+msgstr "ofendió a una mujer poderosa"
+
+#: bio_gen.lua
+msgid "provoked the jealousy a rival"
+msgstr "provocó los celos de un rival"
+
+#: bio_gen.lua
+msgid "was just passing by, when"
+msgstr "estaba de paso, cuando"
+
+#: bio_gen.lua
+msgid "had an accident"
+msgstr "tuvo un accidente"
+
+#: bio_gen.lua
+msgid "was mistaken for someone else"
+msgstr "fue confundido con otra persona"
+
+#: bio_gen.lua
+msgid "was imprisoned on false charges"
+msgstr "fue encarcelado por cargos falsos"
+
+#: bio_gen.lua
+msgid "got caught up in someone else's mess"
+msgstr "se vio envuelto en el lío de otra persona"
 
 #: bio_gen.lua
 msgid "witnessed what was supposed to be a secret"
 msgstr "presenció lo que se suponía que era un secreto"
 
 #: bio_gen.lua
-msgid "witty"
-msgstr "ingenios@"
+msgid "made one bad decision"
+msgstr "tomó una mala decisión"
 
 #: bio_gen.lua
-msgid "zealous"
-msgstr "entusiasta"
+msgid "said one wrong thing"
+msgstr "dijo algo inapropiado"
+
+#: bio_gen.lua
+msgid "gave in to temptation"
+msgstr "cedió a la tentación"
+
+#: bio_gen.lua
+msgid "had a momentary lapse of judgement"
+msgstr "tuvo un lapsus momentáneo de juicio"
+
+#: bio_gen.lua
+msgid "started something too big"
+msgstr "empezó algo demasiado grande"
+
+#: bio_gen.lua
+msgid "lost control"
+msgstr "perdió el control"
+
+#: bio_gen.lua
+msgid "followed bad advice"
+msgstr "siguió un mal consejo"
+
+#: bio_gen.lua
+msgid "had too much to drink"
+msgstr "bebió demasiado"
+
+#: bio_gen.lua
+msgid "learned the truth too late"
+msgstr "aprendió la verdad demasiado tarde"
+
+#: bio_gen.lua
+msgid "committed a simple indiscretion"
+msgstr "cometió una simple indiscreción"
+
+#: bio_gen.lua
+msgid "had a great idea"
+msgstr "tuvo una gran idea"
+
+#: bio_gen.lua
+msgid "misjudged the situation entirely"
+msgstr "juzgó la situación completamente mal"
+
+#: bio_gen.lua
+msgid "fell in love"
+msgstr "se enamoró"
+
+#: bio_gen.lua
+msgid "had an affair"
+msgstr "tuvo un lío amoroso"
+
+#: bio_gen.lua
+msgid "gave up everything for love"
+msgstr "lo dejó todo por amor"
+
+#: bio_gen.lua
+msgid "had a son"
+msgstr "tuvo un hijo"
+
+#: bio_gen.lua
+msgid "had a daughter"
+msgstr "tuvo una hija"
+
+#: bio_gen.lua
+msgid "discovered a long-lost relative"
+msgstr "descubrió a un pariente perdido"
+
+#: bio_gen.lua
+msgid "got mixed up in a love triangle"
+msgstr "acabó en un triángulo amoroso"
+
+#: bio_gen.lua
+msgid "got involved with a travelling magician"
+msgstr "salió con un mago ambulante"
+
+#: bio_gen.lua
+msgid "met a man with two heads"
+msgstr "conoció a un hombre con dos cabezas"
+
+#: bio_gen.lua
+msgid "found a bird that could predict the future"
+msgstr "encontró un pájaro clarividente"
+
+#: bio_gen.lua
+msgid "ate some odd beans"
+msgstr "comió unas judías extrañas"
+
+#: bio_gen.lua
+msgid "tried to learn the flute"
+msgstr "intentó aprender la flauta"
+
+#: bio_gen.lua
+msgid "was given a secret map"
+msgstr "recibió un mapa secreto"
+
+#: bio_gen.lua
+msgid "discovered a secret chamber"
+msgstr "descubrió una cámara secreta"
+
+#: bio_gen.lua
+msgid "saw a ghost"
+msgstr "vió un fantasma"
+
+#: bio_gen.lua
+msgid "received a vision from the other side"
+msgstr "recibió una visión desde el otro lado"
+
+#: bio_gen.lua
+msgid "had a dream that explained everything"
+msgstr "tuvo un sueño que lo explicaba todo"
+
+#: bio_gen.lua
+msgid "built a perpetual-motion machine"
+msgstr "creó una máquina de movimiento perpetuo"
+
+#: bio_gen.lua
+msgid "learned the meaning of life"
+msgstr "aprendió el significado de la vida"
+
+#: bio_gen.lua
+msgid ""
+"\n"
+" @1 and @2,\n"
+" @3 had lived @4 life,\n"
+" until one day @5 @6...."
+msgstr ""
+"\n"
+" @1 y @2,\n"
+" @3 había vivido @4 vida,\n"
+" hasta que un día @5 @6...."
+
+#: char_tab.lua
+msgid "Health Effects"
+msgstr "Efectos en Salud"
+
+#: char_tab.lua
+msgid "Name"
+msgstr "Nombre"
+
+#: char_tab.lua
+msgid "Days Survived"
+msgstr "Días Sobrevividos"
+
+#: char_tab.lua
+msgid "Lives"
+msgstr "Vidas"
 
 #: char_tab.lua
 msgid "Biography"
@@ -1133,72 +1149,1076 @@ msgstr "Biografía"
 msgid "Character"
 msgstr "Personaje"
 
-#: char_tab.lua
-msgid "Days Survived"
-msgstr "Días Sobrevividos"
-
-#: char_tab.lua
-msgid "Health Effects"
-msgstr "Efectos en Salud"
-
-#: char_tab.lua
-msgid "Lives"
-msgstr "Vidas"
-
-#: char_tab.lua
-msgid "Name"
-msgstr "Nombre"
+#: exile_letter.lua
+msgid "King"
+msgstr "el Rey"
 
 #: exile_letter.lua
-msgid "@1 is cut off."
-msgstr "@1 está amputado."
+msgid "Queen"
+msgstr "la Reina"
 
 #: exile_letter.lua
-msgid "@1 is disowned."
-msgstr "@1 está desheredado."
+msgid "Emperor"
+msgstr "el Emperador"
 
 #: exile_letter.lua
-msgid "@1 is not fit for civilised lands."
-msgstr "@1 no es apto para vivir en tierras civilizadas."
+msgid "Empress"
+msgstr "la Emperatriz"
 
 #: exile_letter.lua
-msgid "@1 is proscribed."
-msgstr "@1 está proscrito."
+msgid "Exalted Ruler"
+msgstr "el Gobernante Exaltado"
 
 #: exile_letter.lua
-msgid "@1 life is forfeit."
-msgstr "@1 vida está perdida."
+msgid "Majestic Leader"
+msgstr "el Líder Majestuoso"
 
 #: exile_letter.lua
-msgid "@1 shall live so long as @2 deserves."
-msgstr "@1 vivirá tanto como @2 merece."
+msgid "High King"
+msgstr "el Gran Rey"
 
 #: exile_letter.lua
-msgid "Admirals"
-msgstr "los Almirantes"
+msgid "High Queen"
+msgstr "la Gran Reina"
 
 #: exile_letter.lua
-msgid "All Seeing Eye"
-msgstr "el ojo que todo lo ve"
+msgid "Nobles"
+msgstr "los Nobles"
 
 #: exile_letter.lua
-msgid "Alliance"
-msgstr "la Alianza"
+msgid "Lords"
+msgstr "los Señores"
 
 #: exile_letter.lua
-msgid "Ancient Curse"
-msgstr "la Maldición Ancestral"
+msgid "Duke"
+msgstr "el Duque"
 
 #: exile_letter.lua
-msgid "Ancient Exodus"
-msgstr "el Éxodo Ancestral"
+msgid "Duchess"
+msgstr "la Duquesa"
+
+#: exile_letter.lua
+msgid "Lord"
+msgstr "el Señor"
+
+#: exile_letter.lua
+msgid "Most Highly Exalted Supreme Ruler"
+msgstr "el Gobernante Supremo Exaltado"
+
+#: exile_letter.lua
+msgid "Great Leader"
+msgstr "el Gran Líder"
+
+#: exile_letter.lua
+msgid "Golden King"
+msgstr "el Rey Dorado"
+
+#: exile_letter.lua
+msgid "Jade Queen"
+msgstr "la Reina de Jade"
+
+#: exile_letter.lua
+msgid "Prince"
+msgstr "el Príncipe"
+
+#: exile_letter.lua
+msgid "Princess"
+msgstr "la Princesa"
+
+#: exile_letter.lua
+msgid "Regent"
+msgstr "el Regente"
+
+#: exile_letter.lua
+msgid "Dictator"
+msgstr "el Dictador"
+
+#: exile_letter.lua
+msgid "High Judge"
+msgstr "el Juez Supremo"
+
+#: exile_letter.lua
+msgid "Tribunal"
+msgstr "el Tribunal"
+
+#: exile_letter.lua
+msgid "Council"
+msgstr "el Consejo"
+
+#: exile_letter.lua
+msgid "Courts"
+msgstr "los Tribunales"
+
+#: exile_letter.lua
+msgid "Presidium"
+msgstr "el Presidio"
+
+#: exile_letter.lua
+msgid "Law Givers"
+msgstr "los Legisladores"
+
+#: exile_letter.lua
+msgid "King's Justice"
+msgstr "la Justicia del Rey"
+
+#: exile_letter.lua
+msgid "Sheriff"
+msgstr "el Alguacil"
+
+#: exile_letter.lua
+msgid "Exarch"
+msgstr "el Exarca"
+
+#: exile_letter.lua
+msgid "Prefect"
+msgstr "el Prefecto"
+
+#: exile_letter.lua
+msgid "Seneschal"
+msgstr "el Senescal"
+
+#: exile_letter.lua
+msgid "Brotherhood"
+msgstr "la Fraternidad"
+
+#: exile_letter.lua
+msgid "Sisterhood"
+msgstr "la Sororidad"
+
+#: exile_letter.lua
+msgid "High Priest"
+msgstr "el Sumo Sacerdote"
+
+#: exile_letter.lua
+msgid "High Priestess"
+msgstr "la Suma Sacerdotisa"
+
+#: exile_letter.lua
+msgid "Great Prophet"
+msgstr "la Gran Profeta"
 
 #: exile_letter.lua
 msgid "Anointed One"
 msgstr "el Ungido"
 
 #: exile_letter.lua
-msgid "Archanatus"
+msgid "God King"
+msgstr "el Rey Dios"
+
+#: exile_letter.lua
+msgid "Philosopher King"
+msgstr "el Rey Filósofo"
+
+#: exile_letter.lua
+msgid "Seers"
+msgstr "los Videntes"
+
+#: exile_letter.lua
+msgid "Sanctum"
+msgstr "el Santuario"
+
+#: exile_letter.lua
+msgid "Order"
+msgstr "la Orden"
+
+#: exile_letter.lua
+msgid "Monks"
+msgstr "los Monjes"
+
+#: exile_letter.lua
+msgid "Priests"
+msgstr "los Sacerdotes"
+
+#: exile_letter.lua
+msgid "Priestesses"
+msgstr "las Sacerdotisas"
+
+#: exile_letter.lua
+msgid "Enlightened Ones"
+msgstr "los Iluminados"
+
+#: exile_letter.lua
+msgid "Great Sage"
+msgstr "el Gran Sabio"
+
+#: exile_letter.lua
+msgid "Shaman"
+msgstr "el Chamán"
+
+#: exile_letter.lua
+msgid "Elders"
+msgstr "los Ancianos"
+
+#: exile_letter.lua
+msgid "Wise Ones"
+msgstr "los Sabios"
+
+#: exile_letter.lua
+msgid "Clan Council"
+msgstr "el Consejo del Clan"
+
+#: exile_letter.lua
+msgid "Tribal Chiefs"
+msgstr "los Jefes Tribajes"
+
+#: exile_letter.lua
+msgid "Great Chieftain"
+msgstr "el Gran Jefe"
+
+#: exile_letter.lua
+msgid "United Clans"
+msgstr "los Clanes Unidos"
+
+#: exile_letter.lua
+msgid "Wise Man"
+msgstr "el Hombre Sabio"
+
+#: exile_letter.lua
+msgid "Wise Woman"
+msgstr "la Mujer Sabia"
+
+#: exile_letter.lua
+msgid "Citizenry"
+msgstr "la Ciudadanía"
+
+#: exile_letter.lua
+msgid "People"
+msgstr "el Pueblo"
+
+#: exile_letter.lua
+msgid "Senate"
+msgstr "el Senado"
+
+#: exile_letter.lua
+msgid "Consul"
+msgstr "el Cónsul"
+
+#: exile_letter.lua
+msgid "Senators"
+msgstr "los Senadores"
+
+#: exile_letter.lua
+msgid "Assembly"
+msgstr "la Asamblea"
+
+#: exile_letter.lua
+msgid "Chief Minister"
+msgstr "el Primer Ministro"
+
+#: exile_letter.lua
+msgid "City State"
+msgstr "la Ciudad Estado"
+
+#: exile_letter.lua
+msgid "Empire"
+msgstr "el Imperio"
+
+#: exile_letter.lua
+msgid "Kingdom"
+msgstr "el Reino"
+
+#: exile_letter.lua
+msgid "Principality"
+msgstr "el Principado"
+
+#: exile_letter.lua
+msgid "Duchy"
+msgstr "el Ducado"
+
+#: exile_letter.lua
+msgid "Republic"
+msgstr "la República"
+
+#: exile_letter.lua
+msgid "League"
+msgstr "la Liga"
+
+#: exile_letter.lua
+msgid "Confederation"
+msgstr "la Confederación"
+
+#: exile_letter.lua
+msgid "Federation"
+msgstr "la Federación"
+
+#: exile_letter.lua
+msgid "Alliance"
+msgstr "la Alianza"
+
+#: exile_letter.lua
+msgid "Coalition"
+msgstr "la Coalición"
+
+#: exile_letter.lua
+msgid "Nation"
+msgstr "la Nación"
+
+#: exile_letter.lua
+msgid "Clan"
+msgstr "el Clan"
+
+#: exile_letter.lua
+msgid "Chiefdom"
+msgstr "la Jefatura"
+
+#: exile_letter.lua
+msgid "Tribe"
+msgstr "la Tribu"
+
+#: exile_letter.lua
+msgid "Monastic Order"
+msgstr "la Orden Monástica"
+
+#: exile_letter.lua
+msgid "Merchant Republic"
+msgstr "la República Mercante"
+
+#: exile_letter.lua
+msgid "Theocracy"
+msgstr "la Teocracia"
+
+#: exile_letter.lua
+msgid "Generals"
+msgstr "los Generales"
+
+#: exile_letter.lua
+msgid "Champion"
+msgstr "los Campeones"
+
+#: exile_letter.lua
+msgid "Mighty Warriors"
+msgstr "los Poderosos Guerreros"
+
+#: exile_letter.lua
+msgid "Admirals"
+msgstr "los Almirantes"
+
+#: exile_letter.lua
+msgid "Legion"
+msgstr "la Legión"
+
+#: exile_letter.lua
+msgid "Commander"
+msgstr "el Comandante"
+
+#: exile_letter.lua
+msgid "Commandant"
+msgstr "la Comandante"
+
+#: exile_letter.lua
+msgid "Warlord"
+msgstr "el Señor de la Guerra"
+
+#: exile_letter.lua
+msgid "Pirates"
+msgstr "los Piratas"
+
+#: exile_letter.lua
+msgid "Bandits"
+msgstr "los Bandidos"
+
+#: exile_letter.lua
+msgid "Company"
+msgstr "la Compañía"
+
+#: exile_letter.lua
+msgid "Horde"
+msgstr "la Horda"
+
+#: exile_letter.lua
+msgid "Liberators"
+msgstr "los Liberadores"
+
+#: exile_letter.lua
+msgid "Destroyers"
+msgstr "los Destructores"
+
+#: exile_letter.lua
+msgid "All Seeing Eye"
+msgstr "el ojo que todo lo ve"
+
+#: exile_letter.lua
+msgid "Old Children"
+msgstr "los Niños Ancestrales"
+
+#: exile_letter.lua
+msgid "Spectre"
+msgstr "el Espectro"
+
+#: exile_letter.lua
+msgid "Dragon King"
+msgstr "el Rey Dragón"
+
+#: exile_letter.lua
+msgid "Seven Hands"
+msgstr "las Siete Manos"
+
+#: exile_letter.lua
+msgid "Imperial Phlogistonist"
+msgstr "el Flogisto Imperial"
+
+#: exile_letter.lua
+msgid "Sacred Snake-god"
+msgstr "el Sagrado Rey Serpiente"
+
+#: exile_letter.lua
+msgid "Eternal Pyramid"
+msgstr "la Pirámide Eterna"
+
+#: exile_letter.lua
+msgid "Towering Tree"
+msgstr "el Árbol Imponente"
+
+#: exile_letter.lua
+msgid "Viridian Magister"
+msgstr "el Magister Viridiano"
+
+#: exile_letter.lua
+msgid "Thousand-tongued All-speaker"
+msgstr "El que habla todo y tiene mil lenguas"
+
+#: exile_letter.lua
+msgid "treason"
+msgstr "traición"
+
+#: exile_letter.lua
+msgid "betrayal"
+msgstr "deslealtad"
+
+#: exile_letter.lua
+msgid "murder"
+msgstr "asesinato"
+
+#: exile_letter.lua
+msgid "heresy"
+msgstr "sacrilegio"
+
+#: exile_letter.lua
+msgid "blasphemy"
+msgstr "blasfemia"
+
+#: exile_letter.lua
+msgid "regicide"
+msgstr "regicidio"
+
+#: exile_letter.lua
+msgid "conspiracy"
+msgstr "conspiración"
+
+#: exile_letter.lua
+msgid "kidnapping"
+msgstr "secuestro"
+
+#: exile_letter.lua
+msgid "corruption"
+msgstr "corrupción"
+
+#: exile_letter.lua
+msgid "abduction"
+msgstr "abducción"
+
+#: exile_letter.lua
+msgid "subversion"
+msgstr "subversión"
+
+#: exile_letter.lua
+msgid "mutiny"
+msgstr "motín"
+
+#: exile_letter.lua
+msgid "rebellion"
+msgstr "rebelión"
+
+#: exile_letter.lua
+msgid "usurpation"
+msgstr "usurpación"
+
+#: exile_letter.lua
+msgid "espionage"
+msgstr "espionage"
+
+#: exile_letter.lua
+msgid "sabotage"
+msgstr "sabotage"
+
+#: exile_letter.lua
+msgid "treachery"
+msgstr "alevosía"
+
+#: exile_letter.lua
+msgid "sedition"
+msgstr "sedición"
+
+#: exile_letter.lua
+msgid "leading the youth astray"
+msgstr "llevar a los jóvenes por mal camino"
+
+#: exile_letter.lua
+msgid "smuggling contraband"
+msgstr "traficar con contrabando"
+
+#: exile_letter.lua
+msgid "vagabondage"
+msgstr "vagabundeo"
+
+#: exile_letter.lua
+msgid "banditry"
+msgstr "bandolerismo"
+
+#: exile_letter.lua
+msgid "piracy absent a letter of marque"
+msgstr "piratería sin patente de corso"
+
+#: exile_letter.lua
+msgid "drunkenness"
+msgstr "embriaguez"
+
+#: exile_letter.lua
+msgid "sinful living"
+msgstr "vida pecaminosa"
+
+#: exile_letter.lua
+msgid "rabble rousing"
+msgstr "provocar un tumulto"
+
+#: exile_letter.lua
+msgid "inciting violence"
+msgstr "incitar a la violencia"
+
+#: exile_letter.lua
+msgid "unspeakable acts"
+msgstr "actos inpronunciables"
+
+#: exile_letter.lua
+msgid "that of which we shall not speak"
+msgstr "aquello de lo que no hablamos"
+
+#: exile_letter.lua
+msgid "endangering the survival of our people"
+msgstr "arriesgar la supervivencia de nuestra gente"
+
+#: exile_letter.lua
+msgid "causing the great tragedy that befell us"
+msgstr "causar la gran trajedia que nos azotó"
+
+#: exile_letter.lua
+msgid "refusing to partake in the sacred rituals"
+msgstr "negarse a participar en rituales sagrados"
+
+#: exile_letter.lua
+msgid "shameless acts"
+msgstr "actos desvergonzados"
+
+#: exile_letter.lua
+msgid "willful sloth"
+msgstr "pereza deliberada"
+
+#: exile_letter.lua
+msgid "preaching foreign gods"
+msgstr "predicar sobre dioses extranjeros"
+
+#: exile_letter.lua
+msgid "gross vanity"
+msgstr "vanidad desmedida"
+
+#: exile_letter.lua
+msgid "wickedness"
+msgstr "maldad"
+
+#: exile_letter.lua
+msgid "assassination of one who was high-born"
+msgstr "asesinar a un noble"
+
+#: exile_letter.lua
+msgid "sharing secrets with foreign powers"
+msgstr "compartir secretos con potencias extranjeras"
+
+#: exile_letter.lua
+msgid "black magic"
+msgstr "magia negra"
+
+#: exile_letter.lua
+msgid "witchcraft afflicting the fertility of our crops"
+msgstr "brujería que perjudica nuestras cosechas"
+
+#: exile_letter.lua
+msgid "placing curses upon the innocent"
+msgstr "maldecir a los inocentes"
+
+#: exile_letter.lua
+msgid "shameful conduct"
+msgstr "conducta vergonzosa"
+
+#: exile_letter.lua
+msgid "cowardice in the face of glory"
+msgstr "cobardía ante la gloria"
+
+#: exile_letter.lua
+msgid "tax evasion"
+msgstr "evasión fiscal"
+
+#: exile_letter.lua
+msgid "abusing their station for personal gain"
+msgstr "abuso de poder en beneficio personal"
+
+#: exile_letter.lua
+msgid "desecration of holy relics"
+msgstr "profanación de reliquias sagradas"
+
+#: exile_letter.lua
+msgid "subverting the course of justice"
+msgstr "subversión de la justicia"
+
+#: exile_letter.lua
+msgid "robbery"
+msgstr "robo"
+
+#: exile_letter.lua
+msgid "attempted murder"
+msgstr "intento de asesinato"
+
+#: exile_letter.lua
+msgid "grave robbing"
+msgstr "saqueo de tumbas"
+
+#: exile_letter.lua
+msgid "cruelty to animals"
+msgstr "crueldad animal"
+
+#: exile_letter.lua
+msgid "eating forbidden foods"
+msgstr "comer alimentos prohibidos"
+
+#: exile_letter.lua
+msgid "embezzlement"
+msgstr "malversación"
+
+#: exile_letter.lua
+msgid "questioning the gloriousness of our ways"
+msgstr "cuestionar la grandeza de nuestas formas"
+
+#: exile_letter.lua
+msgid "bearing false witness"
+msgstr "dar falso testimonio"
+
+#: exile_letter.lua
+msgid "deception of those who must be obeyed"
+msgstr "engañar a quienes deben ser obedecidos"
+
+#: exile_letter.lua
+msgid "fraud"
+msgstr "fraude"
+
+#: exile_letter.lua
+msgid "fakery"
+msgstr "falsificación"
+
+#: exile_letter.lua
+msgid "consorting with disreputables"
+msgstr "relacionarse con personas de mala fama"
+
+#: exile_letter.lua
+msgid "trespassing upon the tall tower"
+msgstr "acceder a la torre alta"
+
+#: exile_letter.lua
+msgid "poaching on royal lands"
+msgstr "caza furtiva en tierras reales"
+
+#: exile_letter.lua
+msgid "impersonation of an official"
+msgstr "suplantar la identidad de un funcionario"
+
+#: exile_letter.lua
+msgid "insulting our great leaders"
+msgstr "insultar a nuestros grandes líderes"
+
+#: exile_letter.lua
+msgid "disobedience toward rightful authority"
+msgstr "desobediencia a la autoridad legítima"
+
+#: exile_letter.lua
+msgid "dealing in harmful potions"
+msgstr "comerciar con pociones dañinas"
+
+#: exile_letter.lua
+msgid "pickpocketing pious pilgrims"
+msgstr "robar carteras de peregrinos piadosos"
+
+#: exile_letter.lua
+msgid "possession of stolen goods"
+msgstr "posesión de bienes robados"
+
+#: exile_letter.lua
+msgid "rioting"
+msgstr "disturbios"
+
+#: exile_letter.lua
+msgid "racketeering"
+msgstr "extorsión"
+
+#: exile_letter.lua
+msgid "arson"
+msgstr "piromanía"
+
+#: exile_letter.lua
+msgid "soliciting assassins to commit murder"
+msgstr "solicitar asesinatos a sicarios"
+
+#: exile_letter.lua
+msgid "stealing livestock"
+msgstr "robar ganado"
+
+#: exile_letter.lua
+msgid "usury"
+msgstr "usura"
+
+#: exile_letter.lua
+msgid "aspirations to tyranny"
+msgstr "aspiraciones a tiranía"
+
+#: exile_letter.lua
+msgid "improper ambition"
+msgstr "ambición impropia"
+
+#: exile_letter.lua
+msgid "failing to venerate the gods"
+msgstr "no venerar a los dioses"
+
+#: exile_letter.lua
+msgid "vandalism"
+msgstr "vandalismo"
+
+#: exile_letter.lua
+msgid "abidingly uncouth comportment"
+msgstr "comportamiento persistentemente grosero"
+
+#: exile_letter.lua
+msgid "adopting barbarian customs"
+msgstr "adoptar costumbres bárbaras"
+
+#: exile_letter.lua
+msgid "speaking a forbidden tongue"
+msgstr "hablar una lengua prohibida"
+
+#: exile_letter.lua
+msgid "harassment"
+msgstr "acoso"
+
+#: exile_letter.lua
+msgid "forgery"
+msgstr "falsificación"
+
+#: exile_letter.lua
+msgid "bribery"
+msgstr "soborno"
+
+#: exile_letter.lua
+msgid "forsaking our ancestors"
+msgstr "abandonar a nuestros antepasados"
+
+#: exile_letter.lua
+msgid "mocking all that is good"
+msgstr "burlarse de todo lo bueno"
+
+#: exile_letter.lua
+msgid "stubborn foolishness"
+msgstr "obstinación insensata"
+
+#: exile_letter.lua
+msgid "persistent idiocy"
+msgstr "idiotez persistente"
+
+#: exile_letter.lua
+msgid "failure to exercise one's duty"
+msgstr "incumplimiento del deber"
+
+#: exile_letter.lua
+msgid "disregard of honor"
+msgstr "desprecio por el honor"
+
+#: exile_letter.lua
+msgid "breaking the faith"
+msgstr "quebrantar la fe"
+
+#: exile_letter.lua
+msgid "touching the forbidden"
+msgstr "tocar lo prohibido"
+
+#: exile_letter.lua
+msgid "seeking banned knowledge"
+msgstr "buscar conocimiento prohibido"
+
+#: exile_letter.lua
+msgid "slander"
+msgstr "calumnia"
+
+#: exile_letter.lua
+msgid "rejecting common sense"
+msgstr "rechazar el sentido común"
+
+#: exile_letter.lua
+msgid "failing to appear for military service"
+msgstr "no presentarse al servicio militar"
+
+#: exile_letter.lua
+msgid "hoarding food during famine"
+msgstr "acaparar alimentos durante una hambruna"
+
+#: exile_letter.lua
+msgid "befouling the good reputation of our people"
+msgstr "manchar la buena reputación de nuestra gente"
+
+#: exile_letter.lua
+msgid "sowing discord among the populace"
+msgstr "sembrar discordia entre la población"
+
+#: exile_letter.lua
+msgid "sleeping with unclean creatures"
+msgstr "acostarse con criaturas impuras"
+
+#: exile_letter.lua
+msgid "violating the chastity of the priesthood"
+msgstr "violar la castidad del sacerdocio"
+
+#: exile_letter.lua
+msgid "marrying outside their caste"
+msgstr "casarse fuera de su casta"
+
+#: exile_letter.lua
+msgid "cheating at dice"
+msgstr "hacer trampas a los dados"
+
+#: exile_letter.lua
+msgid "gardening without a permit"
+msgstr "jardinería sin permiso"
+
+#: exile_letter.lua
+msgid "stealing priceless art"
+msgstr "robar arte invaluable"
+
+#: exile_letter.lua
+msgid "aiding an adulterous princess"
+msgstr "ayudar a una princesa adúltera"
+
+#: exile_letter.lua
+msgid "leading an unauthorised military campaign"
+msgstr "liderar una campaña militar no autorizada"
+
+#: exile_letter.lua
+msgid "claiming that the world is round"
+msgstr "afirmar que el mundo es redondo"
+
+#: exile_letter.lua
+msgid "claiming that the world is not round"
+msgstr "afirmar que el mundo no es redondo"
+
+#: exile_letter.lua
+msgid "promoting belief in gravity"
+msgstr "promover la creencia en la gravedad"
+
+#: exile_letter.lua
+msgid "He"
+msgstr "Él"
+
+#: exile_letter.lua
+msgid "She"
+msgstr "Ella"
+
+#: exile_letter.lua
+msgid "her"
+msgstr "su"
+
+#: exile_letter.lua
+msgid "him"
+msgstr "su"
+
+#: exile_letter.lua
+msgid "Her"
+msgstr "Ella"
+
+#: exile_letter.lua
+msgid "His"
+msgstr "Su"
+
+#: exile_letter.lua
+msgid "his"
+msgstr "su"
+
+#: exile_letter.lua
+msgid "himself"
+msgstr "a sí mismo"
+
+#: exile_letter.lua
+msgid "herself"
+msgstr "a sí misma"
+
+#: exile_letter.lua
+msgid "May @1 name be forgotten."
+msgstr "Que @1 nombre sea olvidado."
+
+#: exile_letter.lua
+msgid "@1 is proscribed."
+msgstr "@1 está proscrito."
+
+#: exile_letter.lua
+msgid "Never suffer @1 to return."
+msgstr "Jamás permitiremos @1 regreso."
+
+#: exile_letter.lua
+msgid "May the gods have mercy upon @1."
+msgstr "Que los dioses tengan piedad de @1."
+
+#: exile_letter.lua
+msgid "Let none come to @1 aid."
+msgstr "Que nadie vaya en @1 auxilio."
+
+#: exile_letter.lua
+msgid "May @1 weeping never cease."
+msgstr "Que @1 llanto nunca cese."
+
+#: exile_letter.lua
+msgid "@1 life is forfeit."
+msgstr "@1 vida está perdida."
+
+#: exile_letter.lua
+msgid "It shall be as if @1 were never born."
+msgstr "Será como si @1 nunca hubiese nacido."
+
+#: exile_letter.lua
+msgid "May @1 end be swift."
+msgstr "Que @1 fin sea rápido."
+
+#: exile_letter.lua
+msgid "May fortune forgive @1."
+msgstr "Que la fortuna se olvide de @1 destino."
+
+#: exile_letter.lua
+msgid "@1 shall live so long as @2 deserves."
+msgstr "@1 vivirá tanto como @2 merece."
+
+#: exile_letter.lua
+msgid "Let the beasts do with @1 as they wish."
+msgstr "Dejad que las bestias acaben con @1 vida."
+
+#: exile_letter.lua
+msgid "This is justice."
+msgstr "Esto es justicia."
+
+#: exile_letter.lua
+msgid "Let none dispute it."
+msgstr "Que nadie lo dispute."
+
+#: exile_letter.lua
+msgid "May @1 wander fruitlessly."
+msgstr "Que @1 vague sin rumbo."
+
+#: exile_letter.lua
+msgid "May @1 bones bleach in the sun."
+msgstr "Que @1 huesos se decoloren al sol."
+
+#: exile_letter.lua
+msgid "May the worms feast on @1 flesh."
+msgstr "Que los gusanos se sacien con @1 carne."
+
+#: exile_letter.lua
+msgid "May @1 suffering appease the gods."
+msgstr "Que @1 sufrimiento apacigue a los dioses."
+
+#: exile_letter.lua
+msgid "Let @1 struggling be without end."
+msgstr "Dejad que @1 sufrimiento no tenga fin."
+
+#: exile_letter.lua
+msgid "Let fate decide @1 destiny."
+msgstr "Dejad que la suerte decida @1 destino."
+
+#: exile_letter.lua
+msgid "May the land have pity and bury @1 disgraceful remains."
+msgstr "Que la tierra tenga piedad y entierre @1 cadaver deshonroso."
+
+#: exile_letter.lua
+msgid "Thus we declare."
+msgstr "De este modo lo declaramos."
+
+#: exile_letter.lua
+msgid "For we are merciful."
+msgstr "Porque somos misericordiosos."
+
+#: exile_letter.lua
+msgid "Let this be our kindness to @1."
+msgstr "Que esta sea nuestra bondad hacia @1 destino."
+
+#: exile_letter.lua
+msgid "Begone, evildoer."
+msgstr "Lárgate, malhechor."
+
+#: exile_letter.lua
+msgid "Thus do we cleanse ourselves."
+msgstr "Así nos limpiamos a nosotros mismos."
+
+#: exile_letter.lua
+msgid "We wash our hands of @1."
+msgstr "Nos lavamos las manos de @1 destino."
+
+#: exile_letter.lua
+msgid "Fortune shall be @1 final judge."
+msgstr "La fortuna será @1 juicio final."
+
+#: exile_letter.lua
+msgid "@1 is disowned."
+msgstr "@1 está desheredado."
+
+#: exile_letter.lua
+msgid "We never knew @1."
+msgstr "Nunca sabremos de @1 destino."
+
+#: exile_letter.lua
+msgid "@1 is cut off."
+msgstr "@1 está amputado."
+
+#: exile_letter.lua
+msgid "Let @1 live with the beasts."
+msgstr "Dejad que @1 vida termine entre bestias."
+
+#: exile_letter.lua
+msgid "Let the barbarians and wild folk have @1."
+msgstr "Dejad que los bárbaros y salvajes se encarguen de @1 vida."
+
+#: exile_letter.lua
+msgid "@1 is not fit for civilised lands."
+msgstr "@1 no es apto para vivir en tierras civilizadas."
+
+#: exile_letter.lua
+msgid "Thus we ensure our security."
+msgstr "De este modo aseguramos nuestra seguridad."
+
+#: exile_letter.lua
+msgid "Only the righteous belong among us."
+msgstr "Sólo los justos pertenecen entre nosotros."
+
+#: exile_letter.lua
+msgid "May @1 toil in vain."
+msgstr "Que @1 trabaje en vano."
+
+#: exile_letter.lua
+msgid "So it is written. So it is done."
+msgstr "Así está escrito. Así se hace."
+
+#: exile_letter.lua
+msgid "Even the dogs despise @1."
+msgstr "Incluso los perros desprecian @1 presencia."
+
+#: exile_letter.lua
+msgid "We break no bread with traitors."
+msgstr "No compartimos el pan con traidores."
+
+#: exile_letter.lua
+msgid "Let this be @1 journey to cleanse @2."
+msgstr "Dejad que este sea @1 viaje para purificarse @2."
+
+#: exile_letter.lua
+msgid "Ochymadion"
 msgstr ""
 
 #: exile_letter.lua
@@ -1206,36 +2226,248 @@ msgid "Aseymedius"
 msgstr ""
 
 #: exile_letter.lua
-msgid "Assembly"
-msgstr "la Asamblea"
+msgid "Eshenadios"
+msgstr ""
 
 #: exile_letter.lua
-msgid "Bandits"
-msgstr "los Bandidos"
+msgid "Uzymandeos"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Isemendion"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Zymenios"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Hocheemundis"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Otemanediate"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Oisemondas"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Wazymdis"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Wazhmindas"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Okaemanadia"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Caemandior"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Oshaemediash"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Otzakantas"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Archanatus"
+msgstr ""
+
+#: exile_letter.lua
+msgid "Great Calamity"
+msgstr "la Gran Calamidad"
+
+#: exile_letter.lua
+msgid "Collapse"
+msgstr "el Colapso"
+
+#: exile_letter.lua
+msgid "Unending Curse"
+msgstr "la Maldición Eterna"
+
+#: exile_letter.lua
+msgid "Ancient Curse"
+msgstr "la Maldición Ancestral"
+
+#: exile_letter.lua
+msgid "Manifested Curses"
+msgstr "las Maldiciones Manifestadas"
+
+#: exile_letter.lua
+msgid "Curse"
+msgstr "la Maldición"
+
+#: exile_letter.lua
+msgid "Catastrophe"
+msgstr "la Catástrofe"
+
+#: exile_letter.lua
+msgid "Great Dying"
+msgstr "la Gran Muerte"
+
+#: exile_letter.lua
+msgid "Mythic Terror"
+msgstr "el Terror Mítico"
+
+#: exile_letter.lua
+msgid "Cold Night"
+msgstr "la Noche Fría"
+
+#: exile_letter.lua
+msgid "Night"
+msgstr "la Noche"
+
+#: exile_letter.lua
+msgid "Darkness"
+msgstr "la Oscuridad"
+
+#: exile_letter.lua
+msgid "Shadows"
+msgstr "las Sombras"
+
+#: exile_letter.lua
+msgid "Woeful Shades"
+msgstr "las Sombras Aciagas"
+
+#: exile_letter.lua
+msgid "Scourge"
+msgstr "el Azote"
+
+#: exile_letter.lua
+msgid "Plague"
+msgstr "la Plaga"
+
+#: exile_letter.lua
+msgid "Eternal Plague"
+msgstr "la Plaga Eterna"
+
+#: exile_letter.lua
+msgid "Sleeping Evil"
+msgstr "el Mal Durmiente"
+
+#: exile_letter.lua
+msgid "Fiery Breath"
+msgstr "el Aliento Ardiente"
+
+#: exile_letter.lua
+msgid "Great Burning"
+msgstr "el Gran Incendio"
+
+#: exile_letter.lua
+msgid "Great Bleeding"
+msgstr "el Gran Sangrado"
 
 #: exile_letter.lua
 msgid "Baneful Blights"
 msgstr "las Plagas Nefastas"
 
 #: exile_letter.lua
-msgid "Begone, evildoer."
-msgstr "Lárgate, malhechor."
+msgid "Blight"
+msgstr "la Plaga"
+
+#: exile_letter.lua
+msgid "Ceaseless Withering"
+msgstr "el Marchitamiento Incesante"
+
+#: exile_letter.lua
+msgid "Ancient Exodus"
+msgstr "el Éxodo Ancestral"
+
+#: exile_letter.lua
+msgid "Fearful Horror"
+msgstr "el Horror Temeroso"
+
+#: exile_letter.lua
+msgid "Evil Spirits"
+msgstr "los Espíritus Malignos"
+
+#: exile_letter.lua
+msgid "Ghosts"
+msgstr "los Fantasmas"
+
+#: exile_letter.lua
+msgid "Haunting"
+msgstr "las Apariciones"
+
+#: exile_letter.lua
+msgid "Wrathful Spirits"
+msgstr "los Espíritus Furiosos"
+
+#: exile_letter.lua
+msgid "Grim Fate"
+msgstr "el Destino Sombrío"
+
+#: exile_letter.lua
+msgid "Rumbling Earth"
+msgstr "la Tierra Retumbante"
+
+#: exile_letter.lua
+msgid "Scorched Wastes"
+msgstr "los Desiertos Desolados"
+
+#: exile_letter.lua
+msgid "Burning Rock"
+msgstr "la Roca Ardiente"
+
+#: exile_letter.lua
+msgid "Smoldering Soil"
+msgstr "la Tierra Humeante"
+
+#: exile_letter.lua
+msgid "Great Folly"
+msgstr "la Gran Tontería"
+
+#: exile_letter.lua
+msgid "Old Tales"
+msgstr "los Cuentos Antiguos"
+
+#: exile_letter.lua
+msgid "Evil Wind"
+msgstr "el Viento Maligno"
 
 #: exile_letter.lua
 msgid "Bitter Waters"
 msgstr "las Aguas Amargas"
 
 #: exile_letter.lua
-msgid "Blight"
-msgstr "la Plaga"
+msgid "Everlasting Tempest"
+msgstr "la Tempestad Eterna"
 
 #: exile_letter.lua
-msgid "Brotherhood"
-msgstr "la Fraternidad"
+msgid "Howling Dust"
+msgstr "el Polvo Aullador"
 
 #: exile_letter.lua
-msgid "Burning Rock"
-msgstr "la Roca Ardiente"
+msgid "Hateful Sky"
+msgstr "el Cielo Odioso"
+
+#: exile_letter.lua
+msgid "Great Confusion"
+msgstr "la Gran Confusión"
+
+#: exile_letter.lua
+msgid "Twisted Existence"
+msgstr "la Existencia Perversa"
+
+#: exile_letter.lua
+msgid "Twisted"
+msgstr "la Perversión"
+
+#: exile_letter.lua
+msgid "Warped"
+msgstr "la Deformidad"
+
+#: exile_letter.lua
+msgid "Lost"
+msgstr "la Perdición"
 
 #: exile_letter.lua
 msgid ""
@@ -1276,1240 +2508,8 @@ msgstr ""
 "\n"
 
 #: exile_letter.lua
-msgid "Caemandior"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Catastrophe"
-msgstr "la Catástrofe"
-
-#: exile_letter.lua
-msgid "Ceaseless Withering"
-msgstr "el Marchitamiento Incesante"
-
-#: exile_letter.lua
-msgid "Champion"
-msgstr "los Campeones"
-
-#: exile_letter.lua
-msgid "Chief Minister"
-msgstr "el Primer Ministro"
-
-#: exile_letter.lua
-msgid "Chiefdom"
-msgstr "la Jefatura"
-
-#: exile_letter.lua
-msgid "Citizenry"
-msgstr "la Ciudadanía"
-
-#: exile_letter.lua
-msgid "City State"
-msgstr "la Ciudad Estado"
-
-#: exile_letter.lua
-msgid "Clan"
-msgstr "el Clan"
-
-#: exile_letter.lua
-msgid "Clan Council"
-msgstr "el Consejo del Clan"
-
-#: exile_letter.lua
-msgid "Coalition"
-msgstr "la Coalición"
-
-#: exile_letter.lua
-msgid "Cold Night"
-msgstr "la Noche Fría"
-
-#: exile_letter.lua
-msgid "Collapse"
-msgstr "el Colapso"
-
-#: exile_letter.lua
-msgid "Commandant"
-msgstr "la Comandante"
-
-#: exile_letter.lua
-msgid "Commander"
-msgstr "el Comandante"
-
-#: exile_letter.lua
-msgid "Company"
-msgstr "la Compañía"
-
-#: exile_letter.lua
-msgid "Confederation"
-msgstr "la Confederación"
-
-#: exile_letter.lua
-msgid "Consul"
-msgstr "el Cónsul"
-
-#: exile_letter.lua
-msgid "Council"
-msgstr "el Consejo"
-
-#: exile_letter.lua
-msgid "Courts"
-msgstr "los Tribunales"
-
-#: exile_letter.lua
-msgid "Curse"
-msgstr "la Maldición"
-
-#: exile_letter.lua
-msgid "Darkness"
-msgstr "la Oscuridad"
-
-#: exile_letter.lua
-msgid "Destroyers"
-msgstr "los Destructores"
-
-#: exile_letter.lua
-msgid "Dictator"
-msgstr "el Dictador"
-
-#: exile_letter.lua
-msgid "Dragon King"
-msgstr "el Rey Dragón"
-
-#: exile_letter.lua
-msgid "Duchess"
-msgstr "la Duquesa"
-
-#: exile_letter.lua
-msgid "Duchy"
-msgstr "el Ducado"
-
-#: exile_letter.lua
-msgid "Duke"
-msgstr "el Duque"
-
-#: exile_letter.lua
-msgid "Elders"
-msgstr "los Ancianos"
-
-#: exile_letter.lua
-msgid "Emperor"
-msgstr "el Emperador"
-
-#: exile_letter.lua
-msgid "Empire"
-msgstr "el Imperio"
-
-#: exile_letter.lua
-msgid "Empress"
-msgstr "la Emperatriz"
-
-#: exile_letter.lua
-msgid "Enlightened Ones"
-msgstr "los Iluminados"
-
-#: exile_letter.lua
-msgid "Eshenadios"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Eternal Plague"
-msgstr "la Plaga Eterna"
-
-#: exile_letter.lua
-msgid "Eternal Pyramid"
-msgstr "la Pirámide Eterna"
-
-#: exile_letter.lua
-msgid "Even the dogs despise @1."
-msgstr "Incluso los perros desprecian @1 presencia."
-
-#: exile_letter.lua
-msgid "Everlasting Tempest"
-msgstr "la Tempestad Eterna"
-
-#: exile_letter.lua
-msgid "Evil Spirits"
-msgstr "los Espíritus Malignos"
-
-#: exile_letter.lua
-msgid "Evil Wind"
-msgstr "el Viento Maligno"
-
-#: exile_letter.lua
-msgid "Exalted Ruler"
-msgstr "el Gobernante Exaltado"
-
-#: exile_letter.lua
-msgid "Exarch"
-msgstr "el Exarca"
-
-#: exile_letter.lua
-msgid "Fearful Horror"
-msgstr "el Horror Temeroso"
-
-#: exile_letter.lua
-msgid "Federation"
-msgstr "la Federación"
-
-#: exile_letter.lua
-msgid "Fiery Breath"
-msgstr "el Aliento Ardiente"
-
-#: exile_letter.lua
-msgid "For we are merciful."
-msgstr "Porque somos misericordiosos."
-
-#: exile_letter.lua
-msgid "Fortune shall be @1 final judge."
-msgstr "La fortuna será @1 juicio final."
-
-#: exile_letter.lua
-msgid "Generals"
-msgstr "los Generales"
-
-#: exile_letter.lua
-msgid "Ghosts"
-msgstr "los Fantasmas"
-
-#: exile_letter.lua
-msgid "God King"
-msgstr "el Rey Dios"
-
-#: exile_letter.lua
-msgid "Golden King"
-msgstr "el Rey Dorado"
-
-#: exile_letter.lua
-msgid "Great Bleeding"
-msgstr "el Gran Sangrado"
-
-#: exile_letter.lua
-msgid "Great Burning"
-msgstr "el Gran Incendio"
-
-#: exile_letter.lua
-msgid "Great Calamity"
-msgstr "la Gran Calamidad"
-
-#: exile_letter.lua
-msgid "Great Chieftain"
-msgstr "el Gran Jefe"
-
-#: exile_letter.lua
-msgid "Great Confusion"
-msgstr "la Gran Confusión"
-
-#: exile_letter.lua
-msgid "Great Dying"
-msgstr "la Gran Muerte"
-
-#: exile_letter.lua
-msgid "Great Folly"
-msgstr "la Gran Tontería"
-
-#: exile_letter.lua
-msgid "Great Leader"
-msgstr "el Gran Líder"
-
-#: exile_letter.lua
-msgid "Great Prophet"
-msgstr "la Gran Profeta"
-
-#: exile_letter.lua
-msgid "Great Sage"
-msgstr "el Gran Sabio"
-
-#: exile_letter.lua
-msgid "Grim Fate"
-msgstr "el Destino Sombrío"
-
-#: exile_letter.lua
-msgid "Hateful Sky"
-msgstr "el Cielo Odioso"
-
-#: exile_letter.lua
-msgid "Haunting"
-msgstr "las Apariciones"
-
-#: exile_letter.lua
-msgid "He"
-msgstr "Él"
-
-#: exile_letter.lua
-msgid "Her"
-msgstr "Ella"
-
-#: exile_letter.lua
-msgid "High Judge"
-msgstr "el Juez Supremo"
-
-#: exile_letter.lua
-msgid "High King"
-msgstr "el Gran Rey"
-
-#: exile_letter.lua
-msgid "High Priest"
-msgstr "el Sumo Sacerdote"
-
-#: exile_letter.lua
-msgid "High Priestess"
-msgstr "la Suma Sacerdotisa"
-
-#: exile_letter.lua
-msgid "High Queen"
-msgstr "la Gran Reina"
-
-#: exile_letter.lua
-msgid "His"
-msgstr "Su"
-
-#: exile_letter.lua
-msgid "Hocheemundis"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Horde"
-msgstr "la Horda"
-
-#: exile_letter.lua
-msgid "Howling Dust"
-msgstr "el Polvo Aullador"
-
-#: exile_letter.lua
-msgid "Imperial Phlogistonist"
-msgstr "el Flogisto Imperial"
-
-#: exile_letter.lua
-msgid "Isemendion"
-msgstr ""
-
-#: exile_letter.lua
-msgid "It shall be as if @1 were never born."
-msgstr "Será como si @1 nunca hubiese nacido."
-
-#: exile_letter.lua
-msgid "Jade Queen"
-msgstr "la Reina de Jade"
-
-#: exile_letter.lua
-msgid "King"
-msgstr "el Rey"
-
-#: exile_letter.lua
-msgid "King's Justice"
-msgstr "la Justicia del Rey"
-
-#: exile_letter.lua
-msgid "Kingdom"
-msgstr "el Reino"
-
-#: exile_letter.lua
-msgid "Law Givers"
-msgstr "los Legisladores"
-
-#: exile_letter.lua
-msgid "League"
-msgstr "la Liga"
-
-#: exile_letter.lua
-msgid "Legion"
-msgstr "la Legión"
-
-#: exile_letter.lua
-msgid "Let @1 live with the beasts."
-msgstr "Dejad que @1 vida termine entre bestias."
-
-#: exile_letter.lua
-msgid "Let @1 struggling be without end."
-msgstr "Dejad que @1 sufrimiento no tenga fin."
-
-#: exile_letter.lua
-msgid "Let fate decide @1 destiny."
-msgstr "Dejad que la suerte decida @1 destino."
-
-#: exile_letter.lua
-msgid "Let none come to @1 aid."
-msgstr "Que nadie vaya en @1 auxilio."
-
-#: exile_letter.lua
-msgid "Let none dispute it."
-msgstr "Que nadie lo dispute."
-
-#: exile_letter.lua
-msgid "Let the barbarians and wild folk have @1."
-msgstr "Dejad que los bárbaros y salvajes se encarguen de @1 vida."
-
-#: exile_letter.lua
-msgid "Let the beasts do with @1 as they wish."
-msgstr "Dejad que las bestias acaben con @1 vida."
-
-#: exile_letter.lua
-msgid "Let this be @1 journey to cleanse @2."
-msgstr "Dejad que este sea @1 viaje para purificarse @2."
-
-#: exile_letter.lua
-msgid "Let this be our kindness to @1."
-msgstr "Que esta sea nuestra bondad hacia @1 destino."
-
-#: exile_letter.lua
-msgid "Liberators"
-msgstr "los Liberadores"
-
-#: exile_letter.lua
-msgid "Lord"
-msgstr "el Señor"
-
-#: exile_letter.lua
-msgid "Lords"
-msgstr "los Señores"
-
-#: exile_letter.lua
-msgid "Lost"
-msgstr "la Perdición"
-
-#: exile_letter.lua
-msgid "Majestic Leader"
-msgstr "el Líder Majestuoso"
-
-#: exile_letter.lua
-msgid "Manifested Curses"
-msgstr "las Maldiciones Manifestadas"
-
-#: exile_letter.lua
-msgid "May @1 bones bleach in the sun."
-msgstr "Que @1 huesos se decoloren al sol."
-
-#: exile_letter.lua
-msgid "May @1 end be swift."
-msgstr "Que @1 fin sea rápido."
-
-#: exile_letter.lua
-msgid "May @1 name be forgotten."
-msgstr "Que @1 nombre sea olvidado."
-
-#: exile_letter.lua
-msgid "May @1 suffering appease the gods."
-msgstr "Que @1 sufrimiento apacigue a los dioses."
-
-#: exile_letter.lua
-msgid "May @1 toil in vain."
-msgstr "Que @1 trabaje en vano."
-
-#: exile_letter.lua
-msgid "May @1 wander fruitlessly."
-msgstr "Que @1 vague sin rumbo."
-
-#: exile_letter.lua
-msgid "May @1 weeping never cease."
-msgstr "Que @1 llanto nunca cese."
-
-#: exile_letter.lua
-msgid "May fortune forgive @1."
-msgstr "Que la fortuna se olvide de @1 destino."
-
-#: exile_letter.lua
-msgid "May the gods have mercy upon @1."
-msgstr "Que los dioses tengan piedad de @1."
-
-#: exile_letter.lua
-msgid "May the land have pity and bury @1 disgraceful remains."
-msgstr "Que la tierra tenga piedad y entierre @1 cadaver deshonroso."
-
-#: exile_letter.lua
-msgid "May the worms feast on @1 flesh."
-msgstr "Que los gusanos se sacien con @1 carne."
-
-#: exile_letter.lua
-msgid "Merchant Republic"
-msgstr "la República Mercante"
-
-#: exile_letter.lua
-msgid "Mighty Warriors"
-msgstr "los Poderosos Guerreros"
-
-#: exile_letter.lua
-msgid "Monastic Order"
-msgstr "la Orden Monástica"
-
-#: exile_letter.lua
-msgid "Monks"
-msgstr "los Monjes"
-
-#: exile_letter.lua
-msgid "Most Highly Exalted Supreme Ruler"
-msgstr "el Gobernante Supremo Exaltado"
-
-#: exile_letter.lua
-msgid "Mythic Terror"
-msgstr "el Terror Mítico"
-
-#: exile_letter.lua
-msgid "Nation"
-msgstr "la Nación"
-
-#: exile_letter.lua
-msgid "Never suffer @1 to return."
-msgstr "Jamás permitiremos @1 regreso."
-
-#: exile_letter.lua
-msgid "Night"
-msgstr "la Noche"
-
-#: exile_letter.lua
-msgid "Nobles"
-msgstr "los Nobles"
-
-#: exile_letter.lua
-msgid "Ochymadion"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Oisemondas"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Okaemanadia"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Old Children"
-msgstr "los Niños Ancestrales"
-
-#: exile_letter.lua
-msgid "Old Tales"
-msgstr "los Cuentos Antiguos"
-
-#: exile_letter.lua
-msgid "Only the righteous belong among us."
-msgstr "Sólo los justos pertenecen entre nosotros."
-
-#: exile_letter.lua
-msgid "Order"
-msgstr "la Orden"
-
-#: exile_letter.lua
-msgid "Oshaemediash"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Otemanediate"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Otzakantas"
-msgstr ""
-
-#: exile_letter.lua
-msgid "People"
-msgstr "el Pueblo"
-
-#: exile_letter.lua
-msgid "Philosopher King"
-msgstr "el Rey Filósofo"
-
-#: exile_letter.lua
-msgid "Pirates"
-msgstr "los Piratas"
-
-#: exile_letter.lua
-msgid "Plague"
-msgstr "la Plaga"
-
-#: exile_letter.lua
-msgid "Prefect"
-msgstr "el Prefecto"
-
-#: exile_letter.lua
-msgid "Presidium"
-msgstr "el Presidio"
-
-#: exile_letter.lua
-msgid "Priestesses"
-msgstr "las Sacerdotisas"
-
-#: exile_letter.lua
-msgid "Priests"
-msgstr "los Sacerdotes"
-
-#: exile_letter.lua
-msgid "Prince"
-msgstr "el Príncipe"
-
-#: exile_letter.lua
-msgid "Princess"
-msgstr "la Princesa"
-
-#: exile_letter.lua
-msgid "Principality"
-msgstr "el Principado"
-
-#: exile_letter.lua
-msgid "Queen"
-msgstr "la Reina"
-
-#: exile_letter.lua
-msgid "Regent"
-msgstr "el Regente"
-
-#: exile_letter.lua
-msgid "Republic"
-msgstr "la República"
-
-#: exile_letter.lua
-msgid "Rumbling Earth"
-msgstr "la Tierra Retumbante"
-
-#: exile_letter.lua
-msgid "Sacred Snake-god"
-msgstr "el Sagrado Rey Serpiente"
-
-#: exile_letter.lua
-msgid "Sanctum"
-msgstr "el Santuario"
-
-#: exile_letter.lua
-msgid "Scorched Wastes"
-msgstr "los Desiertos Desolados"
-
-#: exile_letter.lua
-msgid "Scourge"
-msgstr "el Azote"
-
-#: exile_letter.lua
-msgid "Seers"
-msgstr "los Videntes"
-
-#: exile_letter.lua
-msgid "Senate"
-msgstr "el Senado"
-
-#: exile_letter.lua
-msgid "Senators"
-msgstr "los Senadores"
-
-#: exile_letter.lua
-msgid "Seneschal"
-msgstr "el Senescal"
-
-#: exile_letter.lua
 msgid "Sentence of Exile"
 msgstr "Sentencia de Exilio"
-
-#: exile_letter.lua
-msgid "Seven Hands"
-msgstr "las Siete Manos"
-
-#: exile_letter.lua
-msgid "Shadows"
-msgstr "las Sombras"
-
-#: exile_letter.lua
-msgid "Shaman"
-msgstr "el Chamán"
-
-#: exile_letter.lua
-msgid "She"
-msgstr "Ella"
-
-#: exile_letter.lua
-msgid "Sheriff"
-msgstr "el Alguacil"
-
-#: exile_letter.lua
-msgid "Sisterhood"
-msgstr "la Sororidad"
-
-#: exile_letter.lua
-msgid "Sleeping Evil"
-msgstr "el Mal Durmiente"
-
-#: exile_letter.lua
-msgid "Smoldering Soil"
-msgstr "la Tierra Humeante"
-
-#: exile_letter.lua
-msgid "So it is written. So it is done."
-msgstr "Así está escrito. Así se hace."
-
-#: exile_letter.lua
-msgid "Spectre"
-msgstr "el Espectro"
-
-#: exile_letter.lua
-msgid "Theocracy"
-msgstr "la Teocracia"
-
-#: exile_letter.lua
-msgid "This is justice."
-msgstr "Esto es justicia."
-
-#: exile_letter.lua
-msgid "Thousand-tongued All-speaker"
-msgstr "El que habla todo y tiene mil lenguas"
-
-#: exile_letter.lua
-msgid "Thus do we cleanse ourselves."
-msgstr "Así nos limpiamos a nosotros mismos."
-
-#: exile_letter.lua
-msgid "Thus we declare."
-msgstr "De este modo lo declaramos."
-
-#: exile_letter.lua
-msgid "Thus we ensure our security."
-msgstr "De este modo aseguramos nuestra seguridad."
-
-#: exile_letter.lua
-msgid "Towering Tree"
-msgstr "el Árbol Imponente"
-
-#: exile_letter.lua
-msgid "Tribal Chiefs"
-msgstr "los Jefes Tribajes"
-
-#: exile_letter.lua
-msgid "Tribe"
-msgstr "la Tribu"
-
-#: exile_letter.lua
-msgid "Tribunal"
-msgstr "el Tribunal"
-
-#: exile_letter.lua
-msgid "Twisted"
-msgstr "la Perversión"
-
-#: exile_letter.lua
-msgid "Twisted Existence"
-msgstr "la Existencia Perversa"
-
-#: exile_letter.lua
-msgid "Unending Curse"
-msgstr "la Maldición Eterna"
-
-#: exile_letter.lua
-msgid "United Clans"
-msgstr "los Clanes Unidos"
-
-#: exile_letter.lua
-msgid "Uzymandeos"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Viridian Magister"
-msgstr "el Magister Viridiano"
-
-#: exile_letter.lua
-msgid "Warlord"
-msgstr "el Señor de la Guerra"
-
-#: exile_letter.lua
-msgid "Warped"
-msgstr "la Deformidad"
-
-#: exile_letter.lua
-msgid "Wazhmindas"
-msgstr ""
-
-#: exile_letter.lua
-msgid "Wazymdis"
-msgstr ""
-
-#: exile_letter.lua
-msgid "We break no bread with traitors."
-msgstr "No compartimos el pan con traidores."
-
-#: exile_letter.lua
-msgid "We never knew @1."
-msgstr "Nunca sabremos de @1 destino."
-
-#: exile_letter.lua
-msgid "We wash our hands of @1."
-msgstr "Nos lavamos las manos de @1 destino."
-
-#: exile_letter.lua
-msgid "Wise Man"
-msgstr "el Hombre Sabio"
-
-#: exile_letter.lua
-msgid "Wise Ones"
-msgstr "los Sabios"
-
-#: exile_letter.lua
-msgid "Wise Woman"
-msgstr "la Mujer Sabia"
-
-#: exile_letter.lua
-msgid "Woeful Shades"
-msgstr "las Sombras Aciagas"
-
-#: exile_letter.lua
-msgid "Wrathful Spirits"
-msgstr "los Espíritus Furiosos"
-
-#: exile_letter.lua
-msgid "Zymenios"
-msgstr ""
-
-#: exile_letter.lua
-msgid "abduction"
-msgstr "abducción"
-
-#: exile_letter.lua
-msgid "abidingly uncouth comportment"
-msgstr "comportamiento persistentemente grosero"
-
-#: exile_letter.lua
-msgid "abusing their station for personal gain"
-msgstr "abuso de poder en beneficio personal"
-
-#: exile_letter.lua
-msgid "adopting barbarian customs"
-msgstr "adoptar costumbres bárbaras"
-
-#: exile_letter.lua
-msgid "aiding an adulterous princess"
-msgstr "ayudar a una princesa adúltera"
-
-#: exile_letter.lua
-msgid "arson"
-msgstr "piromanía"
-
-#: exile_letter.lua
-msgid "aspirations to tyranny"
-msgstr "aspiraciones a tiranía"
-
-#: exile_letter.lua
-msgid "assassination of one who was high-born"
-msgstr "asesinar a un noble"
-
-#: exile_letter.lua
-msgid "attempted murder"
-msgstr "intento de asesinato"
-
-#: exile_letter.lua
-msgid "banditry"
-msgstr "bandolerismo"
-
-#: exile_letter.lua
-msgid "bearing false witness"
-msgstr "dar falso testimonio"
-
-#: exile_letter.lua
-msgid "befouling the good reputation of our people"
-msgstr "manchar la buena reputación de nuestra gente"
-
-#: exile_letter.lua
-msgid "betrayal"
-msgstr "deslealtad"
-
-#: exile_letter.lua
-msgid "black magic"
-msgstr "magia negra"
-
-#: exile_letter.lua
-msgid "blasphemy"
-msgstr "blasfemia"
-
-#: exile_letter.lua
-msgid "breaking the faith"
-msgstr "quebrantar la fe"
-
-#: exile_letter.lua
-msgid "bribery"
-msgstr "soborno"
-
-#: exile_letter.lua
-msgid "causing the great tragedy that befell us"
-msgstr "causar la gran trajedia que nos azotó"
-
-#: exile_letter.lua
-msgid "cheating at dice"
-msgstr "hacer trampas a los dados"
-
-#: exile_letter.lua
-msgid "claiming that the world is not round"
-msgstr "afirmar que el mundo no es redondo"
-
-#: exile_letter.lua
-msgid "claiming that the world is round"
-msgstr "afirmar que el mundo es redondo"
-
-#: exile_letter.lua
-msgid "consorting with disreputables"
-msgstr "relacionarse con personas de mala fama"
-
-#: exile_letter.lua
-msgid "conspiracy"
-msgstr "conspiración"
-
-#: exile_letter.lua
-msgid "corruption"
-msgstr "corrupción"
-
-#: exile_letter.lua
-msgid "cowardice in the face of glory"
-msgstr "cobardía ante la gloria"
-
-#: exile_letter.lua
-msgid "cruelty to animals"
-msgstr "crueldad animal"
-
-#: exile_letter.lua
-msgid "dealing in harmful potions"
-msgstr "comerciar con pociones dañinas"
-
-#: exile_letter.lua
-msgid "deception of those who must be obeyed"
-msgstr "engañar a quienes deben ser obedecidos"
-
-#: exile_letter.lua
-msgid "desecration of holy relics"
-msgstr "profanación de reliquias sagradas"
-
-#: exile_letter.lua
-msgid "disobedience toward rightful authority"
-msgstr "desobediencia a la autoridad legítima"
-
-#: exile_letter.lua
-msgid "disregard of honor"
-msgstr "desprecio por el honor"
-
-#: exile_letter.lua
-msgid "drunkenness"
-msgstr "embriaguez"
-
-#: exile_letter.lua
-msgid "eating forbidden foods"
-msgstr "comer alimentos prohibidos"
-
-#: exile_letter.lua
-msgid "embezzlement"
-msgstr "malversación"
-
-#: exile_letter.lua
-msgid "endangering the survival of our people"
-msgstr "arriesgar la supervivencia de nuestra gente"
-
-#: exile_letter.lua
-msgid "espionage"
-msgstr "espionage"
-
-#: exile_letter.lua
-msgid "failing to appear for military service"
-msgstr "no presentarse al servicio militar"
-
-#: exile_letter.lua
-msgid "failing to venerate the gods"
-msgstr "no venerar a los dioses"
-
-#: exile_letter.lua
-msgid "failure to exercise one's duty"
-msgstr "incumplimiento del deber"
-
-#: exile_letter.lua
-msgid "fakery"
-msgstr "falsificación"
-
-#: exile_letter.lua
-msgid "forgery"
-msgstr "falsificación"
-
-#: exile_letter.lua
-msgid "forsaking our ancestors"
-msgstr "abandonar a nuestros antepasados"
-
-#: exile_letter.lua
-msgid "fraud"
-msgstr "fraude"
-
-#: exile_letter.lua
-msgid "gardening without a permit"
-msgstr "jardinería sin permiso"
-
-#: exile_letter.lua
-msgid "grave robbing"
-msgstr "saqueo de tumbas"
-
-#: exile_letter.lua
-msgid "gross vanity"
-msgstr "vanidad desmedida"
-
-#: exile_letter.lua
-msgid "harassment"
-msgstr "acoso"
-
-#: exile_letter.lua
-msgid "her"
-msgstr "su"
-
-#: exile_letter.lua
-msgid "heresy"
-msgstr "sacrilegio"
-
-#: exile_letter.lua
-msgid "herself"
-msgstr "a sí misma"
-
-#: exile_letter.lua
-msgid "him"
-msgstr "su"
-
-#: exile_letter.lua
-msgid "himself"
-msgstr "a sí mismo"
-
-#: exile_letter.lua
-msgid "his"
-msgstr "su"
-
-#: exile_letter.lua
-msgid "hoarding food during famine"
-msgstr "acaparar alimentos durante una hambruna"
-
-#: exile_letter.lua
-msgid "impersonation of an official"
-msgstr "suplantar la identidad de un funcionario"
-
-#: exile_letter.lua
-msgid "improper ambition"
-msgstr "ambición impropia"
-
-#: exile_letter.lua
-msgid "inciting violence"
-msgstr "incitar a la violencia"
-
-#: exile_letter.lua
-msgid "insulting our great leaders"
-msgstr "insultar a nuestros grandes líderes"
-
-#: exile_letter.lua
-msgid "kidnapping"
-msgstr "secuestro"
-
-#: exile_letter.lua
-msgid "leading an unauthorised military campaign"
-msgstr "liderar una campaña militar no autorizada"
-
-#: exile_letter.lua
-msgid "leading the youth astray"
-msgstr "llevar a los jóvenes por mal camino"
-
-#: exile_letter.lua
-msgid "marrying outside their caste"
-msgstr "casarse fuera de su casta"
-
-#: exile_letter.lua
-msgid "mocking all that is good"
-msgstr "burlarse de todo lo bueno"
-
-#: exile_letter.lua
-msgid "murder"
-msgstr "asesinato"
-
-#: exile_letter.lua
-msgid "mutiny"
-msgstr "motín"
-
-#: exile_letter.lua
-msgid "persistent idiocy"
-msgstr "idiotez persistente"
-
-#: exile_letter.lua
-msgid "pickpocketing pious pilgrims"
-msgstr "robar carteras de peregrinos piadosos"
-
-#: exile_letter.lua
-msgid "piracy absent a letter of marque"
-msgstr "piratería sin patente de corso"
-
-#: exile_letter.lua
-msgid "placing curses upon the innocent"
-msgstr "maldecir a los inocentes"
-
-#: exile_letter.lua
-msgid "poaching on royal lands"
-msgstr "caza furtiva en tierras reales"
-
-#: exile_letter.lua
-msgid "possession of stolen goods"
-msgstr "posesión de bienes robados"
-
-#: exile_letter.lua
-msgid "preaching foreign gods"
-msgstr "predicar sobre dioses extranjeros"
-
-#: exile_letter.lua
-msgid "promoting belief in gravity"
-msgstr "promover la creencia en la gravedad"
-
-#: exile_letter.lua
-msgid "questioning the gloriousness of our ways"
-msgstr "cuestionar la grandeza de nuestas formas"
-
-#: exile_letter.lua
-msgid "rabble rousing"
-msgstr "provocar un tumulto"
-
-#: exile_letter.lua
-msgid "racketeering"
-msgstr "extorsión"
-
-#: exile_letter.lua
-msgid "rebellion"
-msgstr "rebelión"
-
-#: exile_letter.lua
-msgid "refusing to partake in the sacred rituals"
-msgstr "negarse a participar en rituales sagrados"
-
-#: exile_letter.lua
-msgid "regicide"
-msgstr "regicidio"
-
-#: exile_letter.lua
-msgid "rejecting common sense"
-msgstr "rechazar el sentido común"
-
-#: exile_letter.lua
-msgid "rioting"
-msgstr "disturbios"
-
-#: exile_letter.lua
-msgid "robbery"
-msgstr "robo"
-
-#: exile_letter.lua
-msgid "sabotage"
-msgstr "sabotage"
-
-#: exile_letter.lua
-msgid "sedition"
-msgstr "sedición"
-
-#: exile_letter.lua
-msgid "seeking banned knowledge"
-msgstr "buscar conocimiento prohibido"
-
-#: exile_letter.lua
-msgid "shameful conduct"
-msgstr "conducta vergonzosa"
-
-#: exile_letter.lua
-msgid "shameless acts"
-msgstr "actos desvergonzados"
-
-#: exile_letter.lua
-msgid "sharing secrets with foreign powers"
-msgstr "compartir secretos con potencias extranjeras"
-
-#: exile_letter.lua
-msgid "sinful living"
-msgstr "vida pecaminosa"
-
-#: exile_letter.lua
-msgid "slander"
-msgstr "calumnia"
-
-#: exile_letter.lua
-msgid "sleeping with unclean creatures"
-msgstr "acostarse con criaturas impuras"
-
-#: exile_letter.lua
-msgid "smuggling contraband"
-msgstr "traficar con contrabando"
-
-#: exile_letter.lua
-msgid "soliciting assassins to commit murder"
-msgstr "solicitar asesinatos a sicarios"
-
-#: exile_letter.lua
-msgid "sowing discord among the populace"
-msgstr "sembrar discordia entre la población"
-
-#: exile_letter.lua
-msgid "speaking a forbidden tongue"
-msgstr "hablar una lengua prohibida"
-
-#: exile_letter.lua
-msgid "stealing livestock"
-msgstr "robar ganado"
-
-#: exile_letter.lua
-msgid "stealing priceless art"
-msgstr "robar arte invaluable"
-
-#: exile_letter.lua
-msgid "stubborn foolishness"
-msgstr "obstinación insensata"
-
-#: exile_letter.lua
-msgid "subversion"
-msgstr "subversión"
-
-#: exile_letter.lua
-msgid "subverting the course of justice"
-msgstr "subversión de la justicia"
-
-#: exile_letter.lua
-msgid "tax evasion"
-msgstr "evasión fiscal"
-
-#: exile_letter.lua
-msgid "that of which we shall not speak"
-msgstr "aquello de lo que no hablamos"
-
-#: exile_letter.lua
-msgid "touching the forbidden"
-msgstr "tocar lo prohibido"
-
-#: exile_letter.lua
-msgid "treachery"
-msgstr "alevosía"
-
-#: exile_letter.lua
-msgid "treason"
-msgstr "traición"
-
-#: exile_letter.lua
-msgid "trespassing upon the tall tower"
-msgstr "acceder a la torre alta"
-
-#: exile_letter.lua
-msgid "unspeakable acts"
-msgstr "actos inpronunciables"
-
-#: exile_letter.lua
-msgid "usurpation"
-msgstr "usurpación"
-
-#: exile_letter.lua
-msgid "usury"
-msgstr "usura"
-
-#: exile_letter.lua
-msgid "vagabondage"
-msgstr "vagabundeo"
-
-#: exile_letter.lua
-msgid "vandalism"
-msgstr "vandalismo"
-
-#: exile_letter.lua
-msgid "violating the chastity of the priesthood"
-msgstr "violar la castidad del sacerdocio"
-
-#: exile_letter.lua
-msgid "wickedness"
-msgstr "maldad"
-
-#: exile_letter.lua
-msgid "willful sloth"
-msgstr "pereza deliberada"
-
-#: exile_letter.lua
-msgid "witchcraft afflicting the fertility of our crops"
-msgstr "brujería que perjudica nuestras cosechas"
 
 #: login.lua
 msgid ""
@@ -2528,24 +2528,16 @@ msgstr ""
 "\n"
 
 #: login.lua
-msgid "This command prints the login queue for all players."
-msgstr "Este comando muestra la cola de inicio de sesión para todos los jugadores."
-
-#: login.lua
 msgid "This command shows the current message of the day."
 msgstr "Este comando muestra el mensaje del día actual."
+
+#: login.lua
+msgid "This command prints the login queue for all players."
+msgstr "Este comando muestra la cola de inicio de sesión para todos los jugadores."
 
 #: restart.lua
 msgid "@1 gave up the ghost."
 msgstr "@1 tiró la toalla."
-
-#: restart.lua
-msgid "Are you sure?"
-msgstr "¿Estás seguro?"
-
-#: restart.lua
-msgid "Give up on your current character without leaving a trace. Everything you hold will be lost. Have a new Exile appear in this world in their stead and try your hand at survival again."
-msgstr "Abandona tu personaje actual sin dejar rastro. Todo lo que tienes se perderá. Haz que un nuevo Exiliado aparezca en este mundo en su lugar e intenta sobrevivir de nuevo."
 
 #: restart.lua
 msgid "POP!"
@@ -2556,24 +2548,32 @@ msgid "Restart in: @1 seconds."
 msgstr "Reinciar en: @1 segundos."
 
 #: restart.lua
-msgid "Restarting does not leave bones!"
-msgstr "¡Reiniciar no deja huesos!"
-
-#: restart.lua
-msgid "This command is an alias for /restart. See there for further information."
-msgstr "Este comando es un alias para /restart. Consulta allí para obtener más información."
+msgid "You've come to your senses and decided to keep trying"
+msgstr "Has recuperado el juicio y decides seguir intentándolo."
 
 #: restart.lua
 msgid "You can't use this command more than once per 5 minutes."
 msgstr "No puedes usar este comando más de una vez cada 5 minutos."
 
 #: restart.lua
-msgid "You've come to your senses and decided to keep trying"
-msgstr "Has recuperado el juicio y decides seguir intentándolo."
+msgid "Restarting does not leave bones!"
+msgstr "¡Reiniciar no deja huesos!"
 
 #: restart.lua
 msgid "Your inventory will be deleted."
 msgstr "Tu inventario será eliminado."
+
+#: restart.lua
+msgid "Are you sure?"
+msgstr "¿Estás seguro?"
+
+#: restart.lua
+msgid "Give up on your current character without leaving a trace. Everything you hold will be lost. Have a new Exile appear in this world in their stead and try your hand at survival again."
+msgstr "Abandona tu personaje actual sin dejar rastro. Todo lo que tienes se perderá. Haz que un nuevo Exiliado aparezca en este mundo en su lugar e intenta sobrevivir de nuevo."
+
+#: restart.lua
+msgid "This command is an alias for /restart. See there for further information."
+msgstr "Este comando es un alias para /restart. Consulta allí para obtener más información."
 
 #~ msgid "Herself"
 #~ msgstr "A sí misma"
