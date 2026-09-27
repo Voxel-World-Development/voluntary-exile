@@ -7,14 +7,17 @@ OPTIND=1  # Reset in case getopts has been used previously in the shell.
 # default to file name in comment, no line number
 # it is useful to have poEdit sort by file
 FILE_COMMENT="add-location=file"
+#to force reorder of .po files (default is ordering only new entries)
+FORCE_ORDER= false
 
 # Parse the script options (looks for '-v')
 # -v for verbose log, or set VERBOSE=true as an environment variable
 # -l to display source code file name and line number in comment
-while getopts "vfl" opt; do
+while getopts "vflo" opt; do
     case $opt in
         v) VERBOSE=true ;;
         l) FILE_COMMENT="add-location" ;;
+        o) FORCE_ORDER= true ;;
         *) echo "Usage: $0 [-v]" >&2; exit 1 ;;
     esac
 done
@@ -105,13 +108,19 @@ for modpath in $MODS; do
                 [ -e "$po_file" ] || continue
 
                 log "Updating: $po_file"
-                # msgmerge merges the existing .po file with the new strings from the .pot file
-                # do not save old version of the files
-                # do not try to guess new entries translations
-                # keep old translations #| msgid comments
-                # do not wrap long lines
-                # --qiet to not display progress bar
-                msgmerge --update --backup=none --previous --sort-by-file --no-wrap --quiet "$po_file" "$POT_FILE"
+                if [ "$FORCE_ORDER" = false ] ; then
+                    # msgmerge merges the existing .po file with the new strings from the .pot file
+                    # do not save old version of the files
+                    # do not try to guess new entries translations
+                    # keep old translations #| msgid comments
+                    # do not wrap long lines
+                    # --qiet to not display progress bar
+                    msgmerge --update --backup=none --previous --sort-by-file --no-wrap --quiet "$po_file" "$POT_FILE"
+                
+                else 
+                    msgmerge --no-wrap --quiet "$po_file" "$POT_FILE" -o "$po_file".tmp
+                    mv "$po_file".tmp "$po_file"
+                fi
             done
 
             log "PO files update completed in $modpath!\n"
