@@ -842,16 +842,22 @@ core.register_globalstep(player_state_timer)
 -- Debug commands
 
 if core.settings:get_bool("exile_debug") ~= true then return end
+local function show(pname, ...)
+    local fs = table.concat(
+        {
+            "formspec_version[5]",
+            "size[9,8]",
+            "hypertext[0.5,1;8,5;statecmd_output;",
+            ...
+    })
+    core.show_formspec(pname, "statecmd_output", fs)
+end
 
-    core.register_chatcommand("state", {
-    description = "Show/Raise/lower/clear a state's current level.",
-    privs = { debug = true },
-    params = "<statename> <raise/clear/lower/add #/ sub #/def/range/[show]>",
-    func = function(name, param)
+local function state_check(name, param)
         local st = player_api.get_state_by_name(name)
         if param == "" then
-            print(dump(st.list))
-            return true, "Dumped all your states to stdout"
+            show(name, dump(st.list))
+            return true, "Dumped all states for "..name
         end
         local stname, change = unpack(param:split(" ", false, 1))
         local not_group = ( stname and stname:sub(1,6) ) ~= "group:"
@@ -861,8 +867,8 @@ if core.settings:get_bool("exile_debug") ~= true then return end
         local out ;  local text = "No effect"
 
         if change == "def" then
-            print(dump(statedefs[stname]))
-            return true, "Dumped "..stname.." definition to stdout"
+            show(dump(statedefs[stname]))
+            return true, "Dumped "..stname.." definition"
 
         elseif change == "raise" then
             out = st:raise_severity(stname)
@@ -879,18 +885,20 @@ if core.settings:get_bool("exile_debug") ~= true then return end
             return true, "Added "..tostring(amt).." progress to "..stname
 
         elseif not st:is(stname) and not_group then
-            return false, "That state is not active for you"
+            return false, "That state is not active for "..name
 
         elseif not change or change == "" or change == "show" then
             local stbl = st.list[stname]
             local def = statedefs[stname]
-            print(dump(stbl))
+            local output =  dump(stbl)
             if def.effect_tables and stbl.suppress ~= true then
                 local sev = st:get_severity(stname)
-                print("Effect stack for severity ", sev,":",
-                      dump(def.effect_tables[sev]))
+                output = table.concat({ output,
+                        "\n\nEffect stack for severity ",sev," : ",
+                        dump(def.effect_tables[sev]) })
             end
-            return true, "State "..stname.." contents dumped to stdout"
+            show(name, output)
+            return true, "State "..stname.." contents dumped"
 
         elseif change:sub(1,3) == "sub" then
             local amt = tonumber(change:sub(4))
@@ -915,6 +923,24 @@ if core.settings:get_bool("exile_debug") ~= true then return end
             if out then text = "Lowered severity of "..stname end
         end
         return out, text
+end
+
+    core.register_chatcommand("stateme", {
+    description = "Show/Raise/lower/clear a state's current level.",
+    privs = { debug = true },
+    params = "<statename> <raise/clear/lower/add #/ sub #/def/range/[show]>",
+    func = state_check
+    })
+
+    core.register_chatcommand("state", {
+    description = "Show/Raise/lower/clear a state's current level on a player.",
+    privs = { debug = true },
+    params = "<player> <statename> <raise/clear/lower/add #/ sub #/def/range/[show]>",
+    func = function(_, param)
+        local pname, remainder = unpack(param:split(" ", false, 1))
+        local player = core.get_player_by_name(pname)
+        if not player then return false, "No such player: "..pname end
+        state_check(pname, remainder or "")
     end
     })
 
