@@ -30,11 +30,13 @@ local body_on_change = function(state, stname, old)
 end
 local function body_on_timer(state, stname)
     local sev = state:get_severity(stname)
-    if not sev or sev == 0 then return end
+    if not sev then return end
     if sev < 0 then -- Themoregulation,  move toward normal temp
         state:add_progress(stname, 1) -- Should it cost a point of energy?
     elseif sev > 0 then
         state:add_progress(stname, -1)
+    elseif sev == 0 then
+        state:set_progress(stname, 37)
     end
 end
 
