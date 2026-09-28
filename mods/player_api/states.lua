@@ -884,6 +884,12 @@ local function state_check(name, param)
             st:add_progress(stname, tonumber(amt))
             return true, "Added "..tostring(amt).." progress to "..stname
 
+        elseif change and change:sub(1,3) == "set" then
+            local amt = tonumber(change:sub(4))
+            if type(amt) ~= "number" then return false, "Must be a number" end
+            st:set_progress(stname, amt)
+            return true, "Set progress of "..stname.." to "..amt
+
         elseif not st:is(stname) and not_group then
             return false, "That state is not active for "..name
 
@@ -938,8 +944,8 @@ end
     params = "<player> <statename> <raise/clear/lower/add #/ sub #/def/range/[show]>",
     func = function(_, param)
         local pname, remainder = unpack(param:split(" ", false, 1))
-        local player = core.get_player_by_name(pname)
-        if not player then return false, "No such player: "..pname end
+        local player = core.get_player_by_name(pname or "")
+        if not player then return false, "No such player: "..(pname or "") end
         state_check(pname, remainder or "")
     end
     })
