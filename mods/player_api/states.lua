@@ -63,9 +63,13 @@ end
 local function do_callbacks(self, funcs, statename, old_value)
     -- Read sev before callbacks do their stuff, in case they clear the state
     local sev = self:get_severity(statename)
+    local data = self.list[statename] -- add dtime for timer callbacks
+    local dtime ; if data.timer_max then dtime = data.timer end
     if funcs then
-        if type(funcs) == "function" then  funcs(self, statename, old_value)
-        else for i = 1, #funcs do  funcs[i](self, statename, old_value) end
+        if type(funcs) == "function" then
+            funcs(self, statename, old_value, dtime)
+        else for i = 1, #funcs do
+                funcs[i](self, statename, old_value, dtime) end
         end
     end
     if sev ~= old_value then
@@ -335,16 +339,24 @@ end
 
 local progress_to_severity -- forward declaration, see under Progress & Severity
 
+local function clear_timer(self, state)
+    local stdef = statedefs[state]
+    if not stdef.timer and not stdef.timer_min then return end
+    local curtimer = 0
+    local maxtimer = stdef.timer
+    if stdef.timer_min and stdef.timer_max then
+        maxtimer = math.random(stdef.timer_min, stdef.timer_max)
+    end
+    self.list[state].timer = curtimer
+    self.list[state].timer_max = maxtimer
+end
+
 -- Adds a new state, or clears / replaces existing one
 --  Value is a progress or severity number, if one is needed
 function pstate.add(self, state, prog, sev)
     local stdef = statedefs[state]
     if not stdef then
         error("Attempted to add unregistered state: "..tostring(state))
-    end
-    local timer = stdef.timer and 1
-    if stdef.timer_min and stdef.timer_max then
-        timer = math.random(stdef.timer_min, stdef.timer_max)
     end
     local progress, severity
     -- Load defaults if any
@@ -354,8 +366,9 @@ function pstate.add(self, state, prog, sev)
         error("Added non-basic state with neither progress nor severity")
     end
     self.list[state] = { name = state, progress = progress, severity = severity,
-                         timer = timer, priority = stdef.priority }
+                         priority = stdef.priority }
     label_notify(self, state, nil, nil)
+    clear_timer(self, state)
     do_callbacks(self, stdef.on_add, state)
 end
 -- Create a simple state on-the-spot, without registering first
@@ -797,20 +810,22 @@ local second = 0
 local function player_state_timer(dtime)
     second = second + dtime
     if second < 1 then return end
-    second = 0
     -- Loop over all player states
     for _,state in pairs(playerstates) do
         for stname, data in pairs(state.list) do
             local stdef = statedefs[stname]
             if data.timer and stdef and stdef.on_timer then
-                data.timer = data.timer - 1
-                if data.timer <= 0 then
+                data.timer = data.timer + second
+                if not data.timer_max then -- Compat for old testing chars
+                    clear_timer(state, stname)
+                end
+                if data.timer > data.timer_max then
                     do_callbacks(state, stdef.on_timer, stname)
-                    if stdef.timer then data.timer = stdef.timer
-                    elseif stdef.timer_min and stdef.timer_max then
-                        data.timer = math.random(stdef.timer_min,
-                                                 stdef.timer_max)
-                    else data.timer = 1 end
+                    if stdef.timer_min and stdef.timer_max then
+                        data.timer_max = math.random(stdef.timer_min,
+                                                     stdef.timer_max)
+                    end
+                    data.timer = 0
                 end
             end
         end
@@ -819,6 +834,7 @@ local function player_state_timer(dtime)
         end
         state.time_since_saved = state.time_since_saved + 1
     end
+    second = 0
 end
 core.register_globalstep(player_state_timer)
 
@@ -916,8 +932,8 @@ if not core.settings:has("exile_test_states") then return end
     local function test_clear(_self)
         print("clear callback")
     end
-    local function test_timer(self, state)
-        print("timer callback")
+    local function test_timer(self, state, old_value, dtime)
+        print("timer callback ",old_value, " : ",dtime)
         local sup = self.list[state].suppress
         self:suppress(state, sup ~= true )
         if sup == true then print("JUMP GOOD") else print("Normal hop") end

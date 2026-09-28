@@ -153,7 +153,7 @@ pstate:lower_severity(state)
     on_lower = { func(pstate, statename, prev_severity), func2, func3, ... },
     on_add   = func(pstate, statename),
     on_clear = func(pstate, statename, prev_severity),
-    on_timer = func(pstate, statename, prev_severity),
+    on_timer = func(pstate, statename, prev_severity, dtime),
     on_progress = func(pstate, statename, old_progress),
 
     -- on_timer's configuration
