@@ -108,7 +108,6 @@ local function fast_interval(dtime)
     if timer > interval then
         for _,player in ipairs(core.get_connected_players()) do
             local name = player:get_player_name()
-            local meta = player:get_meta()
 
             local health = player:get_hp()
             -- if we're dead, no more healing/etc
@@ -161,8 +160,8 @@ local function fast_interval(dtime)
                 -- [safe] comfort zone ->[low cost]->
                 --   stress zone ->[high cost]-> danger zone->[damage]
 
-                local comfort_low = meta:get_int("clothing_temp_min")
-                local comfort_high = meta:get_int("clothing_temp_max") + 1
+                local comfort_low, comfort_high =
+                    HEALTH.get_comfortable_temps(name)
                 -- comfort is rounded off in display, so you can be half a degree
                 -- over and still in the white. Don't confuse players by penalizing!
                 local stress_low = comfort_low - 10

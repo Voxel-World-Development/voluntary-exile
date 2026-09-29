@@ -55,9 +55,8 @@ local trash_can = EXILE.get_detached_trash
 local clothing_page = {
     title = S("Clothing"),
     get = function(_self, player, context)
-        local meta = player:get_meta()
-        local cur_tmin = climate.get_temp_string(meta:get_int("clothing_temp_min"), meta)
-        local cur_tmax = climate.get_temp_string(meta:get_int("clothing_temp_max"), meta)
+        local pname = player:get_player_name()
+        local cur_tmin, cur_tmax = HEALTH.get_comfortable_temps(pname)
         local basetex = core.formspec_escape(
             player_api.get_current_texture(player) )
 

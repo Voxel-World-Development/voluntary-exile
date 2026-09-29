@@ -417,13 +417,31 @@ if core.settings:get_bool("exile_debug") then
 end
 ]]--
 
+-----------------------------
+--Clothing temps
+local clothing_comfort = {}
+local function set_comfort(pname, cmin, cmax)
+    clothing_comfort[pname] = { min = cmin, max = cmax }
+end
+function HEALTH.get_comfortable_temps(pname)
+    local dat = clothing_comfort[pname]
+    if not dat then -- Not initialized yet?
+        HEALTH.update_player_physics(core.get_player_by_name(pname))
+        dat = clothing_comfort[pname]
+    end
+    return dat.min, dat.max
+end
+
+-----------------------------
+-- Effect Stacks
 local effect_stack = {}
+
 -- An effect stack applies modifications to player variables
 --  Each stack contains an alteration table keyed to the names below
 --  Ename is the handle for your effects.
 
 -- For example: HEALTH.set_effect_stack(player, "Diabeetus", { ["t"] = 8 })
---   And to clear it: HEALTH.set_effect_stack(player, "Diabeetus")
+--   And to clear it: HEALTH.set_effect_stack(player, "Diabeetus", nil)
 
 -- Abbreviations to compact large tables in player state defs
 local es_names = {
@@ -517,9 +535,7 @@ function HEALTH.update_player_physics(player)
             stats[k] = stats[k] + v
         end
     end
-    local meta = player:get_meta()
-    meta:set_string("clothing_temp_min", stats.clothing_temp_min)
-    meta:set_string("clothing_temp_max", stats.clothing_temp_max)
+    set_comfort(pname, stats.clothing_temp_min, stats.clothing_temp_max)
 
     if not bed_rest.player[pname] then
         --split physics from hunger etc from that from health effects
