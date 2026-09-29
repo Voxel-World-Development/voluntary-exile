@@ -35,47 +35,52 @@ core.override_item("", {
                        }
 )
 
--- The hand
+-- The hand --------------------------------------------
 -- does not override core.registered_items[""]
 -- use core.registered_items["player_api:hand"] instead
-core.register_item(
-    "player_api:hand", {
-        description = S("Your hand"),
-        type = "none",
-        wield_image = "player_wield_hand.png",
-        wield_scale = {x=3.0,y=3.0,z=2.0},
-        tool_capabilities = {
-            full_punch_interval = EXILE.hand_punch_int,
-            max_drop_level = EXILE.hand_max_lvl,
-            groupcaps = {
-                choppy = {times={[3]=EXILE.hand_chop}, uses=0,
-                          maxlevel=EXILE.hand_max_lvl},
-                crumbly = {times={[3]=EXILE.hand_crum}, uses=0,
-                           maxlevel=EXILE.hand_max_lvl},
-                snappy = {times={[3]=EXILE.hand_snap}, uses=0,
-                          maxlevel=EXILE.hand_max_lvl},
-                oddly_breakable_by_hand = {
-                    times={
-                        [1]=EXILE.hand_crum*EXILE.t_scale1,
-                        [2]=EXILE.hand_crum*EXILE.t_scale2,
-                        [3]=EXILE.hand_crum}, uses=0
-                },
+--------------------------------------------------------
+
+-- item hand registration definition table
+-- to be copied to register textured hands
+local our_hand_def= {
+    description = S("Your hand"),
+    type = "none",
+    wield_image = "player_wield_hand.png",
+    wield_scale = {x=3.0,y=3.0,z=2.0},
+    tool_capabilities = {
+        full_punch_interval = EXILE.hand_punch_int,
+        max_drop_level = EXILE.hand_max_lvl,
+        groupcaps = {
+            choppy = {times={[3]=EXILE.hand_chop}, uses=0,
+                      maxlevel=EXILE.hand_max_lvl},
+            crumbly = {times={[3]=EXILE.hand_crum}, uses=0,
+                       maxlevel=EXILE.hand_max_lvl},
+            snappy = {times={[3]=EXILE.hand_snap}, uses=0,
+                      maxlevel=EXILE.hand_max_lvl},
+            oddly_breakable_by_hand = {
+                times={
+                    [1]=EXILE.hand_crum*EXILE.t_scale1,
+                    [2]=EXILE.hand_crum*EXILE.t_scale2,
+                    [3]=EXILE.hand_crum}, uses=0
             },
-            damage_groups = {fleshy=EXILE.hand_dmg}
         },
-        liquids_pointable = true,
-        groups = hand_groups,
-        on_secondary_use = on_secondary_use_hand,
-        _dig_tip = S("Dig / Punch / Stun small animals / Grab animals"),
-        _use_tip = S("Split certain blocks"),
-        _place_tip = S("Select a place for crafting / Drink"),
-        -- despite allow_player_inventory_action Luanti 5.10 would let the hand
-        -- disappear and show up later without an explicit on_drop()
-        -- (fixed in 5.11, -> #TODO: remove if 5.11 becomes minimum req.)
-        on_drop = function(itemstack, _dropper, _pos)
-            return itemstack
-        end
-})
+        damage_groups = {fleshy=EXILE.hand_dmg}
+    },
+    liquids_pointable = true,
+    groups = hand_groups,
+    on_secondary_use = on_secondary_use_hand,
+    _dig_tip = S("Dig / Punch / Stun small animals / Grab animals"),
+    _use_tip = S("Split certain blocks"),
+    _place_tip = S("Select a place for crafting / Drink"),
+    -- despite allow_player_inventory_action Luanti 5.10 would let the hand
+    -- disappear and show up later without an explicit on_drop()
+    -- (fixed in 5.11, -> #TODO: remove if 5.11 becomes minimum req.)
+    on_drop = function(itemstack, _dropper, _pos)
+        return itemstack
+    end
+}
+
+core.register_item("player_api:hand", our_hand_def)
 
 -- Adds a colorized hand item to the first slot of the main inventory and
 -- handles existing items in that slot.
