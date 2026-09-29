@@ -85,14 +85,18 @@ core.register_item("player_api:hand", our_hand_def)
 ---register wieldhand skin variants for each skin texture
 for nm, val in pairs(player_api.skin_colors) do
     local newdef = table.copy(our_hand_def)
-    -- rotating the texture saved 7 of 8kB in the file
+    -- 1) image for the wielded hand we use to dig
+    -- NOTE: rotating the texture saved 7 of 8kB in the file
     newdef.wield_image = "player_wield_hand.png^[transformR270" ..
-        "^[multiply:" .. val.multiply_color  -- wieldhand for slot 1
+        "^[multiply:" .. val.multiply_color
+    -- 2) image for the hand in 1st slot of main inventory
     newdef.inventory_image = "player_hand.png" ..
-        "^[multiply:" .. val.multiply_color  -- hand in inventory
+        "^[multiply:" .. val.multiply_color
+    -- 3) registration of the textured hand
     core.register_item("player_api:hand_" .. nm, newdef)
-    -- alias for people that had the player_api:wield_and already
-    core.register_alias("player_api:wield_hand_" .. nm, "player_api:hand_" .. nm)
+    -- alias for people that had the player_api:wield_hand already set
+    core.register_alias("player_api:wield_hand_" .. nm,
+                        "player_api:hand_" .. nm)
 end
 
 -- Adds a colorized hand item to the first slot of the main inventory and
