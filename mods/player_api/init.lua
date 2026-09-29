@@ -32,8 +32,8 @@ function player_api.refresh_formspec_states(player)
 end
 
 dofile(modpath .. "/states.lua")
-dofile(modpath .. "/hand.lua")
-dofile(modpath .. "/base_texture.lua")
+dofile(modpath .. "/base_texture.lua") -- needed for textured hand
+dofile(modpath .. "/hand.lua") -- custom hand
 dofile(modpath .. "/api.lua")
 dofile(modpath .. "/controls.lua")
 dofile(modpath .. "/clothing/init.lua") -- ex cloths.lua + ex "clothing" mod

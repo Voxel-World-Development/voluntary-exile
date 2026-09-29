@@ -81,19 +81,6 @@ player_api.skin_colors = {
     },
 }
 
----register wieldhand skin variants for each skin texture
-for nm, val in pairs(player_api.skin_colors) do
-    local newdef = table.copy(core.registered_items["player_api:hand"])
-    -- rotating the texture saved 7 of 8kB in the file
-    newdef.wield_image = "player_wield_hand.png^[transformR270" ..
-        "^[multiply:" .. val.multiply_color  -- wieldhand for slot 1
-    newdef.inventory_image = "player_hand.png" ..
-        "^[multiply:" .. val.multiply_color  -- hand in inventory
-    core.register_item("player_api:hand_" .. nm, newdef)
-    -- alias for people that had the player_api:wield_and already
-    core.register_alias("player_api:wield_hand_" .. nm, "player_api:hand_" .. nm)
-end
-
 function player_api.load_base_texture_table(player)
     local meta = player:get_meta()
     local base_texture_str = meta:get_string("base_texture")
