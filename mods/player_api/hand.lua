@@ -99,6 +99,14 @@ for nm, val in pairs(player_api.skin_colors) do
                         "player_api:hand_" .. nm)
 end
 
+-- get the string of custom hand for player
+-- base_texture is optional, if not provided, it will be reloaded
+local function get_player_hand(player, base_texture)
+    -- get base_texture table
+    base_texture = base_texture or player_api.load_base_texture_table(player)
+    return "player_api:hand_"..base_texture["skin"]["color"]
+end
+
 -- Adds a colorized hand item to the first slot of the main inventory and
 -- handles existing items in that slot.
 -- WARNING Calling this function before setting up textures for the player
@@ -110,8 +118,7 @@ function player_api.add_hand_in_inv_slot(player)
     local name = stack_1:get_name()
     -- player does not yet have a hand? -> add it
     if not name:find("player_api:hand", 1, true) then
-        local base_texture = player_api.load_base_texture_table(player)
-        local handstring = "player_api:hand_"..base_texture["skin"]["color"]
+        local handstring = get_player_hand(player)
 
         if inv:is_empty("main") then
             -- new player or respawn or after inventory cleared in tutorial
