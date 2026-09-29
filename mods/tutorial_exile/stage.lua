@@ -200,8 +200,11 @@ end)
 -- Clears a player's inv and hud and reset attributes, when moving to a stage
 local function clear(player)
     local inv = player:get_inventory()
+    -- empty main inventory
     inv:set_list("main", {})
+    -- empty equipped cloths
     inv:set_list("cloths", {})
+    -- reset texture following previous changes (we are in underwwear now !)
     player_api.compose_cloth(player)
     player_api.add_player_hand(player)
     HEALTH.show_hud_elements(player, nil, "all")

@@ -115,6 +115,9 @@ local function relaport(player, pname, pos, nmeta, metastring)
     player:set_pos(vector.add(pos, vec))
 end
 
+-- empties 'main' and 'cloths' inventory
+-- but keep the hand in 1st slot
+-- then update the model to "naked character"
 local function clearinv(player, pname, pos, nmeta, metastring)
     metastring = "main"
     --[[

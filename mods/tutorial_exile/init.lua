@@ -137,11 +137,12 @@ local function store_player(player)
         for i = 1, #invlists[list] do
             invlists[list][i] = invlists[list][i]:to_string()
         end
+        -- keep our current textured hand as wielded item in empty slots
         if list ~= "hand" then
             inv:set_list(list, {})
         end
     end
-    -- keep the hand
+    -- keep the hand (re-add the hand in 1st slot of emptied main inventory)
     player_api.add_player_hand(player)
     ps.inv = invlists
     ps.privs = core.get_player_privs(name)

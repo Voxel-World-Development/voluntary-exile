@@ -152,6 +152,10 @@ function player_api.colorize_texture(player, what, texture)
     end
 end
 
+--[[ TODO: The "refresh" part like when equipping a clothing
+    or going up/in bed
+    should be probably be separated from the generation part (spawn)
+--]]
 function player_api.compose_base_texture(player, def)
     local base_texture = player_api.load_base_texture_table(player)
     local texture = player_api.colorize_texture(

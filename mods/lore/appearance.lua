@@ -10,6 +10,7 @@ local SC = {"tan", "pale", "red", "yellow", "brown", "black"}
 local USC= {"greenmen","bluemen","graymen","redmen"}
 local EC = {"blue","brown","gray","green","hazel","violet"}
 
+-- generates a base_texture for the player and save it
 local function NewBody(player)
     player_api.set_gender(player, "random")
     player_api.set_base_textures(player)
@@ -29,6 +30,7 @@ local function NewBody(player)
     player_api.add_player_hand(player)
 end
 
+-- register a new base_texture for player
 core.register_on_newplayer(function(player)
         NewBody(player)
 end)
@@ -41,6 +43,7 @@ core.register_on_respawnplayer(function(player)
             return
         end
         NewBody(player)
+        -- get new textures
         player_api.set_texture(player)
 end)
 
