@@ -130,10 +130,15 @@ local function restart (name)
         return
     else
         timestamp[name] = nil
-        EXILE.yes_or_no(name, S("Restarting does not leave bones!")
-                          .."\n "..
-                          S("Your inventory will be deleted.").."\n"..
-                          S("Are you sure?"), restart_confirm)
+        -- display confirmation message
+        local msg = S("Restarting does not leave bones!") .. "\n"
+        -- don't display that sentence if in creative,
+        -- since it won't be true in creative.
+        if not EXILE.player_in_creative(plyr) then
+            msg = msg .. S("Your inventory will be deleted.").."\n"
+        end
+        msg = msg ..  S("Are you sure?")
+        EXILE.yes_or_no(name, msg, restart_confirm)
     end
 end
 
