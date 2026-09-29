@@ -27,7 +27,7 @@ local function NewBody(player)
     base_texture["hair"].color = HColor
     base_texture["eye"] = "player_"..EColor.."_eye.png"
     player_api.save_base_texture(player, base_texture)
-    player_api.add_player_hand(player)
+    player_api.add_hand_in_inv_slot(player)
 end
 
 -- register a new base_texture for player
@@ -39,7 +39,7 @@ core.register_on_respawnplayer(function(player)
         local meta = player:get_meta()
         if meta:get("playtime_suspended") then
             -- no new body during tutorial, but re-add the hand item
-            player_api.add_player_hand(player)
+            player_api.add_hand_in_inv_slot(player)
             return
         end
         NewBody(player)
@@ -50,5 +50,5 @@ end)
 -- Update appearance when the player joins
 core.register_on_joinplayer(function(player)
     -- make sure, existing players get the new hand item, too
-    player_api.add_player_hand(player)
+    player_api.add_hand_in_inv_slot(player)
 end)

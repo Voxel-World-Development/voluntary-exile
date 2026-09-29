@@ -143,7 +143,7 @@ local function store_player(player)
         end
     end
     -- keep the hand (re-add the hand in 1st slot of emptied main inventory)
-    player_api.add_player_hand(player)
+    player_api.add_hand_in_inv_slot(player)
     ps.inv = invlists
     ps.privs = core.get_player_privs(name)
 

@@ -81,7 +81,7 @@ core.register_item(
 -- handles existing items in that slot.
 -- WARNING Calling this function before setting up textures for the player
 --         will cause a crash!
-function player_api.add_player_hand(player)
+function player_api.add_hand_in_inv_slot(player)
     -- player_api:hand is always in the first slot -> check it
     local inv = player:get_inventory()
     local stack_1 = inv:get_stack("main", 1)
