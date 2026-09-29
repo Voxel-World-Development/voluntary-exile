@@ -13,8 +13,7 @@ local EC = {"blue","brown","gray","green","hazel","violet"}
 -- generates a base_texture for the player and save it
 local function NewBody(player)
     player_api.set_gender(player, "random")
-    player_api.set_base_textures(player)
-    local base_texture = player_api.load_base_texture_table(player)
+    local base_texture = player_api.set_base_textures(player)
     local SColor
     if math.random() > 0.09 then
         SColor = SC[math.random(1,#SC)]

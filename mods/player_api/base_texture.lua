@@ -117,6 +117,7 @@ function player_api.set_base_textures(player)
     end
     base_texture["skin"] = {texture = "player_skin.png", color = "normal"}
     player_api.save_base_texture(player, base_texture)
+    return base_texture
 end
 
 function player_api.colorize_texture(player, what, texture)
