@@ -43,6 +43,9 @@ core.register_on_respawnplayer(function(player)
         -- updates custom hand in "hand" inventory
         player_api.activate_custom_hand(player, base_texture)
         -- get new textures
+        -- TODO: check what I don't use the same initialize function
+        -- as in player_api/init.lua's on_joinplayer
+        -- this would be the cause of clothing tab not being updated on respawn
         player_api.set_texture(player)
     end
     -- adds new hand in inventory's first slot
