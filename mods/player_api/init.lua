@@ -91,8 +91,11 @@ local function initialize_player (player)
         player_api.set_gender(player, "random") --set random gender
     end
 
-    local pinv = player:get_inventory()
-    pinv:set_size("hand", 2)
+    -- activate custom (textured) player hand
+    player_api.activate_custom_hand(player)
+    -- add our hand in 1st slot of "main" inventory
+    player_api.add_hand_in_inv_slot(player)
+
     -- create the "clothes" inventories if needed
     -- also manage migrations issues
     player_api.set_cloths(player) -- init and migrates inv if needed
@@ -110,6 +113,8 @@ end
 
 -- Update appearance when the player joins
 core.register_on_joinplayer(function(player)
+    -- get texture with cloths
+    -- activates custom hand and adds it to 1st slot of 'main' inventory
     initialize_player (player)
 
     --[[by default, if no context is created,

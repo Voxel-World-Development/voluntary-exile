@@ -26,28 +26,30 @@ local function NewBody(player)
     base_texture["hair"].color = HColor
     base_texture["eye"] = "player_"..EColor.."_eye.png"
     player_api.save_base_texture(player, base_texture)
-    player_api.add_hand_in_inv_slot(player)
+    return base_texture
 end
 
 -- register a new base_texture for player
+-- hand's update is made on_joinplayer in player_api/init.lua
 core.register_on_newplayer(function(player)
         NewBody(player)
 end)
 
 core.register_on_respawnplayer(function(player)
-        local meta = player:get_meta()
-        if meta:get("playtime_suspended") then
-            -- no new body during tutorial, but re-add the hand item
-            player_api.add_hand_in_inv_slot(player)
-            return
-        end
-        NewBody(player)
+    local meta = player:get_meta()
+    -- no new body during tutorial
+    if not meta:get("playtime_suspended") then
+        local base_texture = NewBody(player)
+        -- updates custom hand in "hand" inventory
+        player_api.activate_custom_hand(player, base_texture)
         -- get new textures
         player_api.set_texture(player)
-end)
-
--- Update appearance when the player joins
-core.register_on_joinplayer(function(player)
-    -- make sure, existing players get the new hand item, too
+    end
+    -- adds new hand in inventory's first slot
+    -- TODO: it used to be needed for tuto
+    -- but not anymore I think since it is already readded in clear function in tutorial
+    -- so current used should be only because we don't call the initialize function that we use on_join
+    -- which is containing that addition
+    -- so I manually adds it here until we sort it out
     player_api.add_hand_in_inv_slot(player)
 end)
