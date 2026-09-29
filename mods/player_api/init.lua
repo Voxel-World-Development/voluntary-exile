@@ -102,14 +102,9 @@ local function initialize_player (player)
     player_api.set_cloths(player) -- init and migrates inv if needed
     player_api.set_texture(player) -- setting texture according to current state
 
-    -- set default clothing (I think ?)
-    local cloth = player_api.compose_cloth(player) -- but we did compose it in set_texture
-
-    player_api.update_equipment_effects(player) -- #TODO do we separate that part ?
-
-    local gender_model = player_api.get_gender_model(gender)
-    player_api.registered_models[gender_model].textures[1] = cloth
-    player_api.set_model(player, gender_model)
+    -- set clothing and update comfortable temperature range
+    -- it also updates the clothing formspec if page is active in sfinv
+    player_api.update_equipment_effects(player)
 end
 
 -- Update appearance when the player joins
