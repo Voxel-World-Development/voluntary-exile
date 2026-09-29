@@ -47,6 +47,12 @@ core.register_on_respawnplayer(function(player)
         -- as in player_api/init.lua's on_joinplayer
         -- this would be the cause of clothing tab not being updated on respawn
         player_api.set_texture(player)
+        -- updates temp range state and the clothing formspec if active
+        -- TODO: those lines are very similar to initialize function
+        -- in player_api/init.lua
+        -- main diff seems to be that we don't initiate clothes inv here (player already exists)
+        -- so we could probably just use that one..
+        player_api.update_equipment_effects(player)
     end
     -- adds new hand in inventory's first slot
     -- TODO: it used to be needed for tuto
