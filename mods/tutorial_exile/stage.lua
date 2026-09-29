@@ -202,11 +202,12 @@ local function clear(player)
     local inv = player:get_inventory()
     -- empty main inventory
     inv:set_list("main", {})
+    -- readds the hand in 1st "main" slot
+    player_api.add_hand_in_inv_slot(player)
     -- empty equipped cloths
     inv:set_list("cloths", {})
     -- reset texture following previous changes (we are in underwwear now !)
     player_api.compose_cloth(player)
-    player_api.add_hand_in_inv_slot(player)
     HEALTH.show_hud_elements(player, nil, "all")
     HEALTH.reset_attributes(player)
     player:override_day_night_ratio(1)
