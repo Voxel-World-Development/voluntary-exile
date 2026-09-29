@@ -30,7 +30,7 @@ local worldpath=core.get_worldpath()
 --------------------------------------------------------------------------------
 -- Start/quit from tutorial
 
-local pstore = {} -- store status of players so we can restore it after tutorial
+local pstore = {} -- name = true if we have a player character in storage
 
 local quit_list = {}
 function tutorial.register_on_quit(func)
@@ -141,7 +141,6 @@ local function restore_player(player)
     HEALTH.show_hud_elements(player, nil, "all")
     player_api.set_invisible(player, false)
     climate.set_weather_override(player:get_player_name(), nil, "")
-    local ps = pstore[name]
     local meta = player:get_meta()
 
     local function close_out()
@@ -152,7 +151,7 @@ local function restore_player(player)
         player:override_day_night_ratio(nil)
     end
 
-    if not ps then
+    if not pstore[name] then
         if player:get_pos().y > 9000 then
             close_out()
             -- Stuck in tutorial, probably due to a crash?
@@ -171,9 +170,9 @@ end
 
 local function read_player_store(name)
         local readps = mstore:get_string(name)
-        if readps ~= "" then
+        if readps ~= "" and core.deserialize(readps) then
             pstore[name] = true
-        end
+        else pstore[name] = nil end
 end
 
 
@@ -219,10 +218,10 @@ end
 
 core.register_chatcommand(
     "tutorial",{
-        description = "Start or restart the tutorial",
+        description = "Start the tutorial",
         func = function(name, _param)
             if pstore[name] then
-                tutorial.exit(core.get_player_by_name(name))
+                return false, "You appear to be in the tutorial already."
             end
             local tmp = disable_tutorial
             disable_tutorial = false
