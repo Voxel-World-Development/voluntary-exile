@@ -268,10 +268,9 @@ local function color_bodytemp(v)
     return stat_col, ttype
 end
 
-local function color_envirotemp(v, meta)
+local function color_envirotemp(v, pname)
     --make sure matches actual values used!
-    local comfort_low = meta:get_int("clothing_temp_min")
-    local comfort_high = meta:get_int("clothing_temp_max")
+    local comfort_low, comfort_high = HEALTH.get_comfortable_temps(pname)
     local stress_low = comfort_low - 10
     local stress_high = comfort_high + 10
     local danger_low = stress_low - 40
@@ -441,7 +440,7 @@ local stat_funcs = {
 
         -- get meta and temperature reading
         meta = type(meta) == "userdata" and meta or player:get_meta()
-        local stat_col, ttype, overlay = color_envirotemp(v, meta)
+        local stat_col, ttype, overlay = color_envirotemp(v, pname)
         if overlay then
             if not hud_data.overlay then
                 do_overlay(player, pname, player_pos, overlay)

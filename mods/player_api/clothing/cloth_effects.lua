@@ -8,7 +8,6 @@
 -- 2nd arg is optionnal as shortcut to say "don't bother checking the equipment, I am naked", like after kill/restart
 -- This function also update the clothing formspec
 player_api.update_equipment_effects = function(player, naked)
-
     --[[
         clothing temp_min: subtracted from minimum temperature tolerance
         clothing temp_max: added to maximum temperature tolerance
@@ -27,8 +26,8 @@ player_api.update_equipment_effects = function(player, naked)
     ]]
 
     -- default range, no clothes yet
-    local temp_min = 18 -- 20
-    local temp_max = 32 -- 30
+    local temp_min = 0
+    local temp_max = 0
 
     if not player then
         return
@@ -43,9 +42,9 @@ player_api.update_equipment_effects = function(player, naked)
             if stack:get_count() == 1 then -- should always be the case
                 local def = stack:get_definition()
                 -- set comfortable temperature range
-                if def.temp_min and def.temp_max then
-                    temp_min = temp_min - def.temp_min
-                    temp_max = temp_max + def.temp_max
+                if def.temp_min or def.temp_max then
+                    temp_min = temp_min - ( def.temp_min or 0 )
+                    temp_max = temp_max + ( def.temp_max or 0 )
                 end
                 if def.adminclothes then
                     armorgroups.immortal = 1
@@ -57,10 +56,9 @@ player_api.update_equipment_effects = function(player, naked)
         end
     end
     -- apply new temperature comfort range
-    --HEALTH.set_effect_stack(player, "clothing_temp",
-    --                        { ["cl"] = temp_min, ["ch"] = temp_max })
-    player:get_meta():set_string("clothing_temp_min", temp_min)
-    player:get_meta():set_string("clothing_temp_max", temp_max)
+    HEALTH.set_effect_stack(player:get_player_name(), "clothing_temp",
+                            { ["cl"] = temp_min, ["ch"] = temp_max })
+    HEALTH.update_player_physics(player)
 
     -- Apply armorgroups changes
     if core.settings:get_bool("enable_damage") then
