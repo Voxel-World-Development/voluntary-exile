@@ -115,7 +115,9 @@ local function on_throw(itemstack, dropper, pos)
     local obj = core.add_entity({x = pos.x, y = pos.y+1.5, z = pos.z},
                                 "tech:torch_entity")
     --fuel of thrown torch is current fuel, or base_fuel if new torch
-    local fuel = tonumber(itemstack:get_meta():get("fuel")) or base_fuel
+    local fuel = tonumber(itemstack:get_meta():get("fuel"))
+        or wear_to_fuel(itemstack:get_wear())
+        or base_fuel
     obj:get_luaentity(obj):set_fuel(fuel)
 
     local vectors = dropper:get_look_dir()
@@ -471,7 +473,6 @@ register_torch_node("tech:torch", {
 
     on_drop = torch_drop, -- Only here so existing lit torches don't break
     on_place = torch_place,-- New lit torches are tools, see below
-
 })
 
 -- torch on a wall
@@ -496,11 +497,30 @@ register_torch_node("tech:torch_ceiling", {
 
 ------------------------------------------
 -- Torch, lit and held
+
+local function drop_and_ignite(player, list, index)
+    if not core.is_player(player) then return end -- Logged out
+    local pos = player:get_pos()
+    local inv = player:get_inventory()
+    if inv:contains_item(list, "tech:torch_unlit") then
+        local slot = inv:get_stack(list, index)
+        if slot:is_empty() then
+            core.sound_play("torch_combust", { object = player } )
+            inv:remove_item(list, "tech:torch_unlit")
+            inv:set_stack(list, index, ItemStack("tech:torch_lit"))
+        end
+    end
+    if inv:room_for_item(list, "tech:stick") then
+        inv:add_item(list, "tech:stick")
+    else drop_dead_torch(pos) end
+end
+
 core.register_tool("tech:torch_lit", {
     description = S("Torch"),
     inventory_image = "tech_torch_on_floor.png",
     wield_image = "tech_torch_on_floor.png",
     liquids_pointable = false,
+    light_source = light_power,
     drop = "tech:torch",
 
     on_drop = torch_drop,
@@ -517,6 +537,16 @@ core.register_tool("tech:torch_lit", {
     _use_tip = S("Use as fire starter"),
     _on_use_item = function(player, _wielded_item, pointed_thing)
         inferno.use_item_firelighter(player, pointed_thing)
+    end,
+    _active_item = function(player, itemstack, dtime, list, index)
+        local wear = itemstack:get_wear()
+        wear = wear + (fuel_step * dtime) / math.random(base_burn_rate - 1,
+                                                        base_burn_rate + 1)
+        itemstack:set_wear(wear)
+        if wear > 65535 then
+            core.after(0.3, drop_and_ignite, player, list, index)
+        end
+        return itemstack
     end,
 
 })
