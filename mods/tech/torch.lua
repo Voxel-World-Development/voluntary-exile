@@ -56,7 +56,18 @@ end
 
 -- not used by thrown torches
 
-local after_place_node = function(pos, _placer, itemstack, _pt, nmeta, imeta)
+local after_place_unlit = function(pos, _placer, itemstack, _pt, nmeta, imeta)
+    nmeta = nmeta or core.get_meta(pos)
+    imeta = imeta or itemstack:get_meta()
+    --[[if item placed had a "fuel" meta value,
+    --  then override node's one by this one ]]
+    --[[#TODO question: should we delete that in on_construct
+    -- and only put it-- here ? Else, the "or base_fuel" seems useless
+    -- because done on on_construct which is called before after_place_node.]]--
+    local fuel = tonumber(imeta:get("fuel")) or base_fuel
+    nmeta:set_int("fuel", fuel)
+end
+local after_place_lit = function(pos, _placer, itemstack, _pt, nmeta, imeta)
     nmeta = nmeta or core.get_meta(pos)
     --imeta = imeta or itemstack:get_meta()
     --[[if item placed had a "fuel" meta value,
@@ -264,9 +275,10 @@ register_torch_unlit_node("tech:torch_unlit", {
     on_ignite = function(pos, _user)
         local node = core.get_node(pos)
         node.name = "tech:torch"
-        EXILE.switch_node(pos, node) -- preserve param2
+        core.swap_node(pos, node)
     end,
 
+    after_place_node = after_place_unlit,
     on_place = function(itemstack, placer, pointed_thing)
         local under = pointed_thing.under
         local above = pointed_thing.above
@@ -382,7 +394,7 @@ local function register_torch_node (name, given_def)
                 math.random(base_burn_rate-1,base_burn_rate+1))
         end,
 
-        after_place_node = after_place_node,
+        after_place_node = after_place_lit,
 
         on_timer =function(pos, _elapsed)
             local meta = core.get_meta(pos)
@@ -525,7 +537,7 @@ core.register_tool("tech:torch_lit", {
 
     on_drop = torch_drop,
     on_place = torch_place,
-    after_place_node = after_place_node,
+    after_place_node = after_place_lit,
         on_construct = function(pos)
             --duration of burn
             local meta = core.get_meta(pos)
