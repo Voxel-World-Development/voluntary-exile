@@ -5,22 +5,47 @@
 
 local nn = nodes_nature
 
-nn.plant = {}
+-- create "plant" table
+nn.plant = {
+		-- meta "growth" variable
+		base_growing_time = 500,
+		-- how long each plant's node timer timeout should be
+		base_timer = 40,
+		-- randomize by percentage
+		randomize_base_timer = {min=0.9, max=1.1},
+		-- how long the node timer timeout for each seed should be
+		seed_timer = 40,
+		-- randomize seed_timer by percentage
+		randomize_seed_timer = {min=0.75, max=1.25},
+		-- base health of plants when first spawned
+		base_health = 100,
+		-- randomize base_health by percentage
+		randomize_base_health = {min=0.9, max=1.1}
+}
+local plant = nn.plant -- make it easy to just index
 nn.soil_preferences = {}
 local soil_preferences = nn.soil_preferences
 local seasons = nn.seasons
 
-nn.plant_base_growing_time = 500
-nn.plant_base_timer = 40
-nn.seed_growing_time = 40
-
 local good_time_rain_time = climate.good_time_rain_time
 
-local base_health = 100
 local default_light = 8 -- What light level to assume when nodes are unloaded
 
+-- basic function for handling randomization with decimals
+local function random_deci(min, max)
+		-- explode table
+		if type(min) == "table" then
+				max = min.max or min[2]
+				min = min.min or min[1]
+		end
+		-- due to BEDMAS/PEMDAS/BODMAS;
+		-- the random will multiply the difference before
+		-- its added to the minimum
+		return min + math.random() * (max - min)
+end
+
 -- soil_preferences
--- points for "progress", should be integers (see nn.plant.soil_response for how it's used)
+-- points for "progress", should be integers (see `plant.soil_response` for how it's used)
 -- more complex soil_pref calculations expect tables with numbers in them
 -- numbered indexes for specific soil group, then a correlating progress integer
 function soil_preferences.new(args)
@@ -146,7 +171,7 @@ soil_preferences.plant_basic_prefs = soil_preferences.new()
 -- this function returns an integer "progress"
 -- a progress of -5 or less will return no progress (0)
 -- permits carrying of plant + soil definition
-function nn.plant.soil_response(pos, pdef, sdef)
+function plant.soil_response(pos, pdef, sdef)
     pdef = pdef or EXILE.get_nodedef(pos)
     if not pdef then return 0 end
 
@@ -202,7 +227,7 @@ end
 
 -- get light above plant
 -- tod is timeofday used for natural light
-function nn.plant.get_light(pos, tod)
+function plant.get_light(pos, tod)
     local pos_above = EXILE.get_pos_above(pos)
     local natural = EXILE.get_daylight(pos_above, tod) or default_light
     local artificial = core.get_node_light(pos_above) or default_light
@@ -212,7 +237,7 @@ function nn.plant.get_light(pos, tod)
 end
 
 local function is_light_good(pos, pdef, light)
-    light = light or nn.plant.get_light(pos)
+    light = light or plant.get_light(pos)
     return light <= pdef.plant_light_range.max and light >= pdef.plant_light_range.min
 end
 
@@ -236,7 +261,7 @@ end
 
 local function get_light_cofactor(pos)
     local average_daily_light = calculate_average_light(pos) / 9.25
-    local current_light = nn.plant.get_light(pos) / 15
+    local current_light = plant.get_light(pos) / 15
     if average_daily_light < 1 then
         return current_light
     else
@@ -341,7 +366,7 @@ local function clear_meta(meta, data)
     meta:from_table(data) -- set with modified fields
 end
 
-function nn.plant.kill(pos, natural_death, pdef, meta)
+function plant.kill(pos, natural_death, pdef, meta)
     local pnode = core.get_node(pos)
     -- plant.kill() is also used with core.timer()!
     -- plant removed or replaced by different thing? -> return
@@ -380,11 +405,11 @@ end
 -- prefers natural light but permits artificial light at a cost
 local function catchup_progress_light(pos, elapsed, progress, pdef)
     -- don't even have to catchup
-    if elapsed < base_health * nn.plant_base_timer then return progress end
+    if elapsed < plant.base_health * plant.base_timer then return progress end
     -- we don't care about natural light
     if pdef.plant_light_range.min <= 0 then return progress end
     -- light will be either natural or artificial depending on whose greater - get light during noon
-    local light, natural, artificial = nn.plant.get_light(pos, .5)
+    local light, natural, artificial = plant.get_light(pos, .5)
     -- if light BAD, we KILL
     if not is_light_good(pos, pdef, light) then return end
     -- if light is equal to natural found light (we can do a simple is equal check)
@@ -410,19 +435,26 @@ end
 
 local function kill_extreme_temp(pos, elapsed, pdef, meta, temp)
     if is_temperature_extreme(pos, pdef, temp) then
-        nn.plant.kill(pos, false, pdef, meta)
+        plant.kill(pos, false, pdef, meta)
         return true
     end
 end
 
 local function kill_climate_history(pos, elapsed, pdef, meta)
     if climate.plant_killed(elapsed) then
-        nn.plant.kill(pos, false, pdef, meta)
+        plant.kill(pos, false, pdef, meta)
         return true
     end
 end
 
 local is_winter = seasons.is_winter
+
+-- get a usuable integer based off of plant's definition
+-- otherwise returns default
+function plant.get_growth_time(pdef)
+		local multiplier = (pdef and pdef.plant_grow_time_decimal or 1)
+		return plant.base_growing_time * multiplier
+end
 
 local function step_through_life_stage(pos, growing_left, elapsed, pdef, meta)
     local pnode = core.get_node(pos) -- plant node
@@ -433,7 +465,7 @@ local function step_through_life_stage(pos, growing_left, elapsed, pdef, meta)
     local finished -- used to determine if we should erase metadata
     while growing_left < 0 do
         pdef = pdef._next_life_stage and core.registered_nodes[pdef._next_life_stage] or pdef
-        growing_left = growing_left + pdef.plant_growing_time
+        growing_left = growing_left + plant.get_growth_time(pdef)
         -- #TODO: fix non-fruiting/flowering plants having no nodetimer
         -- erases metadata of plants without node timer functionality
         if not pdef.on_timer then
@@ -448,11 +480,11 @@ local function step_through_life_stage(pos, growing_left, elapsed, pdef, meta)
     EXILE.switch_node(pos, pnode) -- save meta (incase custom meta is set)
     -- as mentioned above, clear meta of plants without nodetimer functionality
     if finished then return clear_meta(meta, data) end
-    -- if not fruiting, set growing_left (round growing_left)
-    -- otherwise do NOT set growing
-    if not (pdef.groups and pdef.groups.fruiting_plant) then
+    -- if have a next life stage, set growing_left (round growing_left)
+    if pdef._next_life_stage then
         data.fields.growth = tostring(math.floor(growing_left + 0.5))
-    else
+    -- otherwise DELETE that growing
+		else
         data.fields.growth = nil
     end
      -- erase catchup value (as we're done with it for now)
@@ -478,13 +510,13 @@ local function calculate_growth_progress(pos, pdef, good_cycles_in, rain_cycles_
     if rain_cycles == 0 and climate.get_rain(pos) then
         rain_cycles = 1
     end
-    local soil = nn.plant.soil_response(pos, pdef)
+    local soil = plant.soil_response(pos, pdef)
     local progress = (soil * good_cycles) + (rain_cycles * 2)
     return progress
 end
 
 local function time_to_cycles(time)
-    return time / nn.plant_base_timer
+    return time / plant.base_timer
 end
 
 local function progress_surface(pos, elapsed, pdef)
@@ -514,7 +546,7 @@ end
 
 local function past_growth_progress(pos, elapsed, pdef)
     -- only check if above greatest possible time
-    if elapsed > math.ceil(nn.plant_base_timer*1.1) then
+    if elapsed > math.ceil(plant.base_timer*1.1) then
         if pos.y < -15 then
             return progress_underground(pos, elapsed, pdef)
         else
@@ -536,7 +568,7 @@ end
 
 local function seed_elapsed(meta)
     local elapsed = meta:get_int("elapsed")
-    if elapsed > nn.plant_base_timer then
+    if elapsed > plant.base_timer then
         meta:set_int("elapsed", 0)
         return elapsed
     end
@@ -558,27 +590,31 @@ local function add_to_param2(pos, nr, pdef)
     core.swap_node(pos, {name = pdef.name, param2 = new_param2})
 end
 
-function nn.plant.set_to_wild(pos, pdef)
+function plant.set_to_wild(pos, pdef)
     add_to_param2(pos, 0, pdef)
 end
 
-function nn.plant.set_to_domesticated(pos, pdef)
+function plant.set_to_domesticated(pos, pdef)
     add_to_param2(pos, 64, pdef)
 end
 
-function nn.plant.set_to_half_wild(pos, pdef)
+function plant.set_to_half_wild(pos, pdef)
     add_to_param2(pos, 128, pdef)
 end
 
 ------------------ Global functions of the API ------------------
 
-function nn.plant.start_growing_seed(pos)
-    local nodetime = math.ceil(nn.seed_growing_time * math.random(75,125)/100)
+function plant.start_growing_seed(pos)
+    local nodetime = plant.seed_timer
+		if plant.randomize_seed_timer then
+				-- round the num
+				nodetime = math.floor(nodetime * random_deci(plant.randomize_seed_timer) + 0.5)
+		end
     local timer = core.get_node_timer(pos)
     timer:start(nodetime)
 end
 
-function nn.plant.grow_seed(pos, elapsed, pdef, meta)
+function plant.grow_seed(pos, elapsed, pdef, meta)
     local pnode = core.get_node(pos)
     pdef = pdef or core.registered_nodes[pnode.name]
     if not (pdef and pdef.groups) then return end -- end timer, can't even seed!
@@ -590,9 +626,9 @@ function nn.plant.grow_seed(pos, elapsed, pdef, meta)
     meta = meta or core.get_meta(pos)
     local good_time = good_time_rain_time(elapsed, is_mushroom(pos, pdef))
     -- if conditions were good for germination we don't care about the present
-    if elapsed > nn.seed_growing_time and good_time >= 60 then
+    if elapsed > plant.seed_timer and good_time >= 60 then
         -- pass elapsed to seedlings so we can catch up from there
-        meta:set_int("elapsed", elapsed/nn.plant_base_timer) -- divide for proper cycle
+        meta:set_int("elapsed", elapsed/plant.base_timer) -- divide for proper cycle
     elseif not is_soil_and_temp_good(pos, pdef) then
         return true -- unless dead, try again when conditions are good
     end
@@ -603,8 +639,8 @@ function nn.plant.grow_seed(pos, elapsed, pdef, meta)
 end
 
 -- optional plant def argument (node definition)
-function nn.plant.death_chance_on_replant(pos, pdef)
-    nn.plant.set_to_domesticated(pos)
+function plant.death_chance_on_replant(pos, pdef)
+    plant.set_to_domesticated(pos)
     pdef = pdef or EXILE.get_nodedef(pos)
      -- do not run for seedlings to prevent autogrowth
     if not pdef
@@ -614,16 +650,22 @@ function nn.plant.death_chance_on_replant(pos, pdef)
     if math.random() < .25 then
         local timer = core.get_node_timer(pos)
         timer:stop()
-        core.after(3, function () nn.plant.kill(pos, false, pdef) end)
+        core.after(3, function () plant.kill(pos, false, pdef) end)
     end
 end
 
-function nn.plant.start_growing_plant(pos, pdef, meta)
+function plant.start_growing_plant(pos, pdef, meta)
     pdef = pdef or EXILE.get_nodedef(pos)
     if not pdef then return end -- how!
-    local growingtime = pdef.plant_growing_time
-    local nodetime = math.ceil(nn.plant_base_timer * math.random(90,110)/100)
-    if growingtime and not (pdef.groups and pdef.groups.fruiting_plant) then
+    local growingtime = plant.get_growth_time(pdef)
+		-- calculate node timer
+    local nodetime = plant.base_timer
+		-- we can randomize!!
+		if plant.randomize_base_timer then
+				-- round it
+				nodetime = math.floor(nodetime * random_deci(plant.randomize_base_timer) + 0.5)
+		end
+    if growingtime and pdef._next_life_stage then
         meta = meta or core.get_meta(pos)
         meta:set_int("growth", growingtime)
     end
@@ -631,69 +673,125 @@ function nn.plant.start_growing_plant(pos, pdef, meta)
     timer:start(nodetime)
 end
 
-function nn.plant.grow_plant(pos, elapsed_full)
-    local pnode = core.get_node(pos)
-    local pdef = core.registered_nodes[pnode.name]
-    if not pdef then return end -- how was this run???
-    local param2 = pnode.param2
-    if param2 < 63 then return end -- No reason to run on wild plants
-    local meta = core.get_meta(pos)
-    elapsed_full = elapsed_full/nn.plant_base_timer -- convert to cycle
-    local elapsed = elapsed_full + seed_elapsed(meta)
-    local elapsed_secs = elapsed*nn.plant_base_timer
-    local current_progress = current_growth_progress(pos, elapsed_secs, pdef)
-    local past_progress = past_growth_progress(pos, elapsed_secs, pdef)
-    local temp = climate.get_point_temp(pos) -- temperature
-    -- check what our progress should be according to light (will be normal if not artificial light dependent)
-    current_progress = catchup_progress_light(pos, elapsed_secs, current_progress, pdef)
-    -- oh, we ded! not enough light!
-    if not current_progress then
-        nn.plant.kill(pos, false, pdef, meta)
+-- plant on_timer growing mechanics
+
+-- node + timeout parameters since 5.14
+-- `elapsed_full` is the `on_timer` `elapsed` value - but is considered "full" due to how it can go over timeout
+function plant.on_timer(pos, elapsed_full, node, timeout)
+		local pnode = node or core.get_node(pos)
+		local pdef = core.registered_nodes[pnode.name]
+		if not pdef then return end -- how was this run???
+		local param2 = pnode.param2
+		if param2 < 63 then return end -- no reason to run on wild plants
+		local meta = core.get_meta(pos)
+		-- calculations
+		-- we're used to using the base_timer now, don't use the 5.14 `timeout` argument
+		elapsed_full = elapsed_full / plant.base_timer -- convert to cycle
+		local elapsed = elapsed_full + seed_elapsed(meta)
+		-- converting the combined time (seed_elapsed) back into seconds
+		local elapsed_secs = elapsed * plant.base_timer
+		-- progress calculations
+		local c_progress = current_growth_progress(pos, elapsed_secs, pdef) -- current progress
+		local p_progress = past_growth_progress(pos, elapsed_secs, pdef) -- past progress
+		-- check what our progress should be according to light (will be normal if not artificial light dependent)
+    c_progress = catchup_progress_light(pos, elapsed_secs, c_progress, pdef)
+		-- oh, we ded! not enough light!
+    if not c_progress then
+        plant.kill(pos, false, pdef, meta)
         -- set growth to prevent sudden growth on light reintroduction
-        meta:set_int("growth", pdef.plant_growing_time)
+        meta:set_int("growth", plant.get_growth_time(pdef) )
         return
     end
-    -- create health if not found
+		-- create health if not found
+		-- PLEASE DO SET THE PLANT'S HEALTH IN YOUR FUNCTION!!!
     local health = meta:get_int("health")
+		-- no health value detected
     if not meta:get("health") then
-        -- 10% less or more
-        health = base_health * math.random(90,110)/100
+				health = plant.base_health
+				-- randomize health if option available
+				if plant.randomize_base_health then
+						-- round it
+						health = health * math.floor(random_deci(plant.randomize_base_health) + 0.5)
+				end
     end
-    -- semi-wild growth mechanics
-    if param2 >= 128 then
+		-- NOW TO DO THE JUICY STUFF
+		-- figure out what function we're calling
+		local func = type(pdef.plant_on_grow_plant) == "function" and pdef.plant_on_grow_plant or
+			plant.grow_plant
+		-- run function
+		-- return false/nil to kill, true to continue
+		local result = func(pos, node, pdef, meta, {
+				-- plant stats table (5th argument)
+				-- what we are
+				growtype = param2 >= 128 and "semi-wild" or "domesticated",
+				health = health,
+				-- what we calculated
+				elapsed = elapsed,
+				elapsed_secs = elapsed_secs, -- seconds elapsed
+				elapsed_full = elapsed_full,
+				current_progress = c_progress,
+				past_progress = p_progress
+		})
+		-- continue timer if true
+		if result == true then return true end
+		-- uh oh...
+		if result == "stop" then return end -- oh you just want us to stop the timer
+		-- AH WE DIED
+		if not result then
+				plant.kill(pos, true, pdef, meta)
+				return
+		end
+		-- oh, a number? you want us to start a new timer? ok!
+		if type(result) == "number" then
+				local timer = core.get_node_timer(pos)
+				timer:start(result)
+				return
+		end
+end
+
+-- function to be called by `plant.on_timer`
+function plant.grow_plant(pos, node, pdef, meta, pstats)
+		-- easily access our values
+		local e, secs_e, e_full = pstats.elapsed, pstats.elapsed_secs, pstats.elapsed_full
+		local health = pstats.health
+		local c_prog, p_prog = pstats.current_progress, pstats.past_progress
+		-- new values needed
+		local temp = climate.get_point_temp(pos) -- temperature
+		pstats.temp = temp -- add it in case it's looked at after
+		-- semi-wild growth mechanics
+    if pstats.growtype == "semi-wild" then
         -- kill semi-wild in winter, set to wild
         if is_winter() then
-            nn.plant.set_to_wild(pos, pdef)
-            nn.plant.kill(pos, true, pdef, meta)
+            plant.set_to_wild(pos, pdef)
             return
         -- set to wild if we're currently the same name as our type in the specific season
         elseif pdef["_"..seasons.get_season_name()] == pdef.name then
-            nn.plant.set_to_wild(pos, pdef)
-            return clear_meta(meta) -- clear meta
+            plant.set_to_wild(pos, pdef)
+						clear_meta(meta) -- clear meta
+            return "stop"
         end
     end
     -- KILL OR HURT
-    if kill_extreme_temp(pos, elapsed, pdef, meta, temp) then
-        return false
+    if kill_extreme_temp(pos, e, pdef, meta, temp) then
+        return
     end
-    -- kill if we on da DEATH bed
+		-- kill if we on da DEATH bed
     if health <= 0 then
-        nn.plant.kill(pos, true, pdef, meta)
         return
     -- good conditions mechanics
     elseif are_conditions_good(pos, pdef, temp) then
         -- heal up if conditions are good and our health is lower than usual
-        if health < base_health then
+        if health < plant.base_health then
             local chance = math.random()
             -- 4% chance to recover 2 points, 0.5% chance to recover 3
             health = health + (chance < 0.04 and 2 or chance < 0.005 and 3 or 1)
             -- clamp health below base_health
-            health = health > base_health and base_health or health
+            health = health > plant.base_health and plant.base_health or health
         end
     -- conditions bad, no progress allowed
     -- calculate damage from temperature if applicable
     else
-        current_progress = 0
+        c_prog = 0
         local templimits = {max = pdef.plant_temp_range.max, min = pdef.plant_temp_range.min}
         -- chlorophyll degrades around 70C -- assume max + 20
         -- ceil rounds up, abs ensures positive integers
@@ -708,28 +806,31 @@ function nn.plant.grow_plant(pos, elapsed_full)
             health = health - 1
         end
     end
-    -- set health
+		-- set health
     meta:set_int("health", health)
+		-- update some stats
+		pstats.health = health
+		pstats.current_progress = c_prog
     -- figure out growth - past progress is calculated in cycles (of plant_base_timer)
     -- past_progress is set to 1 if negative or 0
-    local progress = current_progress * (past_progress > 0 and past_progress or 1)
+    local progress = c_prog * (p_prog > 0 and p_prog or 1)
     -- we can't do any growing, return for another loop!
     if progress == 0 then
         -- stored elapsed (if greater than maximum possible cycle)
-        if elapsed > 1.1 then
-            -- don't store more to elapsed than need be (subtract from elapsed variable if not a significant change)
+        if e > 1.1 then
+            -- don't store more to elapsed than need be (subtract from e variable if not a significant change)
             -- i.e elapsed_full less than maximum possible cycle
-            elapsed = elapsed_full > nn.plant_base_timer * 1.1 and elapsed or elapsed-elapsed_full
-            meta:set_int("elapsed", elapsed)
+            e = e_full > plant.base_timer * 1.1 and e or e - e_full
+            meta:set_int("elapsed", e)
         end
         return true
     end
-    -- we shant keep growing when we're already fruiting!
-    if not (pdef.groups and pdef.groups.fruiting_plant) then
+		-- keep growing if we have more stages to be
+    if pdef._next_life_stage then
         local growing_left = meta:get_int("growth") - progress
         -- let's play some catchup!
         if growing_left < 0 then
-            step_through_life_stage(pos, growing_left, elapsed, pdef, meta)
+            step_through_life_stage(pos, growing_left, e, pdef, meta)
         -- set growth normally otherwise
         else
             meta:set_int("growth", growing_left)
