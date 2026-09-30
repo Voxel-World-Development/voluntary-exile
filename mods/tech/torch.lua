@@ -548,7 +548,13 @@ core.register_tool("tech:torch_lit", {
         end
         return itemstack
     end,
-
+    _on_storage_put = function(inv, listname, index, stack, _player)
+        local extinguished = ItemStack("tech:torch_unlit")
+        local meta = extinguished:get_meta()
+        local wear = stack:get_wear()
+        meta:set_string("fuel", wear_to_fuel(wear))
+        inv:set_stack(listname, index, extinguished)
+    end,
 })
 
 
