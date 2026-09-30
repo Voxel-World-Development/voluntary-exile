@@ -267,6 +267,10 @@ core.register_node(
         _splits_by_hand = "tech:charcoal",
         _on_use_node = EXILE.slabs_split_hand,
         _split_by_hand = split_fuel,
+        on_ignite = function(pos, _user)
+            EXILE.switch_node(pos, "tech:large_charcoal_fire")
+            core.check_for_falling(pos)
+        end,
         on_burn = function(pos)
             EXILE.switch_node(pos, "tech:large_charcoal_fire")
             core.check_for_falling(pos)
@@ -287,6 +291,10 @@ core.register_node(
         stack_max = EXILE.stack_max_bulky *2,
         groups = {crumbly = 3, falling_node = 1, flammable = 1},
         sounds = nodes_nature.node_sound_dirt_defaults(),
+        on_ignite = function(pos, _user)
+            EXILE.switch_node(pos, "tech:small_charcoal_fire")
+            core.check_for_falling(pos)
+        end,
         on_burn = function(pos)
             EXILE.switch_node(pos, "tech:small_charcoal_fire")
             core.check_for_falling(pos)
@@ -356,6 +364,10 @@ core.register_node(
                                          EXILE.get_usable_position(pointed_thing))
         end,
         _combined_by_hand = combine_fuel,
+        on_ignite = function(pos, _user)
+            EXILE.switch_node(pos, "tech:small_wood_fire")
+            core.check_for_falling(pos)
+        end,
         on_burn = function(pos)
             EXILE.switch_node(pos, "tech:small_wood_fire")
             core.check_for_falling(pos)
@@ -374,6 +386,10 @@ core.register_node(
         _splits_by_hand = "tech:small_wood_fire_unlit",
         _on_use_node = EXILE.slabs_split_hand,
         _split_by_hand = split_fuel,
+        on_ignite = function(pos, _user)
+            EXILE.switch_node(pos, "tech:large_wood_fire")
+            core.check_for_falling(pos)
+        end,
         on_burn = function(pos)
             EXILE.switch_node(pos, "tech:large_wood_fire")
             core.check_for_falling(pos)
@@ -506,7 +522,9 @@ core.register_node(
         --walkable = false,
         drop = "tech:wood_ash",
         groups = {crumbly = 1, falling_node = 1,
-                  temp_effect = 1, temp_pass = 1},
+                  temp_effect = 1, temp_pass = 1,
+                  safe_igniter = 1
+                },
         --damage_per_second = 1,
         sounds = nodes_nature.node_sound_dirt_defaults(),
 
@@ -571,7 +589,9 @@ core.register_node(
         --walkable = false,
         drop = "tech:wood_ash_block",
         groups = {crumbly = 1, falling_node = 1,
-                  temp_effect = 1, temp_pass = 1},
+                  temp_effect = 1, temp_pass = 1,
+                  safe_igniter = 1
+                },
         --damage_per_second = 1,
         sounds = nodes_nature.node_sound_dirt_defaults(),
 
@@ -746,7 +766,9 @@ core.register_node(
         --walkable = false,
         drop = "tech:wood_ash",
         groups = {crumbly = 1, falling_node = 1,
-                  temp_effect = 1, temp_pass = 1},
+                  temp_effect = 1, temp_pass = 1,
+                  safe_igniter = 1
+                },
         --damage_per_second = 1,
         sounds = nodes_nature.node_sound_dirt_defaults(),
 
@@ -791,7 +813,9 @@ core.register_node(
         --walkable = false,
         drop = "tech:wood_ash_block",
         groups = {crumbly = 1, falling_node = 1,
-                  temp_effect = 1, temp_pass = 1},
+                  temp_effect = 1, temp_pass = 1,
+                  safe_igniter = 1
+                },
         --damage_per_second = 1,
         sounds = nodes_nature.node_sound_dirt_defaults(),
 
@@ -895,6 +919,9 @@ core.register_node(
         _combined_by_hand = combine_fuel,
         after_place_node = after_place_fire,
 
+        on_ignite = function(pos, _user)
+            inferno.ignite(pos)
+        end,
         on_burn = function(pos)
             inferno.ignite(pos)
         end,
@@ -914,6 +941,9 @@ core.register_node(
         _splits_by_hand = "tech:small_wood_fire_ext",
         _on_use_node = EXILE.slabs_split_hand,
         _split_by_hand = split_fuel,
+        on_ignite = function(pos, _user)
+            inferno.ignite(pos)
+        end,
         on_burn = function(pos)
             inferno.ignite(pos)
         end,
@@ -945,6 +975,9 @@ core.register_node(
         _combined_by_hand = combine_fuel,
         on_dig = on_dig_fire,
         after_place_node = after_place_fire,
+        on_ignite = function(pos, _user)
+            inferno.ignite(pos)
+        end,
         on_burn = function(pos)
             inferno.ignite(pos)
         end,
@@ -965,6 +998,9 @@ core.register_node(
         _splits_by_hand = "tech:small_charcoal_fire_ext",
         _on_use_node = EXILE.slabs_split_hand,
         _split_by_hand = split_fuel,
+        on_ignite = function(pos, _user)
+            inferno.ignite(pos)
+        end,
         on_burn = function(pos)
             inferno.ignite(pos)
         end,

@@ -388,6 +388,90 @@ core.register_abm({
             end
         end,
 })
+
+
+--------------------------------------------------
+-- Shared Fire Starting Functions
+
+--Use a held item to light a fire
+function inferno.use_item_firelighter(player, pointed_thing)
+    if not pointed_thing then return end
+    if pointed_thing.type ~= "node" then return end
+
+    local node_under = core.get_node(pointed_thing.under).name
+    local pos_under = pointed_thing.under
+    local nodedef = core.registered_nodes[node_under]
+    if not nodedef then return end
+
+    local player_name = player:get_player_name()
+    if core.is_protected(pointed_thing.under, player_name) then
+        core.chat_send_player(player_name, "This area is protected")
+        core.log("action",
+                    "Prevented "..player_name.." from lighting "..
+                    "protected node: "..node_under)
+        return
+    end
+
+    local chance = nodedef.groups.flammable
+    if (chance and chance < 6) or chance == nil then
+        if nodedef.on_ignite then
+            core.sound_play(
+                "inferno_small",
+                {pos = pos_under, gain = 0.5, max_hear_distance = 8}
+            )
+            nodedef.on_ignite(pointed_thing.under, player)
+            core.log("action", "Ignited "..node_under)
+            return
+        elseif chance
+        and core.get_node(pointed_thing.above).name == "air" then
+            if math.random(1, chance) == 1 then
+                core.set_node(pointed_thing.above,
+                                {name = "inferno:basic_flame"})
+            end
+            core.log("action", "Ignited "..node_under)
+            return
+        end
+    end
+    return 
+end
+
+
+--light a held item from a fire
+function inferno.use_item_on_firelighter(player, wielded_item, pointed_thing, lit_name, fuel)
+
+    if not pointed_thing then return end
+    if pointed_thing.type ~= "node" then return end
+    local node_under = core.get_node(pointed_thing.under).name
+    local pos_under = pointed_thing.under
+    local nodedef = core.registered_nodes[node_under]
+    if not nodedef or not nodedef.groups then return end
+
+    if nodedef.groups.igniter
+    or nodedef.groups.safe_igniter
+    or nodedef.groups.flames then
+
+        local player_inv = player:get_inventory()
+        local new_stack = ItemStack(lit_name)
+        local stack_meta = new_stack:get_meta()
+        stack_meta:set_int("fuel", fuel)
+
+        if player_inv:room_for_item("main", new_stack) then
+            player_inv:add_item("main", new_stack)
+        elseif not EXILE.stop_on_inv_full(player) then
+            core.add_item(pos, new_stack)
+        end
+        wielded_item:take_item()
+
+        core.sound_play(
+            "inferno_small",
+            {pos = pos_under, gain = 0.5, max_hear_distance = 8}
+        )
+
+        return wielded_item
+    end
+end
+
+
 --------------------------------------------------
 -- Fire Starters
 --
@@ -443,8 +527,10 @@ local fire_sticks = {
     description = S("Fire Sticks"),
     inventory_image = "inferno_fire_sticks.png",
     sound = {breaks = "tech_tool_breaks"},
-
+    _dig_tip = S("Use as fire starter"),
     on_use = function(itemstack, user, pointed_thing)
+        --TODO: this is very similar to inferno.use_item_firelighter
+        --this just has tool wear things etc embedded, that need pulling out.
         local sound_pos = pointed_thing.above or user:get_pos()
         local player_name = user:get_player_name()
         if pointed_thing.type ~= "node" then return itemstack end

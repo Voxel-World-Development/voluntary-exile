@@ -368,6 +368,15 @@ function storage.register_storage(name,def)
         to_burnt(pos)
     end
 
+    def.on_metadata_inventory_put = function(pos, listname, index, stack, player)
+        local iname = stack:get_name()
+        local idef = core.registered_items[iname]
+        if not idef or not idef._on_storage_put then return end
+        local meta = core.get_meta(pos)
+        local inv = meta:get_inventory()
+        idef._on_storage_put(inv, listname, index, stack, player)
+    end
+
     -- register the node
     core.register_node(name,def)
 end

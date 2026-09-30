@@ -409,6 +409,10 @@ local function register_lamps(desc, oil_lamp_data, alterscript)
         on_ignite = function(pos, _user)
             lightsource.ignite(oil_lamp_data, pos)
         end,
+        _use_tip = S("Light from flame"),
+        _on_use_item = function(player, wielded_item, pointed_thing)
+            return lightsource.on_use(player, wielded_item, pointed_thing, oil_lamp_data)
+        end,
         on_rightclick = function(pos, _node, clicker, itemstack, _pointed_thing)
             lightsource.refill(oil_lamp_data, pos, clicker, itemstack)
         end,
@@ -430,6 +434,11 @@ local function register_lamps(desc, oil_lamp_data, alterscript)
     table.insert(litdef.node_box.fixed,
                  {-0.0625, -0.125, 0.25, 0.0625, 0.0625, 0.4375} ) -- flame
     litdef.groups.not_in_creative_inventory = 1
+    litdef.groups.safe_igniter = 1
+    litdef._use_tip = S("Use as fire starter")
+    litdef._on_use_item = function(player, wielded_item, pointed_thing)
+        inferno.use_item_firelighter(player, pointed_thing)
+    end
     litdef.on_construct = function(pos)
         lightsource.start_burning(oil_lamp_data, pos)
     end

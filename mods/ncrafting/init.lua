@@ -19,6 +19,7 @@ dofile(modpath..'/fermentation.lua')
 dofile(modpath..'/microbial.lua')
 dofile(modpath..'/place_physics.lua')
 dofile(modpath..'/item_and_node.lua')
+dofile(modpath..'/active_item.lua')
 
 local store = core.get_mod_storage()
 

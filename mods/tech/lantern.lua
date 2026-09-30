@@ -192,6 +192,10 @@ core.register_node(
         on_ignite = function(pos, _user)
             lightsource.ignite(lantern_desc, pos)
         end,
+        _use_tip = S("Light from flame"),
+        _on_use_item = function(player, wielded_item, pointed_thing)
+            return lightsource.on_use(player, wielded_item, pointed_thing, lantern_desc)
+        end,
         on_rightclick = function(pos, _node, clicker, itemstack, _pointed_thing)
             lightsource.refill(lantern_desc, pos, clicker, itemstack)
         end,
@@ -228,7 +232,7 @@ core.register_node(
             type = "fixed",
             fixed = {-3/16, -8/16, -3/16, 3/16, 7/16, 3/16},
         },
-        groups = {dig_immediate=3, temp_pass = 1, falling_node = 1},
+        groups = {dig_immediate=3, temp_pass = 1, falling_node = 1, safe_igniter = 1},
         sounds = nodes_nature.node_sound_stone_defaults(),
         on_construct = function(pos)
             lightsource.start_burning(lantern_desc, pos)
@@ -250,7 +254,11 @@ core.register_node(
             end
             lightsource.update_fuel_infotext(lantern_desc, pos)
         end,
-        on_infotext = lightsource.infotext_get
+        on_infotext = lightsource.infotext_get,
+        _use_tip = S("Use as fire starter"),
+        _on_use_item = function(player, wielded_item, pointed_thing)
+            inferno.use_item_firelighter(player, pointed_thing)
+        end,
 })
 
 crafting.register_recipe({
