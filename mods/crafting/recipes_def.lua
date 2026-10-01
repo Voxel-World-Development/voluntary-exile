@@ -168,15 +168,19 @@ local function generate_item_details(input_item)
     else -- else, use default generation
         local gstats = crafting.get_group_stats(input_item)
         local stack = ItemStack(input_item)
-        local def = table.copy(stack:get_definition())
-        def.name = gstats and gstats.tag or def.name
-        def.description = (gstats and gstats.desc) or def.description
-        def._orig_desc = def._orig_desc or def.description
+        local short_desc, input_tag
+        if gstats then
+            short_desc =  gstats.desc
+            input_tag = gstats.tag
+        else
+            local def = table.copy(stack:get_definition())
+            short_desc = def._orig_desc or def.description
+            input_tag = def.name
+        end
         item_details = {
-            name = def.name,
+            name = input_tag,
             gstats = gstats, -- nil if not a group
-            description = def.description,
-            short = def._orig_desc,
+            short = short_desc,
             need = stack:get_count()
         }
     end
