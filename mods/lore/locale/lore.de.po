@@ -2,16 +2,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 02:31+0200\n"
-"PO-Revision-Date: 2026-10-01 08:02+0200\n"
-"Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
+"POT-Creation-Date: 2026-09-29 02:42+0200\n"
+"PO-Revision-Date: 2026-10-02 23:56+0200\n"
+"Last-Translator: Algor3 <Algor3@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.2.2\n"
 
 #: bio_gen.lua
 msgid "he"
@@ -2060,12 +2060,12 @@ msgstr "Mögen die Götter ihr gegenüber gnädig sein."
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let none come to his aid."
-msgstr "Lasset niemanden zu seiner Hilfe eilen."
+msgstr "Lasset ihm niemanden zur Hilfe eilen."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let none come to her aid."
-msgstr "Lasset niemanden zu ihrer Hilfe eilen."
+msgstr "Lasset ihr niemanden zur Hilfe eilen."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2110,12 +2110,12 @@ msgstr "Möge ihr Ende rasch kommen."
 #: exile_letter.lua
 msgctxt "male"
 msgid "May fortune forgive him."
-msgstr "Möge Fortuna ihm vergeben."
+msgstr "Möge das Schicksal ihm vergeben."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May fortune forgive her."
-msgstr "Möge Fortuna ihr vergeben."
+msgstr "Möge das Schicksal ihr vergeben."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2130,12 +2130,12 @@ msgstr "Sie soll so lange leben, wie sie es verdient."
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let the beasts do with him as they wish."
-msgstr "Lasst die Biester mit ihm tun, was sie wünschen."
+msgstr "Lasst die Bestien mit ihm machen, was sie wollen."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let the beasts do with her as they wish."
-msgstr "Lasst die Biester mit ihr tun, was sie wünschen."
+msgstr "Lasst die Bestien mit ihr machen, was sie wollen."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2150,22 +2150,22 @@ msgstr "Dies ist Gerechtigkeit."
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let none dispute it."
-msgstr "Dies ist endgültig."
+msgstr "Lasset es niemanden bestreiten."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let none dispute it."
-msgstr "Dies ist endgültig."
+msgstr "Lasset es niemanden bestreiten."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May he wander fruitlessly."
-msgstr "Möge er ziellos umherirren."
+msgstr "Möge er vergeblich umherirren."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May she wander fruitlessly."
-msgstr "Möge sie ziellos umherirren."
+msgstr "Möge sie vergeblich umherirren."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2180,22 +2180,22 @@ msgstr "Mögen ihre Knochen in der Sonne verbleichen."
 #: exile_letter.lua
 msgctxt "male"
 msgid "May the worms feast on his flesh."
-msgstr "Mögen die Würmer an seinem Fleisch nagen."
+msgstr "Mögen die Würmer an seinem Fleisch schlemmen."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May the worms feast on her flesh."
-msgstr "Mögen die Würmer an ihrem Fleisch nagen."
+msgstr "Mögen die Würmer an ihrem Fleisch schlemmen."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May his suffering appease the gods."
-msgstr "Möge sein Leiden den Götter gefallen."
+msgstr "Möge sein Leiden die Götter beschwichtigen."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May her suffering appease the gods."
-msgstr "Möge ihr Leiden den Götter gefallen."
+msgstr "Möge ihr Leiden die Götter beschwichtigen."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2210,7 +2210,7 @@ msgstr "Lasset ihren Kampf endlos sein."
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let fate decide his destiny."
-msgstr "Lasst das Schicksal über seine Bestimmungentscheiden."
+msgstr "Lasst das Schicksal über seine Bestimmung entscheiden."
 
 #: exile_letter.lua
 msgctxt "female"
@@ -2220,22 +2220,22 @@ msgstr "Lass das Schicksal über ihre Bestimmung entscheiden."
 #: exile_letter.lua
 msgctxt "male"
 msgid "May the land have pity and bury his disgraceful remains."
-msgstr "Möge das Land Gnade haben und seine ehrlose Überbleibsel vergraben."
+msgstr "Möge das Land Erbarmen haben und seine ehrlosen Überbleibsel vergraben."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May the land have pity and bury her disgraceful remains."
-msgstr "Möge das Land Gnade haben und ihre ehrlose Überbleibsel vergraben."
+msgstr "Möge das Land Erbarmen haben und ihre ehrlosen Überbleibsel vergraben."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Thus we declare."
-msgstr "Und so haben wir es entschieden."
+msgstr "So haben wir es entschieden."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Thus we declare."
-msgstr "Und so haben wir es entschieden."
+msgstr "So haben wir es entschieden."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2260,12 +2260,12 @@ msgstr "Lasst uns dies unsere Gnade gegenüber ihr sein."
 #: exile_letter.lua
 msgctxt "male"
 msgid "Begone, evildoer."
-msgstr "Auf Nimmerwiedersehen, Bösewicht."
+msgstr "Verschwinde, Übeltäter."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Begone, evildoer."
-msgstr "Auf Nimmerwiedersehen, Bösewicht."
+msgstr "Verschwinde, Übeltäterin."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2300,22 +2300,22 @@ msgstr "Fortuna soll ihre letzte Richterin sein."
 #: exile_letter.lua
 msgctxt "male"
 msgid "He is disowned."
-msgstr "Er ist enterbt."
+msgstr "Er wird verleugnet."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "She is disowned."
-msgstr "Sie ist enterbt."
+msgstr "Sie wird verleugnet."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "We never knew him."
-msgstr "Wir haben ihm nie gekannt."
+msgstr "Wir haben ihn nie gekannt."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "We never knew her."
-msgstr "Wir haben ihr nie gekannt."
+msgstr "Wir haben sie nie gekannt."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2330,12 +2330,12 @@ msgstr "Sie wurde abgeschnitten."
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let him live with the beasts."
-msgstr "Lasst ihn mit den Biestern leben."
+msgstr "Lasst ihn bei den Bestien leben."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let her live with the beasts."
-msgstr "Lasst sie mit den Biestern leben."
+msgstr "Lasst sie bei den Bestien leben."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2425,7 +2425,7 @@ msgstr "Lasst dies seine Reise sein, um sich selbst zu reinigen."
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let this be her journey to cleanse herself."
-msgstr "Lasst dies ihre Reise sein, um sie selbst zu reinigen."
+msgstr "Lasst dies ihre Reise sein, um sich selbst zu reinigen."
 
 #: exile_letter.lua
 msgid "Ochymadion"
