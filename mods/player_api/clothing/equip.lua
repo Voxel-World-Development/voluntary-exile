@@ -57,6 +57,9 @@ local clothing_page = {
     get = function(_self, player, context)
         local pname = player:get_player_name()
         local cur_tmin, cur_tmax = HEALTH.get_comfortable_temps(pname)
+        local meta = player:get_meta()
+        local tmin = climate.get_temp_string(cur_tmin, meta)
+        local tmax = climate.get_temp_string(cur_tmax, meta)
         local basetex = core.formspec_escape(
             player_api.get_current_texture(player) )
 
@@ -64,8 +67,8 @@ local clothing_page = {
 
             -- clothing_model (right part)
             "container[0,0]",
-            "label[4,1;" .. FS("Min Temperature Tolerance: @1", cur_tmin) .. " ]",
-            "label[4,1.5;" .. FS("Max Temperature Tolerance: @1", cur_tmax) .. " ]",
+            "label[4,1;" .. FS("Min Temperature Tolerance: @1", tmin) .. " ]",
+            "label[4,1.5;" .. FS("Max Temperature Tolerance: @1", tmax) .. " ]",
 
             --model overview
             -- #TODO do not change rotation angle when changing clothes,
