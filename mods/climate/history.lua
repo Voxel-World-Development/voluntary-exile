@@ -181,24 +181,38 @@ function climate.datestring()
     local cdays = (days)%80 -- days into the current year
     local seasonnumber = floor((cdays)/20)+1
     local sdays = cdays%20+1 --days into the current season
-    local season = S("Birth")
+    -- TR: spring in Exile, in
+    -- "... the day [n] of the season of ..., in the year ..."
+    local season = S("of the season of Birth")
     if seasonnumber == 2 then
-        season = S("Thirst")
+        -- TR: summer in Exile, in
+        -- "... the day [n] of the season of ..., in the year ..."
+        season = S("of the season of Thirst")
     elseif seasonnumber == 3 then
-        season = S("Retreat")
+        -- TR: autumn in Exile, in
+        -- "... the day [n] of the season of ..., in the year ..."
+        season = S("of the season of Retreat")
     elseif seasonnumber == 4 then
-        season = S("Hunger")
+        -- TR: winter in Exile, in
+        -- "... the day [n] of the season of ..., in the year ..."
+        season = S("of the season of Hunger")
     end
-    local timestr = S("small hours")
+    -- TR: early morning, second half of the night, followed by " of the day ..."
+    local timestr = S("It is the small hours")
     if time >= 0.75 then
-        timestr = S("evening")
+        -- TR: the last 6 hours before midnight, followed by " of the day ..."
+        timestr = S("It is the evening")
     elseif time >= 0.5 then
-        timestr = S("afternoon")
+        -- TR: first 6 hours after noon, followed by " of the day ..."
+        timestr = S("It is the afternoon")
     elseif time >= 0.25 then
-        timestr = S("morning")
+        -- TR: the 6 hours before noon, followed by " of the day ..."
+        timestr = S("It is the morning")
     end
-    return S("It is the @1 of day @2 of the season of @3, "..
-             "in the year of our exile @4", timestr, sdays, season, year)
+    -- TR: @1: time of day, @2: number, days into season, @3: season, @4: number
+    -- ex: It is the evening of day 15 of the season of Birth, in the year of our exile 5.
+    return S("@1 of day @2 @3, in the year of our exile @4.",
+             timestr, sdays, season, year)
 end
 
 local datecmd = {

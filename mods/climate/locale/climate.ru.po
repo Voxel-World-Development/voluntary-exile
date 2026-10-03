@@ -14,40 +14,40 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 
 #: history.lua
-msgid "Birth"
-msgstr "Рождения"
+msgid "of the season of Birth"
+msgstr "дня сезона Рождения"
 
 #: history.lua
-msgid "Hunger"
-msgstr "Голода"
+msgid "of the season of Hunger"
+msgstr "дня сезона Голода"
 
 #: history.lua
-msgid "It is the @1 of day @2 of the season of @3, in the year of our exile @4"
-msgstr "Это @1 @2 дня сезона @3, в @4 год нашего изгнания"
+msgid "@1 of day @2 @3, in the year of our exile @4."
+msgstr "@1 @2 @3, в @4 год нашего изгнания."
 
 #: history.lua
-msgid "Retreat"
-msgstr "Отступления"
+msgid "of the season of Retreat"
+msgstr "дня сезона Отступления"
 
 #: history.lua
-msgid "Thirst"
-msgstr "Жажды"
+msgid "of the season of Thirst"
+msgstr "дня сезона Жажды"
 
 #: history.lua
-msgid "afternoon"
-msgstr "день"
+msgid "It is the afternoon"
+msgstr "Это день"
 
 #: history.lua
-msgid "evening"
-msgstr "вечер"
+msgid "It is the evening"
+msgstr "Это вечер"
 
 #: history.lua
-msgid "morning"
-msgstr "утро"
+msgid "It is the morning"
+msgstr "Это утро"
 
 #: history.lua
-msgid "small hours"
-msgstr "ночь"
+msgid "It is the small hours"
+msgstr "Это ночь"
 
 #: temperature.lua
 msgid "Temperature Effect Air"

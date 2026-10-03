@@ -558,6 +558,7 @@ end
 --Air
 --these will move
 local air_def = {
+    -- TR: name of invisible temperature effect air (see creative inventory)
     description = S("Temperature Effect Air"),
     tiles = {"climate_air.png"},
     drawtype = "airlike",
@@ -579,6 +580,7 @@ local air_def = {
 core.register_node("climate:air_temp", air_def)
 
 local visible_air_def = table.copy(air_def)
+-- TR: name of visible temperature effect air (see creative inventory / tutorial)
 visible_air_def.description = S("Temperature Effect Air (Visible)")
 visible_air_def.drawtype = "allfaces"
 visible_air_def.on_timer = function(pos, _elapsed)
