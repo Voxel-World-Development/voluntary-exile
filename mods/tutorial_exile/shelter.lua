@@ -86,7 +86,6 @@ local function remove_instance_weather(name)
     zone.destroy(zid)
     weather[inum] = nil
     track[name] = nil
-    mstore:set_string(name, "")
 end
 
 local function set_temp(instance_number, newtemp)
