@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-13 10:57+0200\n"
+"POT-Creation-Date: 2026-10-04 21:07+0200\n"
 "PO-Revision-Date: 2026-09-20 16:02+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,10 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Poedit 3.2.2\n"
 
+#. TR: the strange main material of the rings
 #: nodes.lua
 msgid "Antiquorium"
 msgstr "antiquorium"
 
+#. TR: the glowing material of the rings
 #: nodes.lua
 msgid "Moon Glass"
 msgstr "Verre de lune"

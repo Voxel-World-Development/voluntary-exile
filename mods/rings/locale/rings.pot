@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-13 10:57+0200\n"
+"POT-Creation-Date: 2026-10-04 21:07+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,10 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. TR: the strange main material of the rings
 #: nodes.lua
 msgid "Antiquorium"
 msgstr ""
 
+#. TR: the glowing material of the rings
 #: nodes.lua
 msgid "Moon Glass"
 msgstr ""

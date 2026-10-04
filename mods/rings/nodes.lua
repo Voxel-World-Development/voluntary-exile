@@ -25,6 +25,7 @@ local c_alpha = EXILE.compat_alpha
 local S = core.get_translator("rings")
 
 core.register_node("rings:antiquorium", {
+    -- TR: the strange main material of the rings
     description = S("Antiquorium"),
     tiles = {"artifacts_antiquorium.png"},
     stack_max = EXILE.stack_max_bulky *4,
@@ -35,6 +36,7 @@ core.register_node("rings:antiquorium", {
 })
 
 core.register_node("rings:moon_glass", {
+    -- TR: the glowing material of the rings
     description = S("Moon Glass"),
     drawtype = "glasslike",
     tiles = {"artifacts_moon_glass.png"},
