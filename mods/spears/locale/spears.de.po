@@ -14,13 +14,9 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 
 #: tools.lua
-msgid "@1 spear"
-msgstr "@1speer"
+msgid "Stone spear"
+msgstr "Steinspeer"
 
 #: tools.lua
-msgid "Iron"
-msgstr "Eisen"
-
-#: tools.lua
-msgid "Stone"
-msgstr "Stein"
+msgid "Iron spear"
+msgstr "Eisenspeer"

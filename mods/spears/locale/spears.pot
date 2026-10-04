@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-12 00:25+0200\n"
+"POT-Creation-Date: 2026-10-04 21:44+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,13 +18,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: tools.lua
-msgid "@1 spear"
+msgid "Stone spear"
 msgstr ""
 
 #: tools.lua
-msgid "Stone"
-msgstr ""
-
-#: tools.lua
-msgid "Iron"
+msgid "Iron spear"
 msgstr ""

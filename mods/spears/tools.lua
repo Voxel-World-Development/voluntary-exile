@@ -5,7 +5,7 @@ function spears_register_spear(
 
     core.register_tool(
         "spears:spear_" .. spear_type, {
-            description = S("@1 spear", desc),
+            description = desc,
             wield_image = "spears_spear_" .. spear_type ..
                 ".png^[transform4",
             inventory_image = "spears_spear_" .. spear_type .. ".png",
@@ -52,9 +52,9 @@ end
 
 if core.get_modpath("exile_game") then
     --TODO Make spears_register_spear() allow registering multiple crafting stations
-    spears_register_spear('stone', S('Stone'), 8, 20,
+    spears_register_spear('stone', S('Stone spear'), 8, 20,
                           'tech:stone_chopper', "hand_tools")
-    spears_register_spear('iron', S('Iron'), 14, 30,
+    spears_register_spear('iron', S('Iron spear'), 14, 30,
                           'tech:iron_ingot', "anvil")
     core.register_alias("spears:spear_steel",
                         "spears:spear_iron")
