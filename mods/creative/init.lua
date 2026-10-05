@@ -92,58 +92,62 @@ local function update_creative_attributes(plr, _granter_name, onnew, nonotif)
         -- get current hand to check whether or not we were in creative prior
         if not core.is_player(plr) then return end
         local pinv = plr:get_inventory()
+        -- getting current hand and hand definition
         local chand = pinv:get_stack("hand", 1)
-        local cdef = chand:get_definition() or {} -- current hand definition
-        if cdef.name ~= "creative:hand" and in_creative or -- going into creative
-          -- going out of creative
-          cdef.name == "creative:hand" and not in_creative then
+        local cdef = chand:get_definition() or {}
+
+        -- if we got into creative, but the hand is still the normal one
+        if in_creative and cdef.name ~= "creative:hand" then
+            -- granted notification
             if not nonotif then
                 core.chat_send_player(name, "* * * * * *")
-                -- granted
-                if in_creative then
-                    core.chat_send_player(name, "You have entered creative mode!")
-                    core.sound_play("creative_jingle_grant", {
-                        to_player = name, pitch = math.random(90,110)/100, gain = 0.1
-                    })
-                -- revoked
-                else
-                    core.chat_send_player(name, "You have had creative mode revoked!")
-                    core.sound_play("creative_jingle_revoke", {
-                        to_player = name, pitch = math.random(90,110)/100, gain = 0.1
-                    })
-                end
+                core.chat_send_player(name, "You have entered creative mode!")
+                core.sound_play("creative_jingle_grant", {
+                    to_player = name,
+                    pitch = math.random(90,110)/100,
+                    gain = 0.1
+                })
                 core.chat_send_player(name, "* * * * * *")
             end
+            -- switch wielded hand to creative one
+            -- save prior non-creative hand into the inventory
+            pinv:set_stack("hand", 2, chand)
+            -- powerful hands!
+            pinv:set_stack("hand", 1, "creative:hand")
+
+
+        -- if we go out of creative, but the hand is still the creative one
+        elseif (not in_creative) and cdef.name == "creative:hand" then
+            -- revoked notification
+            if not nonotif then
+                core.chat_send_player(name, "* * * * * *")
+                core.chat_send_player(name, "You have had creative mode revoked!")
+                core.sound_play("creative_jingle_revoke", {
+                    to_player = name,
+                    pitch = math.random(90,110)/100,
+                    gain = 0.1
+                    })
+                core.chat_send_player(name, "* * * * * *")
+            end
+            -- no more powerful hands!
+            local stored_hand = pinv:get_stack("hand", 2)
+            pinv:set_stack("hand", 1, stored_hand)
         -- oops, got (or lost!) the creative privilege again, don't update!
         else
             return ccuf(name, nil) -- remove from updating for list
         end
         -- creative menu, or regular? -> switch to new homepage
         sfinv.set_page(plr)
-        -- powerful hands handling
-        -- let us get what we most desire
-        if in_creative then
-            -- save prior non-creative hand into the inventory
-            pinv:set_stack("hand", 2, chand)
-            -- powerful hands!
-            pinv:set_stack("hand", 1, "creative:hand")
-        -- no more powerful hands!
-        else
-            local replace = pinv:get_stack("hand", 2)
-            pinv:set_stack("hand", 1, replace)
-        end
         -- our job here is done
         ccuf(name, nil)
     end)
 end
 
 -- check if we're in creative, add creative-ness if so
+-- NOTE: dealing with the hand on join
+-- is done on player_api's on_joinplayer side now,
+-- So this is only used to update the sfinv homepage.
 core.register_on_joinplayer(function(plr)
-    update_creative_attributes(plr, nil, true)
-end)
-
--- check if we're in creative, add creative-ness if so
-core.register_on_respawnplayer(function(plr)
     update_creative_attributes(plr, nil, true)
 end)
 

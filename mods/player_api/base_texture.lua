@@ -81,19 +81,6 @@ player_api.skin_colors = {
     },
 }
 
----register wieldhand skin variants for each skin texture
-for nm, val in pairs(player_api.skin_colors) do
-    local newdef = table.copy(core.registered_items["player_api:hand"])
-    -- rotating the texture saved 7 of 8kB in the file
-    newdef.wield_image = "player_wield_hand.png^[transformR270" ..
-        "^[multiply:" .. val.multiply_color  -- wieldhand for slot 1
-    newdef.inventory_image = "player_hand.png" ..
-        "^[multiply:" .. val.multiply_color  -- hand in inventory
-    core.register_item("player_api:hand_" .. nm, table.copy(newdef))
-    -- wieldhand for emtpy slots, set in compose_base_texture()
-    core.register_item("player_api:wield_hand_" .. nm, newdef)
-end
-
 function player_api.load_base_texture_table(player)
     local meta = player:get_meta()
     local base_texture_str = meta:get_string("base_texture")
@@ -130,6 +117,7 @@ function player_api.set_base_textures(player)
     end
     base_texture["skin"] = {texture = "player_skin.png", color = "normal"}
     player_api.save_base_texture(player, base_texture)
+    return base_texture
 end
 
 function player_api.colorize_texture(player, what, texture)
@@ -152,18 +140,14 @@ function player_api.colorize_texture(player, what, texture)
     end
 end
 
+--[[ TODO: The "refresh" part like when equipping a clothing
+    or going up/in bed
+    should be probably be separated from the generation part (spawn)
+--]]
 function player_api.compose_base_texture(player, def)
     local base_texture = player_api.load_base_texture_table(player)
     local texture = player_api.colorize_texture(
         player, "skin", "[combine:"..def.canvas_size..":0,0="..def.skin_texture)
-    local inv = player:get_inventory()
-    local handstring = "player_api:wield_hand_"..base_texture["skin"]["color"]
-    -- add a hand only if I didn't already had one. Else, leave the one we have
-    -- it can be a creative hand when we run that
-    -- don't modify "hand" inventory if unneeded
-    if inv:is_empty("hand") then
-        inv:set_stack("hand", 1, handstring)
-    end
 
     local ordered_keys = {}
 

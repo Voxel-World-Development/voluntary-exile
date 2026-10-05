@@ -115,6 +115,9 @@ local function relaport(player, pname, pos, nmeta, metastring)
     player:set_pos(vector.add(pos, vec))
 end
 
+-- empties 'main' and 'cloths' inventory
+-- but keep the hand in 1st slot
+-- then update the model to "naked character"
 local function clearinv(player, pname, pos, nmeta, metastring)
     metastring = "main"
     --[[
@@ -126,7 +129,7 @@ local function clearinv(player, pname, pos, nmeta, metastring)
     local inv = player:get_inventory()
     if metastring == "main" or metastring == "both"  then
         inv:set_list("main", {})
-        l_player_api.add_player_hand(player)
+        l_player_api.add_hand_in_inv_slot(player)
     end
     if metastring == "cloths" or metastring == "both"  then
         inv:set_list("cloths", {})
