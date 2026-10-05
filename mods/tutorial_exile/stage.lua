@@ -253,8 +253,10 @@ end
 
 -- Find the current stage's spawn pos and move the player there
 -- Returns true if successful
+
+local mc = {} -- move count, IE how many times we've tried to move a player
 local function move_to_spawn_pos(player, playername)
-    local pname = playername player:get_player_name(player)
+    local pname = playername or player:get_player_name(player)
     local num = i_num[pname]
     if not num then
         num = stage_init(pname)
@@ -267,19 +269,38 @@ local function move_to_spawn_pos(player, playername)
                 + stages[act].location
                 + inst.offset )
     end
-
-    -- Load it and see if it's right
-    core.load_area(vector.new(pos.x + 1 , pos.y + 2, pos.z + 1),
-                     vector.new(pos.x - 1 , pos.y - 2, pos.z - 1))
-
+    if not mc[pname] then -- Load it and see if it's right, but only once
+        mc[pname] = 0
+        core.load_area(vector.new(pos.x + 1 , pos.y + 2, pos.z + 1),
+                       vector.new(pos.x - 1 , pos.y - 2, pos.z - 1))
+    end
+    mc[pname] = mc[pname] + 1
     if not EXILE.safe_landing_spot(pos, 8) then -- Uh-oh! Bad spawn!
-        core.log("warning",
-                 "TUTORIAL: Tried to place player in an unsafe spawn pos! ")
+        if mc[pname] <= 5 then -- How many times we try before giving up
+            core.log("warning",
+                     "TUTORIAL: Tried to place player in an unsafe spawn pos! ")
+            core.log("warning", "TUTORIAL:   " .. core.pos_to_string(pos))
 
-        reload_NOW(num, act) -- Reload the invalid stage
-        core.after(0.3, stage.open, player) -- And try again
+            reload_NOW(num, act) -- Reload the invalid stage
+            core.after(0.3, stage.open, player) -- And try again
+            return
+        elseif mc[pname] <= 6 then
+            core.log("warning",
+                     "TUTORIAL: Tried 6 times, sending player to landing zone")
+            if act == 0 then -- LZ spawn is blocked? Reload it
+                loadschem(vector.new(0,9250,0), "landingzone")
+            end
+             -- Give up, reset to initial stage:
+            player:get_meta():set_string("tutorial_stage", "")
+            core.after(3, stage.open, player) -- And try entry one last time
+            return
+        end
+        core.log("warning", ("TUTORIAL: Landing zone failed, giving up"))
+        mc[pname] = nil
+        tutorial.exit(player)
         return
     end
+    mc[pname] = nil
 
     local facing = stages[act].facing
     player:set_look_horizontal(facing)
@@ -373,6 +394,10 @@ function stage.open(player) -- called when a player enters the tutorial
 
         enter_stage(player, pname, current_stage)
     end
+
+    -- Check to see if we're still in
+    local meta = player:get_meta()
+    if meta:get_string("playtime_suspended") ~= "y" then  return  end
 
     if not LZ_spawned then
         spawn_lz()

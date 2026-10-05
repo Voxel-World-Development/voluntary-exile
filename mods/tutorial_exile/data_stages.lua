@@ -9,8 +9,8 @@ return
     {
         [0] = {
             name = "Landing zone",
-            schem = "",
-            size = vector.new(50,1,50),
+            schem = "landingzone",
+            size = vector.new(47,30,45),
             -- location is relative to instance base pos
             location = vector.new(0,9260,0), -- but this one's hardcoded
             -- player start pos, relative to location
