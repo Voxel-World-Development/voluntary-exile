@@ -356,10 +356,9 @@ function trees.register_leaves(name, def, tree)
     def.groups.compostable = 1
     def.groups.leafdecay = 1
     def.groups.leafdecay_drop = 1
-    def.groups.drops_leaves = def.groups.drops_leaves or 1
-    -- if less than 1 then no dropping leaves
-    def.groups.drops_leaves =
-        def.groups.drops_leaves > 0 and def.groups.drops_leaves or nil
+    if not def.evergreen then
+        def.groups.drops_leaves = def.groups.drops_leaves or 1
+    end
     -- non-groups stuff
     def.drawtype = def.drawtype or "plantlike"
     def.tiles = def.tiles or {name:gsub(":","_")..".png"}
@@ -464,11 +463,9 @@ function trees.register_fruit(name, def, tree)
     def.groups.dig_immediate = def.groups.dig_immediate or 3
     def.groups.leafdecay = def.groups.leafdecay or 3
     def.groups.leafdecay_drop = 1
-    def.groups.drops_leaves = def.groups.drops_leaves or 1
-    -- ncrafting_dye_candidate ?
-    -- if less than 1 then no dropping leaves
-    def.groups.drops_leaves =
-        def.groups.drops_leaves > 0 and def.groups.drops_leaves or nil
+    if not def.evergreen then
+        def.groups.drops_leaves = def.groups.drops_leaves or 1
+    end
     def.selection_box = def.selection_box or {
         fixed = {-3 / 16, -7 / 16, -3 / 16,
                  3 / 16, 4 / 16, 3 / 16}

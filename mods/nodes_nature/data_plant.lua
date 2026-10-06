@@ -114,13 +114,14 @@ local tree_list = {
         desc = S("Sasaran"),
         fruit_def = {
             description = S("Sasaran Cone"),
-            groups = {drops_leaves = 0, edible = 1},
+            groups = {edible = 1},
             selection_box = {-0.1, -0.5, -0.1, 0.1, -0.1, 0.1},
             dyecandidate = true,
-            dominantcolor = "yellow"
+            dominantcolor = "yellow",
+            evergreen = true
         },
         leaf_def = {
-            groups = {drops_leaves = 0}
+            evergreen = true
         }
     },
     warungaree = {
@@ -139,15 +140,16 @@ local tree_list = {
         hardwood = true,
         fruit_def = {
             description = S("Yalovy Cone"),
-            groups = {drops_leaves = 0, edible = 1},
+            groups = {edible = 1},
             selection_box = {-0.1, -0.5, -0.1, 0.1, -0.1, 0.1},
             dyecandidate = true,
             dominantcolor = "yellow",
-            wield_image = "nodes_nature_jalowiec_cone_wield.png"
+            wield_image = "nodes_nature_jalowiec_cone_wield.png",
+            evergreen = true
         },
         leaf_def = {
             damage_per_second = 1,
-            groups = {drops_leaves = 0}
+            evergreen = true
         }
     },
     kagum = {
@@ -217,6 +219,7 @@ core.register_alias_force("nodes_nature:daoja_berry",
 
 -- prior to another fix (I don't know how I didn't notice in testing!!! - TPH)
 -- forgot to define drops_leaves as 0 and the evergreens became seasonal!
+-- later (2026): `drops_leaves = 0` replaced by `evergreen = true`
 core.register_alias_force("nodes_nature:sasaran_fruit_marker",
                           "nodes_nature:sasaran_fruit")
 core.register_alias_force("nodes_nature:jalowiec_fruit_marker",
