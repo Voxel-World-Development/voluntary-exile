@@ -256,6 +256,7 @@ local function lay_down(player, level, pos, bed_pos, state, skip, seating)
         player_monoids.speed:del_change(player, "bed_rest:resting")
         player_monoids.jump:del_change(player, "bed_rest:resting")
         player_monoids.gravity:del_change(player, "bed_rest:resting")
+        HEALTH.update_player_physics(player)
         hud_flags.wielditem = true
         player_api.set_animation(player, "stand")
 

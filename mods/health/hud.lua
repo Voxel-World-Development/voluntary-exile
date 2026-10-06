@@ -209,6 +209,7 @@ local setup_hud = function(player)
             {x = hud_sick_x + longbarpos[lb].x,
             y = hud_vert_pos + hud_text_y + longbarpos[lb].y} )
     }
+    HEALTH.show_hud_elements(player)
 end
 
 core.register_on_joinplayer(function(player) setup_hud(player) end)
@@ -267,10 +268,9 @@ local function color_bodytemp(v)
     return stat_col, ttype
 end
 
-local function color_envirotemp(v, meta)
+local function color_envirotemp(v, pname)
     --make sure matches actual values used!
-    local comfort_low = meta:get_int("clothing_temp_min")
-    local comfort_high = meta:get_int("clothing_temp_max")
+    local comfort_low, comfort_high = HEALTH.get_comfortable_temps(pname)
     local stress_low = comfort_low - 10
     local stress_high = comfort_high + 10
     local danger_low = stress_low - 40
@@ -343,13 +343,11 @@ end
 
 local stat_funcs = {
     -- we don't use meta or v for health stat_func, but all stat_funcs are called with it provided
-    health = function(player, hud_data, _meta, _, forceupdate)
+    health = function(player, hud_data)
         local data = hud_data.health
         if not data then return end -- no health hud data
         -- get value percentage (we don't accept as a function parameter)
         local v = player:get_hp()
-        if not forceupdate and data.prev_v == v then return end -- no need to update, return (if not forceupdate)
-        data.prev_v = v -- update for future checks
         v = (v/20)*100
         local stat_col = color(v)
         local t = concat_text(v, " %")
@@ -357,40 +355,40 @@ local stat_funcs = {
         health_hud_change(player, hud_data, "health", stat_col, t)
     end,
     -- permit sending over the noted value
-    energy = function(player, hud_data, meta, v)
+    energy = function(player, hud_data, state, v)
         -- get value percentage
-        v = v or meta:get_int("energy")
+        v = v or state:get_progress("energy")
         v = v/10 -- we can already derive a percentage (1000/10)
         local stat_col = color(v)
         local t = concat_text(v, " %")
         -- update energy hud
         health_hud_change(player, hud_data, "energy", stat_col, t)
     end,
-    thirst = function(player, hud_data, meta, v)
+    thirst = function(player, hud_data, state, v)
         -- get value percentage
-        v = v or meta:get_int("thirst") -- (we're already a percentage, 100 out of 100)
+        v = v or state:get_progress("thirst") -- (we're already a percentage, 100 out of 100)
         local t = concat_text(v, " %")
         local stat_col = color(v)
         -- update thirst hud
         health_hud_change(player, hud_data, "thirst", stat_col, t)
     end,
-    hunger = function(player, hud_data, meta, v)
+    hunger = function(player, hud_data, state, v)
         -- get value percentage
-        v = v or meta:get_int("hunger")
+        v = v or state:get_progress("hunger")
         v = v/10 -- we can already derive a percentage (1000/10)
         local t = concat_text(v, " %")
         local stat_col = color(v)
         -- update hunger hud
         health_hud_change(player, hud_data, "hunger", stat_col, t)
     end,
-    body_temp = function(player, hud_data, meta, v)
+    body_temp = function(player, hud_data, state, v)
         -- get data
         local data = hud_data.body_temp
         if not (data and data.image and data.flare and data.text) then return end
         -- get value
-        v = v or meta:get_int("temperature")
+        v = v or state:get_progress("body_temp")
         local stat_col, ttype = color_bodytemp(v)
-        local t = climate.get_temp_string(v, meta)
+        local t = climate.get_temp_string(v, player:get_meta())
         -- get opacity (hidden means opacity of 0)
         local opac = data.hidden and 0 or hud_data.opacity or mthudopacity
         opac = type(opac) == "number" and opac or tonumber(opac) or 127
@@ -430,7 +428,7 @@ local stat_funcs = {
             data.hidden = reset_hidden
         end
     end,
-    enviro_temp = function(player, hud_data, meta, v, forceupdate)
+    enviro_temp = function(player, hud_data, meta, v)
         -- get data
         local data = hud_data.enviro_temp
         if not (data and data.image and data.flare and data.text) then return end
@@ -439,14 +437,10 @@ local stat_funcs = {
         local player_pos = player:get_pos()
         player_pos.y = player_pos.y + 0.6 --adjust to body height
         v = v or math.floor(climate.get_point_temp(player_pos, true))
-        -- don't update hud if we're the same value (and no forced update)
-        if data.prev_v == v and not forceupdate then
-            return
-        end
-        data.prev_v = v -- add to prev
+
         -- get meta and temperature reading
         meta = type(meta) == "userdata" and meta or player:get_meta()
-        local stat_col, ttype, overlay = color_envirotemp(v, meta)
+        local stat_col, ttype, overlay = color_envirotemp(v, pname)
         if overlay then
             if not hud_data.overlay then
                 do_overlay(player, pname, player_pos, overlay)
@@ -476,10 +470,10 @@ local stat_funcs = {
             player:hud_change(data.text, "text", "")
         end
     end,
-    effects = function(player, hud_data, meta, v)
+    effects = function(player, hud_data)
         -- calculate stat color
         local stat_col = stat_color.fine
-        v = v or meta:get_int("effects_num")
+        local v = player_api.get_warn_count(player)
         local t = concat_text("x", v)
         if v > 4 then
             stat_col = stat_color.extreme
@@ -515,7 +509,7 @@ local function get_list_tag(tag)
     return tag == "temp" and "body_temp" or tag == "sick" and "effects" or tag
 end
 
-function HEALTH.hide_hud_elements(player, meta, list, hide)
+function HEALTH.hide_hud_elements(player, _meta, list, hide)
     -- Takes a string of elements to hide, or "all", sets them hidden
     -- Needs either player or meta to apply changes to
     -- hide, if true, inverts this function to show elements
@@ -529,8 +523,7 @@ function HEALTH.hide_hud_elements(player, meta, list, hide)
     if type(list) ~= "table" then
         error("HEALTH.hide_hud_elements: expected table or 'all' for list, got type '"..type(list).."'")
     end
-    -- get meta
-    meta = type(meta) == "userdata" and meta or player:get_meta()
+    local st = player_api.get_state(player)
     -- now to check through that list
     for _,tag in pairs(list) do
         tag = get_list_tag(tag)
@@ -540,16 +533,17 @@ function HEALTH.hide_hud_elements(player, meta, list, hide)
             -- remove index with "or nil" if not hidden
             data.hidden = (true ~= hide) or nil
             -- call function for update
-            stat_funcs[tag](player, hud_data, meta, nil, true)
+            stat_funcs[tag](player, hud_data, st)
         end
     end
 end
 
 function HEALTH.show_hud_elements(player, meta, list)
-    HEALTH.hide_hud_elements(player, meta, list, true)
+    HEALTH.hide_hud_elements(player, meta, list or "all", true)
 end
 
 function HEALTH.hud_update_settings(player_name, table)
+    core.log("warning", "Call to deprecated function HEALTH.hud_update_settings")
     local hud_data = hud[player_name]
     for nm, val in pairs(table) do
         -- don't permit overriding hud data
@@ -585,6 +579,7 @@ function HEALTH.blink_hud_elements(playername, list, setblink, player)
 
     if not player then return end -- not online, why is there hud_data..?
     -- get and check list
+    local st = player_api.get_state(player)
     list = get_list(list)
     if type(list) ~= "table" then
         error("HEALTH.blink_hud_elements: expected table or 'all' for list, got type '"..type(list).."'")
@@ -601,7 +596,6 @@ function HEALTH.blink_hud_elements(playername, list, setblink, player)
         end
     end
     -- get meta
-    local meta = player:get_meta()
     -- now to check through that list
     for _,tag in pairs(list) do
         tag = get_list_tag(tag)
@@ -611,7 +605,7 @@ function HEALTH.blink_hud_elements(playername, list, setblink, player)
             -- add to blink table if setblink, otherwise remove from blink
             blink_table[tag] = setblink and {time = get_time(), bool = true} or nil
             -- call function for update
-            stat_funcs[tag](player, hud_data, meta, nil, true)
+            stat_funcs[tag](player, hud_data, st)
         end
     end
     -- remove blink if empty
@@ -622,8 +616,9 @@ end
 
 -- update placement of hud icons when hud16 (longbar) is modified
 -- value will be false or true
-EXILE.register_on_player_setting_change(function(player, setting, value, meta)
+EXILE.register_on_player_setting_change(function(player, setting, value)
     local name = player:get_player_name()
+    local st = player_api.get_state(player)
     local hud_data = hud[name]
     if not hud_data then return end
     if setting == "hud16" and (hud_data.health and hud_data.effects) then
@@ -652,29 +647,26 @@ EXILE.register_on_player_setting_change(function(player, setting, value, meta)
             if stat_funcs[nm] then
                 -- carry over value got from change
                 -- 5th parameter "forcedupdate" for enviro_temp
-                stat_funcs[nm](player, hud_data, meta, nil, true)
+                stat_funcs[nm](player, hud_data, st)
             end
         end
     -- update setting-based huds on tempscale change
     elseif setting == "tempscale" then
-        stat_funcs.body_temp(player, hud_data, meta, nil)
-        stat_funcs.enviro_temp(player, hud_data, meta, nil, true)
+        stat_funcs.body_temp(player, hud_data, st)
+        stat_funcs.enviro_temp(player, hud_data, st)
     end
 end)
 
--- only change hud when stats have been modified
-HEALTH.register_on_stat_change(function(player, setting, value, meta)
-    -- player's "temperature" will be "body_temp"
-    setting = setting == "temperature" and "body_temp" or setting == "effects_num" and "effects" or
-      (setting == "clothing_temp_max" or setting == "clothing_temp_min") and "enviro_temp" or setting
-    local stat_func = stat_funcs[setting]
-    -- not found
-    if not stat_func then return end
-    local hud_data = hud[player:get_player_name()]
-    if not hud_data then return end -- no hud_data oops
-    -- player, hud_data, meta, value (if not enviro_temp), true for forceupdate
-    stat_func(player, hud_data, meta, setting ~= "enviro_temp" and value or nil, true)
-end)
+local function state_update(state, stname, _old_value)
+    local hud_data = hud[state.playername]
+    if not hud_data then return end
+    local player = core.get_player_by_name(state.playername)
+    stat_funcs[stname](player, hud_data, state, state:get_progress(stname))
+end
+player_api.insert_state_callback("body_temp", "on_progress", state_update)
+player_api.insert_state_callback("energy", "on_progress", state_update)
+player_api.insert_state_callback("hunger", "on_progress", state_update)
+player_api.insert_state_callback("thirst", "on_progress", state_update)
 
 
 local timer = 0
@@ -685,6 +677,7 @@ core.register_globalstep(function(dtime)
             for _, player in ipairs(core.get_connected_players()) do
 
                 local name = player:get_player_name()
+
                 local hud_data = hud[name]
                 if not hud_data then
                     return
@@ -692,17 +685,15 @@ core.register_globalstep(function(dtime)
                 -- check blink to see if we should update huds for blinking
                 if hud_data.blink then
                     -- declare meta to reuse
-                    local meta
+                    local st = player_api.get_state(player)
                     for nm,data in pairs(hud_data.blink) do
                         if stat_funcs[nm] and type(data) == "table" and data.time then
                             -- switch it up if time to switch
                             if get_time(data.time) > HEALTH.hud_blink_length then
-                                -- check meta and get meta if need
-                                meta = meta or player:get_meta()
                                 data.bool = data.bool ~= true -- true becomes false, false becomes true
                                 data.time = get_time()
                                 -- player, hud_data, meta, value (set as nil), true for forceupdate
-                                stat_funcs[nm](player, hud_data, meta, nil, true)
+                                stat_funcs[nm](player, hud_data, st)
                             end
                         end
                     end
@@ -711,6 +702,7 @@ core.register_globalstep(function(dtime)
                     stat_funcs["health"](player, hud_data)
                     stat_funcs["oxygen"](player, hud_data)
                     stat_funcs["enviro_temp"](player, hud_data)
+                    stat_funcs["effects"](player, hud_data)
                 end
                 local wi = player:get_wielded_item():get_name()
                 if hud_data.wh ~= wi then -- changed, remove it

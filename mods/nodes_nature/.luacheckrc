@@ -16,6 +16,9 @@ return {
         -- dependencies in mod.conf
         "EXILE", "stairs", "crafting", "climate", "naturalslopeslib",
         "HEALTH", "wielded_light", "tgcr", "mapchunk_shepherd", "ncrafting",
+
+        -- runtime dependencies
+        "player_api",
     },
 
     globals = {"nodes_nature"}

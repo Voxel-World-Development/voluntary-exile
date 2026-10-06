@@ -30,7 +30,7 @@ local worldpath=core.get_worldpath()
 --------------------------------------------------------------------------------
 -- Start/quit from tutorial
 
-local pstore = {} -- store status of players so we can restore it after tutorial
+local pstore = {} -- name = true if we have a player character in storage
 
 local quit_list = {}
 function tutorial.register_on_quit(func)
@@ -121,47 +121,19 @@ end
 -- save player's state before entering the tutorial
 local function store_player(player)
     local name = player:get_player_name()
-    pstore[name] = {}
-    local ps = pstore[name]
+    pstore[name] = true
+    local ps = player_api.get_player_complete(player, true)
 
-    ps.pos = player:get_pos()
-    local meta = player:get_meta()
-    ps.stats = HEALTH.get_player_stats(player, meta)
-    meta:set_string("playtime_suspended", "y")
+    player:get_meta():set_string("playtime_suspended", "y")
     region.disable_spawnex(name)
     freeze_time()
-
-    local inv = player:get_inventory()
-    local invlists = inv:get_lists()
-    for list in pairs(invlists) do -- Clear all inventories
-        for i = 1, #invlists[list] do
-            invlists[list][i] = invlists[list][i]:to_string()
-        end
-        -- keep our current textured hand as wielded item in empty slots
-        if list ~= "hand" then
-            inv:set_list(list, {})
-        end
-    end
-    -- keep the hand (re-add the hand in 1st slot of emptied main inventory)
-    player_api.add_hand_in_inv_slot(player)
-    ps.inv = invlists
-    ps.privs = core.get_player_privs(name)
-
-    if player_api.is_invisible(player) then ps.invis = true end
+    -- keep the hand
+    player_api.add_player_hand(player)
     player_api.set_invisible(player, false)
+    player:override_day_night_ratio(1)
 
     mstore:set_string(name, core.serialize(ps))
-
-    player:override_day_night_ratio(1)
 end
-
-local function read_player_store(name)
-        local readps = mstore:get_string(name)
-        if readps ~= "" then
-            pstore[name] = core.deserialize(readps)
-        end
-end
-
 
 local function restore_player(player)
     local name = player:get_player_name()
@@ -169,8 +141,6 @@ local function restore_player(player)
     HEALTH.show_hud_elements(player, nil, "all")
     player_api.set_invisible(player, false)
     climate.set_weather_override(player:get_player_name(), nil, "")
-
-    local ps = pstore[name] or read_player_store(name)
     local meta = player:get_meta()
 
     local function close_out()
@@ -181,7 +151,7 @@ local function restore_player(player)
         player:override_day_night_ratio(nil)
     end
 
-    if not ps then
+    if not pstore[name] then
         if player:get_pos().y > 9000 then
             close_out()
             -- Stuck in tutorial, probably due to a crash?
@@ -191,28 +161,18 @@ local function restore_player(player)
         end
         return
     end
-
-    player:set_pos(ps.pos)  ;  pstore[name].pos = nil
-
-    HEALTH.set_player_stats(player, ps.stats, meta)
-    pstore[name].stats = nil
-
-    local inv = player:get_inventory()
-    local psinv = pstore[name].inv
-    for list in pairs(psinv) do
-        for i = 1, #psinv[list] do
-            psinv[list][i] = ItemStack(psinv[list][i])
-        end
-    end
-    inv:set_lists(psinv)
-    pstore[name].inv = nil
-
-    core.set_player_privs(name, pstore[name].privs)
-    pstore[name].privs = nil
-
-    pstore[name].invis = nil
+    player_api.set_player_complete(player,
+                                   core.deserialize(mstore:get_string(name)))
 
     close_out()
+    pstore[name] = nil
+end
+
+local function read_player_store(name)
+        local readps = mstore:get_string(name)
+        if readps ~= "" and core.deserialize(readps) then
+            pstore[name] = true
+        else pstore[name] = nil end
 end
 
 
@@ -258,10 +218,10 @@ end
 
 core.register_chatcommand(
     "tutorial",{
-        description = "Start or restart the tutorial",
+        description = "Start the tutorial",
         func = function(name, _param)
             if pstore[name] then
-                tutorial.exit(core.get_player_by_name(name))
+                return false, "You appear to be in the tutorial already."
             end
             local tmp = disable_tutorial
             disable_tutorial = false

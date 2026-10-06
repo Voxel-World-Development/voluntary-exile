@@ -224,137 +224,137 @@ HEALTH.bake_table = {
 
 -- tags (what diseases to spawn, single string or table of diseases), ch=chance, sv=severity
 -- base minimal food poisoning
-local bm_fp = {tags = "Food Poisoning", ch = 0.001, sv = 1}
+local bm_fp = {tags = "food_poisoning", ch = 0.001, sv = 1}
 HEALTH.harm_table = {
     -- player-craft
     ["tech:maraka_bread_cooked"] = {bm_fp},
     ["tech:maraka_bread_burned"] = {bm_fp},
     ["tech:peeled_anperla_cooked"] = {
-        {tags = "Food Poisoning", ch = 0.002, sv = 1}
+        {tags = "food_poisoning", ch = 0.002, sv = 1}
     },
 
     ["tech:mashed_anperla_cooked"] = {
-        {tags = "Food Poisoning", ch = 0.002, sv = 1}
+        {tags = "food_poisoning", ch = 0.002, sv = 1}
     },
     ["tech:mashed_anperla_burned"] = {
-        {tags = "Food Poisoning", ch = 0.002, sv = 1}
+        {tags = "food_poisoning", ch = 0.002, sv = 1}
     },
 
     ["tech:yolk_and_albumen"] = {
-        {tags = 'Food Poisoning', ch = 0.5, sv = 1},
-        {tags = 'Intestinal Parasites', ch = 0.01, sv = 1}
+        {tags = 'food_poisoning', ch = 0.5, sv = 1},
+        {tags = 'intestinal_parasites', ch = 0.01, sv = 1}
     },
     -- medicine/drugs
-    ["tech:tiku"] = {{tags = "Tiku High", ch = 1, sv = 1}},
-    ["tech:tang"] = {{tags = "Drunk", ch = 0.75, sv = 1}},
-    ["tech:wooden_tang"] = {{tags = "Drunk", ch = 0.75, sv = 1}},
+    ["tech:tiku"] = {{tags = "tiku_high", prg = 25, ch = 1 }},
+    ["tech:tang"] = {{tags = "drunk", prg = {10,25}, ch = 1 }},
+    ["tech:wooden_tang"] = {{tags = "drunk", prg = {10,25}, ch = 1 }},
     -- cooked
     ["nodes_nature:sea_lettuce_cooked"] = {
-        {tags = "Food Poisoning", ch = 0.002, sv = 1}
+        {tags = "food_poisoning", ch = 0.002, sv = 1}
     },
     -- fruits (not fruting)
     ["nodes_nature:obesa_fruit"] = {bm_fp},
     ["nodes_nature:muhle_fruit"] = {
-        {tags = "Photosensitivity", ch = 0.001, sv = 1}
+        {tags = "photosensitivity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:salia_fruit"] =
-        {{tags = "Neurotoxicity", ch = 0.001, sv = 1}},
+        {{tags = "neurotoxicity", ch = 0.001, sv = 1}},
     ["nodes_nature:ziarnoplon_fruit"] = {
-        {tags = "Food Poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "food_poisoning", ch = 0.6, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:srebroplon_fruit"] = {
-        {tags = "Food Poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "food_poisoning", ch = 0.6, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:wrotycz_fruit"] = {
-        {tags = "Food Poisoning", ch = 0.1, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.005, sv = 1}
+        {tags = "food_poisoning", ch = 0.1, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.005, sv = 1}
     },
     ["nodes_nature:momo_fruit"] = {bm_fp},
     ["nodes_nature:barszcz_fruit"] = {
-        {tags = "Food Poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = {1, 2}}
+        {tags = "food_poisoning", ch = 0.4, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = {1, 2}}
     },
     ["nodes_nature:malina_fruit"] = {bm_fp},
     ["nodes_nature:yellow_malina_fruit"] = {bm_fp},
     ["nodes_nature:malinka_fruit"] = {bm_fp},
     -- tree fruits
     ["nodes_nature:maraka_fruit"] = {
-        bm_fp, {tags = "Hepatotoxicity", ch = 0.005, sv = {1, 4}},
-        {tags = "Photosensitivity", ch = 0.3, sv = 1}
+        bm_fp, {tags = "hepatotoxicity", ch = 0.005, sv = {1, 4}},
+        {tags = "photosensitivity", ch = 0.3, sv = 1}
     },
     ["nodes_nature:sasaran_fruit"] = {
-        {tags = "Food Poisoning", ch = 0.08, sv = 1}
+        {tags = "food_poisoning", ch = 0.08, sv = 1}
     },
-    ["nodes_nature:tangkal_fruit"] = {bm_fp, {"Drunk", ch = 0.005, sv = 1}},
+    ["nodes_nature:tangkal_fruit"] = {bm_fp, {"drunk", ch = 0.5, prg = 4}},
     ["nodes_nature:panasee_fruit"] = {bm_fp},
     -- #TODO: add mild stimulant for Amma (like coffee)?
     ["nodes_nature:amma_fruit"] = {bm_fp},
     -- #TODO: add medicinal effect to tulatula?
     ["nodes_nature:tulatula_fruit"] = {bm_fp},
     ["nodes_nature:daoja_fruit"] = {
-        bm_fp, {tags = "Hepatotoxicity", ch = 0.2, sv = 1}
+        bm_fp, {tags = "hepatotoxicity", ch = 0.2, sv = 1}
     },
     -- seeds
     ["nodes_nature:vansano_seed"] = {bm_fp},
     ["nodes_nature:tikusati_seed"] = {bm_fp},
     -- mushrooms
     ["nodes_nature:nebiyi"] = {
-        bm_fp, {tags = "Hepatotoxicity", ch = 0.75, sv = {1, 4}}
+        bm_fp, {tags = "hepatotoxicity", ch = 0.75, sv = {1, 4}}
     },
     ["nodes_nature:marbhan"] = {
-        bm_fp, {tags = "Neurotoxicity", ch = 0.75, sv = {1, 4}}
+        bm_fp, {tags = "neurotoxicity", ch = 0.75, sv = {1, 4}}
     },
     ["nodes_nature:merki"] = {bm_fp},
-    ["nodes_nature:zufani"] = {{tags = "Food Poisoning", ch = 0.01, sv = 1}},
+    ["nodes_nature:zufani"] = {{tags = "food_poisoning", ch = 0.01, sv = 1}},
     -- plants
     ["nodes_nature:tikusati"] = {bm_fp},
-    ["nodes_nature:gevaari"] = {bm_fp, {tags = "Hepatotoxicity", ch = 1, sv = 1}},
+    ["nodes_nature:gevaari"] = {bm_fp, {tags = "hepatotoxicity", ch = 1, sv = 1}},
     ["nodes_nature:obesa"] = {
-        {tags = "Food Poisoning", ch = 0.5, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.001, sv = 1}
+        {tags = "food_poisoning", ch = 0.5, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:obesa_flowering"] = {
-        {tags = "Food Poisoning", ch = 0.5, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.001, sv = 1}
+        {tags = "food_poisoning", ch = 0.5, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:obesa_fruitless"] = {
-        {tags = "Food Poisoning", ch = 0.5, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.001, sv = 1}
+        {tags = "food_poisoning", ch = 0.5, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:ziarnoplon_flowering"] = {
-        {tags = "Food Poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "food_poisoning", ch = 0.6, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:ziarnoplon_fruiting"] = {
-        {tags = "Food Poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "food_poisoning", ch = 0.6, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:ziarnoplon_fruitless"] = {bm_fp},
     ["nodes_nature:srebroplon_flowering"] = {
-        {tags = "Food Poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "food_poisoning", ch = 0.6, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:srebroplon_fruiting"] = {
-        {tags = "Food Poisoning", ch = 0.6, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = 1}
+        {tags = "food_poisoning", ch = 0.6, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = 1}
     },
     ["nodes_nature:srebroplon_fruitless"] = {bm_fp},
     ["nodes_nature:hakimi_flowering"] = {bm_fp},
-    ["nodes_nature:galanta"] = {{tags = "Food Poisoning", ch = 0.008, sv = 1}},
+    ["nodes_nature:galanta"] = {{tags = "food_poisoning", ch = 0.008, sv = 1}},
     ["nodes_nature:galanta_seedling1"] = {bm_fp},
     ["nodes_nature:galanta_seedling2"] = {
-        {tags = "Food Poisoning", ch = 0.002, sv = 1}
+        {tags = "food_poisoning", ch = 0.002, sv = 1}
     },
     ["nodes_nature:galanta_seedling3"] = {
-        {tags = "Food Poisoning", ch = 0.003, sv = 1}
+        {tags = "food_poisoning", ch = 0.003, sv = 1}
     },
     ["nodes_nature:galanta_seedling4"] = {
-        {tags = "Food Poisoning", ch = 0.004, sv = 1}
+        {tags = "food_poisoning", ch = 0.004, sv = 1}
     },
     ["nodes_nature:galanta_seedling5"] = {
-        {tags = "Food Poisoning", ch = 0.005, sv = 1}
+        {tags = "food_poisoning", ch = 0.005, sv = 1}
     },
     ["nodes_nature:damo_seedling1"] = {bm_fp},
     ["nodes_nature:damo_seedling2"] = {bm_fp},
@@ -363,142 +363,142 @@ HEALTH.harm_table = {
     ["nodes_nature:damo_seedling5"] = {bm_fp},
 
     ["nodes_nature:fretin_seedling1"] = {
-        {tags = "Photosensitivity", ch = 0.001, sv = 1}
+        {tags = "photosensitivity", ch = 0.001, sv = 1}
     },
     ["nodes_nature:fretin_seedling2"] = {
-        {tags = "Photosensitivity", ch = 0.002, sv = 1}
+        {tags = "photosensitivity", ch = 0.002, sv = 1}
     },
     ["nodes_nature:fretin_seedling3"] = {
-        {tags = "Photosensitivity", ch = 0.003, sv = 1}
+        {tags = "photosensitivity", ch = 0.003, sv = 1}
     },
     ["nodes_nature:fretin_seedling4"] = {
-        {tags = "Photosensitivity", ch = 0.004, sv = 1}
+        {tags = "photosensitivity", ch = 0.004, sv = 1}
     },
     ["nodes_nature:fretin_seedling5"] = {
-        {tags = "Photosensitivity", ch = 0.005, sv = 1}
+        {tags = "photosensitivity", ch = 0.005, sv = 1}
     },
 
     ["nodes_nature:momo_fruiting"] = {bm_fp},
     ["nodes_nature:momo_fruitless"] = {bm_fp},
     ["nodes_nature:momo_flowering"] = {
-        {tags = "Food Poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.3, sv = {1, 2}}
+        {tags = "food_poisoning", ch = 0.4, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.3, sv = {1, 2}}
     },
     ["nodes_nature:barszcz_fruiting"] = {
-        {tags = "Food Poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = {1, 2}}
+        {tags = "food_poisoning", ch = 0.4, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = {1, 2}}
     },
     ["nodes_nature:barszcz_fruitless"] = {
-        {tags = "Food Poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = {1, 2}}
+        {tags = "food_poisoning", ch = 0.4, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = {1, 2}}
     },
     ["nodes_nature:barszcz_flowering"] = {
-        {tags = "Food Poisoning", ch = 0.4, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.1, sv = {1, 2}}
+        {tags = "food_poisoning", ch = 0.4, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.1, sv = {1, 2}}
     },
     ["nodes_nature:barszcz_root"] = {
-        {tags = "Food Poisoning", ch = 0.01, sv = 1},
-        {tags = "Hepatotoxicity", ch = 0.01, sv = {1, 2}}
+        {tags = "food_poisoning", ch = 0.01, sv = 1},
+        {tags = "hepatotoxicity", ch = 0.01, sv = {1, 2}}
     },
     ["nodes_nature:rzepicha_fruitless"] = {
-        {tags = "Food Poisoning", ch = 0.35, sv = {1,2}}
+        {tags = "food_poisoning", ch = 0.35, sv = {1,2}}
     },
     ["nodes_nature:rzepicha_dead"] = {
-        {tags = "Food Poisoning", ch = 0.35, sv = {1,2}}
+        {tags = "food_poisoning", ch = 0.35, sv = {1,2}}
     },
     ["nodes_nature:rhuya_fruit"] = {
-        {tags = "Neurotoxicity", ch = 0.6, sv = {1,2}},
-        {tags = "Hepatotoxicity", ch = 0.35, sv = {1,3}},
-        {tags = "Food Poisoning", ch = 0.4, sv = {1,2}}
+        {tags = "neurotoxicity", ch = 0.6, sv = {1,2}},
+        {tags = "hepatotoxicity", ch = 0.35, sv = {1,3}},
+        {tags = "food_poisoning", ch = 0.4, sv = {1,2}}
     },
     ["nodes_nature:rhuya_seed"] = {
-        {tags = {"Neurotoxicity","Hepatotoxicity"}, ch = 0.06, sv = {1,2}},
-        {tags = "Food Poisoning", ch = 0.1, sv = 1}
+        {tags = {"neurotoxicity","hepatotoxicity"}, ch = 0.06, sv = {1,2}},
+        {tags = "food_poisoning", ch = 0.1, sv = 1}
     },
     ["nodes_nature:rhuya_wintery_seed"] = {
-        {tags = {"Neurotoxicity","Hepatotoxicity"}, ch = 0.1, sv = {1,2}},
-        {tags = "Food Poisoning", ch = 0.1, sv = 1}
+        {tags = {"neurotoxicity","hepatotoxicity"}, ch = 0.1, sv = {1,2}},
+        {tags = "food_poisoning", ch = 0.1, sv = 1}
     },
     -- sea plants
     ["nodes_nature:sea_lettuce"] = {
-        {tags = "Food Poisoning", ch = 0.050, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.010}
+        {tags = "food_poisoning", ch = 0.050, sv = 1},
+        {tags = "intestinal_parasites", ch = 0.010}
     },
     -- meats
     ["animals:carcass_invert_small"] = {
-        {tags = "Food Poisoning", ch = 0.1, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.01, sv = 1}
+        {tags = "food_poisoning", ch = 0.1, sv = 1},
+        {tags = "intestinal_parasites", ch = 0.01, sv = 1}
     },
     ["animals:carcass_invert_small_cooked"] = {
-        {tags = "Food Poisoning", ch = 0.002, sv = 1}
+        {tags = "food_poisoning", ch = 0.002, sv = 1}
     },
     ["animals:carcass_invert_small_burned"] = {bm_fp},
     ["animals:carcass_invert_large"] = {
-        {tags = "Food Poisoning", ch = 0.2, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.02, sv = 1}
+        {tags = "food_poisoning", ch = 0.2, sv = 1},
+        {tags = "intestinal_parasites", ch = 0.02, sv = 1}
     },
     ["animals:carcass_invert_large_cooked"] = {
-        {tags = "Food Poisoning", ch = 0.002, sv = 1}
+        {tags = "food_poisoning", ch = 0.002, sv = 1}
     },
     ["animals:carcass_invert_large_burned"] = {bm_fp},
     ["animals:carcass_bird_small"] = {
-        {tags = "Food Poisoning", ch = 0.05, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.02, sv = 1}
+        {tags = "food_poisoning", ch = 0.05, sv = 1},
+        {tags = "intestinal_parasites", ch = 0.02, sv = 1}
     },
     ["animals:carcass_bird_small_cooked"] = {
-        {tags = "Food Poisoning", 0.002, sv = 1}
+        {tags = "food_poisoning", 0.002, sv = 1}
     },
     ["animals:carcass_bird_small_burned"] = {bm_fp},
     ["animals:carcass_fish_small"] = {
-        {tags = "Food Poisoning", ch = 0.05, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.02, sv = 1}
+        {tags = "food_poisoning", ch = 0.05, sv = 1},
+        {tags = "intestinal_parasites", ch = 0.02, sv = 1}
     },
     ["animals:carcass_fish_small_cooked"] = {
-        {tags = "Food Poisoning", ch = 0.002, sv = 1}
+        {tags = "food_poisoning", ch = 0.002, sv = 1}
     },
     ["animals:carcass_fish_small_burned"] = {bm_fp},
     ["animals:carcass_fish_large"] = {
-        {tags = "Food Poisoning", ch = 0.1, sv = 1},
-        {tags = "Intestinal Parasites", ch = 0.04, sv = 1}
+        {tags = "food_poisoning", ch = 0.1, sv = 1},
+        {tags = "intestinal_parasites", ch = 0.04, sv = 1}
     },
     ["animals:carcass_fish_large_cooked"] = {
-        {tags = "Food Poisoning", ch = 0.004, sv = 1}
+        {tags = "food_poisoning", ch = 0.004, sv = 1}
     },
     ["animals:carcass_fish_large_burned"] = {
-        {tags = "Food Poisoning", ch = 0.002, sv = 1}
+        {tags = "food_poisoning", ch = 0.002, sv = 1}
     },
     -- eggs
     ["animals:darkasthaan_eggs"] = {
-        {tags = "Food Poisoning", ch = 0.1, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.01, sv = 1}
+        {tags = "food_poisoning", ch = 0.1, sv = {1, 4}},
+        {tags = "intestinal_parasites", ch = 0.01, sv = 1}
     },
     ["animals:gundu_eggs"] = {
-        {tags = "Food Poisoning", ch = 0.05, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.1, sv = 1}
+        {tags = "food_poisoning", ch = 0.05, sv = {1, 4}},
+        {tags = "intestinal_parasites", ch = 0.1, sv = 1}
     },
     ["animals:impethu_eggs"] = {
-        {tags = "Food Poisoning", ch = 0.1, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.1, sv = 1}
+        {tags = "food_poisoning", ch = 0.1, sv = {1, 4}},
+        {tags = "intestinal_parasites", ch = 0.1, sv = 1}
     },
     ["animals:kubwakubwa_eggs"] = {
-        {tags = "Food Poisoning", ch = 0.1, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.01, sv = 1}
+        {tags = "food_poisoning", ch = 0.1, sv = {1, 4}},
+        {tags = "intestinal_parasites", ch = 0.01, sv = 1}
     },
     ["animals:pegasun_eggs"] = {
-        {tags = "Food Poisoning", ch = 0.02, sv = {1, 2}},
-        {tags = "Intestinal Parasites", ch = 0.005, sv = 1}
+        {tags = "food_poisoning", ch = 0.02, sv = {1, 2}},
+        {tags = "intestinal_parasites", ch = 0.005, sv = 1}
     },
     ["animals:chichasa_eggs"] = {
-        {tags = "Food Poisoning", ch = 0.02, sv = {1, 2}},
-        {tags = "Intestinal Parasites", ch = 0.005, sv = 1}
+        {tags = "food_poisoning", ch = 0.02, sv = {1, 2}},
+        {tags = "intestinal_parasites", ch = 0.005, sv = 1}
     },
     ["animals:sarkamos_eggs"] = {
-        {tags = "Food Poisoning", ch = 0.3, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.05, sv = 1}
+        {tags = "food_poisoning", ch = 0.3, sv = {1, 4}},
+        {tags = "intestinal_parasites", ch = 0.05, sv = 1}
     },
     ["animals:sneachan_eggs"] = {
-        {tags = "Food Poisoning", ch = 0.5, sv = {1, 4}},
-        {tags = "Intestinal Parasites", ch = 0.5, sv = 1}
+        {tags = "food_poisoning", ch = 0.5, sv = {1, 4}},
+        {tags = "intestinal_parasites", ch = 0.5, sv = 1}
     }
 }
 
@@ -508,11 +508,11 @@ HEALTH.cure_table = {
     ["nodes_nature:hakimi_flowering"] = {
         ch = 0.75,
         sv = 1,
-        {tags = "Food Poisoning", "Fungal Infection", "Dust Fever"}
+        {tags = "food_poisoning", "fungal_infection", "dust_fever"}
     },
     -- merki is anti-parasitic
     ["nodes_nature:merki"] =
-        {{tags = "Intestinal Parasites", ch = 0.15, sv = 1}},
+        {{tags = "intestinal_parasites", ch = 0.15, sv = 1}},
     -- medicine/drugs
     -- cure/reduce food poisoning and infections
     ["tech:herbal_medicine"] = {
@@ -520,7 +520,7 @@ HEALTH.cure_table = {
             local cure = {
                 ch = 1,
                 sv = 1,
-                tags = {"Food Poisoning", "Fungal Infection", "Dust Fever"}
+                tags = {"food_poisoning", "fungal_infection", "dust_fever"}
             }
             local c = math.random()
             if c <= 0.25 then -- cure severe
@@ -532,6 +532,6 @@ HEALTH.cure_table = {
                 -- only cure if chance is less than 75%, sv is 1 base (mild cure)
                 return cure
             end
-        end, {tags = "Intestinal Parasites", ch = 0.33, sv = 1}
+        end, {tags = "intestinal_parasites", ch = 0.33, sv = 1}
     }
 }

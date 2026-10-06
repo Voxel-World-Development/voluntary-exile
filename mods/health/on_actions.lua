@@ -8,9 +8,6 @@ local random = math.random
 local function modify_hp(...) -- player, hp_amt
     return HEALTH.modify_hp(...)
 end
-local function modify_int(...) -- player, int_name, int_value
-    return HEALTH.modify_int(...)
-end
 
 
 -- for HEALTH.register_on_player_eat
@@ -37,24 +34,17 @@ function HEALTH.use_item(itemstack, user, f_table) -- itemstack, user, food_tabl
     f_table = type(f_table) == "table" and HEALTH.get_food_stats(f_table)
         or HEALTH.get_food_stats(itemstack)
 
-    local meta = user:get_meta()
     -- set new values
     modify_hp(user,f_table.hp)
-    modify_int(user,meta,"thirst",f_table.th)
-    modify_int(user,meta,"hunger",f_table.hu)
-    modify_int(user,meta,"energy",f_table.en)
-    modify_int(user,meta,"temperature",f_table.temp)
     local st = player_api.get_state(user)
-    if st then
-        st:set_progress("thirst", f_table.th)
-        st:set_progress("hunger", f_table.hu)
-        st:set_progress("energy", f_table.en)
-        st:set_progress("int_temp", f_table.temp)
-    end
+    st:add_progress("thirst", f_table.th)
+    st:add_progress("hunger", f_table.hu)
+    st:add_progress("energy", f_table.en)
+    st:add_progress("body_temp", f_table.temp)
 
 
-    -- and update malus (need for setting correct physics)
-    HEALTH.quick_physics(user,meta)
+    -- and update penalty (need for setting correct physics)
+    HEALTH.update_player_physics(user)
     --update form so can see change while looking
     sfinv.set_player_inventory_formspec(user)
 
@@ -118,23 +108,17 @@ local function fast_interval(dtime)
     if timer > interval then
         for _,player in ipairs(core.get_connected_players()) do
             local name = player:get_player_name()
-            local meta = player:get_meta()
 
             local health = player:get_hp()
             -- if we're dead, no more healing/etc
             if health > 0 and
                 player:get_armor_groups().immortal ~= 1 then
                 local st = player_api.get_state_by_name(name)
-                local thirst = meta:get_int("thirst")
-                local hunger = meta:get_int("hunger")
-                local energy = meta:get_int("energy")
-                local temperature = meta:get_int("temperature")
+                local thirst = st:get_progress("thirst")
+                local hunger = st:get_progress("hunger")
+                local energy = st:get_progress("energy")
+                local temperature = st:get_progress("body_temp")
 
-                if temperature == 37 then
-                    if st:is("bodytemp") then
-                        st:clear("bodytemp")
-                    end
-                end
                 ----------------
                 --movement/digging
                 local controls = player:get_player_control()
@@ -176,8 +160,8 @@ local function fast_interval(dtime)
                 -- [safe] comfort zone ->[low cost]->
                 --   stress zone ->[high cost]-> danger zone->[damage]
 
-                local comfort_low = meta:get_int("clothing_temp_min")
-                local comfort_high = meta:get_int("clothing_temp_max") + 1
+                local comfort_low, comfort_high =
+                    HEALTH.get_comfortable_temps(name)
                 -- comfort is rounded off in display, so you can be half a degree
                 -- over and still in the white. Don't confuse players by penalizing!
                 local stress_low = comfort_low - 10
@@ -232,8 +216,7 @@ local function fast_interval(dtime)
                     and (enviro_temp < stress_low or enviro_temp > stress_high) then
                     --heat or cool to ambient temperature
                     temperature = (temperature*0.95) + (enviro_temp*0.05)
-                    meta:set_int("temperature", temperature)
-                    st:set_progress("int_temp", temperature)
+                    st:set_progress("body_temp", temperature)
                 end
 
 
@@ -248,7 +231,8 @@ local function fast_interval(dtime)
                 --when in bed, under shelter boost energy
                 if energy < 1000 then
                     if bed_rest.player[name] then
-                        st:add("resting") local sev = 2
+                        if not st:is("resting") then st:add("resting") end
+                        local sev = 2
                         --best rest is under shelter, in a non-extreme temperature
                         local lvl = bed_rest.level[name]
                         if rain
@@ -309,35 +293,26 @@ local function fast_interval(dtime)
                     if dam_weather then
                         health = health - 1
                         energy = energy - 15
-                        if energy < 0 then
-                            energy = 0
-                        end
 
                         --dust fever
                         if random() < 0.03 then
                             if climate.active_weather.name == 'lethal_duststorm' then
-                                HEALTH.add_new_effect(player, {"Dust Fever", 1})
+                                st:add_progress("dust_fever", 2)
                             end
                         end
 
                     elseif exh_weather then
                         energy = energy - 15
-                        if energy < 0 then
-                            energy = 0
-                        end
 
                         --dust fever
                         if random() < 0.02 then
                             if climate.active_weather.name == 'duststorm' then
-                                HEALTH.add_new_effect(player, {"Dust Fever", 1})
+                                st:add_progress("dust_fever", 2)
                             end
                         end
 
                     elseif rain or snow then
                         energy = energy - 2
-                        if energy < 0 then
-                            energy = 0
-                        end
                     end
                 end
 
@@ -355,7 +330,7 @@ local function fast_interval(dtime)
                     posu.y = posu.y - 1.6
 
                     if EXILE.pos_group(posu, "wet_sediment") then
-                        HEALTH.add_new_effect(player, {"Fungal Infection", 1})
+                        st:add_progress("fungal_infection", random(1,2))
                     end
                 end
 
@@ -366,23 +341,10 @@ local function fast_interval(dtime)
                 ------------------
                 --Final Housekeeping
 
-                --cap energy etc
-                if energy < 0 then
-                    energy = 0
-                elseif energy > 1000 then
-                    energy = 1000
-                end
-
                 if thirst < 0 then
                     thirst = 0
                 elseif thirst > 100 then
                     thirst = 100
-                end
-
-                if hunger < 0 then
-                    hunger = 0
-                elseif hunger > 1000 then
-                    hunger = 1000
                 end
 
 
@@ -391,15 +353,11 @@ local function fast_interval(dtime)
                 st:set_progress("thirst", thirst)
 
                 --update
-                HEALTH.set_int(player,meta,"energy",energy)
-                HEALTH.set_int(player,meta,"hunger",hunger)
-                HEALTH.set_int(player,meta,"thirst",thirst)
                 player:set_hp(health)
 
                 --update formspec display
                 player_api.refresh_formspec_states(player)
             end
-
 
         end
     end

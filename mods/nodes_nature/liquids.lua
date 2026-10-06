@@ -225,18 +225,13 @@ core.override_item(
             if not core.is_player(clicker) then
                 return
             end
-            local meta = clicker:get_meta()
-            local thirst = meta:get_int("thirst")
+            local st = player_api.get_state(clicker)
             --only drink if thirsty
-            if thirst < 100 then
+            if st:get_progress("thirst") < 100 then
 
                 local water = 100
-                thirst = thirst + water
-                if thirst > 100 then
-                    thirst = 100
-                end
+                st:add_progress("thirst", water)
 
-                meta:set_int("thirst", thirst)
                 --remove so don't get infinity water supply
                 core.set_node(pos, {name = "air"})
                 core.sound_play("nodes_nature_slurp",
@@ -257,12 +252,12 @@ core.override_item(
 
                 --food poisoning
                 if ran() < c then
-                    HEALTH.add_new_effect(clicker, {"Food Poisoning", 1})
+                    st:raise_severity("food_poisoning")
                 end
 
                 --parasites
                 if ran() < c2 then
-                    HEALTH.add_new_effect(clicker, {"Intestinal Parasites"})
+                    HEALTH.add_new_effect(clicker, {"intestinal_parasites"})
                 end
             end
         end

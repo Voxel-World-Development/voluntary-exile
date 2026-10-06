@@ -8,7 +8,6 @@
 -- 2nd arg is optionnal as shortcut to say "don't bother checking the equipment, I am naked", like after kill/restart
 -- This function also update the clothing formspec
 player_api.update_equipment_effects = function(player, naked)
-
     --[[
         clothing temp_min: subtracted from minimum temperature tolerance
         clothing temp_max: added to maximum temperature tolerance
@@ -27,16 +26,15 @@ player_api.update_equipment_effects = function(player, naked)
     ]]
 
     -- default range, no clothes yet
-    local defaults = HEALTH.get_default_attributes()
-    local temp_min = assert(defaults.clothing_temp_min)
-    local temp_max = assert(defaults.clothing_temp_max)
+    local temp_min = 0
+    local temp_max = 0
 
     if not player then
         return
     end
 
     local armorgroups = {fleshy = 100}
-    if not naked then
+    if not naked or true then
         -- check clothes if not naked
         local inv = player:get_inventory()
         for _, name in ipairs(player_api.get_inv_names()) do
@@ -44,9 +42,9 @@ player_api.update_equipment_effects = function(player, naked)
             if stack:get_count() == 1 then -- should always be the case
                 local def = stack:get_definition()
                 -- set comfortable temperature range
-                if def.temp_min and def.temp_max then
-                    temp_min = temp_min - def.temp_min
-                    temp_max = temp_max + def.temp_max
+                if def.temp_min or def.temp_max then
+                    temp_min = temp_min - ( def.temp_min or 0 )
+                    temp_max = temp_max + ( def.temp_max or 0 )
                 end
                 if def.adminclothes then
                     armorgroups.immortal = 1
@@ -58,9 +56,10 @@ player_api.update_equipment_effects = function(player, naked)
         end
     end
     -- apply new temperature comfort range
-    local meta = player:get_meta()
-    HEALTH.set_int(player, meta, "clothing_temp_min", temp_min)
-    HEALTH.set_int(player, meta, "clothing_temp_max", temp_max)
+    HEALTH.set_effect_stack(player:get_player_name(), "clothing_temp",
+                            { ["cl"] = temp_min, ["ch"] = temp_max })
+    HEALTH.update_player_physics(player)
+
     -- Apply armorgroups changes
     if core.settings:get_bool("enable_damage") then
         player:set_armor_groups(armorgroups)

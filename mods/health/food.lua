@@ -93,27 +93,62 @@ local function get_health_effect_data(datat,name)
     return effects
 end
 
-local function do_food_harm(user, name)
-    local effects = get_health_effect_data(food_harm_table,name)
+-- Here goes how the food do
+local function food_do(user, name, st, fooddo_table, which)
+    local effects = get_health_effect_data(fooddo_table, name)
     if not effects then return end -- got nothin'
     -- iterate through effects and add upon chance
     for _,effect in pairs(effects) do
-        if math.random() <= effect.ch then
-            HEALTH.add_new_effect(user, {effect.tg, effect.sv})
+        if not effect.ch or math.random() <= effect.ch then
+            if effect.tg == "int_temp" then effect.tg = "body_temp" end
+            if player_api.is_valid_state(effect.tg) then -- do state illness 1st
+                local progress = effect.prg
+                if progress then
+                    if type(progress) == "table" then
+                        progress = math.random(progress[1], progress[2])
+                    end
+                    if which == "harm" then
+                        st:raise_progress(effect.tg, progress.prg)
+                    else st:lower_progress(effect.tg, progress.prg)
+                    end
+                else
+                    local sev = effect.sv
+                    if type(sev) == "table" then
+                        sev = math.random(sev[1], sev[2])
+                    end
+                    if not sev then
+                        core.log("warning", name[1]..
+                            " has no progress or severity! Setting to 1")
+                    end
+                    while sev > 0 do
+                        if which == "harm" then
+                            st:raise_severity(effect.tg)
+                        else st:lower_severity(effect.tg)
+                        end
+                        sev = sev - 1
+                    end
+                end
+            else -- or fall back to the old system for what isn't replaced yet
+                if which == "harm" then
+                    HEALTH.add_new_effect(user, {effect.tg, effect.sv},
+                                          effect.prg)
+                else
+                    HEALTH.remove_new_effect(user, {effect.tg, effect.sv},
+                                             effect.prg)
+                end
+            end
         end
     end
 end
 
--- does the reverse of do_food_harm, curing stuff instead :D
+local function do_food_harm(user, name)
+    local st = player_api.get_state(user)
+    food_do(user, name, st, food_harm_table, "harm")
+end
+
 local function do_food_cure(user, name)
-    local effects = get_health_effect_data(food_cure_table,name)
-    if not effects then return end -- got nothin'
-    -- iterate through effects and remove from player
-    for _,effect in pairs(effects) do
-        if math.random() <= effect.ch then
-            HEALTH.remove_new_effect(user, {effect.tg, effect.sv})
-        end
-    end
+    local st = player_api.get_state(user)
+    food_do(user, name, st, food_cure_table, "cure")
 end
 
 

@@ -77,7 +77,6 @@ function HEALTH.get_default_attributes()
         hunger = 1000,
         energy = 1000,
         temperature = 37,
-        oxygen = 10, -- for suffocation or drowning
 
         heal_rate = 1, -- 4
         thirst_rate = -1,
@@ -86,36 +85,20 @@ function HEALTH.get_default_attributes()
 
         move = 0,
         jump = 0,
-
-        -- Note: maybe use  "comfort_temp" name not "clothing-temp"
-        -- to make it clear this doesn't depend on clothing system
-        -- I didn't do the rename because fear for migration issues
-        --temperature comfort zone for folk without clothing
-        clothing_temp_min = 18, -- 20
-        clothing_temp_max = 32, -- 30
     }
 end
 
 --e.g. for new players
--- permits 2nd parameter for player's meta argument
-function HEALTH.set_default_attributes(player, meta)
-    meta = is_meta(meta) and meta or player:get_meta()
+function HEALTH.set_default_attributes(player)
     local attrb = HEALTH.get_default_attributes()
-    player:set_hp(attrb.health)
-    for name,value in pairs(attrb) do
-        name = type(name) ~= "string" and tostring(name) or name
-        -- don't try to set an int for health
-        if type(value) == "number" and name ~= "health" then
-            HEALTH.set_int(player, meta, name, value) -- utilize HEALTH's function to run stat_changed
-        elseif type(value) == "string" then
-            meta:set_string(name,value)
-        end
-    end
     local st = player_api.get_state(player)
-    st:add("thirst", attrb.thirst)
-    st:add("hunger", attrb.hunger)
-    st:add("energy", attrb.energy)
-    st:add("int_temp", attrb.temperature)
+    player:set_hp(attrb.health)
+--[[    for name,value in pairs(attrb) do
+        if st:is(name) then
+            st:set_progress(name, value)
+        end
+    end]]--
+    player_api.set_all_states(player:get_player_name(), nil)
 end
 function HEALTH.reset_attributes(...)
     HEALTH.set_default_attributes(...)
@@ -123,36 +106,35 @@ end
 
 -- MISCELLANEOUS GET FUNCTIONS
 
--- permits player or meta argument
-function HEALTH.get_meta_stats(meta)
-    meta = is_meta(meta) and meta or core.is_player(meta) and meta:get_meta()
-    if not meta then
-        error("HEALTH.get_meta_stats: invalid parameter given for meta/player"..
-              " (not active player or not valid metadata)")
+-- DEPRECATED
+function HEALTH.get_current_stats(player, nowarn)
+    if not core.is_player(player) then
+        error("HEALTH.get_current_stats: invalid object given for player")
     end
+    if not nowarn then
+        core.log("warning", "HEALTH.get_current_stats is deprecated")
+    end
+    local meta = player:get_meta()
+    local st = player_api.get_state(player)
     -- stats
     return {
-        thirst = meta:get_int("thirst"),
-        hunger = meta:get_int("hunger"),
-        energy = meta:get_int("energy"),
-        temperature = meta:get_int("temperature"),
-        heal_rate = meta:get_int("heal_rate"),
-        thirst_rate = meta:get_int("thirst_rate"),
-        hunger_rate = meta:get_int("hunger_rate"),
-        recovery_rate = meta:get_int("recovery_rate"),
+        thirst = st:get_progress("thirst"),
+        hunger = st:get_progress("hunger"),
+        energy = st:get_progress("energy"),
+        temperature = st:get_progress("body_temp"),
         lives = meta:get_int("lives"),
-        move = meta:get_int("move"),
-        jump = meta:get_int("jump"),
-        clothing_temp_min = meta:get_int("clothing_temp_min"),
-        clothing_temp_max = meta:get_int("clothing_temp_max")
     }
 end
 
 -- set meta stats -- expects stats table with specified stats below
 -- optional meta argument
-function HEALTH.set_meta_stats(player, stats, meta)
+-- DEPRECATED
+function HEALTH.set_meta_stats(player, stats, meta, nowarn)
     if not core.is_player(player) then
         error("HEALTH.set_meta_stats: not given an active player")
+    end
+    if not nowarn then
+        core.log("warning", "HEALTH.set_meta_stats is deprecated")
     end
     meta = is_meta(meta) and meta or player:get_meta()
     if not (type(stats) == "table" and stats.thirst) then
@@ -173,22 +155,25 @@ function HEALTH.set_meta_stats(player, stats, meta)
     end
 end
 
--- returns player's health stats - meta argument is optional
-function HEALTH.get_player_stats(player, meta)
+-- returns player's health stats including HP
+-- DEPRECATED
+function HEALTH.get_player_stats(player)
     if not core.is_player(player) then
         error("HEALTH.get_player_stats: not given an active player")
     end
-    meta = is_meta(meta) and meta or player:get_meta()
-    local fields = HEALTH.get_meta_stats(meta)
+    core.log("warning", "HEALTH.get_player_stats is deprecated")
+    local fields = HEALTH.get_current_stats(player, true)
     fields.health = player:get_hp()
     return fields
 end
 
 -- sets player's health stats - meta argument is optional
+-- DEPRECATED
 function HEALTH.set_player_stats(player, stats, meta)
     if not core.is_player(player) then
         error("HEALTH.set_player_stats: not given an active player")
     end
+    core.log("warning", "HEALTH.set_player_stats is deprecated")
     meta = is_meta(meta) and meta or player:get_meta()
     if type(stats) ~= "table" then
         error("HEALTH.set_player_stats: no stats or improper stats given, got type '"..type(stats).."'")
@@ -196,13 +181,13 @@ function HEALTH.set_player_stats(player, stats, meta)
     if stats.health and type(stats.health) == "number" then
         player:set_hp(stats.health)
     end
-    HEALTH.set_meta_stats(player, stats, meta)
+    HEALTH.set_meta_stats(player, stats, meta, true)
 end
 
 function HEALTH.get_life_num(meta) -- gets player's "lives" and returns it
     meta = is_meta(meta) and meta or core.is_player(meta) and meta:get_meta()
     -- no meta, return 0
-    if not meta then return 0 end
+    if not meta then error("Cannot get life num, invalid meta") end
     -- otherwise return amount of lives
     return meta:get_int("lives") or 0
 end
@@ -211,16 +196,12 @@ end
 
 -- permit check for change of health by other mods
 local changed_callbacks = {}
--- player, setting name, setting value, player's meta
-local function stat_changed(player, name, value, meta)
-    for _, func in ipairs(changed_callbacks) do
-        func(player, name, value, meta)
-    end
-end
+
+-- DEPRECATED, see state callbacks in player_api/API-states.lua
 
 -- DOES NOT GET CALLED FOR HP CHANGES SEE (insert)
 -- register a function to be called when a stat changes (hunger, thirst, energy, bodytemp)
-HEALTH.register_on_stat_change = function(func)
+function HEALTH.register_on_stat_change(func)
     if type(func) ~= "function" then
         error("HEALTH.register_on_stat_change: expected function, got type '"..type(func).."'")
     end
@@ -245,55 +226,36 @@ function HEALTH.modify_hp(player,value)
     return phealth -- return modified health
 end
 
--- meta argument optional
--- sets player stat values between certain limits
-function HEALTH.set_int(player,meta,name,value)
-    if type(name) ~= "string" then
-        error("HEALTH.set_int: expected string for stat name (3rd parameter) got type '"..type(name).."'")
-    end
-    assert(core.is_player(player), "HEALTH.set_int: not given an active player")
-    meta = is_meta(meta) and meta or player:get_meta()
-    assert(is_meta(meta),
-           "HEALTH.set_int: meta argument is not metadata!")
-    -- permit strings to number
-    -- lowercase stat name
-    value = type(value) == "number" and value or type(value) ~= "number" and tonumber(value) or 0
-    name = name:lower()
 
-    value = math.ceil(value)
-    -- check for names to set custom limits
-    if (name == "hunger" or name == "energy") then
-        value = math_clamp(value,0,1000)
-    elseif (name == "thirst" or name == "temperature") then
-        value = math_clamp(value,0,100)
+-- Deprecated functions, use states instead or just modify meta directly for
+--  anything that is not kept in states
+local deprecated_warning_count = 0
+function HEALTH.set_int(player,_meta,name,value)
+    if not core.is_player(player) then return end
+    if deprecated_warning_count < 5 then
+        core.log("warning", "HEALTH.set_int is deprecated")
+        deprecated_warning_count = deprecated_warning_count + 1
     end
-    meta:set_int(name,value)
-
-    stat_changed(player, name, value, meta)
-    return value -- return provided value
+    local st = player_api.get_state(player)
+    if name == "temperature" then name = "body_temp" end -- Renamed
+    if st:is(name) then
+        st:set_progress(name, value)
+    else core.log("Not a state: "..name) return end
+    return st:get_progress(name) -- Return changed value
 end
 
--- optional meta argument
--- allows any code that depends on HEALTH to use modify_int
---   to reliably modify stats like hunger or thirst without hardsetting accidentally or calculating for it
-function HEALTH.modify_int(player,meta,name,value)
-    if type(name) ~= "string" then
-        error("HEALTH.modify_int: expected string for stat name (3rd parameter) got type '"..type(name).."'")
+function HEALTH.modify_int(player,_meta,name,value)
+    if not core.is_player(player) then return end
+    if deprecated_warning_count < 10 then
+        core.log("warning", "HEALTH.modify_int is deprecated")
+        deprecated_warning_count = deprecated_warning_count + 1
     end
-    assert(core.is_player(player), "HEALTH.modify_int: not given an active player")
-    meta = is_meta(meta) and meta or player:get_meta()
-    assert(is_meta(meta),
-           "HEALTH.modify_int: meta argument is not metadata!")
-    -- permit strings to number
-    -- lowercase stat name
-    value = type(value) == "number" and value or type(value) ~= "number" and tonumber(value) or 0
-    name = name:lower()
-
-    local stat = meta:get_int(name)
-    value = math.ceil(value) -- no floats
-
-    return HEALTH.set_int(player,meta,name,(stat + value))
-    -- return modified value (use set_int to keep metadata within limits)
+    local st = player_api.get_state(player)
+    if name == "temperature" then name = "body_temp" end -- Renamed
+    if st:is(name) then
+        st:add_progress(name, value)
+    else core.log("Not a state: "..name) end
+    return st:get_progress(name)
 end
 
 
@@ -304,23 +266,16 @@ end
 -- returns the adjusted rates so they can be used if desired
 -- dontset will prevent setting the variables
 -- meta is optional
-function HEALTH.health_calc(player,meta,dontset)
+function HEALTH.health_calc(player)
     if not core.is_player(player) then
         error("HEALTH.health_calc: not given an active player")
     end
-    dontset = type(dontset) == "boolean" and dontset or false -- will be dontset if true otherwise defaults to false
     -- incase meta not provided then get it!
-    meta = is_meta(meta) and meta or player:get_meta()
-    local pname = player:get_player_name()
     local bstats = HEALTH.get_default_attributes() -- get base starting stats
-    local stats = HEALTH.get_meta_stats(meta)
+    local stats = {}
 
     -- player's current stats as variables
     local health = player:get_hp()
-    local energy = stats.energy
-    local hunger = stats.hunger
-    local thirst = stats.thirst
-    local temperature = stats.temperature
 
     -- base stats to prevent compounding
     local h_rate = bstats.heal_rate
@@ -331,31 +286,31 @@ function HEALTH.health_calc(player,meta,dontset)
     local jum = bstats.jump
 
     --(hunger/Energy has 10x stock)
-    --0-20 starving/severe dehydrated: malus, no heal
-    --20-40 malnourished/dehydrated: malus
-    --40-60 hungry/thirsty: small malus
+    --0-20 starving/severe dehydrated: penalty, no heal
+    --20-40 malnourished/dehydrated: penalty
+    --40-60 hungry/thirsty: small penalty
     --60-80 good:
-    --80-100 overfull: small malus
+    --80-100 overfull: small penalty
 
     --80-100 well rested. bonus
     --60-80 rested.
-    --40-60 tired. small malus
-    --20-40 fatigued. malus
-    --0-20 exhausted. malus no heal
+    --40-60 tired. small penalty
+    --20-40 fatigued. penalty
+    --0-20 exhausted. penalty no heal
 
     --<27 death
-    --27-32: severe hypo. malus no heal
-    --32-37: hypothermia. malus
+    --27-32: severe hypo. penalty no heal
+    --32-37: hypothermia. penalty
     --36-38: normal
-    --38-43: hyperthermia. malus.
-    --43-47: severe heat stroke. malus no heal
+    --38-43: hyperthermia. penalty.
+    --43-47: severe heat stroke. penalty no heal
     -->47 death
 
     --
     --update rates
     --
 
-    --bonus/malus from health
+    --bonus/penalty from health
     --  (old calculations by dokimi, I have not touched these - TPH)
     if health <= 1 then
         mov = mov - 50
@@ -380,111 +335,6 @@ function HEALTH.health_calc(player,meta,dontset)
         jum = jum - 10
     end
 
-    --bonus/malus from energy
-    if energy > 800 then
-        h_rate = h_rate + 2
-        mov = mov + 15
-        jum = jum + 15
-    elseif energy < 1 then
-        h_rate = h_rate - 1
-        mov = mov - 40
-        jum = jum - 40
-        t_rate = t_rate - 12
-        hun_rate = hun_rate - 24
-    elseif energy < 200 then
-        h_rate = h_rate - 1
-        mov = mov - 20
-        jum = jum - 20
-        t_rate = t_rate - 4
-        hun_rate = hun_rate - 8
-    elseif energy < 400 then
-        mov = mov - 10
-        jum = jum - 10
-        t_rate = t_rate - 3
-        hun_rate = hun_rate - 4
-    elseif energy < 600 then
-        mov = mov - 5
-        jum = jum - 5
-        t_rate = t_rate - 2
-        hun_rate = hun_rate - 2
-    elseif energy < 700 then
-        hun_rate = hun_rate - 1
-    end
-
-
-    --bonus/malus from thirst
-    if thirst > 80 then
-        h_rate = h_rate + 1
-        r_rate = r_rate + 2
-        mov = mov + 1
-        jum = jum + 1
-    elseif thirst < 1 then
-        h_rate = h_rate - 12
-        r_rate = r_rate - 10
-        mov = mov - 30
-        jum = jum - 30
-    elseif thirst < 20 then
-        h_rate = h_rate - 2
-        r_rate = r_rate - 2
-        mov = mov - 20
-        jum = jum - 20
-    elseif thirst < 40 then
-        h_rate = h_rate - 1
-        r_rate = r_rate - 1
-        mov = mov - 10
-        jum = jum - 10
-    elseif thirst < 60 then
-        mov = mov - 1
-        jum = jum - 1
-    end
-
-    --bonus/malus from hunger
-    if hunger > 800 then
-        h_rate = h_rate + 1
-        r_rate = r_rate + 2
-        mov = mov + 1
-        jum = jum + 1
-    elseif hunger < 1 then
-        h_rate = h_rate - 12
-        r_rate = r_rate - 10
-        mov = mov - 30
-        jum = jum - 30
-    elseif hunger < 200 then
-        h_rate = h_rate - 2
-        r_rate = r_rate - 2
-        mov = mov - 20
-        jum = jum - 20
-    elseif hunger < 400 then
-        h_rate = h_rate - 1
-        r_rate = r_rate - 1
-        mov = mov - 10
-        jum = jum - 10
-    elseif hunger < 600 then
-        mov = mov - 1
-        jum = jum - 1
-    end
-
-    local st = player_api.get_state_by_name(pname)
-    st:set_progress("int_temp", temperature)
-    local l = st:get_severity("int_temp") - 4
-
-    local effect = HEALTH.internal_temp_table[math.abs(l)]
-
-    h_rate = h_rate + effect.h_adj
-    r_rate = r_rate + effect.r_adj
-    mov = mov + effect.mov_adj
-    jum = jum + effect.mov_adj
-
-    local sev = math.abs(l)
-
-    if l > 0 then
-        st:add_basic("bodytemp", HEALTH.S("Hyperthermia"), 3, sev)
-    elseif l < 0 then
-        st:add_basic("bodytemp", HEALTH.S("Hypothermia"), 3, sev)
-    elseif st:is("bodytemp") then
-        st:clear("bodytemp")
-    end
-
     -- update stats
     stats.heal_rate = h_rate
     stats.thirst_rate = t_rate
@@ -492,37 +342,9 @@ function HEALTH.health_calc(player,meta,dontset)
     stats.recovery_rate = r_rate
     stats.move = mov
     stats.jump = jum
-    -- return adjust rates so can be applied if necessary
-    if dontset then return stats end -- just return stats without meta modification
-    -- set player's meta otherwise and return stats
-    for name,value in pairs(stats) do
-        if (type(value) == "number") then
-            HEALTH.set_int(player,meta,name,value)
-        elseif (type(value) == "string") then
-            meta:set_string(value)
-        end
-    end
+
     return stats
 end
------------------------------
-
--- HEALTH.quick_physics
--- does what HEALTH.health_calc does, but only for move and jump
-function HEALTH.quick_physics(player,meta)
-    local stats = HEALTH.health_calc(player,meta,true)
-
-    local pname = player:get_player_name()
-    if not bed_rest.player[pname] then
-        player_monoids.speed:add_change(player, 1 + (stats.move/100),
-                                        "health:physics")
-        player_monoids.jump:add_change(player, 1 + (stats.jump/100),
-                                       "health:physics")
-    end
-    return stats
-end
-
-
-
 
 --[[
 if core.settings:get_bool("exile_debug") then
@@ -596,133 +418,125 @@ end
 ]]--
 
 -----------------------------
---Applies Health Effects
---called by malus_bonus
---runs through player's current effects, runs the function for that effect
---takes all the same variables, and outputs as any effect may use them.
---adjusted outputs feed back into malus_bonus
-local function do_effects_list(player, meta, stats)
+--Clothing temps
+local clothing_comfort = {}
+local function set_comfort(pname, cmin, cmax)
+    clothing_comfort[pname] = { min = cmin, max = cmax }
+end
+function HEALTH.get_comfortable_temps(pname)
+    local dat = clothing_comfort[pname]
+    if not dat then -- Not initialized yet?
+        HEALTH.update_player_physics(core.get_player_by_name(pname))
+        dat = clothing_comfort[pname]
+    end
+    return dat.min, dat.max
+end
 
-    local effects_list = meta:get_string("effects_list")
-    effects_list = core.deserialize(effects_list) or {}
+-----------------------------
+-- Effect Stacks
+local effect_stack = {}
 
+-- An effect stack applies modifications to player variables
+--  Each stack contains an alteration table keyed to the names below
+--  Ename is the handle for your effects.
+
+-- For example: HEALTH.set_effect_stack(player, "Diabeetus", { ["t"] = 8 })
+--   And to clear it: HEALTH.set_effect_stack(player, "Diabeetus", nil)
+
+-- Abbreviations to compact large tables in player state defs
+local es_names = {
+    ["h"] = "hunger_rate", -- Speed of hunger, parasites cause 6
+    ["j"] = "jump", -- Jump height adjustment, base effects run -45 to +30
+    ["l"] = "heal_rate", -- Healing, base effects do -1 to -12
+    ["m"] = "move", -- Move speed adjust, our effects go from -60 to +48
+    ["r"] = "recovery_rate", -- Resting speed, -48 to 0; meta-stim caps at +128
+    ["t"] = "thirst_rate", -- Speed of thirst, we have 0-20
+
+    ["cl"] = "clothing_temp_min", -- Normally sent by clothing items
+    ["ch"] = "clothing_temp_max"  -- +/- 1 degree is fairly powerful
+}
+
+function HEALTH.set_effect_stack(pname, ename, stack)
+    if type(ename) == "table" then
+        error("HEALTH.set_effect_stack: Stack name is a table")
+    end
+    if stack then -- Translate abbreviations to their full names
+        local newstack = {}
+        for abb, full in pairs(es_names) do
+            newstack[full] = stack[full] or stack[abb]
+        end
+        stack = newstack
+    end
+    if not effect_stack[pname] then  effect_stack[pname] = {} end -- Init
+
+    effect_stack[pname][ename] = stack
+end
+
+-----------------------------
+-- Transfers old health effects over to new states
+
+local converter = { ["Food Poisoning"] = "food_poisoning",
+    ["Fungal Infection"] = "fungal_infection", ["Dust Fever"] = "dust_fever",
+    ["Drunk"] = "drunk", ["Hangover"] = "hangover",
+    ["Intestinal Parasites"] = "intestinal_parasites",
+    ["Tiku High"] = "tiku_high",  ["Neurotoxicity"] = "neurotoxicity",
+    ["Hepatotoxicity"] = "hepatotoxicity",
+    ["Photosensitivity"] = "photosensitivity", ["Meta-Stim"] = "metastim"  }
+
+local function convert_effects_list(player, meta)
+    local effects_list = core.deserialize(meta:get_string("effects_list"))
+    if not effects_list then return end
+
+    local st = player_api.get_state(player)
+    local count = 0
     if #effects_list > 0 then
-        for key, effect in ipairs(effects_list) do
+        repeat
+            count = count + 1
+            local effect = effects_list[count]
 
             local name = effect[1]
             local order = effect[2]
-            local valid = false
-
-            ----------
-            if name == "Food Poisoning" then
-                stats = HEALTH.food_poisoning(order, player, meta,
-                                              effects_list, stats)
-                valid = true
+            local stname = converter[name]
+            if player_api.is_valid_state(stname) then
+                st:add(stname)
+                st:set_severity(stname, order)
+                table.remove(effects_list, count)
+                count = count - 1
             end
-            ----------
-            if name == "Fungal Infection" then
-                stats = HEALTH.fungal_infection(order, player, meta,
-                                                effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Dust Fever" then
-                stats = HEALTH.dust_fever(order, player, meta,
-                                          effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Drunk" then
-                stats = HEALTH.drunk(order, player, meta,
-                                     effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Hangover" then
-                stats = HEALTH.hangover(order, player, meta,
-                                        effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Intestinal Parasites" then
-                stats = HEALTH.intestinal_parasites(order, player, meta,
-                                                    effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Tiku High" then
-                stats = HEALTH.tiku_high(order, player, meta,
-                                         effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Neurotoxicity" then
-                stats = HEALTH.neurotoxicity(order, player, meta,
-                                             effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Hepatotoxicity" then
-                stats = HEALTH.hepatotoxicity(order, player, meta,
-                                              effects_list, stats)
-                valid = true
-            end
-            ----------
-            if name == "Photosensitivity" then
-                stats = HEALTH.photosensitivity(order, player, meta,
-                                                effects_list, stats)
-                valid = true
-            end
-            ---------
-            if name == "Meta-Stim" then
-                stats = HEALTH.meta_stim(order, player, meta,
-                                         effects_list, stats)
-                valid = true
-            end
-
-            if valid == false then
-                table.remove(effects_list, key)
-            end
-        end
+        until count >= #effects_list
     end
-
-    -- update effects_list
-    meta:set_string("effects_list",
-                    core.serialize(effects_list))
-    HEALTH.set_int(player, meta, "effects_num", #effects_list)
-
-    return stats
+    for k in pairs(converter) do
+        meta:set_string(k, "") -- Old effect timers are stored in separate keys
+    end
+    -- clear effects_list
+    meta:set_string("effects_list", "")
+    meta:set_int("effects_num", 0)
 end
 
-
-
-
-
 -----------------------------
---Bonus Malus... so can be called whenever player status is changed
+--Update player physics... so can be called whenever player status is changed
 --takes standard rates and adjusts them based on player status.
 --saves adjusted rates and applies physics.
---send it attributes to adjust by,
---also give name and meta, bc anything calling it should already have that
--- returns the adjusted rates so they can be used if desired
 --
-function HEALTH.malus_bonus(player,meta)
-    local stats = HEALTH.quick_physics(player,meta)
+function HEALTH.update_player_physics(player)
+    local stats = HEALTH.health_calc(player)
     -- get mov + jum before do_effects
     local mov = stats.move
     local jum = stats.jump
 
-    stats = do_effects_list(player,meta,stats) -- update for health effects
-    -- set player's meta to diseased
-    for name,value in pairs(stats) do
-        if (type(value) == "number" and name ~= "move" or name ~= "jump") then
-            HEALTH.set_int(player,meta,name,value)
-        elseif (type(value) == "string") then
-            meta:set_string(value)
+    stats.clothing_temp_min = 20
+    stats.clothing_temp_max = 30
+
+    -- Player states effect list
+    local pname = player:get_player_name()
+    local stack = effect_stack[pname] or {}
+    for _, eff in pairs(stack) do
+        for k, v in pairs(eff) do
+            stats[k] = stats[k] + v
         end
     end
+    set_comfort(pname, stats.clothing_temp_min, stats.clothing_temp_max)
 
-    local pname = player:get_player_name()
     if not bed_rest.player[pname] then
         --split physics from hunger etc from that from health effects
         --  this means health_calc can fiddle with one half,
@@ -736,12 +550,22 @@ function HEALTH.malus_bonus(player,meta)
     return stats
 end
 
+local path = core.get_modpath('health')
 -- load each lua file after most function definitions
-dofile(core.get_modpath('health')..'/health_states.lua')
-dofile(core.get_modpath('health')..'/health_effects.lua')
-dofile(core.get_modpath('health')..'/on_actions.lua')
-dofile(core.get_modpath('health')..'/hud.lua')
-dofile(core.get_modpath('health')..'/food.lua')
+dofile(path..'/health_states.lua')
+dofile(path..'/health_effects.lua')
+dofile(path..'/on_actions.lua')
+dofile(path..'/hud.lua')
+dofile(path..'/food.lua')
+
+local effects_folder = core.get_dir_list(path.."/effects")
+for _,file in pairs(effects_folder) do
+    -- run any lua file inside of "health/effects"
+    if file:sub(#file-3,#file) == ".lua" then
+        dofile(path.."/effects/"..file)
+    end
+end
+
 -----------------------------
 
 
@@ -752,24 +576,13 @@ core.register_on_newplayer(function(player)
         HEALTH.set_default_attributes(player)
 end)
 
-function HEALTH.update_player_physics(player)
-    local meta = player:get_meta()
-    HEALTH.malus_bonus(player,meta)
-end
 
 core.register_on_joinplayer(function(player)
         --set physics etc
         HEALTH.update_player_physics(player)
         local meta = player:get_meta()
-        local thirst = meta:get_int("thirst")
-        local hunger = meta:get_int("hunger")
-        local energy = meta:get_int("energy")
-        local temperature = meta:get_int("temperature")
-        local st = player_api.get_state(player)
-        st:add("int_temp", temperature)
-        st:add("energy", energy)
-        st:add("hunger", hunger)
-        st:add("thirst", thirst)
+
+        convert_effects_list(player, meta)
 
         local velo = meta:get_string("player_velocity")
         if velo ~= nil then
@@ -796,7 +609,7 @@ core.register_on_dieplayer(function(player)
         player_monoids.fly:del_change(player, "health:metastim")
         player_monoids.gravity:del_change(player, "health:metastim")
         meta:set_string("effects_list", "")
-        HEALTH.set_int(player, meta, "effects_num", 0)
+        meta:set_int("effects_num", 0)
         -- stop all sounds
         HEALTH.stop_sounds(player)
 end)
@@ -807,7 +620,6 @@ core.register_on_respawnplayer(function(player)
 end)
 
 core.register_on_leaveplayer(function(player, _timed_out)
-        --TODO: Find a way to save this on singleplayer or for 1st hosted player
         local meta = player:get_meta()
         local velo = player:get_velocity() or player:get_player_velocity()
         meta:set_string("player_velocity", core.pos_to_string(velo))
@@ -818,7 +630,7 @@ if core.settings:get_bool("enable_damage") == false then return end
 --Main update values
 local timer = 0
 
-
+-- This handles changes in hunger/thirst/energy/body temperature + healing
 core.register_globalstep(function(dtime)
         timer = timer + dtime
 
@@ -832,13 +644,8 @@ core.register_globalstep(function(dtime)
                 if health > 0 and
                     player:get_armor_groups().immortal ~= 1 then
 
-                    --apply rate adjustments for current player status
-
-                    local stats = HEALTH.malus_bonus(player,meta)
-                    local thirst
-                    local hunger
-                    local energy
-                    local temperature = stats.temperature
+                    local stats = HEALTH.update_player_physics(player,meta)
+                    local st = player_api.get_state_by_name(name)
 
                     --apply rate adjustments for current player status
                     local h_rate = stats.heal_rate
@@ -847,34 +654,11 @@ core.register_globalstep(function(dtime)
                     local r_rate = stats.recovery_rate
 
                     --update
-                    local temperature1 = 0
-                    if temperature > 37 then
-                        temperature1 = temperature1 - 1
-                        if temperature > 47 then
-                            h_rate = h_rate -1
-                        end
-                    elseif temperature < 37 then
-                        temperature1 = temperature1 + 1
-                        if temperature < 27 then
-                            h_rate = h_rate -1
-                        end
-                    end
-
-                    --update
                     HEALTH.modify_hp(player,h_rate)
-                    temperature = HEALTH.modify_int(player,
-                        meta,"temperature",temperature1)
-                    thirst = HEALTH.modify_int(player,meta,
-                                               "thirst",t_rate)
-                    hunger = HEALTH.modify_int(player,meta,
-                                               "hunger",hun_rate)
-                    energy = HEALTH.modify_int(player,meta,"energy",r_rate)
 
-                    local st = player_api.get_state_by_name(name)
-                    st:set_progress("int_temp", temperature)
-                    st:set_progress("energy", energy)
-                    st:set_progress("hunger", hunger)
-                    st:set_progress("thirst", thirst)
+                    st:add_progress("energy", r_rate)
+                    st:add_progress("hunger", hun_rate)
+                    st:add_progress("thirst", t_rate)
 
                     --update formspec display
                     player_api.refresh_formspec_states(player)

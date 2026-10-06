@@ -103,9 +103,7 @@ local function effects_fs(player)
     local terminate = false
     for _, effect in ipairs(labels) do
 
-        fs[#fs+1] = (terminate and "\n" or "" ) .. effect[1]
-            .. (effect[1] ~= "" and " " or "") -- only add a space if effect[1] exists
-            .. (effect[2] or "")
+        fs[#fs+1] = (terminate and "\n" or "" ) .. effect
         terminate = true
     end
     fs[#fs+1] = "]"
