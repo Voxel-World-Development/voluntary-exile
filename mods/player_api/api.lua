@@ -284,11 +284,14 @@ function player_api.get_player_inventory(player, clear)
         for i = 1, #invstore[list] do
             invstore[list][i] = invstore[list][i]:to_string()
         end
+        -- keep our current textured hand as wielded item in empty slots
         if clear and list ~= "hand" then
             inv:set_list(list, {})
         end
     end
-    if clear then player_api.add_player_hand(player) end
+
+    -- re-add the hand in 1st slot of emptied main inventory
+    if clear then player_api.add_hand_in_inv_slot(player) end
     return invstore
 end
 function player_api.set_player_inventory(player, invstore)

@@ -127,8 +127,6 @@ local function store_player(player)
     player:get_meta():set_string("playtime_suspended", "y")
     region.disable_spawnex(name)
     freeze_time()
-    -- keep the hand
-    player_api.add_player_hand(player)
     player_api.set_invisible(player, false)
     player:override_day_night_ratio(1)
 
