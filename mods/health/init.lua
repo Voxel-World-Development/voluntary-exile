@@ -13,14 +13,6 @@
 
 HEALTH = {}
 
--- Internationalization
-
-local S = core.get_translator("health")
-HEALTH.FS = function(...)
-    return core.formspec_escape(S(...))
-end
-
-
 --frequency of updating and applying effects
 local interval = 60
 
