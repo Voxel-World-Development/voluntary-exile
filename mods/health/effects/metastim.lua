@@ -8,8 +8,9 @@
 -- Doesn't work in sunlight, and the powers don't kick in unless you're
 --  down deep in the undercity
 
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 local is = {  -- is.underground, is.in_sun, is.pos
     underground = {}, in_sun = {}, pos = {}, powered = {}
@@ -146,7 +147,7 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0,
     threshold = { [0] = 0, 25, 50, 75 },
     warn = true,
-    label = NS("Meta-stim"),
+    label = S("Meta-stim"),
 
     on_add = metastim_on_change,
     on_raise = metastim_on_change,
@@ -174,7 +175,7 @@ player_api.register_state({
     },
 
     severity_txt = {
-        NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
+        S("(mild)"), S("(moderate)"), S("(severe)"), S("(extreme)")
     },
 
 })

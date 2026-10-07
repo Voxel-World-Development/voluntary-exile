@@ -1,5 +1,5 @@
 -- Internationalization
-local S = core.get_translator("health")
+local S = HEALTH.S
 
 HEALTH.internal_temp_table = {
     [0] = { h_adj = 0, r_adj = 0, mov_adj = 0 },

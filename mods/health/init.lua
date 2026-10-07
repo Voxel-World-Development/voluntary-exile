@@ -13,6 +13,9 @@
 
 HEALTH = {}
 
+-- Internationalization
+HEALTH.S = core.get_translator("health")
+
 --frequency of updating and applying effects
 local interval = 60
 

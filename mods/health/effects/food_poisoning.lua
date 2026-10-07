@@ -1,5 +1,6 @@
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 local function food_poison_on_timer(state, stname)
     local player = core.get_player_by_name(state.playername)
@@ -35,7 +36,7 @@ player_api.register_state({
     priority = 1,
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
-    label = NS("Food poisoning"),
+    label = S("Food poisoning"),
     warn = true,
     groups = { ["meta-stim"] = 1 },
 

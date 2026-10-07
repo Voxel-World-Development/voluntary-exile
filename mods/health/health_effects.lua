@@ -7,8 +7,6 @@
     state-based effects, which accepts the food data effect tables.
 ]]
 
-local NS = function (s) return s end
-
 local random = math.random
 
 ------------------------------------------------------------------
@@ -269,12 +267,13 @@ end
 -------------------------------------------------------------------
 if __DEBUG__ then
 
-    -- this table also indicates all effects to the translation script. do not remove it
+    -- TODO: maybe get dynamic list of registered effects
+    -- instead of that hardcoded list
     local effect_names = {
-        NS("Food Poisoning"), NS("Dust Fever"), NS("Intestinal Parasites"),
-        NS("Tiku High"), NS("Neurotoxicity"), NS("Hepatotoxicity"),
-        NS("Photosensitivity"), NS("Meta-Stim"), NS("Fungal Infection"),
-        NS("Drunk"), NS("Hangover") }
+        "Food Poisoning", "Dust Fever", "Intestinal Parasites",
+        "Tiku High", "Neurotoxicity", "Hepatotoxicity",
+        "Photosensitivity", "Meta-Stim", "Fungal Infection",
+        "Drunk", "Hangover"}
     local effects = {
         "food_poisoning", "dust_fever", "intestinal_parasites",
         "tiku_high", "neurotoxicity", "hepatotoxicity",

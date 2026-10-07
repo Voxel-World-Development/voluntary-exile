@@ -1,7 +1,8 @@
 ----------------------------------
 
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 -- #TODO: replace the sun check with player environment info we gather elsewhere
 local function photosens_sun_effect(state, stname)
@@ -60,7 +61,7 @@ player_api.register_state({
     priority = 2,
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = { [0] = 0, 25, 50, 75 },
-    label = NS("Photosensitivity"),
+    label = S("Photosensitivity"),
 
     on_add = photosens_sun_effect,
     on_raise = photosens_sun_effect,
@@ -80,7 +81,7 @@ player_api.register_state({
     },
 
     severity_txt = {
-        NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
+        S("(mild)"), S("(moderate)"), S("(severe)"), S("(extreme)")
     },
 
 })
