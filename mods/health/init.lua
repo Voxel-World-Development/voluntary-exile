@@ -14,9 +14,10 @@
 HEALTH = {}
 
 -- Internationalization
-HEALTH.S = core.get_translator("health")
+
+local S = core.get_translator("health")
 HEALTH.FS = function(...)
-    return core.formspec_escape(HEALTH.S(...))
+    return core.formspec_escape(S(...))
 end
 
 
