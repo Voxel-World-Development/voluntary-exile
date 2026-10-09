@@ -767,7 +767,7 @@ msgstr "hizo un trato con la gente equivocada"
 
 #: bio_gen.lua
 msgid "sold out and got swindled"
-msgstr "vendió todo y fue estafad@"
+msgstr "fue víctima de una estafa"
 
 #: bio_gen.lua
 msgid "was made an offer too good to be true"
@@ -779,7 +779,7 @@ msgstr "vió una oportunidad fantástica"
 
 #: bio_gen.lua
 msgid "took a gamble"
-msgstr "tomó un riesgo"
+msgstr "hizo una apuesta"
 
 #: bio_gen.lua
 msgid "found a new way to make a living"
@@ -803,7 +803,7 @@ msgstr "encontró un motivo de gran alegría"
 
 #: bio_gen.lua
 msgid "was provoked to anger"
-msgstr "fue incitad@ al odio"
+msgstr "cayó en una espiral de odio"
 
 #: bio_gen.lua
 msgid "lashed out"
@@ -827,11 +827,11 @@ msgstr "sentía que al mundo no le importaba"
 
 #: bio_gen.lua
 msgid "was disgusted by life"
-msgstr "le repugnaba la vida"
+msgstr "la vida le asqueó"
 
 #: bio_gen.lua
 msgid "became obsessed"
-msgstr "se volvió obsesionad@"
+msgstr "cayó en la obsesión"
 
 #: bio_gen.lua
 msgid "stood up for the truth"
@@ -851,7 +851,7 @@ msgstr "se peleó con la gente equivocada"
 
 #: bio_gen.lua
 msgid "raged against the machine"
-msgstr "se enfureció contra la máquina"
+msgstr "arremetió contra el sistema"
 
 #: bio_gen.lua
 msgid "fought for justice"
@@ -859,15 +859,15 @@ msgstr "luchó por la justicia"
 
 #: bio_gen.lua
 msgid "put everything toward the cause"
-msgstr "lo dió todo  por la causa"
+msgstr "lo dió todo por la causa"
 
 #: bio_gen.lua
 msgid "rose up against the oppressor"
-msgstr "se alzó contra la opresión"
+msgstr "se levantó contra el opresor"
 
 #: bio_gen.lua
 msgid "was persecuted by the intolerant"
-msgstr "fue perseguid@ por los intolerantes"
+msgstr "fue víctima de la intolerancia"
 
 #: bio_gen.lua
 msgid "refused to conform"
@@ -875,7 +875,7 @@ msgstr "se negó a conformarse"
 
 #: bio_gen.lua
 msgid "refused to hide anymore"
-msgstr "se negó a seguir escondid@"
+msgstr "se negó a seguir ocultándose"
 
 #: bio_gen.lua
 msgid "chose to live differently"
@@ -947,7 +947,7 @@ msgstr "eligió el bando perdedor"
 
 #: bio_gen.lua
 msgid "took a chance to grab power"
-msgstr "aprovechó la oportunidad para hacerse con el poder"
+msgstr "aprovechó la oportunidad para ganar poder"
 
 #: bio_gen.lua
 msgid "ended up on the wrong side of history"
@@ -1783,7 +1783,7 @@ msgstr "saqueo de tumbas"
 
 #: exile_letter.lua
 msgid "cruelty to animals"
-msgstr "crueldad animal"
+msgstr "maltrato animal"
 
 #: exile_letter.lua
 msgid "eating forbidden foods"
@@ -2772,8 +2772,8 @@ msgid ""
 "  You can scarcely hear the sound of them reading the list of your crimes over the louder jeering of your kinsmen, but it's already too late to protest your innocence. \n"
 "  You are stripped of all possessions and given a writ describing your assorted crimes and the punishment that is to be given, and then you are pushed through a gateway to die in the cursed land of the Ancients, as an.."
 msgstr ""
-"Apenas puedes oír cómo leen la lista de tus crímenes por encima de las burlas de tus paisanos, pero ya es demasiado tarde para protestar tu inocencia.\n"
-"Te despojan de todas tus posesiones y te entregan un acta que describe tus crímenes y el castigo que te corresponde. Luego, te empujan a través de un portal para que mueras en la tierra maldita de los Antiguos, como un..."
+"  Apenas puedes escuchar cómo leen la lista de tus crímenes por encima de las burlas de tu propio linaje, pero ya es demasiado tarde para reclamar tu inocencia. \n"
+"  Te despojan de todas tus posesiones y te entregan un acta que describe tus crímenes y el castigo que te corresponde, luego te empujan a través del portal para que mueras en la tierra maldita de los Antiguos, como un.."
 
 #: login.lua
 msgid ""
@@ -2805,7 +2805,7 @@ msgstr "Reinciar en: @1 segundos."
 
 #: restart.lua
 msgid "You've come to your senses and decided to keep trying"
-msgstr "Has recuperado el juicio y decides seguir intentándolo."
+msgstr "Has recuperado el juicio y decides continuar"
 
 #: restart.lua
 msgid "You can't use this command more than once per 5 minutes."
