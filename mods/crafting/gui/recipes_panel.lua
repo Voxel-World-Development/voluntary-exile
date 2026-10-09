@@ -83,11 +83,11 @@ end
 local function update_list_input_state(r_table, item_hash, criteria)
     -- #TODO go back to unchecked list in that case ?
     if not item_hash then
-        core.log("in crafting: in 'update_list_input_state' : item_hash is missing") -- #TODO better check
+        core.log("in crafting: in 'update_list_input_state': item_hash is missing") -- #TODO better check
         return
     end
     if not r_table or type(r_table) ~= "table" then
-        core.log("in crafting: in 'update_list_input_state' : recipe list to update is missing or wrong format")
+        core.log("in crafting: in 'update_list_input_state': recipe list to update is missing or wrong format")
         return
     end
     if criteria ~= "possible" then
@@ -421,7 +421,7 @@ do
         local form_table={}
         -- place recipe
         local id = pr.recipe.id
-        local bg_coords =  tostring(x) ..','.. y
+        local bg_coords =  tostring(x) ..",".. y
 
         -- set background image
         local bg_image = cache:get_craft_mode().get_r_cbg(cache, pr)
@@ -431,7 +431,7 @@ do
 
         -- Add button image
         local btn_coords =
-        tostring( x + 0.1 ) .. ','..
+        tostring( x + 0.1 ) .. ","..
         tostring( y + 0.1 )
 
         -- copy of output to be displayed
@@ -450,17 +450,17 @@ do
             -- get fake "inventory image" and display it
             form_table[#form_table + 1] = tofstring({
                 "style_type[image_button;border=false;bgimg_middle=]",
-                'image_button[',
+                "image_button[",
                 btn_coords,
-                ';.8,.8;',
+                ";.8,.8;",
                 esc(pr.recipe._display),
-                ';sResult_',
+                ";sResult_",
                 id,
-                ';]'
+                ";]"
             })
             -- add a label with the output number
             if display_count > 1 then -- don't display if 0 or 1
-                local label_coords = tostring( x + 0.2 ) .. ','
+                local label_coords = tostring( x + 0.2 ) .. ","
                                 .. tostring( y + 0.75 )
                 form_table[#form_table + 1] = "label["
                                         .. label_coords ..";"
@@ -473,22 +473,22 @@ do
             end
             form_table[#form_table + 1] = tofstring({
                 "style_type[item_image_button;border=false;bgimg_middle=]",
-                'item_image_button[',
+                "item_image_button[",
                 btn_coords,
-                ';.8,.8;',
+                ";.8,.8;",
                 display_o:to_string(),
-                ';sResult_',
+                ";sResult_",
                 id,
-                ';]'
+                ";]"
             })
         end
 
         form_table[#form_table + 1] = tofstring({
-            'tooltip[sResult_',
+            "tooltip[sResult_",
             id,
-            ';',
+            ";",
             generate_tool_tip(pr, craft_count),
-            ']'
+            "]"
             })
         return  tofstring(form_table)
     end
@@ -570,11 +570,11 @@ do
         FS_recipes[#FS_recipes + 1] = tofstring(
             {
                 "scroll_container[" .. x .. "," .. y .. ";",
-                tostring(columns + 1),',', -- Width
+                tostring(columns + 1),",", -- Width
                 panel_height, -- Height
-                ';recipes_scroll;vertical;', -- scrollbar name and orientation
+                ";recipes_scroll;vertical;", -- scrollbar name and orientation
                 grid_size/3 , --optional scrollfactor
-                ']'
+                "]"
             })
 
         -- Add recipe buttons in container  ------------------------------
@@ -594,7 +594,7 @@ do
             end
         end
 
-        FS_recipes[#FS_recipes + 1] = 'scroll_container_end[]'
+        FS_recipes[#FS_recipes + 1] = "scroll_container_end[]"
 
         return  tofstring(FS_recipes), panel_height
     end)
@@ -753,7 +753,7 @@ crafting.register_cache_function("reset_recipes", reset_recipes)
 
 
 -- Select or deselect player recipe with the given id.
--- 'id' must be a valid id of a player recipe.
+-- `id` must be a valid id of a player recipe.
 -- Returns true when inventory lists might have changed, while nil
 -- indicates no change.
 local function push_recipe(cache, id, player, player_name)
@@ -877,7 +877,7 @@ crafting.register_cache_function("push_recipe", push_recipe)
 
 -- Checks whether the currently selected recipe can be crafted in the specified
 -- quantity and executes it if possible.
--- NOTE 'qty' is actually an index to choose from the table returned by
+-- NOTE `qty` is actually an index to choose from the table returned by
 -- get_output_quantities().
 -- Returns true on success, which means changes in inventory, nil otherwise.
 local function craft_selected(cache, qty)
