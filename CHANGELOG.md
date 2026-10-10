@@ -1,5 +1,14 @@
 # Changelog:
 
+## [2026-10-10][2026-10-10__0.4.1]
+   - Arches can now be connected to one another 
+   - Model view in weaving tab, no more switching tabs to see what clothes you need
+   - Removed old hardcoded health effect system, replaced with a modular, extensible player state system
+   - Restored normal plant growth speed while player is away
+   - Translation work moving towards .po format
+   - Many smaller fixes
+
+
 ## [2026-07-17][2026-07-17__0.4.0b]
    - Add the ability to graft logs and leaves onto living trees
    - Fixes for the font, fish, ice/snow melted by players, & health effect list
