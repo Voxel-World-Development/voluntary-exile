@@ -1,4 +1,4 @@
-local S = core.get_translator("ropes")
+local S = ropes.S
 
 ----------------------------------------
 local function ladder_place(pos, placer,length)
@@ -25,8 +25,11 @@ end
 
 --------------------------------------
 
+-- TR: item / any part of a rope ladder, displayed when using the zoom key
+local rope_ladder_description = S("Rope Ladder")
+
 local rope_ladder_top_def = {
-    description = S("Rope Ladder"),
+    description = rope_ladder_description,
     drawtype = "signlike",
     tiles = {"ropes_ropeladder_top.png"},
     is_ground_content = false,
@@ -68,7 +71,7 @@ core.register_node("ropes:ropeladder_top", rope_ladder_top_def)
 
 core.register_node(
     "ropes:ropeladder", {
-        description = S("Rope Ladder"),
+        description = rope_ladder_description,
         drop = "",
         drawtype = "signlike",
         tiles = {"ropes_ropeladder.png"},
@@ -102,7 +105,7 @@ local ladder_extender = ropes.make_rope_on_timer("ropes:ropeladder")
 
 core.register_node(
     "ropes:ropeladder_bottom", {
-        description = S("Rope Ladder"),
+        description = rope_ladder_description,
         drop = "",
         drawtype = "signlike",
         tiles = {"ropes_ropeladder_bottom.png"},
@@ -140,7 +143,7 @@ core.register_node(
 
 core.register_node(
     "ropes:ropeladder_falling", {
-        description = S("Rope Ladder"),
+        description = rope_ladder_description,
         drop = "",
         drawtype = "signlike",
         tiles = {"ropes_ropeladder.png"},

@@ -1,6 +1,7 @@
 local c_alpha = EXILE.compat_alpha
 
-local S = core.get_translator("ropes")
+local S = ropes.S
+local SC = ropes.SC
 
 local function rope_box_tiles(count, tint)
     return {
@@ -130,8 +131,10 @@ local function register_rope_block(multiple, max_multiple, name_prefix,
     local node_name = string.format("ropes:%s%irope_block",
                                     node_prefix, multiple)
     local rope_block_def = {
-        description = S("@1 Ropebox @2m", name_prefix,
-                        ropes.ropeLength*multiple),
+        -- TR: item, a rope drum + winch, combined; @1 item name; @2: length
+        -- ex: "Wooden Ropebox 48m"
+        description = SC("ropes:box", "@1 @2m",
+                         name_prefix, ropes.ropeLength*multiple),
         _doc_items_create_entry = false,
         drawtype="nodebox",
         sunlight_propagates = true,
@@ -234,8 +237,11 @@ local function register_rope_block(multiple, max_multiple, name_prefix,
 
 end
 
+-- TR: any part of a rope, displayed when using the zoom key
+local rope_description = S("Rope")
+
 local rope_def = {
-    description = S("Rope"),
+    description = rope_description,
     walkable = false,
     climbable = true,
     sunlight_propagates = true,
@@ -274,7 +280,7 @@ local rope_def = {
 local rope_extension_timer = ropes.make_rope_on_timer("ropes:rope")
 
 local rope_bottom_def = {
-    description = S("Rope"),
+    description = rope_description,
     _doc_items_create_entry = false,
     walkable = false,
     climbable = true,
@@ -328,5 +334,6 @@ core.register_node("ropes:rope_bottom", rope_bottom_def)
 
 
 --Ropes
-
-register_rope_block(1, 3, S("Wooden"), "wood", "#96854f")
+-- TR: item name to replace "@1" in the translated version of "@1 @2m"
+-- ex: "Wooden Ropebox 48m"
+register_rope_block(1, 3, SC("ropes:box", "Wooden Ropebox"), "wood", "#96854f")

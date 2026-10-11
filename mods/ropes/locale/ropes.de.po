@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-12 00:25+0200\n"
-"PO-Revision-Date: 2026-09-20 16:03+0200\n"
+"POT-Creation-Date: 2026-10-14 23:50+0200\n"
+"PO-Revision-Date: 2026-10-11 13:52+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -13,18 +13,26 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.2.2\n"
 
+#. TR: item / any part of a rope ladder, displayed when using the zoom key
 #: ladder.lua
 msgid "Rope Ladder"
 msgstr "Strickleiter"
 
+#. TR: item, a rope drum + winch, combined; @1 item name; @2: length
+#. ex: "Wooden Ropebox 48m"
 #: ropeboxes.lua
-msgid "@1 Ropebox @2m"
-msgstr "@1 Seilkasten @2m"
+msgctxt "ropes:box"
+msgid "@1 @2m"
+msgstr "@1 @2m"
 
+#. TR: any part of a rope, displayed when using the zoom key
 #: ropeboxes.lua
 msgid "Rope"
 msgstr "Seil"
 
+#. TR: item name to replace "@1" in the translated version of "@1 @2m"
+#. ex: "Wooden Ropebox 48m"
 #: ropeboxes.lua
-msgid "Wooden"
-msgstr "Hölzerner"
+msgctxt "ropes:box"
+msgid "Wooden Ropebox"
+msgstr "Hölzerner Seilkasten"
