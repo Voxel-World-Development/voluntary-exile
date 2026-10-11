@@ -472,6 +472,10 @@ function HEALTH.set_effect_stack(pname, ename, stack)
     effect_stack[pname][ename] = stack
 end
 
+function HEALTH.get_effect_stacks(pname)
+    return effect_stack[pname]
+end
+
 -----------------------------
 -- Transfers old health effects over to new states
 
@@ -612,6 +616,7 @@ core.register_on_dieplayer(function(player)
         meta:set_int("effects_num", 0)
         -- stop all sounds
         HEALTH.stop_sounds(player)
+        effect_stack[player:get_player_name()] = nil
 end)
 
 core.register_on_respawnplayer(function(player)

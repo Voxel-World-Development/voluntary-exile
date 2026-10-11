@@ -856,7 +856,8 @@ end
 local function state_check(name, param)
         local st = player_api.get_state_by_name(name)
         if param == "" then
-            show(name, dump(st.list))
+            show(name, dump(st.list) ..
+                 "\n\n Effect stacks: \n".. dump(HEALTH.get_effect_stacks(name)))
             return true, "Dumped all states for "..name
         end
         local stname, change = unpack(param:split(" ", false, 1))
