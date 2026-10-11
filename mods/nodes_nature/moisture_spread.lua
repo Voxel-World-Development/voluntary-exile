@@ -803,7 +803,17 @@ local function weather_change()
             initialize_evaporator()
         end
     end
+end
 
+climate.register_on_weather_change(weather_change)
+
+local freeze_timer = 0
+local function set_freeze(dtime)
+    freeze_timer = freeze_timer + dtime
+    if freeze_timer < 10 then return end
+    freeze_timer = 0
+
+    local season = seasons.get_season_name()
     local freezing = climate.freezing_temp()
 
     if freezing then
@@ -824,10 +834,9 @@ local function weather_change()
         start_light_thawer()
         disable_icer()
     end
-
 end
 
-climate.register_on_weather_change(weather_change)
+core.register_globalstep(set_freeze)
 
 -- Start the weather loop
 core.register_on_mods_loaded(function ()
