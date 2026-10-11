@@ -30,7 +30,7 @@ core.register_node("rings:antiquorium", {
     stack_max = EXILE.stack_max_bulky *4,
     sounds = nodes_nature.node_sound_glass_defaults(),
     paramtype = "light",
-    groups = {cracky = 1, not_in_creative_inventory = 1},
+    groups = {cracky = 1, craft_ground = 1, not_in_creative_inventory = 1},
     drop = "artifacts:antiquorium"
 })
 
@@ -44,6 +44,6 @@ core.register_node("rings:moon_glass", {
     sunlight_propagates  = true,
     use_texture_alpha = c_alpha.clip,
     sounds = nodes_nature.node_sound_glass_defaults(),
-    groups = {cracky = 1, not_in_creative_inventory = 1},
+    groups = {cracky = 1, craft_ground = 1, not_in_creative_inventory = 1},
     drop = "artifacts:moon_glass",
 })
