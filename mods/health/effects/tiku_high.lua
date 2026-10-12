@@ -40,6 +40,8 @@ local function tiku_high_on_timer(state, stname)
         state:clear(stname) return
     end
 
+    if sev <= 0 then return end
+
     if random() < audio[sev].chance then
         HEALTH.auditory_hallucination(player, stname, unpack(audio[sev]))
     end

@@ -67,12 +67,3 @@ player_api.register_state({
     },
 
 })
-
--- Restore HEALTH.effects_stack, until we're ready do away with it
-core.register_on_joinplayer(function(player)
-        local st = player_api.get_state(player)
-        local stname = "neurotoxicity"
-        if st:is(stname) then
-            neurotox_on_change(st, stname)
-        end
-end)

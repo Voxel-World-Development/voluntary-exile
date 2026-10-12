@@ -48,7 +48,7 @@ local function metastim_cure(state, name)
     end
 end
 
--- 
+--
 local function toggle_powers(playername, sev)
     local player = core.get_player_by_name(playername)
     if sev < 4 or is.in_sun[playername] or not is.underground[playername] then
@@ -153,7 +153,7 @@ player_api.register_state({
     on_lower = metastim_on_change,
     on_clear = function(state)
         toggle_powers(state.playername, 0)
-        HEALTH.effect_stack[state.playername]["metastim"] = nil
+        HEALTH.set_effect_stack[state.playername]["metastim"] = nil
         local player = core.get_player_by_name(state.playername)
         local meta = player:get_meta()
         local max_metastim = meta:get_int("max_metastim")
