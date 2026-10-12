@@ -15,8 +15,6 @@ local function neurotox_on_timer(state, stname)
         state:clear(stname) return
     end
 
-    local meta = player:get_meta()
-
     if sev == 1 then HEALTH.stagger(player, stname, {10, 15, 0.3, 1, 4})
     elseif sev == 2 then
         --major staggering
