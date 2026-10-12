@@ -2493,191 +2493,191 @@ msgstr "Archanatus"
 
 #: exile_letter.lua
 msgid "Great Calamity"
-msgstr ""
+msgstr "de la Grande Calamité"
 
 #: exile_letter.lua
 msgid "Collapse"
-msgstr ""
+msgstr "éffondré"
 
 #: exile_letter.lua
 msgid "Unending Curse"
-msgstr ""
+msgstr "de la Malédiction Infinie"
 
 #: exile_letter.lua
 msgid "Ancient Curse"
-msgstr ""
+msgstr "de l'Ancienne Malédiction"
 
 #: exile_letter.lua
 msgid "Manifested Curses"
-msgstr ""
+msgstr "des Malédictions Vivantes"
 
 #: exile_letter.lua
 msgid "Curse"
-msgstr ""
+msgstr "de la Malédiction"
 
 #: exile_letter.lua
 msgid "Catastrophe"
-msgstr "Catastrophe"
+msgstr "de la Catastrophe"
 
 #: exile_letter.lua
 msgid "Great Dying"
-msgstr ""
+msgstr "de la grande mort"
 
 #: exile_letter.lua
 msgid "Mythic Terror"
-msgstr ""
+msgstr "de la Tereur Mythique"
 
 #: exile_letter.lua
 msgid "Cold Night"
-msgstr ""
+msgstr "de la Nuit Gelée"
 
 #: exile_letter.lua
 msgid "Night"
-msgstr ""
+msgstr "de la Nuit"
 
 #: exile_letter.lua
 msgid "Darkness"
-msgstr ""
+msgstr "de l'Obscurité"
 
 #: exile_letter.lua
 msgid "Shadows"
-msgstr ""
+msgstr "des Ombres"
 
 #: exile_letter.lua
 msgid "Woeful Shades"
-msgstr ""
+msgstr "des Ombres Désolées"
 
 #: exile_letter.lua
 msgid "Scourge"
-msgstr ""
+msgstr "du Fléau"
 
 #: exile_letter.lua
 msgid "Plague"
-msgstr ""
+msgstr "de la Peste"
 
 #: exile_letter.lua
 msgid "Eternal Plague"
-msgstr ""
+msgstr "de la Peste Éternelle"
 
 #: exile_letter.lua
 msgid "Sleeping Evil"
-msgstr ""
+msgstr "du Mal endormi"
 
 #: exile_letter.lua
 msgid "Fiery Breath"
-msgstr ""
+msgstr "du Souffle ardent"
 
 #: exile_letter.lua
 msgid "Great Burning"
-msgstr ""
+msgstr "du Grand Incendie"
 
 #: exile_letter.lua
 msgid "Great Bleeding"
-msgstr ""
+msgstr "du Sang qui coule"
 
 #: exile_letter.lua
 msgid "Baneful Blights"
-msgstr ""
+msgstr "des Fléaux funestes"
 
 #: exile_letter.lua
 msgid "Blight"
-msgstr ""
+msgstr "du Fléau"
 
 #: exile_letter.lua
 msgid "Ceaseless Withering"
-msgstr ""
+msgstr "du flétrissement incessant"
 
 #: exile_letter.lua
 msgid "Ancient Exodus"
-msgstr ""
+msgstr "de l'exode antique"
 
 #: exile_letter.lua
 msgid "Fearful Horror"
-msgstr ""
+msgstr "de l'Horreur sans peur"
 
 #: exile_letter.lua
 msgid "Evil Spirits"
-msgstr ""
+msgstr "des esprits maléfiques"
 
 #: exile_letter.lua
 msgid "Ghosts"
-msgstr ""
+msgstr "des fantômes"
 
 #: exile_letter.lua
 msgid "Haunting"
-msgstr ""
+msgstr "hanté"
 
 #: exile_letter.lua
 msgid "Wrathful Spirits"
-msgstr ""
+msgstr "des esprits courroucés"
 
 #: exile_letter.lua
 msgid "Grim Fate"
-msgstr ""
+msgstr "du destin funeste"
 
 #: exile_letter.lua
 msgid "Rumbling Earth"
-msgstr ""
+msgstr "de la terre qui gronde"
 
 #: exile_letter.lua
 msgid "Scorched Wastes"
-msgstr ""
+msgstr "des terres brûlées"
 
 #: exile_letter.lua
 msgid "Burning Rock"
-msgstr ""
+msgstr "de la roche brûlante"
 
 #: exile_letter.lua
 msgid "Smoldering Soil"
-msgstr ""
+msgstr "du sol fumant"
 
 #: exile_letter.lua
 msgid "Great Folly"
-msgstr ""
+msgstr "de la grande folie"
 
 #: exile_letter.lua
 msgid "Old Tales"
-msgstr ""
+msgstr "des vielles légendes"
 
 #: exile_letter.lua
 msgid "Evil Wind"
-msgstr ""
+msgstr "du vent diabolique"
 
 #: exile_letter.lua
 msgid "Bitter Waters"
-msgstr ""
+msgstr "des eaux amères"
 
 #: exile_letter.lua
 msgid "Everlasting Tempest"
-msgstr ""
+msgstr "de la tempête éternelle"
 
 #: exile_letter.lua
 msgid "Howling Dust"
-msgstr ""
+msgstr "de la poussière hurlante"
 
 #: exile_letter.lua
 msgid "Hateful Sky"
-msgstr ""
+msgstr "du ciel menaçant"
 
 #: exile_letter.lua
 msgid "Great Confusion"
-msgstr ""
+msgstr "de la confusion ultime"
 
 #: exile_letter.lua
 msgid "Twisted Existence"
-msgstr ""
+msgstr "des existences tourmentées"
 
 #: exile_letter.lua
 msgid "Twisted"
-msgstr ""
+msgstr "du tourment"
 
 #: exile_letter.lua
 msgid "Warped"
-msgstr ""
+msgstr "de la pervesion"
 
 #: exile_letter.lua
 msgid "Lost"
-msgstr ""
+msgstr "de la perte"
 
 #. TR:
 #. @1 is "of a person" like "of the Queen" or "of the King"
@@ -2754,7 +2754,7 @@ msgid ""
 " The land of the @1 \n"
 "\n"
 msgstr ""
-" Le pays de @1 \n"
+" Le pays @1 \n"
 "\n"
 
 #: exile_letter.lua
@@ -2816,7 +2816,7 @@ msgstr "Votre inventaire va être supprimé."
 
 #: restart.lua
 msgid "Are you sure?"
-msgstr "Êtes vous sûr ?"
+msgstr "Confirmer ?"
 
 #: restart.lua
 msgid "Give up on your current character without leaving a trace. Everything you hold will be lost. Have a new Exile appear in this world in their stead and try your hand at survival again."
