@@ -153,7 +153,7 @@ player_api.register_state({
     on_lower = metastim_on_change,
     on_clear = function(state)
         toggle_powers(state.playername, 0)
-        HEALTH.set_effect_stack[state.playername]["metastim"] = nil
+        HEALTH.set_effect_stack(state.playername, "metastim", nil)
         local player = core.get_player_by_name(state.playername)
         local meta = player:get_meta()
         local max_metastim = meta:get_int("max_metastim")
