@@ -2,7 +2,7 @@ local wp = core.get_worldpath()
 
 local f = io.open(wp.."/env_meta.txt", "r")
 local map_is_new = ( f == nil )
-f:close()
+if f then f:close() end
 
 local old_v4_map = core.get_mapgen_setting("use_exile_v4_biomes")
 local storage = core.get_mod_storage()
