@@ -1379,7 +1379,7 @@ msgstr "de la Femme sage"
 
 #: exile_letter.lua
 msgid "Citizenry"
-msgstr ""
+msgstr "des citoyens"
 
 #: exile_letter.lua
 msgid "People"
@@ -1667,7 +1667,7 @@ msgstr "banditisme"
 
 #: exile_letter.lua
 msgid "piracy absent a letter of marque"
-msgstr ""
+msgstr "piraterie en l'absence de lettre de marque"
 
 #: exile_letter.lua
 msgid "drunkenness"
@@ -1695,35 +1695,35 @@ msgstr "ce dont nous ne devons pas parler"
 
 #: exile_letter.lua
 msgid "endangering the survival of our people"
-msgstr "avoir mis en péril la survie de notre peuple"
+msgstr "mise en péril de la survie de notre peuple"
 
 #: exile_letter.lua
 msgid "causing the great tragedy that befell us"
-msgstr ""
+msgstr "avoir causé la grande tragédie qui nous a frappés"
 
 #: exile_letter.lua
 msgid "refusing to partake in the sacred rituals"
-msgstr ""
+msgstr "refus de prendre part aux rituels sacrés"
 
 #: exile_letter.lua
 msgid "shameless acts"
-msgstr ""
+msgstr "actes honteux"
 
 #: exile_letter.lua
 msgid "willful sloth"
-msgstr ""
+msgstr "paresse délibérée"
 
 #: exile_letter.lua
 msgid "preaching foreign gods"
-msgstr ""
+msgstr "avoir prêché en faveur de dieux étrangers"
 
 #: exile_letter.lua
 msgid "gross vanity"
-msgstr ""
+msgstr "vanité grossière"
 
 #: exile_letter.lua
 msgid "wickedness"
-msgstr ""
+msgstr "méchanceté"
 
 #: exile_letter.lua
 msgid "assassination of one who was high-born"
@@ -1731,7 +1731,7 @@ msgstr "assassinat d'un noble"
 
 #: exile_letter.lua
 msgid "sharing secrets with foreign powers"
-msgstr ""
+msgstr "partage de secrets avec une puissance étrangère"
 
 #: exile_letter.lua
 msgid "black magic"
@@ -1739,11 +1739,11 @@ msgstr "magie noire"
 
 #: exile_letter.lua
 msgid "witchcraft afflicting the fertility of our crops"
-msgstr ""
+msgstr "sorcellerie affectant la fertilité de nos cultures"
 
 #: exile_letter.lua
 msgid "placing curses upon the innocent"
-msgstr ""
+msgstr "malediction lancée sur des innocents"
 
 #: exile_letter.lua
 msgid "shameful conduct"
@@ -1751,7 +1751,7 @@ msgstr "conduite honteuse"
 
 #: exile_letter.lua
 msgid "cowardice in the face of glory"
-msgstr ""
+msgstr "lâcheté face à la gloire"
 
 #: exile_letter.lua
 msgid "tax evasion"
@@ -1767,7 +1767,7 @@ msgstr "profanation de relique sacrée"
 
 #: exile_letter.lua
 msgid "subverting the course of justice"
-msgstr ""
+msgstr "entrave à la justice"
 
 #: exile_letter.lua
 msgid "robbery"
@@ -1791,19 +1791,19 @@ msgstr "avoir mangé de la nourriture interdite"
 
 #: exile_letter.lua
 msgid "embezzlement"
-msgstr ""
+msgstr "détournement de fonds"
 
 #: exile_letter.lua
 msgid "questioning the gloriousness of our ways"
-msgstr ""
+msgstr "remise en question de la magnficience de nos actes "
 
 #: exile_letter.lua
 msgid "bearing false witness"
-msgstr ""
+msgstr "port de faux témoignage"
 
 #: exile_letter.lua
 msgid "deception of those who must be obeyed"
-msgstr ""
+msgstr "déception de ceux à qui l'on doit obéissance"
 
 #: exile_letter.lua
 msgid "fraud"
@@ -1811,71 +1811,71 @@ msgstr "fraude"
 
 #: exile_letter.lua
 msgid "fakery"
-msgstr ""
+msgstr "contrefaçon"
 
 #: exile_letter.lua
 msgid "consorting with disreputables"
-msgstr ""
+msgstr "fréquentations peu recommandables"
 
 #: exile_letter.lua
 msgid "trespassing upon the tall tower"
-msgstr ""
+msgstr "intrusion dans la haute tour"
 
 #: exile_letter.lua
 msgid "poaching on royal lands"
-msgstr ""
+msgstr "braconnage sur les terres royales"
 
 #: exile_letter.lua
 msgid "impersonation of an official"
-msgstr ""
+msgstr "usurpation de la qualité de fonctionnaire"
 
 #: exile_letter.lua
 msgid "insulting our great leaders"
-msgstr ""
+msgstr "insulte à nos leaders suprêmes"
 
 #: exile_letter.lua
 msgid "disobedience toward rightful authority"
-msgstr ""
+msgstr "désobéissance à l'autorité"
 
 #: exile_letter.lua
 msgid "dealing in harmful potions"
-msgstr ""
+msgstr "commerce de potions toxiques"
 
 #: exile_letter.lua
 msgid "pickpocketing pious pilgrims"
-msgstr ""
+msgstr "vol à la tire sur des pèlerins pieux"
 
 #: exile_letter.lua
 msgid "possession of stolen goods"
-msgstr ""
+msgstr "possession de biens volés"
 
 #: exile_letter.lua
 msgid "rioting"
-msgstr ""
+msgstr "émeutes"
 
 #: exile_letter.lua
 msgid "racketeering"
-msgstr ""
+msgstr "racket"
 
 #: exile_letter.lua
 msgid "arson"
-msgstr ""
+msgstr "incendie criminel"
 
 #: exile_letter.lua
 msgid "soliciting assassins to commit murder"
-msgstr ""
+msgstr "embauche de tueur à gage"
 
 #: exile_letter.lua
 msgid "stealing livestock"
-msgstr ""
+msgstr "vol de bétail"
 
 #: exile_letter.lua
 msgid "usury"
-msgstr ""
+msgstr "usure"
 
 #: exile_letter.lua
 msgid "aspirations to tyranny"
-msgstr ""
+msgstr "aspirations à la tyrannie"
 
 #: exile_letter.lua
 msgid "improper ambition"
@@ -1883,7 +1883,7 @@ msgstr "ambition inappropriée"
 
 #: exile_letter.lua
 msgid "failing to venerate the gods"
-msgstr ""
+msgstr "ne pas avoir vénéré les dieux"
 
 #: exile_letter.lua
 msgid "vandalism"
@@ -1891,67 +1891,67 @@ msgstr "vandalisme"
 
 #: exile_letter.lua
 msgid "abidingly uncouth comportment"
-msgstr ""
+msgstr "comportement d'une grossièreté persistante"
 
 #: exile_letter.lua
 msgid "adopting barbarian customs"
-msgstr ""
+msgstr "avoir adopté des coutumes barbares"
 
 #: exile_letter.lua
 msgid "speaking a forbidden tongue"
-msgstr ""
+msgstr "avoir parlé une langue interdite"
 
 #: exile_letter.lua
 msgid "harassment"
-msgstr ""
+msgstr "harcèlement"
 
 #: exile_letter.lua
 msgid "forgery"
-msgstr ""
+msgstr "falsification"
 
 #: exile_letter.lua
 msgid "bribery"
-msgstr ""
+msgstr "corruption"
 
 #: exile_letter.lua
 msgid "forsaking our ancestors"
-msgstr ""
+msgstr "abandon de nos ancêtres"
 
 #: exile_letter.lua
 msgid "mocking all that is good"
-msgstr ""
+msgstr "avoir dénigré tout ce qui est bon"
 
 #: exile_letter.lua
 msgid "stubborn foolishness"
-msgstr ""
+msgstr "sottise obstinée"
 
 #: exile_letter.lua
 msgid "persistent idiocy"
-msgstr ""
+msgstr "idiotie persistante"
 
 #: exile_letter.lua
 msgid "failure to exercise one's duty"
-msgstr ""
+msgstr "manquement à son devoir"
 
 #: exile_letter.lua
 msgid "disregard of honor"
-msgstr ""
+msgstr "mépris de l'honneur"
 
 #: exile_letter.lua
 msgid "breaking the faith"
-msgstr ""
+msgstr "avoir rompu la foi"
 
 #: exile_letter.lua
 msgid "touching the forbidden"
-msgstr ""
+msgstr "avoir touché à l'interdit"
 
 #: exile_letter.lua
 msgid "seeking banned knowledge"
-msgstr ""
+msgstr "avoir recherché du savoir interdit"
 
 #: exile_letter.lua
 msgid "slander"
-msgstr ""
+msgstr "calomnie"
 
 #: exile_letter.lua
 msgid "rejecting common sense"
@@ -1967,7 +1967,7 @@ msgstr "avoir accumulé de la nourriture pendant la famine"
 
 #: exile_letter.lua
 msgid "befouling the good reputation of our people"
-msgstr ""
+msgstr "avoir terni la bonne réputation de notre peuple"
 
 #: exile_letter.lua
 msgid "sowing discord among the populace"
@@ -2429,7 +2429,7 @@ msgstr "Que ce voyage la purifie."
 
 #: exile_letter.lua
 msgid "Ochymadion"
-msgstr ""
+msgstr "Ochymadion"
 
 #: exile_letter.lua
 msgid "Aseymedius"
