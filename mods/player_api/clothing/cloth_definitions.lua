@@ -65,13 +65,6 @@ function player_api.init_cloths(player, pinv)
     -- only used to move clothes with shift
     inv:set_size("temp_slot",1)
     inv:set_stack("temp_slot",1,ItemStack(""))
-
-    -- #TODO: "cloths" inv is deprecated; remove this after some time, post v4
-    do
-        if not inv:get_list("cloths") then
-            inv:set_size("cloths",6)
-        end
-    end
 end
 
 -- Exile clothing was stored as a metadata string, migrate to new inv
@@ -106,8 +99,7 @@ local function migrate_cloths(player, pinv)
             end
         end
         -- delete list
-        -- #TODO: "cloths" inv is deprecated, remove some time after v4 release
-        -- pinv:set_size("cloths", 0)
+        pinv:set_size("cloths", 0)
     end
 end
 

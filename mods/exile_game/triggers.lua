@@ -119,25 +119,25 @@ local function relaport(player, pname, pos, nmeta, metastring)
     player:set_pos(vector.add(pos, vec))
 end
 
--- empties 'main' and 'cloths' inventory
--- but keep the hand in 1st slot
--- then update the model to "naked character"
+-- empties 'main' inventory if metastring is 'main' or 'both':
+--      but keep the hand in 1st slot
+-- if metastring is 'cloths' or 'both':
+--      empties all cloth inventories
+--      and update texture and health effects (to naked)
 local function clearinv(player, pname, pos, nmeta, metastring)
-    metastring = "main"
-    --[[
-        if metastring ~= "main" and metastring ~= "cloths"
-        and metastring ~="both" then
-        -- #TODO: clearing clothing doesn't update player appearance, fix it
+    if metastring ~= "main" and metastring ~= "cloths"
+                            and metastring ~="both" then
+
         return
-        end ]]--
+    end
+
     local inv = player:get_inventory()
     if metastring == "main" or metastring == "both"  then
         inv:set_list("main", {})
         l_player_api.add_hand_in_inv_slot(player)
     end
     if metastring == "cloths" or metastring == "both"  then
-        inv:set_list("cloths", {})
-        l_player_api.compose_cloth(player)
+        l_player_api.remove_cloths(player, inv)
     end
 end
 
@@ -147,6 +147,7 @@ local function setinventory(player, pname, pos, nmeta, metastring)
     local triginv = nmeta:get_inventory():get_list(metastring)
     plinv:set_list(metastring, triginv)
 end
+
 local function giveitem(player, pname, pos, nmeta, metastring)
     if used_before(nmeta, pname) then
         return -- You'll have to try harder for freebies, Jack

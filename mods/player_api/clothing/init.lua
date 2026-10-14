@@ -36,13 +36,19 @@ function player_api.update_player(player)
     player_api.set_texture(player)
     -- update effects and clothing formspec
     player_api.update_equipment_effects(player)
+end
 
-    -- #TODO to remove at some point after v4 is released
-    -- Keeps new inv slots in sync with old "cloths" inventory (deprecated)
-    do
-        local pinv = player:get_inventory()
-        for i,group in ipairs(player_api.get_clothing_groups()) do
-            pinv:set_stack("cloths",i, pinv:get_stack(group["name"],1))
+-- empty all cloths inventories
+-- then update_player update the texture, health states and clothing formspec
+function player_api.remove_cloths(player, pinv)
+    local inv = pinv or player:get_inventory()
+    -- one inventory per group type
+    for _,group in ipairs(player_api.get_clothing_groups()) do
+        local name = group["name"]
+        if inv:get_list(name) then
+            inv:set_list(name, {})
         end
     end
+    -- update texture and health effects
+    player_api.update_player(player)
 end
