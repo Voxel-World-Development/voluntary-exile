@@ -26,10 +26,6 @@ local storage = core.get_mod_storage()
 local time_until_save = 11 -- seconds between auto-saving a player's states
 local max_raise_count = 20 -- max steps a severity can go in one raise/lower
 
--- Internationalization
-local S = player_api.S
-
-
 local function log(text)
     core.log("warning", "PLAYER_API: "..text)
 end
@@ -561,16 +557,20 @@ function pstate.get_severity(self, state)
     return out
 end
 
--- Returns a text label version of severity, will always return a string
+-- Returns a text label version of severity, will return "" for nil
 function pstate.read_severity(self, state)
-
-    local label =
-        { S("(mild)"), S("(moderate)"), S("(severe)"), S("(extreme)") }
+    -- get state's definition to get defined severities if any
     local stdef = statedefs[state]
-    local stbl = self.list[state] or {}
-    if stdef and stdef.severity_txt then label = stdef.severity_txt end
-    local sev = stbl.severity or progress_to_severity(state, stbl)
-    if label[sev] then return label[sev] end
+    -- if I have a severity_txt table, return proper severity string
+    if stdef and stdef.severity_txt then
+        -- check what stage of severity has currently the player
+        local stbl = self.list[state] or {}
+        local sev = stbl.severity or progress_to_severity(state, stbl)
+        -- if there is a label for it, return it
+        local label = stdef.severity_txt[sev]
+        if label then return label end
+    end
+    -- if no severity_txt defined or we couldn't find label above, return ""
     return ""
 end
 
