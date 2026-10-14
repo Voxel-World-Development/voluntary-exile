@@ -2020,122 +2020,122 @@ msgstr "avoir défendu la croyance en la gravité"
 #: exile_letter.lua
 msgctxt "male"
 msgid "May his name be forgotten."
-msgstr ""
+msgstr "Puisse son nom être oublié."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May her name be forgotten."
-msgstr ""
+msgstr "Puisse son nom être oublié."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "He is proscribed."
-msgstr ""
+msgstr "Il est interdit de prononcer son nom"
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "She is proscribed."
-msgstr ""
+msgstr "Il est interdit de prononcer son nom"
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Never suffer him to return."
-msgstr ""
+msgstr "Ne lui permettez jamais de revenir."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Never suffer her to return."
-msgstr ""
+msgstr "Ne lui permettez jamais de revenir."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May the gods have mercy upon him."
-msgstr ""
+msgstr "Puissent les dieux avoir pitié de lui."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May the gods have mercy upon her."
-msgstr ""
+msgstr "Puissent les dieux avoir pitié d'elle."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let none come to his aid."
-msgstr ""
+msgstr "Ne laissez personne lui venir en aide."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let none come to her aid."
-msgstr ""
+msgstr "Ne laissez personne lui venir en aide."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May his weeping never cease."
-msgstr ""
+msgstr "Que ses pleurs ne cessent jamais."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May her weeping never cease."
-msgstr ""
+msgstr "Que ses pleurs ne cessent jamais."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "His life is forfeit."
-msgstr ""
+msgstr "Sa vie est perdue."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Her life is forfeit."
-msgstr ""
+msgstr "Sa vie est perdue."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "It shall be as if he were never born."
-msgstr ""
+msgstr "Nous ferons comme s'il n'était jamais né."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "It shall be as if she were never born."
-msgstr ""
+msgstr "Nous ferons comme si elle n'était jamais née."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May his end be swift."
-msgstr ""
+msgstr "Que sa fin soit rapide."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May her end be swift."
-msgstr ""
+msgstr "Que sa fin soit rapide."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May fortune forgive him."
-msgstr ""
+msgstr "Que la fortune lui pardonne."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May fortune forgive her."
-msgstr ""
+msgstr "Que la fortune lui pardonne."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "He shall live so long as he deserves."
-msgstr ""
+msgstr "Il vivra aussi longtemps qu'il le méritera."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "She shall live so long as she deserves."
-msgstr ""
+msgstr "Elle vivra aussi longtemps qu'elle le méritera."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let the beasts do with him as they wish."
-msgstr ""
+msgstr "Laissez les bêtes faire de lui ce qu'elles veulent."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let the beasts do with her as they wish."
-msgstr ""
+msgstr "Laissez les bêtes faire d'elle ce qu'elles veulent."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2150,52 +2150,52 @@ msgstr "Ce n'est que justice."
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let none dispute it."
-msgstr ""
+msgstr "Que nul ne le conteste."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let none dispute it."
-msgstr ""
+msgstr "Que nul ne le conteste."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May he wander fruitlessly."
-msgstr ""
+msgstr "Qu'il erre en vain."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May she wander fruitlessly."
-msgstr ""
+msgstr "Qu'elle erre en vain."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May his bones bleach in the sun."
-msgstr ""
+msgstr "Que ses os blanchissent au soleil."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May her bones bleach in the sun."
-msgstr ""
+msgstr "Que ses os blanchissent au soleil."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May the worms feast on his flesh."
-msgstr ""
+msgstr "Que les vers se nourrissent de sa chair."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May the worms feast on her flesh."
-msgstr ""
+msgstr "Que les vers se nourrissent de sa chair."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May his suffering appease the gods."
-msgstr ""
+msgstr "Puisse sa souffrance apaiser les dieux."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May her suffering appease the gods."
-msgstr ""
+msgstr "Puisse sa souffrance apaiser les dieux."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2210,122 +2210,122 @@ msgstr "Que sa lutte ne finisse jamais."
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let fate decide his destiny."
-msgstr ""
+msgstr "Laissons le sort décider de sa destinée."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let fate decide her destiny."
-msgstr ""
+msgstr "Laissons le sort décider de sa destinée."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May the land have pity and bury his disgraceful remains."
-msgstr ""
+msgstr "Que la terre ait pitié et ensevelisse ses restes honteux."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May the land have pity and bury her disgraceful remains."
-msgstr ""
+msgstr "Que la terre ait pitié et ensevelisse ses restes honteux."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Thus we declare."
-msgstr ""
+msgstr "Nous avons parlé."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Thus we declare."
-msgstr ""
+msgstr "Nous avons parlé."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "For we are merciful."
-msgstr ""
+msgstr "Car nous sommes miséricordieux."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "For we are merciful."
-msgstr ""
+msgstr "Car nous sommes miséricordieux."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let this be our kindness to him."
-msgstr ""
+msgstr "Que ce soit notre clémence envers lui."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let this be our kindness to her."
-msgstr ""
+msgstr "Que ce soit notre clémence envers elle."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Begone, evildoer."
-msgstr ""
+msgstr "Va-t'en, malfaiteur."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Begone, evildoer."
-msgstr ""
+msgstr "Va-t'en, malfaitrice."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Thus do we cleanse ourselves."
-msgstr ""
+msgstr "C'est ainsi que nous nous purifions."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Thus do we cleanse ourselves."
-msgstr ""
+msgstr "C'est ainsi que nous nous purifions."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "We wash our hands of him."
-msgstr ""
+msgstr "Nous nous lavons les mains de son cas."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "We wash our hands of her."
-msgstr ""
+msgstr "Nous nous lavons les mains de son cas."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Fortune shall be his final judge."
-msgstr ""
+msgstr "La fortune sera son juge ultime."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Fortune shall be her final judge."
-msgstr ""
+msgstr "La fortune sera son juge ultime."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "He is disowned."
-msgstr ""
+msgstr "Il est renié."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "She is disowned."
-msgstr ""
+msgstr "Elle est reniée."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "We never knew him."
-msgstr ""
+msgstr "Nous ne l'avons jamais connu."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "We never knew her."
-msgstr ""
+msgstr "Nous ne l'avons jamais connue."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "He is cut off."
-msgstr ""
+msgstr "Il est livré à lui-même."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "She is cut off."
-msgstr ""
+msgstr "Elle est livrée à elle-même."
 
 #: exile_letter.lua
 msgctxt "male"
@@ -2340,92 +2340,92 @@ msgstr "Laissez-la vivre avec les bêtes."
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let the barbarians and wild folk have him."
-msgstr ""
+msgstr "Laissez les barbares et les sauvages le prendre."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let the barbarians and wild folk have her."
-msgstr ""
+msgstr "Laissez les barbares et les sauvages la prendre."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "He is not fit for civilised lands."
-msgstr ""
+msgstr "Il n'est pas fait pour la civilisation."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "She is not fit for civilised lands."
-msgstr ""
+msgstr "Elle n'est pas faite pour la civilisation."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Thus we ensure our security."
-msgstr ""
+msgstr "Ainsi nous assurons notre sécurité."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Thus we ensure our security."
-msgstr ""
+msgstr "Ainsi nous assurons notre sécurité."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Only the righteous belong among us."
-msgstr ""
+msgstr "Seuls les justes ont leur place parmi nous."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Only the righteous belong among us."
-msgstr ""
+msgstr "Seuls les justes ont leur place parmi nous."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "May he toil in vain."
-msgstr ""
+msgstr "Qu'il peine en vain."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "May she toil in vain."
-msgstr ""
+msgstr "Qu'elle peine en vain."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "So it is written. So it is done."
-msgstr ""
+msgstr "Ainsi il est écrit, ainsi il sera fait."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "So it is written. So it is done."
-msgstr ""
+msgstr "Ainsi il est écrit, ainsi il sera fait."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Even the dogs despise him."
-msgstr ""
+msgstr "Même les chiens le méprisent."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Even the dogs despise her."
-msgstr ""
+msgstr "Même les chiens la méprisent."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "We break no bread with traitors."
-msgstr ""
+msgstr "Nous ne rompons pas le pain avec les traîtres."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "We break no bread with traitors."
-msgstr ""
+msgstr "Nous ne rompons pas le pain avec les traîtres."
 
 #: exile_letter.lua
 msgctxt "male"
 msgid "Let this be his journey to cleanse himself."
-msgstr ""
+msgstr "Que ce voyage le purifie."
 
 #: exile_letter.lua
 msgctxt "female"
 msgid "Let this be her journey to cleanse herself."
-msgstr ""
+msgstr "Que ce voyage la purifie."
 
 #: exile_letter.lua
 msgid "Ochymadion"
