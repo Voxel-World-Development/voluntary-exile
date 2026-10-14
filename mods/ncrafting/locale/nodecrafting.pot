@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 12:50+0200\n"
+"POT-Creation-Date: 2026-10-14 23:28+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,57 +18,61 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: dyes.lua
-msgid "crimson"
+msgid "red dye"
 msgstr ""
 
 #: dyes.lua
-msgid "red"
+msgid "crimson dye"
 msgstr ""
 
 #: dyes.lua
-msgid "yellow"
+msgid "yellow dye"
 msgstr ""
 
 #: dyes.lua
-msgid "black"
+msgid "green dye"
 msgstr ""
 
 #: dyes.lua
-msgid "blue"
+msgid "blue dye"
 msgstr ""
 
 #: dyes.lua
-msgid "green"
+msgid "indigo dye"
 msgstr ""
 
 #: dyes.lua
-msgid "indigo"
+msgid "black dye"
 msgstr ""
 
-#: dyes.lua
-msgid "@1 dye"
-msgstr ""
-
+#. TR: replaces "@3" in "@1bundle of @2, @3"
 #: dyes.lua
 msgid "treated by cooking"
 msgstr ""
 
+#. TR: replaces "@3" in "@1bundle of @2, @3"
 #: dyes.lua
 msgid "treated by soaking"
 msgstr ""
 
+#. TR: replaces "@3" in "@1bundle of @2, @3"
 #: dyes.lua
 msgid "treated by burning"
 msgstr ""
 
+#. TR: replaces "@1" in "@1bundle of @2, @3"
+#. ex: "useless bundle of Damo, untreated"
 #: dyes.lua
 msgid "useless "
 msgstr ""
 
+#. TR: replaces "@3" in "@1bundle of @2, @3"
 #: dyes.lua
 msgid "untreated"
 msgstr ""
 
+#. TR: @1: either "" or "useless "; @2: plant name; @3: treatment
+#. ex: "useless bundle of Damo, untreated"
 #: dyes.lua
 msgid "@1bundle of @2, @3"
 msgstr ""
@@ -91,6 +95,7 @@ msgid ""
 "(Used to create dyes)"
 msgstr ""
 
+#. TR: a button text - dumping content of a dye pot
 #: dyes.lua
 msgid "Dump"
 msgstr ""
@@ -103,10 +108,14 @@ msgstr ""
 msgid "Dump the dye from the pot?"
 msgstr ""
 
+#. TR: item description - Fermenting ... Dough
+#. ex: "Fermenting Maraka Dough"
 #: fermentation.lua
 msgid "Fermenting @1"
 msgstr ""
 
+#. TR: @1: name of microbes; @2: thing to which microbes have been added
+#. ex: "Ikippe Yeast added to the Maraka Dough"
 #: microbial.lua
 msgid "@1 added to the @2"
 msgstr ""

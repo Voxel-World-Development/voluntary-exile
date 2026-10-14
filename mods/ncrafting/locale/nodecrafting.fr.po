@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 12:50+0200\n"
-"PO-Revision-Date: 2026-09-19 13:09+0200\n"
+"POT-Creation-Date: 2026-10-14 23:28+0200\n"
+"PO-Revision-Date: 2026-10-14 23:10+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -13,10 +13,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Poedit 3.2.2\n"
 
-#: dyes.lua
-msgid "@1 dye"
-msgstr "teinture @1"
-
+#. TR: @1: either "" or "useless "; @2: plant name; @3: treatment
+#. ex: "useless bundle of Damo, untreated"
 #: dyes.lua
 msgid "@1bundle of @2, @3"
 msgstr "paquet @1 de @2, @3"
@@ -25,6 +23,7 @@ msgstr "paquet @1 de @2, @3"
 msgid "Bundle of plants"
 msgstr "paquet de plantes"
 
+#. TR: a button text - dumping content of a dye pot
 #: dyes.lua
 msgid "Dump"
 msgstr "Vider"
@@ -54,57 +53,67 @@ msgid "Treated bundle of plants"
 msgstr "paquet traité de plantes"
 
 #: dyes.lua
-msgid "black"
-msgstr "noire"
+msgid "black dye"
+msgstr "teinture noire"
 
 #: dyes.lua
-msgid "blue"
-msgstr "bleue"
+msgid "blue dye"
+msgstr "teinture bleue"
 
 #: dyes.lua
-msgid "crimson"
-msgstr "cramoisie"
+msgid "crimson dye"
+msgstr "teinture cramoisie"
 
 #: dyes.lua
-msgid "green"
-msgstr "verte"
+msgid "green dye"
+msgstr "teinture verte"
 
 #: dyes.lua
-msgid "indigo"
-msgstr "indigo"
+msgid "indigo dye"
+msgstr "teinture indigo"
 
 #: dyes.lua
-msgid "red"
-msgstr "rouge"
+msgid "red dye"
+msgstr "teinture rouge"
 
+#. TR: replaces "@3" in "@1bundle of @2, @3"
 #: dyes.lua
 msgid "treated by burning"
 msgstr "traité par brûlage"
 
+#. TR: replaces "@3" in "@1bundle of @2, @3"
 #: dyes.lua
 msgid "treated by cooking"
 msgstr "traité par cuisson"
 
+#. TR: replaces "@3" in "@1bundle of @2, @3"
 #: dyes.lua
 msgid "treated by soaking"
 msgstr "traité par trempage"
 
+#. TR: replaces "@3" in "@1bundle of @2, @3"
 #: dyes.lua
 msgid "untreated"
 msgstr "non traité"
 
+#. TR: replaces "@1" in "@1bundle of @2, @3"
+#. ex: "useless bundle of Damo, untreated"
 #: dyes.lua
 msgid "useless "
 msgstr "inutile"
 
 #: dyes.lua
-msgid "yellow"
-msgstr "jaune"
+msgid "yellow dye"
+msgstr "teinture jaune"
 
+#. TR: item description - Fermenting ... Dough
+#. ex: "Fermenting Maraka Dough"
 #: fermentation.lua
 msgid "Fermenting @1"
 msgstr ""
 
+#. TR: @1: name of microbes; @2: thing to which microbes have been added
+#. ex: "Ikippe Yeast added to the Maraka Dough"
 #: microbial.lua
 msgid "@1 added to the @2"
 msgstr ""

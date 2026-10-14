@@ -61,6 +61,8 @@ function ncrafting.register_spreadable_microbe(name, def)
       function(player, _pos, nodedef, itemstack, _idef)
           -- get short description of item and nodedef
           EXILE.send_message(player:get_player_name(),
+            -- TR: @1: name of microbes; @2: thing to which microbes have been added
+            -- ex: "Ikippe Yeast added to the Maraka Dough"
             S("@1 added to the @2", itemstack:get_short_description(), ItemStack(nodedef.name):get_short_description()))
       end or nil
     -- the function that'll handle infecting stuff

@@ -10,8 +10,8 @@ local stirringplayers = {}
 local no_excluded_bundles = true -- prevents making bundles of excluded plants
 local hardmode = false -- Include fruit, +etc? --  #TODO: add a setting?
 
-local dyelist = { [NS("red")] = 1, [NS("crimson")] = 4, [NS("yellow")] = 7,
-    [NS("green")] = 10, [NS("blue")] = 13, [NS("indigo")] = 16 , [NS("black")] = 19 }
+local dyelist = { ["red"] = 1, ["crimson"] = 4, ["yellow"] = 7,
+    ["green"] = 10, ["blue"] = 13, ["indigo"] = 16 , ["black"] = 19 }
 -- can be overwritten by an old stored version, to ensure dyes don't reshuffle
 
 local dyecolor = { [0] = "#ffffff", -- white or none
@@ -23,6 +23,7 @@ local dyecolor = { [0] = "#ffffff", -- white or none
     [16] = "#444171", [17] = "#607597", [18] = "#8f86af", -- indigo
     [19] = "#202020", [20] = "#404040", [21] = "#606060", -- black/grey
 }
+
 
 function ncrafting.dye_to_colorstring(palette)
     if not palette then return end
@@ -38,9 +39,19 @@ function ncrafting.dye_to_colorstring(palette)
     end
 end
 
+local dye_descriptions = {
+    ["red"] = S("red dye"),
+    ["crimson"] = S("crimson dye"),
+    ["yellow"] = S("yellow dye"),
+    ["green"] = S("green dye"),
+    ["blue"] = S("blue dye"),
+    ["indigo"] = S("indigo dye"),
+    ["black"] = S("black dye")
+}
+
 for name, number in pairs(dyelist) do
     core.register_craftitem(":ncrafting:dye_"..name, {
-                                description = S("@1 dye", S(name)),
+                                description = dye_descriptions[name],
                                 inventory_image = "blank_dye.png",
                                 color = ncrafting.dye_to_colorstring(number),
                                 _ncrafting_dye_color = number
@@ -65,8 +76,11 @@ local dye_source = {} -- table of selected dye plants, and table
 
 local methods = { "cook", "soak", "burn" }
 local methodstring = {
+    -- TR: replaces "@3" in "@1bundle of @2, @3"
     ["cook"] = NS("treated by cooking"),
+    -- TR: replaces "@3" in "@1bundle of @2, @3"
     ["soak"] = NS("treated by soaking"),
+    -- TR: replaces "@3" in "@1bundle of @2, @3"
     ["burn"] = NS("treated by burning"),
 }
 
@@ -221,6 +235,8 @@ local function bundlename(meta, plant, treatment)
         plant = meta:get_string("ncrafting:bundled_plant")
     end
     if meta and meta:get_string("ncrafting:bundle_failed") == "true" then
+        -- TR: replaces "@1" in "@1bundle of @2, @3"
+        -- ex: "useless bundle of Damo, untreated"
         prefix = S("useless ")
     end
     if treatment == nil and meta then
@@ -236,8 +252,11 @@ local function bundlename(meta, plant, treatment)
     if treatment and treatment ~= "" then
         fmt_treatment = S(methodstring[treatment])
     else
+        -- TR: replaces "@3" in "@1bundle of @2, @3"
         fmt_treatment = S("untreated")
     end
+    -- TR: @1: either "" or "useless "; @2: plant name; @3: treatment
+    -- ex: "useless bundle of Damo, untreated"
     return S("@1bundle of @2, @3", prefix, fmt_plant, fmt_treatment)
 end
 
@@ -531,6 +550,7 @@ core.register_on_mods_loaded(function()
         "listring[current_name;main]" ..
         "listring[current_player;main]" ..
         -- last, to get focus (set_focus[dump;false] not reliable):
+        -- TR: a button text - dumping content of a dye pot
         "button_exit[7.875,0.375;2.25,1;dump;" .. S("Dump") .. "]"
 end)
 

@@ -247,6 +247,8 @@ function ncrafting.dough_preserve_metadata(pos, oldnode, oldmeta, drops, imeta)
     if not oldmeta.ferment then return end -- not fermenting
     oldmeta.baking = nil -- remove baking value
     -- set description if not set
+    -- TR: item description - Fermenting ... Dough
+    -- ex: "Fermenting Maraka Dough"
     oldmeta.description = oldmeta.description or S("Fermenting @1",drops[1]:get_description())
     ncrafting.ferment_preserve_metadata(pos, oldnode, oldmeta, drops[1], imeta)
 end
