@@ -123,6 +123,21 @@ function crafting.get_recipe(id)
     end
 end
 
+-- get a list of all recipes with that output
+function crafting.get_recipes_per_output(output)
+    if type(output) ~= "string" then
+        core.log("warning", "You are trying to access a recipe with a non string output field. "
+        .. "Result may be hazardous. Given output is: "..tostring(output))
+    end
+    local list = {}
+    for id, recipe in pairs(recipes_by_id) do
+        if recipe.output == output then
+            table.insert(list, recipe)
+        end
+    end
+    return list
+end
+
 -- r_items (recipe's items) class --
 
 local item_funcs = {}
