@@ -1,18 +1,9 @@
 -- #TODO -----------------------------------------------------------------------
 
--- `p_recipe.count` and `recipe.no_max` are unused in current v4
+-- `recipe.no_max` is unused in current v4
 -- since deletion of 'single' 'stack' 'maximum' chekboxes.
--- HOWEVER, there are still used in alternative UI
+-- HOWEVER, it is still used in alternative UI
 -- that may be ported as mod or option here.
---
--- `p_recipe.count` is used to update the output ItemStack count
--- in case of request of multiple craft.
--- if nil, value 1 will be used
--- Example:
---  the recipe's output is Stick 2
---  the craft count (stored in pr.count) is 3
---  the recipe button will display 6
---
 -- `recipe.no_max` = true is used to forbid max craft of tools or items
 -- it is useful for mods/UI that permit max craft,
 
@@ -373,7 +364,13 @@ do
     end
 
     -- generates recipe tool_tip to be displayed in recipe panel
-    local function generate_tool_tip(pr)
+    --[[
+    -- `craft_count` is the requested craft count, if any is set
+    -- if not provided, behavior will be as if it was 1.
+    -- it is unused in current v4's main code
+    -- HOWEVER, it is currently used in alternative UI and may be used by mods
+    --]]
+    local function generate_tool_tip(pr, craft_count)
         local item_desc = pr.recipe.desc
         if not item_desc then
             item_desc = ItemStack(pr.recipe.output):get_description()
@@ -382,9 +379,10 @@ do
         local t = {
             esc(item_desc .. "\n")
         }
-        -- add a tooltip over the recipe's image if we want a preview of multiple crafts
-        if pr.count and pr.count > 1 then
-            t[#t+1] = S("Will be crafted @1 times", tostring(pr.count))
+        -- if we plan to do multiple crafts
+        -- add a tooltip over the recipe's image
+        if craft_count and craft_count > 1 then
+            t[#t+1] = S("Will be crafted @1 times", craft_count)
                     .. "\n"
         end
         -- add recipe's tool info if needed
@@ -410,10 +408,16 @@ do
         return tofstring(t)
     end
 
-    --[[ display individual recipe slot
-        Returns associated formspec string
-    ]]
-    local function FS_display_recipe (cache, pr, x, y)
+    -- Display individual recipe slot
+    -- Returns associated formspec string
+    --[[
+    -- `craft_count` is the requested craft count, if any is set
+    -- if not provided, behavior will be as if it was 1.
+    -- it is unused in current v4's main code
+    -- HOWEVER, it is currently used in alternative UI
+    -- and may be used by mods
+    --]]
+    local function FS_display_recipe (cache, pr, x, y, craft_count)
         local form_table={}
         -- place recipe
         local id = pr.recipe.id
@@ -434,8 +438,11 @@ do
         local display_o = ItemStack(pr.recipe.output)
         local o_count = display_o:get_count()
         local display_count = o_count -- final output count
-        if pr.count and pr.count ~= 0 then -- leave 0 if non craftable
-            display_count = o_count * pr.count
+
+        -- if we plan to do multiple crafts
+        -- adjust display_count to be displayed on the recipe
+        if craft_count and craft_count > 1 then
+            display_count = o_count * craft_count
         end
 
         if pr.recipe._display then
@@ -478,7 +485,7 @@ do
             'tooltip[sResult_',
             id,
             ';',
-            generate_tool_tip(pr),
+            generate_tool_tip(pr, craft_count),
             ']'
             })
         return  tofstring(form_table)
