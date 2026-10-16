@@ -138,7 +138,8 @@ function crafting.get_recipes_per_output(output)
     return list
 end
 
--- r_items (recipe's items) class --
+
+-- Recipe's item Class --------------------------------------------------------
 
 local item_funcs = {}
 item_funcs.__index = item_funcs
@@ -249,7 +250,7 @@ item_funcs.get_have = get_have
 -- `max` field is how many crafts (max) we could do with what we have
 local function get_state(it, item_hash)
     if not item_hash then
-        core.log("in recipes.lua 'get_have' : item_hash is missing") -- #TODO better check
+        core.log("in recipes.lua 'get_state' : item_hash is missing") -- #TODO better return ?
         return
     end
     local it_state = {}
