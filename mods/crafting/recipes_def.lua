@@ -250,8 +250,7 @@ item_funcs.get_have = get_have
 -- `max` field is how many crafts (max) we could do with what we have
 local function get_state(it, item_hash)
     if not item_hash then
-        core.log("in recipes.lua 'get_state' : item_hash is missing") -- #TODO better return ?
-        return
+        error("item_hash was not provided", 2)
     end
     local it_state = {}
     it_state.have = it:get_have(item_hash)
