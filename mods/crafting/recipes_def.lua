@@ -490,7 +490,7 @@ end
 -- recipes per craft type.
 -- costs: takes about 20ms @3GHz
 core.register_on_mods_loaded( function ()
-    for _,recipe in ipairs(recipes_by_id) do
+    for _,recipe in pairs(recipes_by_id) do
         -- doing it now else items in recipes are not registered...
         recipe.items = generate_items_table(recipe.items)
         recipe.tool = generate_item_details(recipe.tool)
