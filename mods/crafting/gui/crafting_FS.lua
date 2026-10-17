@@ -509,7 +509,8 @@ function crafting.make_crafting_formspec(player, cache)
     output[#output + 1] = get_trash()
 
     -- Optional player's overview (for clothes) ---------------------------
-    if cache.cTabs[cache.sTab] ==  "weaving_frame" then
+    if (cache.cTabs[cache.sTab] == "weaving_frame")
+        or (cache.cTabs[cache.sTab] == "loom") then
         local tex = core.formspec_escape(player_api.get_current_texture(player))
         local fs = {
             "style[character; noclip=true]",
