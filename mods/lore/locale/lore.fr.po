@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 02:42+0200\n"
-"PO-Revision-Date: 2026-09-29 02:42+0200\n"
+"POT-Creation-Date: 2026-10-18 18:12+0200\n"
+"PO-Revision-Date: 2026-10-18 17:26+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -12,14 +12,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Poedit 3.0.1\n"
-
-#: bio_gen.lua
-msgid "he"
-msgstr "il"
-
-#: bio_gen.lua
-msgid "she"
-msgstr "elle"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1574,372 +1566,738 @@ msgid "a strange"
 msgstr "une vie étrange"
 
 #: bio_gen.lua
-msgid "made a bad bargain"
-msgstr "fit une mauvaise affaire"
+msgid "until one day he made a bad bargain"
+msgstr "jusqu'à ce qu'un jour il fit une mauvaise affaire"
 
 #: bio_gen.lua
-msgid "made a deal with the wrong people"
-msgstr "passa un marché avec la mauvaise personne"
+msgid "until one day she made a bad bargain"
+msgstr "jusqu'à ce qu'un jour elle fit une mauvaise affaire"
 
 #: bio_gen.lua
-msgid "sold out and got swindled"
-msgstr "fût escroqué(e) et ruiné(e)"
+msgid "until one day he made a deal with the wrong people"
+msgstr "jusqu'à ce qu'un jour il passa un marché avec la mauvaise personne"
 
 #: bio_gen.lua
-msgid "was made an offer too good to be true"
-msgstr "reçût une offre trop belle pour être vraie"
+msgid "until one day she made a deal with the wrong people"
+msgstr "jusqu'à ce qu'un jour elle passa un marché avec la mauvaise personne"
 
 #: bio_gen.lua
-msgid "saw a fantastic opportunity"
-msgstr "vit une fantastique opportunité"
+msgid "until one day he sold out and got swindled"
+msgstr "jusqu'à ce qu'un jour il fût escroqué et ruiné"
 
 #: bio_gen.lua
-msgid "took a gamble"
-msgstr "prit un pari"
+msgid "until one day she sold out and got swindled"
+msgstr "jusqu'à ce qu'un jour elle fût escroquée et ruinée"
 
 #: bio_gen.lua
-msgid "found a new way to make a living"
-msgstr "trouva une nouvelle façon de vivre"
+msgid "until one day he was made an offer too good to be true"
+msgstr "jusqu'à ce qu'un jour il reçût une offre trop belle pour être vraie"
 
 #: bio_gen.lua
-msgid "lost all hope"
-msgstr "perdit tout espoir"
+msgid "until one day she was made an offer too good to be true"
+msgstr "jusqu'à ce qu'un jour elle reçût une offre trop belle pour être vraie"
 
 #: bio_gen.lua
-msgid "fell into despair"
-msgstr "tomba dans le désespoir"
+msgid "until one day he saw a fantastic opportunity"
+msgstr "jusqu'à ce qu'un jour il vit une fantastique opportunité"
 
 #: bio_gen.lua
-msgid "discovered a great passion"
-msgstr "decouvrit une grande passion"
+msgid "until one day she saw a fantastic opportunity"
+msgstr "jusqu'à ce qu'un jour elle vit une fantastique opportunité"
 
 #: bio_gen.lua
-msgid "found a source of great joy"
-msgstr "trouva une source de grande joie"
+msgid "until one day he took a gamble"
+msgstr "jusqu'à ce qu'un jour il prit un pari"
 
 #: bio_gen.lua
-msgid "was provoked to anger"
-msgstr "fût provoqué(e)"
+msgid "until one day she took a gamble"
+msgstr "jusqu'à ce qu'un jour elle prit un pari"
 
 #: bio_gen.lua
-msgid "lashed out"
-msgstr "devint violent(e)"
+msgid "until one day he found a new way to make a living"
+msgstr "jusqu'à ce qu'un jour il trouva une nouvelle façon de vivre"
 
 #: bio_gen.lua
-msgid "snapped"
-msgstr "bascula"
+msgid "until one day she found a new way to make a living"
+msgstr "jusqu'à ce qu'un jour elle trouva une nouvelle façon de vivre"
 
 #: bio_gen.lua
-msgid "couldn't take it anymore"
-msgstr "n'en put plus"
+msgid "until one day he lost all hope"
+msgstr "jusqu'à ce qu'un jour il perdit tout espoir"
 
 #: bio_gen.lua
-msgid "decided love was dead"
-msgstr "décida que l'amour était mort"
+msgid "until one day she lost all hope"
+msgstr "jusqu'à ce qu'un jour elle perdit tout espoir"
 
 #: bio_gen.lua
-msgid "felt like the world didn't care"
-msgstr "eut l'impression que le monde était trop indifférent"
+msgid "until one day he fell into despair"
+msgstr "jusqu'à ce qu'un jour il tomba dans le désespoir"
 
 #: bio_gen.lua
-msgid "was disgusted by life"
-msgstr "fut dégouté(e) de la vie"
+msgid "until one day she fell into despair"
+msgstr "jusqu'à ce qu'un jour elle tomba dans le désespoir"
 
 #: bio_gen.lua
-msgid "became obsessed"
-msgstr "devint obsessionnel"
+msgid "until one day he discovered a great passion"
+msgstr "jusqu'à ce qu'un jour il decouvrit une grande passion"
 
 #: bio_gen.lua
-msgid "stood up for the truth"
-msgstr "se leva pour défendre la vérité"
+msgid "until one day she discovered a great passion"
+msgstr "jusqu'à ce qu'un jour elle decouvrit une grande passion"
 
 #: bio_gen.lua
-msgid "spoke truth to power"
-msgstr "dit la vérité au pouvoir"
+msgid "until one day he found a source of great joy"
+msgstr "jusqu'à ce qu'un jour il trouva une source de grande joie"
 
 #: bio_gen.lua
-msgid "took a stand"
-msgstr "pris position"
+msgid "until one day she found a source of great joy"
+msgstr "jusqu'à ce qu'un jour elle trouva une source de grande joie"
 
 #: bio_gen.lua
-msgid "picked a fight with the wrong people"
-msgstr "décida de se battre contre la mauvaise personne"
+msgid "until one day he was provoked to anger"
+msgstr "jusqu'à ce qu'un jour il fût provoqué"
 
 #: bio_gen.lua
-msgid "raged against the machine"
-msgstr "s'emporta contre la machine"
+msgid "until one day she was provoked to anger"
+msgstr "jusqu'à ce qu'un jour elle fût provoquée"
 
 #: bio_gen.lua
-msgid "fought for justice"
-msgstr "se battit pour la justice"
+msgid "until one day he lashed out"
+msgstr "jusqu'à ce qu'un jour il devint violent"
 
 #: bio_gen.lua
-msgid "put everything toward the cause"
-msgstr "se dévoua entièrement à la cause"
+msgid "until one day she lashed out"
+msgstr "jusqu'à ce qu'un jour elle devint violente"
 
 #: bio_gen.lua
-msgid "rose up against the oppressor"
-msgstr "se dressa contre l'oppression"
+msgid "until one day he snapped"
+msgstr "jusqu'à ce qu'un jour il bascula"
 
 #: bio_gen.lua
-msgid "was persecuted by the intolerant"
-msgstr "fut persécuté(e) par les intolérants"
+msgid "until one day she snapped"
+msgstr "jusqu'à ce qu'un jour elle bascula"
 
 #: bio_gen.lua
-msgid "refused to conform"
-msgstr "refuser de se conformer aux attentes"
+msgid "until one day he couldn't take it anymore"
+msgstr "jusqu'à ce qu'un jour il n'en put plus"
 
 #: bio_gen.lua
-msgid "refused to hide anymore"
-msgstr "refusa de continuer à se cacher"
+msgid "until one day she couldn't take it anymore"
+msgstr "jusqu'à ce qu'un jour elle n'en put plus"
 
 #: bio_gen.lua
-msgid "chose to live differently"
-msgstr "décida de vivre différemment"
+msgid "until one day he decided love was dead"
+msgstr "jusqu'à ce qu'un jour il décida que l'amour était mort"
 
 #: bio_gen.lua
-msgid "saw things others did not see"
-msgstr "vit des choses que les autres ne virent pas"
+msgid "until one day she decided love was dead"
+msgstr "jusqu'à ce qu'un jour elle décida que l'amour était mort"
 
 #: bio_gen.lua
-msgid "decided not live that way anymore"
-msgstr "décida de ne plus vivre ainsi désormais"
+msgid "until one day he felt like the world didn't care"
+msgstr "jusqu'à ce qu'un jour il eut l'impression que le monde était trop indifférent"
 
 #: bio_gen.lua
-msgid "thought life needed shaking up"
-msgstr "pensa que sa vie avant besoin de changements"
+msgid "until one day she felt like the world didn't care"
+msgstr "jusqu'à ce qu'un jour elle eut l'impression que le monde était trop indifférent"
 
 #: bio_gen.lua
-msgid "made a few minor changes"
-msgstr "fit quelques petits changements"
+msgid "until one day he was disgusted by life"
+msgstr "jusqu'à ce qu'un jour il fut dégouté de la vie"
 
 #: bio_gen.lua
-msgid "had an epiphany"
-msgstr "eut une révélation"
+msgid "until one day she was disgusted by life"
+msgstr "jusqu'à ce qu'un jour elle fut dégoutée de la vie"
 
 #: bio_gen.lua
-msgid "took up a new hobby"
-msgstr "commença un nouveau loisir"
+msgid "until one day he became obsessed"
+msgstr "jusqu'à ce qu'un jour il devint obsessionnel"
 
 #: bio_gen.lua
-msgid "got in too deep"
-msgstr "mit son nez où il ne fallait pas"
+msgid "until one day she became obsessed"
+msgstr "jusqu'à ce qu'un jour elle devint obsessionnel"
 
 #: bio_gen.lua
-msgid "chose the wrong path"
-msgstr "choisit le mauvais chemin"
+msgid "until one day he stood up for the truth"
+msgstr "jusqu'à ce qu'un jour il se leva pour défendre la vérité"
 
 #: bio_gen.lua
-msgid "thought no one would notice"
-msgstr "crut que personne n'allait remarquer"
+msgid "until one day she stood up for the truth"
+msgstr "jusqu'à ce qu'un jour elle se leva pour défendre la vérité"
 
 #: bio_gen.lua
-msgid "got caught"
-msgstr "fût pris(e) la main dans le sac"
+msgid "until one day he spoke truth to power"
+msgstr "jusqu'à ce qu'un jour il dit la vérité au pouvoir"
 
 #: bio_gen.lua
-msgid "got snitched on"
-msgstr "fût dénoncé(e)"
+msgid "until one day she spoke truth to power"
+msgstr "jusqu'à ce qu'un jour elle dit la vérité au pouvoir"
 
 #: bio_gen.lua
-msgid "bungled a sure thing"
-msgstr "bâcla une tâche pourtant facile"
+msgid "until one day he took a stand"
+msgstr "jusqu'à ce qu'un jour il pris position"
 
 #: bio_gen.lua
-msgid "fell on hard times"
-msgstr "subit un revers de la vie"
+msgid "until one day she took a stand"
+msgstr "jusqu'à ce qu'un jour elle pris position"
 
 #: bio_gen.lua
-msgid "did what needed to be done"
-msgstr "fit ce qui devait être fait"
+msgid "until one day he picked a fight with the wrong people"
+msgstr "jusqu'à ce qu'un jour il décida de se battre contre la mauvaise personne"
 
 #: bio_gen.lua
-msgid "did what it took to feed the family"
-msgstr "fit ce qui devait être fait pour nourrir la famille"
+msgid "until one day she picked a fight with the wrong people"
+msgstr "jusqu'à ce qu'un jour elle décida de se battre contre la mauvaise personne"
 
 #: bio_gen.lua
-msgid "picked the losing side"
-msgstr "choisit le côté des perdants"
+msgid "until one day he raged against the machine"
+msgstr "jusqu'à ce qu'un jour il s'emporta contre la machine"
 
 #: bio_gen.lua
-msgid "took a chance to grab power"
-msgstr "saisit sa chance de prendre le pouvoir"
+msgid "until one day she raged against the machine"
+msgstr "jusqu'à ce qu'un jour elle s'emporta contre la machine"
 
 #: bio_gen.lua
-msgid "ended up on the wrong side of history"
-msgstr "finit du mauvais côté de l'histoire"
+msgid "until one day he fought for justice"
+msgstr "jusqu'à ce qu'un jour il se battit pour la justice"
 
 #: bio_gen.lua
-msgid "offended a powerful man"
-msgstr "offensa un homme puissant"
+msgid "until one day she fought for justice"
+msgstr "jusqu'à ce qu'un jour elle se battit pour la justice"
 
 #: bio_gen.lua
-msgid "offended a powerful woman"
-msgstr "offensa une femme puissante"
+msgid "until one day he put everything toward the cause"
+msgstr "jusqu'à ce qu'un jour il se dévoua entièrement à la cause"
 
 #: bio_gen.lua
-msgid "provoked the jealousy a rival"
-msgstr "provoqua la jalousie d'un rival"
+msgid "until one day she put everything toward the cause"
+msgstr "jusqu'à ce qu'un jour elle se dévoua entièrement à la cause"
 
 #: bio_gen.lua
-msgid "was just passing by, when"
-msgstr "soit en train de se balader, quand"
+msgid "until one day he rose up against the oppressor"
+msgstr "jusqu'à ce qu'un jour il se dressa contre l'oppression"
 
 #: bio_gen.lua
-msgid "had an accident"
-msgstr "eut un accident"
+msgid "until one day she rose up against the oppressor"
+msgstr "jusqu'à ce qu'un jour elle se dressa contre l'oppression"
 
 #: bio_gen.lua
-msgid "was mistaken for someone else"
-msgstr "fut pris(e) par erreur pour quelqu'un d'autre"
+msgid "until one day he was persecuted by the intolerant"
+msgstr "jusqu'à ce qu'un jour il fut persécuté par les intolérants"
 
 #: bio_gen.lua
-msgid "was imprisoned on false charges"
-msgstr "fut emprisonné(e) à tort"
+msgid "until one day she was persecuted by the intolerant"
+msgstr "jusqu'à ce qu'un jour elle fut persécutée par les intolérants"
 
 #: bio_gen.lua
-msgid "got caught up in someone else's mess"
-msgstr "se retrouva pris(e) dans les embrouilles de quelqu'un d'autre"
+msgid "until one day he refused to conform"
+msgstr "jusqu'à ce qu'un jour il refuser de se conformer aux attentes"
 
 #: bio_gen.lua
-msgid "witnessed what was supposed to be a secret"
-msgstr "fût témoin de quelque chose qui aurait dû rester secret"
+msgid "until one day she refused to conform"
+msgstr "jusqu'à ce qu'un jour elle refuser de se conformer aux attentes"
 
 #: bio_gen.lua
-msgid "made one bad decision"
-msgstr "prit une mauvaise décision"
+msgid "until one day he refused to hide anymore"
+msgstr "jusqu'à ce qu'un jour il refusa de continuer à se cacher"
 
 #: bio_gen.lua
-msgid "said one wrong thing"
-msgstr "dit une chose qu'il ne fallait pas"
+msgid "until one day she refused to hide anymore"
+msgstr "jusqu'à ce qu'un jour elle refusa de continuer à se cacher"
 
 #: bio_gen.lua
-msgid "gave in to temptation"
-msgstr "succomba à la tentation"
+msgid "until one day he chose to live differently"
+msgstr "jusqu'à ce qu'un jour il décida de vivre différemment"
 
 #: bio_gen.lua
-msgid "had a momentary lapse of judgement"
-msgstr "eut une défaillance temporaire de jugement"
+msgid "until one day she chose to live differently"
+msgstr "jusqu'à ce qu'un jour elle décida de vivre différemment"
 
 #: bio_gen.lua
-msgid "started something too big"
-msgstr "se lança de quelque chose de trop grand"
+msgid "until one day he saw things others did not see"
+msgstr "jusqu'à ce qu'un jour il vit des choses que les autres ne virent pas"
 
 #: bio_gen.lua
-msgid "lost control"
-msgstr "perdit le contrôle"
+msgid "until one day she saw things others did not see"
+msgstr "jusqu'à ce qu'un jour elle vit des choses que les autres ne virent pas"
 
 #: bio_gen.lua
-msgid "followed bad advice"
-msgstr "suivit un mauvais conseil"
+msgid "until one day he decided not live that way anymore"
+msgstr "jusqu'à ce qu'un jour il décida de ne plus vivre ainsi désormais"
 
 #: bio_gen.lua
-msgid "had too much to drink"
-msgstr "eut trop à boire"
+msgid "until one day she decided not live that way anymore"
+msgstr "jusqu'à ce qu'un jour elle décida de ne plus vivre ainsi désormais"
 
 #: bio_gen.lua
-msgid "learned the truth too late"
-msgstr "apprit une vérité trop tard"
+msgid "until one day he thought life needed shaking up"
+msgstr "jusqu'à ce qu'un jour il pensa que sa vie avant besoin de changements"
 
 #: bio_gen.lua
-msgid "committed a simple indiscretion"
-msgstr "commit une indiscrétion"
+msgid "until one day she thought life needed shaking up"
+msgstr "jusqu'à ce qu'un jour elle pensa que sa vie avant besoin de changements"
 
 #: bio_gen.lua
-msgid "had a great idea"
-msgstr "eut une idée géniale"
+msgid "until one day he made a few minor changes"
+msgstr "jusqu'à ce qu'un jour il fit quelques petits changements"
 
 #: bio_gen.lua
-msgid "misjudged the situation entirely"
-msgstr "fit une grave erreur de jugement"
+msgid "until one day she made a few minor changes"
+msgstr "jusqu'à ce qu'un jour elle fit quelques petits changements"
 
 #: bio_gen.lua
-msgid "fell in love"
-msgstr "tomba amoureux(se)"
+msgid "until one day he had an epiphany"
+msgstr "jusqu'à ce qu'un jour il eut une révélation"
 
 #: bio_gen.lua
-msgid "had an affair"
-msgstr "eut une liaison"
+msgid "until one day she had an epiphany"
+msgstr "jusqu'à ce qu'un jour elle eut une révélation"
 
 #: bio_gen.lua
-msgid "gave up everything for love"
-msgstr "abandonna tout par amour"
+msgid "until one day he took up a new hobby"
+msgstr "jusqu'à ce qu'un jour il commença un nouveau loisir"
 
 #: bio_gen.lua
-msgid "had a son"
-msgstr "eut un fils"
+msgid "until one day she took up a new hobby"
+msgstr "jusqu'à ce qu'un jour elle commença un nouveau loisir"
 
 #: bio_gen.lua
-msgid "had a daughter"
-msgstr "eut une fille"
+msgid "until one day he got in too deep"
+msgstr "jusqu'à ce qu'un jour il mit son nez où il ne fallait pas"
 
 #: bio_gen.lua
-msgid "discovered a long-lost relative"
-msgstr "découvrit un parent perdu de vue"
+msgid "until one day she got in too deep"
+msgstr "jusqu'à ce qu'un jour elle mit son nez où il ne fallait pas"
 
 #: bio_gen.lua
-msgid "got mixed up in a love triangle"
-msgstr "se perdit dans un triangle amoureux"
+msgid "until one day he chose the wrong path"
+msgstr "jusqu'à ce qu'un jour il choisit le mauvais chemin"
 
 #: bio_gen.lua
-msgid "got involved with a travelling magician"
-msgstr "fût impliqué(e) avec un magicien voyageur"
+msgid "until one day she chose the wrong path"
+msgstr "jusqu'à ce qu'un jour elle choisit le mauvais chemin"
 
 #: bio_gen.lua
-msgid "met a man with two heads"
-msgstr "rencontra un homme avec deux têtes"
+msgid "until one day he thought no one would notice"
+msgstr "jusqu'à ce qu'un jour il crut que personne n'allait remarquer"
 
 #: bio_gen.lua
-msgid "found a bird that could predict the future"
-msgstr "trouva un oiseau qui pouvait prédire l'avenir"
+msgid "until one day she thought no one would notice"
+msgstr "jusqu'à ce qu'un jour elle crut que personne n'allait remarquer"
 
 #: bio_gen.lua
-msgid "ate some odd beans"
-msgstr "mangea d'étrangers haricots"
+msgid "until one day he got caught"
+msgstr "jusqu'à ce qu'un jour il fût pris la main dans le sac"
 
 #: bio_gen.lua
-msgid "tried to learn the flute"
-msgstr "essaya d'apprendre la flûte"
+msgid "until one day she got caught"
+msgstr "jusqu'à ce qu'un jour elle fût prise la main dans le sac"
 
 #: bio_gen.lua
-msgid "was given a secret map"
-msgstr "reçût une carte secrète"
+msgid "until one day he got snitched on"
+msgstr "jusqu'à ce qu'un jour il fût dénoncé"
 
 #: bio_gen.lua
-msgid "discovered a secret chamber"
-msgstr "découvrit une chambre secrète"
+msgid "until one day she got snitched on"
+msgstr "jusqu'à ce qu'un jour elle fût dénoncée"
 
 #: bio_gen.lua
-msgid "saw a ghost"
-msgstr "vit un fantôme"
+msgid "until one day he bungled a sure thing"
+msgstr "jusqu'à ce qu'un jour il bâcla une tâche pourtant facile"
 
 #: bio_gen.lua
-msgid "received a vision from the other side"
-msgstr "eut une vision de l'autre côté"
+msgid "until one day she bungled a sure thing"
+msgstr "jusqu'à ce qu'un jour elle bâcla une tâche pourtant facile"
 
 #: bio_gen.lua
-msgid "had a dream that explained everything"
-msgstr "eut rêve qui expliquait tout"
+msgid "until one day he fell on hard times"
+msgstr "jusqu'à ce qu'un jour il subit un revers de la vie"
 
 #: bio_gen.lua
-msgid "built a perpetual-motion machine"
-msgstr "construisit une machine de mouvement perpétuel"
+msgid "until one day she fell on hard times"
+msgstr "jusqu'à ce qu'un jour elle subit un revers de la vie"
 
 #: bio_gen.lua
-msgid "learned the meaning of life"
-msgstr "découvrit le sens de la vie"
+msgid "until one day he did what needed to be done"
+msgstr "jusqu'à ce qu'un jour il fit ce qui devait être fait"
 
+#: bio_gen.lua
+msgid "until one day she did what needed to be done"
+msgstr "jusqu'à ce qu'un jour elle fit ce qui devait être fait"
+
+#: bio_gen.lua
+msgid "until one day he did what it took to feed the family"
+msgstr "jusqu'à ce qu'un jour il fit ce qui devait être fait pour nourrir la famille"
+
+#: bio_gen.lua
+msgid "until one day she did what it took to feed the family"
+msgstr "jusqu'à ce qu'un jour elle fit ce qui devait être fait pour nourrir la famille"
+
+#: bio_gen.lua
+msgid "until one day he picked the losing side"
+msgstr "jusqu'à ce qu'un jour il choisit le côté des perdants"
+
+#: bio_gen.lua
+msgid "until one day she picked the losing side"
+msgstr "jusqu'à ce qu'un jour elle choisit le côté des perdants"
+
+#: bio_gen.lua
+msgid "until one day he took a chance to grab power"
+msgstr "jusqu'à ce qu'un jour il saisit sa chance de prendre le pouvoir"
+
+#: bio_gen.lua
+msgid "until one day she took a chance to grab power"
+msgstr "jusqu'à ce qu'un jour elle saisit sa chance de prendre le pouvoir"
+
+#: bio_gen.lua
+msgid "until one day he ended up on the wrong side of history"
+msgstr "jusqu'à ce qu'un jour il finit du mauvais côté de l'histoire"
+
+#: bio_gen.lua
+msgid "until one day she ended up on the wrong side of history"
+msgstr "jusqu'à ce qu'un jour elle finit du mauvais côté de l'histoire"
+
+#: bio_gen.lua
+msgid "until one day he offended a powerful man"
+msgstr "jusqu'à ce qu'un jour il offensa un homme puissant"
+
+#: bio_gen.lua
+msgid "until one day she offended a powerful man"
+msgstr "jusqu'à ce qu'un jour elle offensa un homme puissant"
+
+#: bio_gen.lua
+msgid "until one day he offended a powerful woman"
+msgstr "jusqu'à ce qu'un jour il offensa une femme puissante"
+
+#: bio_gen.lua
+msgid "until one day she offended a powerful woman"
+msgstr "jusqu'à ce qu'un jour elle offensa une femme puissante"
+
+#: bio_gen.lua
+msgid "until one day he provoked the jealousy a rival"
+msgstr "jusqu'à ce qu'un jour il provoqua la jalousie d'un rival"
+
+#: bio_gen.lua
+msgid "until one day she provoked the jealousy a rival"
+msgstr "jusqu'à ce qu'un jour elle provoqua la jalousie d'un rival"
+
+#: bio_gen.lua
+msgid "until one day he was just passing by, when"
+msgstr "jusqu'à ce qu'un jour il soit en train de se balader, quand"
+
+#: bio_gen.lua
+msgid "until one day she was just passing by, when"
+msgstr "jusqu'à ce qu'un jour elle soit en train de se balader, quand"
+
+#: bio_gen.lua
+msgid "until one day he had an accident"
+msgstr "jusqu'à ce qu'un jour il eut un accident"
+
+#: bio_gen.lua
+msgid "until one day she had an accident"
+msgstr "jusqu'à ce qu'un jour elle eut un accident"
+
+#: bio_gen.lua
+msgid "until one day he was mistaken for someone else"
+msgstr "jusqu'à ce qu'un jour il fut pris par erreur pour quelqu'un d'autre"
+
+#: bio_gen.lua
+msgid "until one day she was mistaken for someone else"
+msgstr "jusqu'à ce qu'un jour elle fut prise par erreur pour quelqu'un d'autre"
+
+#: bio_gen.lua
+msgid "until one day he was imprisoned on false charges"
+msgstr "jusqu'à ce qu'un jour il fut emprisonné à tort"
+
+#: bio_gen.lua
+msgid "until one day she was imprisoned on false charges"
+msgstr "jusqu'à ce qu'un jour elle fut emprisonnée à tort"
+
+#: bio_gen.lua
+msgid "until one day he got caught up in someone else's mess"
+msgstr "jusqu'à ce qu'un jour il se retrouva pris dans les embrouilles de quelqu'un d'autre"
+
+#: bio_gen.lua
+msgid "until one day she got caught up in someone else's mess"
+msgstr "jusqu'à ce qu'un jour elle se retrouva prise dans les embrouilles de quelqu'un d'autre"
+
+#: bio_gen.lua
+msgid "until one day he witnessed what was supposed to be a secret"
+msgstr "jusqu'à ce qu'un jour il fût témoin de quelque chose qui aurait dû rester secret"
+
+#: bio_gen.lua
+msgid "until one day she witnessed what was supposed to be a secret"
+msgstr "jusqu'à ce qu'un jour elle fût témoin de quelque chose qui aurait dû rester secret"
+
+#: bio_gen.lua
+msgid "until one day he made one bad decision"
+msgstr "jusqu'à ce qu'un jour il prit une mauvaise décision"
+
+#: bio_gen.lua
+msgid "until one day she made one bad decision"
+msgstr "jusqu'à ce qu'un jour elle prit une mauvaise décision"
+
+#: bio_gen.lua
+msgid "until one day he said one wrong thing"
+msgstr "jusqu'à ce qu'un jour il dit une chose qu'il ne fallait pas"
+
+#: bio_gen.lua
+msgid "until one day she said one wrong thing"
+msgstr "jusqu'à ce qu'un jour elle dit une chose qu'il ne fallait pas"
+
+#: bio_gen.lua
+msgid "until one day he gave in to temptation"
+msgstr "jusqu'à ce qu'un jour il succomba à la tentation"
+
+#: bio_gen.lua
+msgid "until one day she gave in to temptation"
+msgstr "jusqu'à ce qu'un jour elle succomba à la tentation"
+
+#: bio_gen.lua
+msgid "until one day he had a momentary lapse of judgement"
+msgstr "jusqu'à ce qu'un jour il eut une défaillance temporaire de jugement"
+
+#: bio_gen.lua
+msgid "until one day she had a momentary lapse of judgement"
+msgstr "jusqu'à ce qu'un jour elle eut une défaillance temporaire de jugement"
+
+#: bio_gen.lua
+msgid "until one day he started something too big"
+msgstr "jusqu'à ce qu'un jour il se lança de quelque chose de trop grand"
+
+#: bio_gen.lua
+msgid "until one day she started something too big"
+msgstr "jusqu'à ce qu'un jour elle se lança de quelque chose de trop grand"
+
+#: bio_gen.lua
+msgid "until one day he lost control"
+msgstr "jusqu'à ce qu'un jour il perdit le contrôle"
+
+#: bio_gen.lua
+msgid "until one day she lost control"
+msgstr "jusqu'à ce qu'un jour elle perdit le contrôle"
+
+#: bio_gen.lua
+msgid "until one day he followed bad advice"
+msgstr "jusqu'à ce qu'un jour il suivit un mauvais conseil"
+
+#: bio_gen.lua
+msgid "until one day she followed bad advice"
+msgstr "jusqu'à ce qu'un jour elle suivit un mauvais conseil"
+
+#: bio_gen.lua
+msgid "until one day he had too much to drink"
+msgstr "jusqu'à ce qu'un jour il eut trop à boire"
+
+#: bio_gen.lua
+msgid "until one day she had too much to drink"
+msgstr "jusqu'à ce qu'un jour elle eut trop à boire"
+
+#: bio_gen.lua
+msgid "until one day he learned the truth too late"
+msgstr "jusqu'à ce qu'un jour il apprit une vérité trop tard"
+
+#: bio_gen.lua
+msgid "until one day she learned the truth too late"
+msgstr "jusqu'à ce qu'un jour elle apprit une vérité trop tard"
+
+#: bio_gen.lua
+msgid "until one day he committed a simple indiscretion"
+msgstr "jusqu'à ce qu'un jour il commit une indiscrétion"
+
+#: bio_gen.lua
+msgid "until one day she committed a simple indiscretion"
+msgstr "jusqu'à ce qu'un jour elle commit une indiscrétion"
+
+#: bio_gen.lua
+msgid "until one day he had a great idea"
+msgstr "jusqu'à ce qu'un jour il eut une idée géniale"
+
+#: bio_gen.lua
+msgid "until one day she had a great idea"
+msgstr "jusqu'à ce qu'un jour elle eut une idée géniale"
+
+#: bio_gen.lua
+msgid "until one day he misjudged the situation entirely"
+msgstr "jusqu'à ce qu'un jour il fit une grave erreur de jugement"
+
+#: bio_gen.lua
+msgid "until one day she misjudged the situation entirely"
+msgstr "jusqu'à ce qu'un jour elle fit une grave erreur de jugement"
+
+#: bio_gen.lua
+msgid "until one day he fell in love"
+msgstr "jusqu'à ce qu'un jour il tomba amoureux"
+
+#: bio_gen.lua
+msgid "until one day she fell in love"
+msgstr "jusqu'à ce qu'un jour elle tomba amoureuse"
+
+#: bio_gen.lua
+msgid "until one day he had an affair"
+msgstr "jusqu'à ce qu'un jour il eut une liaison"
+
+#: bio_gen.lua
+msgid "until one day she had an affair"
+msgstr "jusqu'à ce qu'un jour elle eut une liaison"
+
+#: bio_gen.lua
+msgid "until one day he gave up everything for love"
+msgstr "jusqu'à ce qu'un jour il abandonna tout par amour"
+
+#: bio_gen.lua
+msgid "until one day she gave up everything for love"
+msgstr "jusqu'à ce qu'un jour elle abandonna tout par amour"
+
+#: bio_gen.lua
+msgid "until one day he had a son"
+msgstr "jusqu'à ce qu'un jour il eut un fils"
+
+#: bio_gen.lua
+msgid "until one day she had a son"
+msgstr "jusqu'à ce qu'un jour elle eut un fils"
+
+#: bio_gen.lua
+msgid "until one day he had a daughter"
+msgstr "jusqu'à ce qu'un jour il eut une fille"
+
+#: bio_gen.lua
+msgid "until one day she had a daughter"
+msgstr "jusqu'à ce qu'un jour elle eut une fille"
+
+#: bio_gen.lua
+msgid "until one day he discovered a long-lost relative"
+msgstr "jusqu'à ce qu'un jour il découvrit un parent perdu de vue"
+
+#: bio_gen.lua
+msgid "until one day she discovered a long-lost relative"
+msgstr "jusqu'à ce qu'un jour elle découvrit un parent perdu de vue"
+
+#: bio_gen.lua
+msgid "until one day he got mixed up in a love triangle"
+msgstr "jusqu'à ce qu'un jour il se perdit dans un triangle amoureux"
+
+#: bio_gen.lua
+msgid "until one day she got mixed up in a love triangle"
+msgstr "jusqu'à ce qu'un jour elle se perdit dans un triangle amoureux"
+
+#: bio_gen.lua
+msgid "until one day he got involved with a travelling magician"
+msgstr "jusqu'à ce qu'un jour il fût impliqué avec un magicien voyageur"
+
+#: bio_gen.lua
+msgid "until one day she got involved with a travelling magician"
+msgstr "jusqu'à ce qu'un jour elle fût impliquée avec un magicien voyageur"
+
+#: bio_gen.lua
+msgid "until one day he met a man with two heads"
+msgstr "jusqu'à ce qu'un jour il rencontra un homme avec deux têtes"
+
+#: bio_gen.lua
+msgid "until one day she met a man with two heads"
+msgstr "jusqu'à ce qu'un jour elle rencontra un homme avec deux têtes"
+
+#: bio_gen.lua
+msgid "until one day he found a bird that could predict the future"
+msgstr "jusqu'à ce qu'un jour il trouva un oiseau qui pouvait prédire l'avenir"
+
+#: bio_gen.lua
+msgid "until one day she found a bird that could predict the future"
+msgstr "jusqu'à ce qu'un jour elle trouva un oiseau qui pouvait prédire l'avenir"
+
+#: bio_gen.lua
+msgid "until one day he ate some odd beans"
+msgstr "jusqu'à ce qu'un jour il mangea d'étrangers haricots"
+
+#: bio_gen.lua
+msgid "until one day she ate some odd beans"
+msgstr "jusqu'à ce qu'un jour elle mangea d'étrangers haricots"
+
+#: bio_gen.lua
+msgid "until one day he tried to learn the flute"
+msgstr "jusqu'à ce qu'un jour il essaya d'apprendre la flûte"
+
+#: bio_gen.lua
+msgid "until one day she tried to learn the flute"
+msgstr "jusqu'à ce qu'un jour elle essaya d'apprendre la flûte"
+
+#: bio_gen.lua
+msgid "until one day he was given a secret map"
+msgstr "jusqu'à ce qu'un jour il reçût une carte secrète"
+
+#: bio_gen.lua
+msgid "until one day she was given a secret map"
+msgstr "jusqu'à ce qu'un jour elle reçût une carte secrète"
+
+#: bio_gen.lua
+msgid "until one day he discovered a secret chamber"
+msgstr "jusqu'à ce qu'un jour il découvrit une chambre secrète"
+
+#: bio_gen.lua
+msgid "until one day she discovered a secret chamber"
+msgstr "jusqu'à ce qu'un jour elle découvrit une chambre secrète"
+
+#: bio_gen.lua
+msgid "until one day he saw a ghost"
+msgstr "jusqu'à ce qu'un jour il vit un fantôme"
+
+#: bio_gen.lua
+msgid "until one day she saw a ghost"
+msgstr "jusqu'à ce qu'un jour elle vit un fantôme"
+
+#: bio_gen.lua
+msgid "until one day he received a vision from the other side"
+msgstr "jusqu'à ce qu'un jour il eut une vision de l'autre côté"
+
+#: bio_gen.lua
+msgid "until one day she received a vision from the other side"
+msgstr "jusqu'à ce qu'un jour elle eut une vision de l'autre côté"
+
+#: bio_gen.lua
+msgid "until one day he had a dream that explained everything"
+msgstr "jusqu'à ce qu'un jour il eut rêve qui expliquait tout"
+
+#: bio_gen.lua
+msgid "until one day she had a dream that explained everything"
+msgstr "jusqu'à ce qu'un jour elle eut rêve qui expliquait tout"
+
+#: bio_gen.lua
+msgid "until one day he built a perpetual-motion machine"
+msgstr "jusqu'à ce qu'un jour il construisit une machine de mouvement perpétuel"
+
+#: bio_gen.lua
+msgid "until one day she built a perpetual-motion machine"
+msgstr "jusqu'à ce qu'un jour elle construisit une machine de mouvement perpétuel"
+
+#: bio_gen.lua
+msgid "until one day he learned the meaning of life"
+msgstr "jusqu'à ce qu'un jour il découvrit le sens de la vie"
+
+#: bio_gen.lua
+msgid "until one day she learned the meaning of life"
+msgstr "jusqu'à ce qu'un jour elle découvrit le sens de la vie"
+
+#. TR:
+#. @1 is an adjective (personality)
+#. @2 is a second adjective (personality)
+#. @3 is character's name
+#. @4 is an adjective related to life
+#. @5 is "until one day" + sentence.
+#. Ex:
+#. Gregarious and idealistic,
+#. Frark had lived an uneventful life,
+#. until one day she saw a fantastic opportunity....
 #: bio_gen.lua
 msgid ""
 "\n"
 " @1 and @2,\n"
 " @3 had lived @4 life,\n"
-" until one day @5 @6...."
+" @5...."
 msgstr ""
 "\n"
 " @1 et @2,\n"
 " @3 vivait @4,\n"
-" jusqu'à ce qu'un jour @5 @6...."
+" @5...."
 
 #: char_tab.lua
 msgid "Health Effects"
@@ -3641,6 +3999,12 @@ msgstr "Laisser tomber votre personnage actuel sans laisser de traces. Tout ce q
 #: restart.lua
 msgid "This command is an alias for /restart. See there for further information."
 msgstr "Cette commande est un alias pour /restart. Voir ici pour plus d'informations."
+
+#~ msgid "he"
+#~ msgstr "il"
+
+#~ msgid "she"
+#~ msgstr "elle"
 
 #~ msgid "He"
 #~ msgstr "Il"

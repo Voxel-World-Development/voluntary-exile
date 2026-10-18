@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 02:42+0200\n"
+"POT-Creation-Date: 2026-10-18 18:12+0200\n"
 "PO-Revision-Date: 2026-09-29 02:42+0200\n"
 "Last-Translator: lili36 <lili36@noreply.codeberg.org>\n"
 "Language-Team: \n"
@@ -11,14 +11,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-
-#: bio_gen.lua
-msgid "he"
-msgstr "он"
-
-#: bio_gen.lua
-msgid "she"
-msgstr "она"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1805,372 +1797,916 @@ msgid "a strange"
 msgstr "странную"
 
 #: bio_gen.lua
-msgid "made a bad bargain"
-msgstr "заключил плохую сделку"
+#, fuzzy
+msgid "until one day he made a bad bargain"
+msgstr "но однажды он заключил плохую сделку"
 
 #: bio_gen.lua
-msgid "made a deal with the wrong people"
-msgstr "заключил сделку не с теми людьми"
+#, fuzzy
+msgid "until one day she made a bad bargain"
+msgstr "но однажды она заключил плохую сделку"
 
 #: bio_gen.lua
-msgid "sold out and got swindled"
-msgstr "продался и был обманут"
+#, fuzzy
+msgid "until one day he made a deal with the wrong people"
+msgstr "но однажды он заключил сделку не с теми людьми"
 
 #: bio_gen.lua
-msgid "was made an offer too good to be true"
-msgstr "получил предложение, слишком хорошее, чтобы быть правдой"
+#, fuzzy
+msgid "until one day she made a deal with the wrong people"
+msgstr "но однажды она заключил сделку не с теми людьми"
 
 #: bio_gen.lua
-msgid "saw a fantastic opportunity"
-msgstr "увидел фантастическую возможность"
+#, fuzzy
+msgid "until one day he sold out and got swindled"
+msgstr "но однажды он продался и был обманут"
 
 #: bio_gen.lua
-msgid "took a gamble"
-msgstr "рискнул"
+#, fuzzy
+msgid "until one day she sold out and got swindled"
+msgstr "но однажды она продался и был обманут"
 
 #: bio_gen.lua
-msgid "found a new way to make a living"
-msgstr "нашел новый способ зарабатывать на жизнь"
+#, fuzzy
+msgid "until one day he was made an offer too good to be true"
+msgstr "но однажды он получил предложение, слишком хорошее, чтобы быть правдой"
 
 #: bio_gen.lua
-msgid "lost all hope"
-msgstr "потерял всякую надежду"
+#, fuzzy
+msgid "until one day she was made an offer too good to be true"
+msgstr "но однажды она получил предложение, слишком хорошее, чтобы быть правдой"
 
 #: bio_gen.lua
-msgid "fell into despair"
-msgstr "впал в отчаяние"
+#, fuzzy
+msgid "until one day he saw a fantastic opportunity"
+msgstr "но однажды он увидел фантастическую возможность"
 
 #: bio_gen.lua
-msgid "discovered a great passion"
-msgstr "открыл для себя великую страсть"
+#, fuzzy
+msgid "until one day she saw a fantastic opportunity"
+msgstr "но однажды она увидел фантастическую возможность"
 
 #: bio_gen.lua
-msgid "found a source of great joy"
-msgstr "нашел источник великой радости"
+#, fuzzy
+msgid "until one day he took a gamble"
+msgstr "но однажды он рискнул"
 
 #: bio_gen.lua
-msgid "was provoked to anger"
-msgstr "был спровоцирован на гнев"
+#, fuzzy
+msgid "until one day she took a gamble"
+msgstr "но однажды она рискнул"
 
 #: bio_gen.lua
-msgid "lashed out"
-msgstr "разозлился"
+#, fuzzy
+msgid "until one day he found a new way to make a living"
+msgstr "но однажды он нашел новый способ зарабатывать на жизнь"
 
 #: bio_gen.lua
-msgid "snapped"
-msgstr "сорвался"
+#, fuzzy
+msgid "until one day she found a new way to make a living"
+msgstr "но однажды она нашел новый способ зарабатывать на жизнь"
 
 #: bio_gen.lua
-msgid "couldn't take it anymore"
-msgstr "не мог больше терпеть"
+#, fuzzy
+msgid "until one day he lost all hope"
+msgstr "но однажды он потерял всякую надежду"
 
 #: bio_gen.lua
-msgid "decided love was dead"
-msgstr "решил, что любовь умерла"
+#, fuzzy
+msgid "until one day she lost all hope"
+msgstr "но однажды она потерял всякую надежду"
 
 #: bio_gen.lua
-msgid "felt like the world didn't care"
-msgstr "чувствовал, что миру все равно"
+#, fuzzy
+msgid "until one day he fell into despair"
+msgstr "но однажды он впал в отчаяние"
 
 #: bio_gen.lua
-msgid "was disgusted by life"
-msgstr "испытывал отвращение к жизни"
+#, fuzzy
+msgid "until one day she fell into despair"
+msgstr "но однажды она впал в отчаяние"
 
 #: bio_gen.lua
-msgid "became obsessed"
-msgstr "стал одержимым"
+#, fuzzy
+msgid "until one day he discovered a great passion"
+msgstr "но однажды он открыл для себя великую страсть"
 
 #: bio_gen.lua
-msgid "stood up for the truth"
-msgstr "отстаивал правду"
+#, fuzzy
+msgid "until one day she discovered a great passion"
+msgstr "но однажды она открыл для себя великую страсть"
 
 #: bio_gen.lua
-msgid "spoke truth to power"
-msgstr "говорил правду властям"
+#, fuzzy
+msgid "until one day he found a source of great joy"
+msgstr "но однажды он нашел источник великой радости"
 
 #: bio_gen.lua
-msgid "took a stand"
-msgstr "занял позицию"
+#, fuzzy
+msgid "until one day she found a source of great joy"
+msgstr "но однажды она нашел источник великой радости"
 
 #: bio_gen.lua
-msgid "picked a fight with the wrong people"
-msgstr "затеял драку не с теми людьми"
+#, fuzzy
+msgid "until one day he was provoked to anger"
+msgstr "но однажды он был спровоцирован на гнев"
 
 #: bio_gen.lua
-msgid "raged against the machine"
-msgstr "выступал против машины"
+#, fuzzy
+msgid "until one day she was provoked to anger"
+msgstr "но однажды она был спровоцирован на гнев"
 
 #: bio_gen.lua
-msgid "fought for justice"
-msgstr "боролся за справедливость"
+#, fuzzy
+msgid "until one day he lashed out"
+msgstr "но однажды он разозлился"
 
 #: bio_gen.lua
-msgid "put everything toward the cause"
-msgstr "вкладывал все силы в дело"
+#, fuzzy
+msgid "until one day she lashed out"
+msgstr "но однажды она разозлился"
 
 #: bio_gen.lua
-msgid "rose up against the oppressor"
-msgstr "восстал против угнетателя"
+msgid "until one day he snapped"
+msgstr "но однажды он "
 
 #: bio_gen.lua
-msgid "was persecuted by the intolerant"
-msgstr "подвергся преследованиям со стороны нетерпимых людей"
+#, fuzzy
+msgid "until one day she snapped"
+msgstr "но однажды она сорвался"
 
 #: bio_gen.lua
-msgid "refused to conform"
-msgstr "отказался соответствовать"
+#, fuzzy
+msgid "until one day he couldn't take it anymore"
+msgstr "но однажды он не мог больше терпеть"
 
 #: bio_gen.lua
-msgid "refused to hide anymore"
-msgstr "отказался скрываться"
+#, fuzzy
+msgid "until one day she couldn't take it anymore"
+msgstr "но однажды она не мог больше терпеть"
 
 #: bio_gen.lua
-msgid "chose to live differently"
-msgstr "решил жить по-другому"
+#, fuzzy
+msgid "until one day he decided love was dead"
+msgstr "но однажды он решил, что любовь умерла"
 
 #: bio_gen.lua
-msgid "saw things others did not see"
-msgstr "видел то, чего не видели другие"
+#, fuzzy
+msgid "until one day she decided love was dead"
+msgstr "но однажды она решил, что любовь умерла"
 
 #: bio_gen.lua
-msgid "decided not live that way anymore"
-msgstr "решил больше так не жить"
+#, fuzzy
+msgid "until one day he felt like the world didn't care"
+msgstr "но однажды он чувствовал, что миру все равно"
 
 #: bio_gen.lua
-msgid "thought life needed shaking up"
-msgstr "решил, что жизнь нуждается в переменах"
+#, fuzzy
+msgid "until one day she felt like the world didn't care"
+msgstr "но однажды она чувствовал, что миру все равно"
 
 #: bio_gen.lua
-msgid "made a few minor changes"
-msgstr "сделал несколько незначительных изменений"
+#, fuzzy
+msgid "until one day he was disgusted by life"
+msgstr "но однажды он испытывал отвращение к жизни"
 
 #: bio_gen.lua
-msgid "had an epiphany"
-msgstr "прозрел"
+#, fuzzy
+msgid "until one day she was disgusted by life"
+msgstr "но однажды она испытывал отвращение к жизни"
 
 #: bio_gen.lua
-msgid "took up a new hobby"
-msgstr "занялся новым хобби"
+#, fuzzy
+msgid "until one day he became obsessed"
+msgstr "но однажды он стал одержимым"
 
 #: bio_gen.lua
-msgid "got in too deep"
-msgstr "забрался слишком глубоко"
+#, fuzzy
+msgid "until one day she became obsessed"
+msgstr "но однажды она стал одержимым"
 
 #: bio_gen.lua
-msgid "chose the wrong path"
-msgstr "выбрал неправильный путь"
+#, fuzzy
+msgid "until one day he stood up for the truth"
+msgstr "но однажды он отстаивал правду"
 
 #: bio_gen.lua
-msgid "thought no one would notice"
-msgstr "думал, что никто не заметит."
+#, fuzzy
+msgid "until one day she stood up for the truth"
+msgstr "но однажды она отстаивал правду"
 
 #: bio_gen.lua
-msgid "got caught"
-msgstr "попался"
+#, fuzzy
+msgid "until one day he spoke truth to power"
+msgstr "но однажды он говорил правду властям"
 
 #: bio_gen.lua
-msgid "got snitched on"
-msgstr "настучал"
+#, fuzzy
+msgid "until one day she spoke truth to power"
+msgstr "но однажды она говорил правду властям"
 
 #: bio_gen.lua
-msgid "bungled a sure thing"
-msgstr "провалил дело"
+#, fuzzy
+msgid "until one day he took a stand"
+msgstr "но однажды он занял позицию"
 
 #: bio_gen.lua
-msgid "fell on hard times"
-msgstr "пережил трудные времена"
+#, fuzzy
+msgid "until one day she took a stand"
+msgstr "но однажды она занял позицию"
 
 #: bio_gen.lua
-msgid "did what needed to be done"
-msgstr "делал то, что нужно было делать"
+#, fuzzy
+msgid "until one day he picked a fight with the wrong people"
+msgstr "но однажды он затеял драку не с теми людьми"
 
 #: bio_gen.lua
-msgid "did what it took to feed the family"
-msgstr "делал все, чтобы прокормить семью"
+#, fuzzy
+msgid "until one day she picked a fight with the wrong people"
+msgstr "но однажды она затеял драку не с теми людьми"
 
 #: bio_gen.lua
-msgid "picked the losing side"
-msgstr "выбрал сторону проигравших"
+#, fuzzy
+msgid "until one day he raged against the machine"
+msgstr "но однажды он выступал против машины"
 
 #: bio_gen.lua
-msgid "took a chance to grab power"
-msgstr "воспользовался шансом захватить власть"
+#, fuzzy
+msgid "until one day she raged against the machine"
+msgstr "но однажды она выступал против машины"
 
 #: bio_gen.lua
-msgid "ended up on the wrong side of history"
-msgstr "оказался не на той стороне истории"
+#, fuzzy
+msgid "until one day he fought for justice"
+msgstr "но однажды он боролся за справедливость"
 
 #: bio_gen.lua
-msgid "offended a powerful man"
-msgstr "обидел влиятельного человека"
+#, fuzzy
+msgid "until one day she fought for justice"
+msgstr "но однажды она боролся за справедливость"
 
 #: bio_gen.lua
-msgid "offended a powerful woman"
-msgstr "обидел влиятельную женщину"
+#, fuzzy
+msgid "until one day he put everything toward the cause"
+msgstr "но однажды он вкладывал все силы в дело"
 
 #: bio_gen.lua
-msgid "provoked the jealousy a rival"
-msgstr "вызвал ревность соперника"
+#, fuzzy
+msgid "until one day she put everything toward the cause"
+msgstr "но однажды она вкладывал все силы в дело"
 
 #: bio_gen.lua
-msgid "was just passing by, when"
-msgstr "проходил мимо, когда"
+#, fuzzy
+msgid "until one day he rose up against the oppressor"
+msgstr "но однажды он восстал против угнетателя"
 
 #: bio_gen.lua
-msgid "had an accident"
-msgstr "попал в аварию"
+#, fuzzy
+msgid "until one day she rose up against the oppressor"
+msgstr "но однажды она восстал против угнетателя"
 
 #: bio_gen.lua
-msgid "was mistaken for someone else"
-msgstr "был принят за другого человека"
+#, fuzzy
+msgid "until one day he was persecuted by the intolerant"
+msgstr "но однажды он подвергся преследованиям со стороны нетерпимых людей"
 
 #: bio_gen.lua
-msgid "was imprisoned on false charges"
-msgstr "был заключен в тюрьму по ложному обвинению"
+#, fuzzy
+msgid "until one day she was persecuted by the intolerant"
+msgstr "но однажды она подвергся преследованиям со стороны нетерпимых людей"
 
 #: bio_gen.lua
-msgid "got caught up in someone else's mess"
-msgstr "оказался втянутым в чужие неприятности"
+#, fuzzy
+msgid "until one day he refused to conform"
+msgstr "но однажды он отказался соответствовать"
 
 #: bio_gen.lua
-msgid "witnessed what was supposed to be a secret"
-msgstr "стал свидетелем того, что должно было быть тайной"
+#, fuzzy
+msgid "until one day she refused to conform"
+msgstr "но однажды она отказался соответствовать"
 
 #: bio_gen.lua
-msgid "made one bad decision"
-msgstr "принял одно неверное решение"
+#, fuzzy
+msgid "until one day he refused to hide anymore"
+msgstr "но однажды он отказался скрываться"
 
 #: bio_gen.lua
-msgid "said one wrong thing"
-msgstr "сказал одну неправильную вещь"
+#, fuzzy
+msgid "until one day she refused to hide anymore"
+msgstr "но однажды она отказался скрываться"
 
 #: bio_gen.lua
-msgid "gave in to temptation"
-msgstr "поддался искушению"
+#, fuzzy
+msgid "until one day he chose to live differently"
+msgstr "но однажды он решил жить по-другому"
 
 #: bio_gen.lua
-msgid "had a momentary lapse of judgement"
-msgstr "допустил кратковременный промах в рассуждениях"
+#, fuzzy
+msgid "until one day she chose to live differently"
+msgstr "но однажды она решил жить по-другому"
 
 #: bio_gen.lua
-msgid "started something too big"
-msgstr "начал что-то слишком большое"
+#, fuzzy
+msgid "until one day he saw things others did not see"
+msgstr "но однажды он видел то, чего не видели другие"
 
 #: bio_gen.lua
-msgid "lost control"
-msgstr "потерял контроль"
+#, fuzzy
+msgid "until one day she saw things others did not see"
+msgstr "но однажды она видел то, чего не видели другие"
 
 #: bio_gen.lua
-msgid "followed bad advice"
-msgstr "последовал плохому совету"
+#, fuzzy
+msgid "until one day he decided not live that way anymore"
+msgstr "но однажды он решил больше так не жить"
 
 #: bio_gen.lua
-msgid "had too much to drink"
-msgstr "слишком много выпил"
+#, fuzzy
+msgid "until one day she decided not live that way anymore"
+msgstr "но однажды она решил больше так не жить"
 
 #: bio_gen.lua
-msgid "learned the truth too late"
-msgstr "слишком поздно узнал правду"
+#, fuzzy
+msgid "until one day he thought life needed shaking up"
+msgstr "но однажды он решил, что жизнь нуждается в переменах"
 
 #: bio_gen.lua
-msgid "committed a simple indiscretion"
-msgstr "совершил простую неосторожность"
+#, fuzzy
+msgid "until one day she thought life needed shaking up"
+msgstr "но однажды она решил, что жизнь нуждается в переменах"
 
 #: bio_gen.lua
-msgid "had a great idea"
-msgstr "задумал отличную идею"
+#, fuzzy
+msgid "until one day he made a few minor changes"
+msgstr "но однажды он сделал несколько незначительных изменений"
 
 #: bio_gen.lua
-msgid "misjudged the situation entirely"
-msgstr "совершенно неправильно оценил ситуацию"
+#, fuzzy
+msgid "until one day she made a few minor changes"
+msgstr "но однажды она сделал несколько незначительных изменений"
 
 #: bio_gen.lua
-msgid "fell in love"
-msgstr "влюбился"
+#, fuzzy
+msgid "until one day he had an epiphany"
+msgstr "но однажды он прозрел"
 
 #: bio_gen.lua
-msgid "had an affair"
-msgstr "завел роман"
+#, fuzzy
+msgid "until one day she had an epiphany"
+msgstr "но однажды она прозрел"
 
 #: bio_gen.lua
-msgid "gave up everything for love"
-msgstr "отказался от всего ради любви"
+#, fuzzy
+msgid "until one day he took up a new hobby"
+msgstr "но однажды он занялся новым хобби"
 
 #: bio_gen.lua
-msgid "had a son"
-msgstr "родила сына"
+#, fuzzy
+msgid "until one day she took up a new hobby"
+msgstr "но однажды она занялся новым хобби"
 
 #: bio_gen.lua
-msgid "had a daughter"
-msgstr "родила дочь"
+#, fuzzy
+msgid "until one day he got in too deep"
+msgstr "но однажды он забрался слишком глубоко"
 
 #: bio_gen.lua
-msgid "discovered a long-lost relative"
-msgstr "обнаружил давно потерянного родственника"
+#, fuzzy
+msgid "until one day she got in too deep"
+msgstr "но однажды она забрался слишком глубоко"
 
 #: bio_gen.lua
-msgid "got mixed up in a love triangle"
-msgstr "запутался в любовном треугольнике"
+#, fuzzy
+msgid "until one day he chose the wrong path"
+msgstr "но однажды он выбрал неправильный путь"
 
 #: bio_gen.lua
-msgid "got involved with a travelling magician"
-msgstr "связался со странствующим фокусником"
+#, fuzzy
+msgid "until one day she chose the wrong path"
+msgstr "но однажды она выбрал неправильный путь"
 
 #: bio_gen.lua
-msgid "met a man with two heads"
-msgstr "встретил человека с двумя головами"
+#, fuzzy
+msgid "until one day he thought no one would notice"
+msgstr "но однажды он думал, что никто не заметит."
 
 #: bio_gen.lua
-msgid "found a bird that could predict the future"
-msgstr "нашел птицу, которая могла предсказывать будущее"
+#, fuzzy
+msgid "until one day she thought no one would notice"
+msgstr "но однажды она думал, что никто не заметит."
 
 #: bio_gen.lua
-msgid "ate some odd beans"
-msgstr "съел несколько странных бобов"
+#, fuzzy
+msgid "until one day he got caught"
+msgstr "но однажды он попался"
 
 #: bio_gen.lua
-msgid "tried to learn the flute"
-msgstr "пытался научиться играть на флейте"
+#, fuzzy
+msgid "until one day she got caught"
+msgstr "но однажды она попался"
 
 #: bio_gen.lua
-msgid "was given a secret map"
-msgstr "получил секретную карту"
+#, fuzzy
+msgid "until one day he got snitched on"
+msgstr "но однажды он настучал"
 
 #: bio_gen.lua
-msgid "discovered a secret chamber"
-msgstr "обнаружил секретную камеру"
+#, fuzzy
+msgid "until one day she got snitched on"
+msgstr "но однажды она настучал"
 
 #: bio_gen.lua
-msgid "saw a ghost"
-msgstr "увидел призрака"
+#, fuzzy
+msgid "until one day he bungled a sure thing"
+msgstr "но однажды он провалил дело"
 
 #: bio_gen.lua
-msgid "received a vision from the other side"
-msgstr "получил видение с того света"
+#, fuzzy
+msgid "until one day she bungled a sure thing"
+msgstr "но однажды она провалил дело"
 
 #: bio_gen.lua
-msgid "had a dream that explained everything"
-msgstr "увидел сон, который все объяснил"
+#, fuzzy
+msgid "until one day he fell on hard times"
+msgstr "но однажды он пережил трудные времена"
 
 #: bio_gen.lua
-msgid "built a perpetual-motion machine"
-msgstr "построил вечный двигатель"
+#, fuzzy
+msgid "until one day she fell on hard times"
+msgstr "но однажды она пережил трудные времена"
 
 #: bio_gen.lua
-msgid "learned the meaning of life"
-msgstr "узнал смысл жизни"
+#, fuzzy
+msgid "until one day he did what needed to be done"
+msgstr "но однажды он делал то, что нужно было делать"
 
 #: bio_gen.lua
+#, fuzzy
+msgid "until one day she did what needed to be done"
+msgstr "но однажды она делал то, что нужно было делать"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he did what it took to feed the family"
+msgstr "но однажды он делал все, чтобы прокормить семью"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she did what it took to feed the family"
+msgstr "но однажды она делал все, чтобы прокормить семью"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he picked the losing side"
+msgstr "но однажды он выбрал сторону проигравших"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she picked the losing side"
+msgstr "но однажды она выбрал сторону проигравших"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he took a chance to grab power"
+msgstr "но однажды он воспользовался шансом захватить власть"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she took a chance to grab power"
+msgstr "но однажды она воспользовался шансом захватить власть"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he ended up on the wrong side of history"
+msgstr "но однажды он оказался не на той стороне истории"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she ended up on the wrong side of history"
+msgstr "но однажды она оказался не на той стороне истории"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he offended a powerful man"
+msgstr "но однажды он обидел влиятельного человека"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she offended a powerful man"
+msgstr "но однажды она обидел влиятельного человека"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he offended a powerful woman"
+msgstr "но однажды он обидел влиятельную женщину"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she offended a powerful woman"
+msgstr "но однажды она обидел влиятельную женщину"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he provoked the jealousy a rival"
+msgstr "но однажды он вызвал ревность соперника"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she provoked the jealousy a rival"
+msgstr "но однажды она вызвал ревность соперника"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he was just passing by, when"
+msgstr "но однажды он проходил мимо, когда"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she was just passing by, when"
+msgstr "но однажды она проходил мимо, когда"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he had an accident"
+msgstr "но однажды он попал в аварию"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she had an accident"
+msgstr "но однажды она попал в аварию"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he was mistaken for someone else"
+msgstr "но однажды он был принят за другого человека"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she was mistaken for someone else"
+msgstr "но однажды она был принят за другого человека"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he was imprisoned on false charges"
+msgstr "но однажды он был заключен в тюрьму по ложному обвинению"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she was imprisoned on false charges"
+msgstr "но однажды она был заключен в тюрьму по ложному обвинению"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he got caught up in someone else's mess"
+msgstr "но однажды он оказался втянутым в чужие неприятности"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she got caught up in someone else's mess"
+msgstr "но однажды она оказался втянутым в чужие неприятности"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he witnessed what was supposed to be a secret"
+msgstr "но однажды он стал свидетелем того, что должно было быть тайной"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she witnessed what was supposed to be a secret"
+msgstr "но однажды она стал свидетелем того, что должно было быть тайной"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he made one bad decision"
+msgstr "но однажды он принял одно неверное решение"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she made one bad decision"
+msgstr "но однажды она принял одно неверное решение"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he said one wrong thing"
+msgstr "но однажды он сказал одну неправильную вещь"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she said one wrong thing"
+msgstr "но однажды она сказал одну неправильную вещь"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he gave in to temptation"
+msgstr "но однажды он поддался искушению"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she gave in to temptation"
+msgstr "но однажды она поддался искушению"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he had a momentary lapse of judgement"
+msgstr "но однажды он допустил кратковременный промах в рассуждениях"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she had a momentary lapse of judgement"
+msgstr "но однажды она допустил кратковременный промах в рассуждениях"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he started something too big"
+msgstr "но однажды он начал что-то слишком большое"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she started something too big"
+msgstr "но однажды она начал что-то слишком большое"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he lost control"
+msgstr "но однажды он потерял контроль"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she lost control"
+msgstr "но однажды она потерял контроль"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he followed bad advice"
+msgstr "но однажды он последовал плохому совету"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she followed bad advice"
+msgstr "но однажды она последовал плохому совету"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he had too much to drink"
+msgstr "но однажды он слишком много выпил"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she had too much to drink"
+msgstr "но однажды она слишком много выпил"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he learned the truth too late"
+msgstr "но однажды он слишком поздно узнал правду"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she learned the truth too late"
+msgstr "но однажды она слишком поздно узнал правду"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he committed a simple indiscretion"
+msgstr "но однажды он совершил простую неосторожность"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she committed a simple indiscretion"
+msgstr "но однажды она совершил простую неосторожность"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he had a great idea"
+msgstr "но однажды он задумал отличную идею"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she had a great idea"
+msgstr "но однажды она задумал отличную идею"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he misjudged the situation entirely"
+msgstr "но однажды он совершенно неправильно оценил ситуацию"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she misjudged the situation entirely"
+msgstr "но однажды она совершенно неправильно оценил ситуацию"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he fell in love"
+msgstr "но однажды он влюбился"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she fell in love"
+msgstr "но однажды она влюбился"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he had an affair"
+msgstr "но однажды он завел роман"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she had an affair"
+msgstr "но однажды она завел роман"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he gave up everything for love"
+msgstr "но однажды он отказался от всего ради любви"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she gave up everything for love"
+msgstr "но однажды она отказался от всего ради любви"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he had a son"
+msgstr "но однажды он родила сына"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she had a son"
+msgstr "но однажды она родила сына"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he had a daughter"
+msgstr "но однажды он родила дочь"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she had a daughter"
+msgstr "но однажды она родила дочь"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he discovered a long-lost relative"
+msgstr "но однажды он обнаружил давно потерянного родственника"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she discovered a long-lost relative"
+msgstr "но однажды она обнаружил давно потерянного родственника"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he got mixed up in a love triangle"
+msgstr "но однажды он запутался в любовном треугольнике"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she got mixed up in a love triangle"
+msgstr "но однажды она запутался в любовном треугольнике"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he got involved with a travelling magician"
+msgstr "но однажды он связался со странствующим фокусником"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she got involved with a travelling magician"
+msgstr "но однажды она связался со странствующим фокусником"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he met a man with two heads"
+msgstr "но однажды он встретил человека с двумя головами"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she met a man with two heads"
+msgstr "но однажды она встретил человека с двумя головами"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he found a bird that could predict the future"
+msgstr "но однажды он нашел птицу, которая могла предсказывать будущее"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she found a bird that could predict the future"
+msgstr "но однажды она нашел птицу, которая могла предсказывать будущее"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he ate some odd beans"
+msgstr "но однажды он съел несколько странных бобов"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she ate some odd beans"
+msgstr "но однажды она съел несколько странных бобов"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he tried to learn the flute"
+msgstr "но однажды он пытался научиться играть на флейте"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she tried to learn the flute"
+msgstr "но однажды она пытался научиться играть на флейте"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he was given a secret map"
+msgstr "но однажды он получил секретную карту"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she was given a secret map"
+msgstr "но однажды она получил секретную карту"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he discovered a secret chamber"
+msgstr "но однажды он обнаружил секретную камеру"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she discovered a secret chamber"
+msgstr "но однажды она обнаружил секретную камеру"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he saw a ghost"
+msgstr "но однажды он увидел призрака"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she saw a ghost"
+msgstr "но однажды она увидел призрака"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he received a vision from the other side"
+msgstr "но однажды он получил видение с того света"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she received a vision from the other side"
+msgstr "но однажды она получил видение с того света"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he had a dream that explained everything"
+msgstr "но однажды он увидел сон, который все объяснил"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she had a dream that explained everything"
+msgstr "но однажды она увидел сон, который все объяснил"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he built a perpetual-motion machine"
+msgstr "но однажды он построил вечный двигатель"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she built a perpetual-motion machine"
+msgstr "но однажды она построил вечный двигатель"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day he learned the meaning of life"
+msgstr "но однажды он узнал смысл жизни"
+
+#: bio_gen.lua
+#, fuzzy
+msgid "until one day she learned the meaning of life"
+msgstr "но однажды она узнал смысл жизни"
+
+#. TR:
+#. @1 is an adjective (personality)
+#. @2 is a second adjective (personality)
+#. @3 is character's name
+#. @4 is an adjective related to life
+#. @5 is "until one day" + sentence.
+#. Ex:
+#. Gregarious and idealistic,
+#. Frark had lived an uneventful life,
+#. until one day she saw a fantastic opportunity....
+#: bio_gen.lua
+#, fuzzy
 msgid ""
 "\n"
 " @1 and @2,\n"
 " @3 had lived @4 life,\n"
-" until one day @5 @6...."
+" @5...."
 msgstr ""
 "\n"
 " @3 @5 человек @1 и @2,\n"
 " который прожил @4 жизнь,\n"
-" но однажды @6...."
+" @5...."
 
 #: char_tab.lua
 msgid "Health Effects"
@@ -3957,6 +4493,12 @@ msgstr "Откажитесь от своего текущего персонаж
 #: restart.lua
 msgid "This command is an alias for /restart. See there for further information."
 msgstr "Эта команда является псевдонимом команды /restart. Дополнительную информацию см. там."
+
+#~ msgid "he"
+#~ msgstr "он"
+
+#~ msgid "she"
+#~ msgstr "она"
 
 #~ msgid "He"
 #~ msgstr "Он"

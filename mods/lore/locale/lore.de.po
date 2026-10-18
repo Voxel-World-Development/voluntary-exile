@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 02:42+0200\n"
+"POT-Creation-Date: 2026-10-18 18:12+0200\n"
 "PO-Revision-Date: 2026-10-03 15:31+0200\n"
 "Last-Translator: Algor3 <Algor3@noreply.codeberg.org>\n"
 "Language-Team: \n"
@@ -12,14 +12,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.2.2\n"
-
-#: bio_gen.lua
-msgid "he"
-msgstr "er"
-
-#: bio_gen.lua
-msgid "she"
-msgstr "sie"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1574,372 +1566,738 @@ msgid "a strange"
 msgstr "ein seltsames"
 
 #: bio_gen.lua
-msgid "made a bad bargain"
-msgstr "einen schlechten Handel machte"
+msgid "until one day he made a bad bargain"
+msgstr "bis er eines Tages einen schlechten Handel machte"
 
 #: bio_gen.lua
-msgid "made a deal with the wrong people"
-msgstr "einen Handel mit den falschen Leuten machte"
+msgid "until one day she made a bad bargain"
+msgstr "bis sie eines Tages einen schlechten Handel machte"
 
 #: bio_gen.lua
-msgid "sold out and got swindled"
-msgstr "betrogen und verraten wurde"
+msgid "until one day he made a deal with the wrong people"
+msgstr "bis er eines Tages einen Handel mit den falschen Leuten machte"
 
 #: bio_gen.lua
-msgid "was made an offer too good to be true"
-msgstr "ein Angebot erhielt, das zu schön war, um wahr zu sein"
+msgid "until one day she made a deal with the wrong people"
+msgstr "bis sie eines Tages einen Handel mit den falschen Leuten machte"
 
 #: bio_gen.lua
-msgid "saw a fantastic opportunity"
-msgstr "eine fantastische Gelegenheit sah"
+msgid "until one day he sold out and got swindled"
+msgstr "bis er eines Tages betrogen und verraten wurde"
 
 #: bio_gen.lua
-msgid "took a gamble"
-msgstr "ein Risiko in Kauf nahm"
+msgid "until one day she sold out and got swindled"
+msgstr "bis sie eines Tages betrogen und verraten wurde"
 
 #: bio_gen.lua
-msgid "found a new way to make a living"
-msgstr "eine neue Art, das Leben zu beschreiten, fand"
+msgid "until one day he was made an offer too good to be true"
+msgstr "bis er eines Tages ein Angebot erhielt, das zu schön war, um wahr zu sein"
 
 #: bio_gen.lua
-msgid "lost all hope"
-msgstr "jede Hoffnung verlor"
+msgid "until one day she was made an offer too good to be true"
+msgstr "bis sie eines Tages ein Angebot erhielt, das zu schön war, um wahr zu sein"
 
 #: bio_gen.lua
-msgid "fell into despair"
-msgstr "der Verzweiflung zum Opfer fiel"
+msgid "until one day he saw a fantastic opportunity"
+msgstr "bis er eines Tages eine fantastische Gelegenheit sah"
 
 #: bio_gen.lua
-msgid "discovered a great passion"
-msgstr "eine große Passion fand"
+msgid "until one day she saw a fantastic opportunity"
+msgstr "bis sie eines Tages eine fantastische Gelegenheit sah"
 
 #: bio_gen.lua
-msgid "found a source of great joy"
-msgstr "eine Quelle großer Freude fand"
+msgid "until one day he took a gamble"
+msgstr "bis er eines Tages ein Risiko in Kauf nahm"
 
 #: bio_gen.lua
-msgid "was provoked to anger"
-msgstr "zur Wut provoziert wurde"
+msgid "until one day she took a gamble"
+msgstr "bis sie eines Tages ein Risiko in Kauf nahm"
 
 #: bio_gen.lua
-msgid "lashed out"
-msgstr "um sich schlug"
+msgid "until one day he found a new way to make a living"
+msgstr "bis er eines Tages eine neue Art, das Leben zu beschreiten, fand"
 
 #: bio_gen.lua
-msgid "snapped"
-msgstr "ausgerastet ist"
+msgid "until one day she found a new way to make a living"
+msgstr "bis sie eines Tages eine neue Art, das Leben zu beschreiten, fand"
 
 #: bio_gen.lua
-msgid "couldn't take it anymore"
-msgstr "es nicht mehr aushalten konnte"
+msgid "until one day he lost all hope"
+msgstr "bis er eines Tages jede Hoffnung verlor"
 
 #: bio_gen.lua
-msgid "decided love was dead"
-msgstr "sich entschied, dass die Liebe tot war"
+msgid "until one day she lost all hope"
+msgstr "bis sie eines Tages jede Hoffnung verlor"
 
 #: bio_gen.lua
-msgid "felt like the world didn't care"
-msgstr "sich fühlte, als würde es die Welt nicht scheren"
+msgid "until one day he fell into despair"
+msgstr "bis er eines Tages der Verzweiflung zum Opfer fiel"
 
 #: bio_gen.lua
-msgid "was disgusted by life"
-msgstr "dem Leben abtrünnig wurde"
+msgid "until one day she fell into despair"
+msgstr "bis sie eines Tages der Verzweiflung zum Opfer fiel"
 
 #: bio_gen.lua
-msgid "became obsessed"
-msgstr "obsessiv wurde"
+msgid "until one day he discovered a great passion"
+msgstr "bis er eines Tages eine große Passion fand"
 
 #: bio_gen.lua
-msgid "stood up for the truth"
-msgstr "für die Wahrheit aufstand"
+msgid "until one day she discovered a great passion"
+msgstr "bis sie eines Tages eine große Passion fand"
 
 #: bio_gen.lua
-msgid "spoke truth to power"
-msgstr "Wahrheit gegen die Macht sprach"
+msgid "until one day he found a source of great joy"
+msgstr "bis er eines Tages eine Quelle großer Freude fand"
 
 #: bio_gen.lua
-msgid "took a stand"
-msgstr "einen klaren Standpunkt bezog"
+msgid "until one day she found a source of great joy"
+msgstr "bis sie eines Tages eine Quelle großer Freude fand"
 
 #: bio_gen.lua
-msgid "picked a fight with the wrong people"
-msgstr "mit den falschen Leuten kämpfte"
+msgid "until one day he was provoked to anger"
+msgstr "bis er eines Tages zur Wut provoziert wurde"
 
 #: bio_gen.lua
-msgid "raged against the machine"
-msgstr "gegen die Maschine aufbegehrte"
+msgid "until one day she was provoked to anger"
+msgstr "bis sie eines Tages zur Wut provoziert wurde"
 
 #: bio_gen.lua
-msgid "fought for justice"
-msgstr "für Gerechtigkeit kämpfte"
+msgid "until one day he lashed out"
+msgstr "bis er eines Tages um sich schlug"
 
 #: bio_gen.lua
-msgid "put everything toward the cause"
-msgstr "alles für die Sache gab"
+msgid "until one day she lashed out"
+msgstr "bis sie eines Tages um sich schlug"
 
 #: bio_gen.lua
-msgid "rose up against the oppressor"
-msgstr "sich gegen den Unterdrücker auflehnte"
+msgid "until one day he snapped"
+msgstr "bis er eines Tages ausgerastet ist"
 
 #: bio_gen.lua
-msgid "was persecuted by the intolerant"
-msgstr "von den Intoleranten verurteilt wurde"
+msgid "until one day she snapped"
+msgstr "bis sie eines Tages ausgerastet ist"
 
 #: bio_gen.lua
-msgid "refused to conform"
-msgstr "es ablehnte, sich anzupassen"
+msgid "until one day he couldn't take it anymore"
+msgstr "bis er eines Tages es nicht mehr aushalten konnte"
 
 #: bio_gen.lua
-msgid "refused to hide anymore"
-msgstr "es ablehnte, sich weiter zu verstecken"
+msgid "until one day she couldn't take it anymore"
+msgstr "bis sie eines Tages es nicht mehr aushalten konnte"
 
 #: bio_gen.lua
-msgid "chose to live differently"
-msgstr "ein anderes Leben wählte"
+msgid "until one day he decided love was dead"
+msgstr "bis er eines Tages sich entschied, dass die Liebe tot war"
 
 #: bio_gen.lua
-msgid "saw things others did not see"
-msgstr "Dinge sah, die andere nicht sahen"
+msgid "until one day she decided love was dead"
+msgstr "bis sie eines Tages sich entschied, dass die Liebe tot war"
 
 #: bio_gen.lua
-msgid "decided not live that way anymore"
-msgstr "nicht mehr auf diese Art leben wollte"
+msgid "until one day he felt like the world didn't care"
+msgstr "bis er eines Tages sich fühlte, als würde es die Welt nicht scheren"
 
 #: bio_gen.lua
-msgid "thought life needed shaking up"
-msgstr "dachte, das Leben braucht etwas Würze"
+msgid "until one day she felt like the world didn't care"
+msgstr "bis sie eines Tages sich fühlte, als würde es die Welt nicht scheren"
 
 #: bio_gen.lua
-msgid "made a few minor changes"
-msgstr "ein paar kleine Anpassungen vorgenommen hat"
+msgid "until one day he was disgusted by life"
+msgstr "bis er eines Tages dem Leben abtrünnig wurde"
 
 #: bio_gen.lua
-msgid "had an epiphany"
-msgstr "eine Erleuchtung hatte"
+msgid "until one day she was disgusted by life"
+msgstr "bis sie eines Tages dem Leben abtrünnig wurde"
 
 #: bio_gen.lua
-msgid "took up a new hobby"
-msgstr "ein neues Hobby annahm"
+msgid "until one day he became obsessed"
+msgstr "bis er eines Tages obsessiv wurde"
 
 #: bio_gen.lua
-msgid "got in too deep"
-msgstr "zu tief in die Sache geraten ist"
+msgid "until one day she became obsessed"
+msgstr "bis sie eines Tages obsessiv wurde"
 
 #: bio_gen.lua
-msgid "chose the wrong path"
-msgstr "den falschen Weg wählte"
+msgid "until one day he stood up for the truth"
+msgstr "bis er eines Tages für die Wahrheit aufstand"
 
 #: bio_gen.lua
-msgid "thought no one would notice"
-msgstr "dachte, dass es niemand merken würde"
+msgid "until one day she stood up for the truth"
+msgstr "bis sie eines Tages für die Wahrheit aufstand"
 
 #: bio_gen.lua
-msgid "got caught"
-msgstr "erwischt wurde"
+msgid "until one day he spoke truth to power"
+msgstr "bis er eines Tages Wahrheit gegen die Macht sprach"
 
 #: bio_gen.lua
-msgid "got snitched on"
-msgstr "verpetzt wurde"
+msgid "until one day she spoke truth to power"
+msgstr "bis sie eines Tages Wahrheit gegen die Macht sprach"
 
 #: bio_gen.lua
-msgid "bungled a sure thing"
-msgstr "es wirklich vermasselt hat"
+msgid "until one day he took a stand"
+msgstr "bis er eines Tages einen klaren Standpunkt bezog"
 
 #: bio_gen.lua
-msgid "fell on hard times"
-msgstr "harten Zeiten zum Opfer fiel"
+msgid "until one day she took a stand"
+msgstr "bis sie eines Tages einen klaren Standpunkt bezog"
 
 #: bio_gen.lua
-msgid "did what needed to be done"
-msgstr "tat, was getan werden musste"
+msgid "until one day he picked a fight with the wrong people"
+msgstr "bis er eines Tages mit den falschen Leuten kämpfte"
 
 #: bio_gen.lua
-msgid "did what it took to feed the family"
-msgstr "tat, was getan werden musste, um die Familie zu ernähren"
+msgid "until one day she picked a fight with the wrong people"
+msgstr "bis sie eines Tages mit den falschen Leuten kämpfte"
 
 #: bio_gen.lua
-msgid "picked the losing side"
-msgstr "die Verliererseite wählte"
+msgid "until one day he raged against the machine"
+msgstr "bis er eines Tages gegen die Maschine aufbegehrte"
 
 #: bio_gen.lua
-msgid "took a chance to grab power"
-msgstr "die Gelegenheit packte, die Macht zu ergreifen"
+msgid "until one day she raged against the machine"
+msgstr "bis sie eines Tages gegen die Maschine aufbegehrte"
 
 #: bio_gen.lua
-msgid "ended up on the wrong side of history"
-msgstr "sich auf die falsche Seite der Geschichte begab"
+msgid "until one day he fought for justice"
+msgstr "bis er eines Tages für Gerechtigkeit kämpfte"
 
 #: bio_gen.lua
-msgid "offended a powerful man"
-msgstr "einen mächtigen Mann beleidigte"
+msgid "until one day she fought for justice"
+msgstr "bis sie eines Tages für Gerechtigkeit kämpfte"
 
 #: bio_gen.lua
-msgid "offended a powerful woman"
-msgstr "eine mächtige Frau beleidigte"
+msgid "until one day he put everything toward the cause"
+msgstr "bis er eines Tages alles für die Sache gab"
 
 #: bio_gen.lua
-msgid "provoked the jealousy a rival"
-msgstr "den Neid eines Rivalen provozierte"
+msgid "until one day she put everything toward the cause"
+msgstr "bis sie eines Tages alles für die Sache gab"
 
 #: bio_gen.lua
-msgid "was just passing by, when"
-msgstr "nur auf der Durchreise war, als"
+msgid "until one day he rose up against the oppressor"
+msgstr "bis er eines Tages sich gegen den Unterdrücker auflehnte"
 
 #: bio_gen.lua
-msgid "had an accident"
-msgstr "einen Unfall hatte"
+msgid "until one day she rose up against the oppressor"
+msgstr "bis sie eines Tages sich gegen den Unterdrücker auflehnte"
 
 #: bio_gen.lua
-msgid "was mistaken for someone else"
-msgstr "mit jemand anderen verwechselt wurde"
+msgid "until one day he was persecuted by the intolerant"
+msgstr "bis er eines Tages von den Intoleranten verurteilt wurde"
 
 #: bio_gen.lua
-msgid "was imprisoned on false charges"
-msgstr "aufgrund falscher Anschuldigungen eingesperrt wurde"
+msgid "until one day she was persecuted by the intolerant"
+msgstr "bis sie eines Tages von den Intoleranten verurteilt wurde"
 
 #: bio_gen.lua
-msgid "got caught up in someone else's mess"
-msgstr "in das Durcheinander eines Anderen geraten ist"
+msgid "until one day he refused to conform"
+msgstr "bis er eines Tages es ablehnte, sich anzupassen"
 
 #: bio_gen.lua
-msgid "witnessed what was supposed to be a secret"
-msgstr "Zeuge einer Sache wurde, die geheim bleiben sollte"
+msgid "until one day she refused to conform"
+msgstr "bis sie eines Tages es ablehnte, sich anzupassen"
 
 #: bio_gen.lua
-msgid "made one bad decision"
-msgstr "eine schlechte Entscheidung traf"
+msgid "until one day he refused to hide anymore"
+msgstr "bis er eines Tages es ablehnte, sich weiter zu verstecken"
 
 #: bio_gen.lua
-msgid "said one wrong thing"
-msgstr "eine falsche Sache sagte"
+msgid "until one day she refused to hide anymore"
+msgstr "bis sie eines Tages es ablehnte, sich weiter zu verstecken"
 
 #: bio_gen.lua
-msgid "gave in to temptation"
-msgstr "sich der Versuchung hingab"
+msgid "until one day he chose to live differently"
+msgstr "bis er eines Tages ein anderes Leben wählte"
 
 #: bio_gen.lua
-msgid "had a momentary lapse of judgement"
-msgstr "ein Fehlurteil fällte"
+msgid "until one day she chose to live differently"
+msgstr "bis sie eines Tages ein anderes Leben wählte"
 
 #: bio_gen.lua
-msgid "started something too big"
-msgstr "etwas zu Großes anfing"
+msgid "until one day he saw things others did not see"
+msgstr "bis er eines Tages Dinge sah, die andere nicht sahen"
 
 #: bio_gen.lua
-msgid "lost control"
-msgstr "die Kontrolle verlor"
+msgid "until one day she saw things others did not see"
+msgstr "bis sie eines Tages Dinge sah, die andere nicht sahen"
 
 #: bio_gen.lua
-msgid "followed bad advice"
-msgstr "schlechtem Rat folgte"
+msgid "until one day he decided not live that way anymore"
+msgstr "bis er eines Tages nicht mehr auf diese Art leben wollte"
 
 #: bio_gen.lua
-msgid "had too much to drink"
-msgstr "zu viel zu Trinken hatte"
+msgid "until one day she decided not live that way anymore"
+msgstr "bis sie eines Tages nicht mehr auf diese Art leben wollte"
 
 #: bio_gen.lua
-msgid "learned the truth too late"
-msgstr "die Wahrheit zu spät erfuhr"
+msgid "until one day he thought life needed shaking up"
+msgstr "bis er eines Tages dachte, das Leben braucht etwas Würze"
 
 #: bio_gen.lua
-msgid "committed a simple indiscretion"
-msgstr "einen einfachen Fehltritt gemacht hatte"
+msgid "until one day she thought life needed shaking up"
+msgstr "bis sie eines Tages dachte, das Leben braucht etwas Würze"
 
 #: bio_gen.lua
-msgid "had a great idea"
-msgstr "eine großartige Idee hatte"
+msgid "until one day he made a few minor changes"
+msgstr "bis er eines Tages ein paar kleine Anpassungen vorgenommen hat"
 
 #: bio_gen.lua
-msgid "misjudged the situation entirely"
-msgstr "die Situation falsch eingeschätzte"
+msgid "until one day she made a few minor changes"
+msgstr "bis sie eines Tages ein paar kleine Anpassungen vorgenommen hat"
 
 #: bio_gen.lua
-msgid "fell in love"
-msgstr "sich verliebte"
+msgid "until one day he had an epiphany"
+msgstr "bis er eines Tages eine Erleuchtung hatte"
 
 #: bio_gen.lua
-msgid "had an affair"
-msgstr "eine Affäre hatte"
+msgid "until one day she had an epiphany"
+msgstr "bis sie eines Tages eine Erleuchtung hatte"
 
 #: bio_gen.lua
-msgid "gave up everything for love"
-msgstr "für die Liebe alles aufgegeben hat"
+msgid "until one day he took up a new hobby"
+msgstr "bis er eines Tages ein neues Hobby annahm"
 
 #: bio_gen.lua
-msgid "had a son"
-msgstr "einen Sohn hatte"
+msgid "until one day she took up a new hobby"
+msgstr "bis sie eines Tages ein neues Hobby annahm"
 
 #: bio_gen.lua
-msgid "had a daughter"
-msgstr "eine Tochter hatte"
+msgid "until one day he got in too deep"
+msgstr "bis er eines Tages zu tief in die Sache geraten ist"
 
 #: bio_gen.lua
-msgid "discovered a long-lost relative"
-msgstr "einen lang verlorenen Verwandten fand"
+msgid "until one day she got in too deep"
+msgstr "bis sie eines Tages zu tief in die Sache geraten ist"
 
 #: bio_gen.lua
-msgid "got mixed up in a love triangle"
-msgstr "in eine Dreiecksbeziehung hineingeraten ist"
+msgid "until one day he chose the wrong path"
+msgstr "bis er eines Tages den falschen Weg wählte"
 
 #: bio_gen.lua
-msgid "got involved with a travelling magician"
-msgstr "sich auf einen reisenden Magier eingelassen hat"
+msgid "until one day she chose the wrong path"
+msgstr "bis sie eines Tages den falschen Weg wählte"
 
 #: bio_gen.lua
-msgid "met a man with two heads"
-msgstr "einen Mann mit zwei Köpfen traf"
+msgid "until one day he thought no one would notice"
+msgstr "bis er eines Tages dachte, dass es niemand merken würde"
 
 #: bio_gen.lua
-msgid "found a bird that could predict the future"
-msgstr "einen Vogel fand, der die Zukunft vorhersagen kann"
+msgid "until one day she thought no one would notice"
+msgstr "bis sie eines Tages dachte, dass es niemand merken würde"
 
 #: bio_gen.lua
-msgid "ate some odd beans"
-msgstr "ein paar seltsame Bohnen aß"
+msgid "until one day he got caught"
+msgstr "bis er eines Tages erwischt wurde"
 
 #: bio_gen.lua
-msgid "tried to learn the flute"
-msgstr "versuchte, Flöte zu lernen"
+msgid "until one day she got caught"
+msgstr "bis sie eines Tages erwischt wurde"
 
 #: bio_gen.lua
-msgid "was given a secret map"
-msgstr "eine geheime Karte erhielt"
+msgid "until one day he got snitched on"
+msgstr "bis er eines Tages verpetzt wurde"
 
 #: bio_gen.lua
-msgid "discovered a secret chamber"
-msgstr "eine Geheimkammer entdeckte"
+msgid "until one day she got snitched on"
+msgstr "bis sie eines Tages verpetzt wurde"
 
 #: bio_gen.lua
-msgid "saw a ghost"
-msgstr "einen Geist sah"
+msgid "until one day he bungled a sure thing"
+msgstr "bis er eines Tages es wirklich vermasselt hat"
 
 #: bio_gen.lua
-msgid "received a vision from the other side"
-msgstr "eine Vision von der anderen Seite empfing"
+msgid "until one day she bungled a sure thing"
+msgstr "bis sie eines Tages es wirklich vermasselt hat"
 
 #: bio_gen.lua
-msgid "had a dream that explained everything"
-msgstr "einen Traum hatte, der alles erklärte"
+msgid "until one day he fell on hard times"
+msgstr "bis er eines Tages harten Zeiten zum Opfer fiel"
 
 #: bio_gen.lua
-msgid "built a perpetual-motion machine"
-msgstr "ein Perpetuum mobile baute"
+msgid "until one day she fell on hard times"
+msgstr "bis sie eines Tages harten Zeiten zum Opfer fiel"
 
 #: bio_gen.lua
-msgid "learned the meaning of life"
-msgstr "den Sinn des Lebens lernte"
+msgid "until one day he did what needed to be done"
+msgstr "bis er eines Tages tat, was getan werden musste"
 
+#: bio_gen.lua
+msgid "until one day she did what needed to be done"
+msgstr "bis sie eines Tages tat, was getan werden musste"
+
+#: bio_gen.lua
+msgid "until one day he did what it took to feed the family"
+msgstr "bis er eines Tages tat, was getan werden musste, um die Familie zu ernähren"
+
+#: bio_gen.lua
+msgid "until one day she did what it took to feed the family"
+msgstr "bis sie eines Tages tat, was getan werden musste, um die Familie zu ernähren"
+
+#: bio_gen.lua
+msgid "until one day he picked the losing side"
+msgstr "bis er eines Tages die Verliererseite wählte"
+
+#: bio_gen.lua
+msgid "until one day she picked the losing side"
+msgstr "bis sie eines Tages die Verliererseite wählte"
+
+#: bio_gen.lua
+msgid "until one day he took a chance to grab power"
+msgstr "bis er eines Tages die Gelegenheit packte, die Macht zu ergreifen"
+
+#: bio_gen.lua
+msgid "until one day she took a chance to grab power"
+msgstr "bis sie eines Tages die Gelegenheit packte, die Macht zu ergreifen"
+
+#: bio_gen.lua
+msgid "until one day he ended up on the wrong side of history"
+msgstr "bis er eines Tages sich auf die falsche Seite der Geschichte begab"
+
+#: bio_gen.lua
+msgid "until one day she ended up on the wrong side of history"
+msgstr "bis sie eines Tages sich auf die falsche Seite der Geschichte begab"
+
+#: bio_gen.lua
+msgid "until one day he offended a powerful man"
+msgstr "bis er eines Tages einen mächtigen Mann beleidigte"
+
+#: bio_gen.lua
+msgid "until one day she offended a powerful man"
+msgstr "bis sie eines Tages einen mächtigen Mann beleidigte"
+
+#: bio_gen.lua
+msgid "until one day he offended a powerful woman"
+msgstr "bis er eines Tages eine mächtige Frau beleidigte"
+
+#: bio_gen.lua
+msgid "until one day she offended a powerful woman"
+msgstr "bis sie eines Tages eine mächtige Frau beleidigte"
+
+#: bio_gen.lua
+msgid "until one day he provoked the jealousy a rival"
+msgstr "bis er eines Tages den Neid eines Rivalen provozierte"
+
+#: bio_gen.lua
+msgid "until one day she provoked the jealousy a rival"
+msgstr "bis sie eines Tages den Neid eines Rivalen provozierte"
+
+#: bio_gen.lua
+msgid "until one day he was just passing by, when"
+msgstr "bis er eines Tages nur auf der Durchreise war, als"
+
+#: bio_gen.lua
+msgid "until one day she was just passing by, when"
+msgstr "bis sie eines Tages nur auf der Durchreise war, als"
+
+#: bio_gen.lua
+msgid "until one day he had an accident"
+msgstr "bis er eines Tages einen Unfall hatte"
+
+#: bio_gen.lua
+msgid "until one day she had an accident"
+msgstr "bis sie eines Tages einen Unfall hatte"
+
+#: bio_gen.lua
+msgid "until one day he was mistaken for someone else"
+msgstr "bis er eines Tages mit jemand anderen verwechselt wurde"
+
+#: bio_gen.lua
+msgid "until one day she was mistaken for someone else"
+msgstr "bis sie eines Tages mit jemand anderen verwechselt wurde"
+
+#: bio_gen.lua
+msgid "until one day he was imprisoned on false charges"
+msgstr "bis er eines Tages aufgrund falscher Anschuldigungen eingesperrt wurde"
+
+#: bio_gen.lua
+msgid "until one day she was imprisoned on false charges"
+msgstr "bis sie eines Tages aufgrund falscher Anschuldigungen eingesperrt wurde"
+
+#: bio_gen.lua
+msgid "until one day he got caught up in someone else's mess"
+msgstr "bis er eines Tages in das Durcheinander eines Anderen geraten ist"
+
+#: bio_gen.lua
+msgid "until one day she got caught up in someone else's mess"
+msgstr "bis sie eines Tages in das Durcheinander eines Anderen geraten ist"
+
+#: bio_gen.lua
+msgid "until one day he witnessed what was supposed to be a secret"
+msgstr "bis er eines Tages Zeuge einer Sache wurde, die geheim bleiben sollte"
+
+#: bio_gen.lua
+msgid "until one day she witnessed what was supposed to be a secret"
+msgstr "bis sie eines Tages Zeuge einer Sache wurde, die geheim bleiben sollte"
+
+#: bio_gen.lua
+msgid "until one day he made one bad decision"
+msgstr "bis er eines Tages eine schlechte Entscheidung traf"
+
+#: bio_gen.lua
+msgid "until one day she made one bad decision"
+msgstr "bis sie eines Tages eine schlechte Entscheidung traf"
+
+#: bio_gen.lua
+msgid "until one day he said one wrong thing"
+msgstr "bis er eines Tages eine falsche Sache sagte"
+
+#: bio_gen.lua
+msgid "until one day she said one wrong thing"
+msgstr "bis sie eines Tages eine falsche Sache sagte"
+
+#: bio_gen.lua
+msgid "until one day he gave in to temptation"
+msgstr "bis er eines Tages sich der Versuchung hingab"
+
+#: bio_gen.lua
+msgid "until one day she gave in to temptation"
+msgstr "bis sie eines Tages sich der Versuchung hingab"
+
+#: bio_gen.lua
+msgid "until one day he had a momentary lapse of judgement"
+msgstr "bis er eines Tages ein Fehlurteil fällte"
+
+#: bio_gen.lua
+msgid "until one day she had a momentary lapse of judgement"
+msgstr "bis sie eines Tages ein Fehlurteil fällte"
+
+#: bio_gen.lua
+msgid "until one day he started something too big"
+msgstr "bis er eines Tages etwas zu Großes anfing"
+
+#: bio_gen.lua
+msgid "until one day she started something too big"
+msgstr "bis sie eines Tages etwas zu Großes anfing"
+
+#: bio_gen.lua
+msgid "until one day he lost control"
+msgstr "bis er eines Tages die Kontrolle verlor"
+
+#: bio_gen.lua
+msgid "until one day she lost control"
+msgstr "bis sie eines Tages die Kontrolle verlor"
+
+#: bio_gen.lua
+msgid "until one day he followed bad advice"
+msgstr "bis er eines Tages schlechtem Rat folgte"
+
+#: bio_gen.lua
+msgid "until one day she followed bad advice"
+msgstr "bis sie eines Tages schlechtem Rat folgte"
+
+#: bio_gen.lua
+msgid "until one day he had too much to drink"
+msgstr "bis er eines Tages zu viel zu Trinken hatte"
+
+#: bio_gen.lua
+msgid "until one day she had too much to drink"
+msgstr "bis sie eines Tages zu viel zu Trinken hatte"
+
+#: bio_gen.lua
+msgid "until one day he learned the truth too late"
+msgstr "bis er eines Tages die Wahrheit zu spät erfuhr"
+
+#: bio_gen.lua
+msgid "until one day she learned the truth too late"
+msgstr "bis sie eines Tages die Wahrheit zu spät erfuhr"
+
+#: bio_gen.lua
+msgid "until one day he committed a simple indiscretion"
+msgstr "bis er eines Tages einen einfachen Fehltritt gemacht hatte"
+
+#: bio_gen.lua
+msgid "until one day she committed a simple indiscretion"
+msgstr "bis sie eines Tages einen einfachen Fehltritt gemacht hatte"
+
+#: bio_gen.lua
+msgid "until one day he had a great idea"
+msgstr "bis er eines Tages eine großartige Idee hatte"
+
+#: bio_gen.lua
+msgid "until one day she had a great idea"
+msgstr "bis sie eines Tages eine großartige Idee hatte"
+
+#: bio_gen.lua
+msgid "until one day he misjudged the situation entirely"
+msgstr "bis er eines Tages die Situation falsch eingeschätzte"
+
+#: bio_gen.lua
+msgid "until one day she misjudged the situation entirely"
+msgstr "bis sie eines Tages die Situation falsch eingeschätzte"
+
+#: bio_gen.lua
+msgid "until one day he fell in love"
+msgstr "bis er eines Tages sich verliebte"
+
+#: bio_gen.lua
+msgid "until one day she fell in love"
+msgstr "bis sie eines Tages sich verliebte"
+
+#: bio_gen.lua
+msgid "until one day he had an affair"
+msgstr "bis er eines Tages eine Affäre hatte"
+
+#: bio_gen.lua
+msgid "until one day she had an affair"
+msgstr "bis sie eines Tages eine Affäre hatte"
+
+#: bio_gen.lua
+msgid "until one day he gave up everything for love"
+msgstr "bis er eines Tages für die Liebe alles aufgegeben hat"
+
+#: bio_gen.lua
+msgid "until one day she gave up everything for love"
+msgstr "bis sie eines Tages für die Liebe alles aufgegeben hat"
+
+#: bio_gen.lua
+msgid "until one day he had a son"
+msgstr "bis er eines Tages einen Sohn hatte"
+
+#: bio_gen.lua
+msgid "until one day she had a son"
+msgstr "bis sie eines Tages einen Sohn hatte"
+
+#: bio_gen.lua
+msgid "until one day he had a daughter"
+msgstr "bis er eines Tages eine Tochter hatte"
+
+#: bio_gen.lua
+msgid "until one day she had a daughter"
+msgstr "bis sie eines Tages eine Tochter hatte"
+
+#: bio_gen.lua
+msgid "until one day he discovered a long-lost relative"
+msgstr "bis er eines Tages einen lang verlorenen Verwandten fand"
+
+#: bio_gen.lua
+msgid "until one day she discovered a long-lost relative"
+msgstr "bis sie eines Tages einen lang verlorenen Verwandten fand"
+
+#: bio_gen.lua
+msgid "until one day he got mixed up in a love triangle"
+msgstr "bis er eines Tages in eine Dreiecksbeziehung hineingeraten ist"
+
+#: bio_gen.lua
+msgid "until one day she got mixed up in a love triangle"
+msgstr "bis sie eines Tages in eine Dreiecksbeziehung hineingeraten ist"
+
+#: bio_gen.lua
+msgid "until one day he got involved with a travelling magician"
+msgstr "bis er eines Tages sich auf einen reisenden Magier eingelassen hat"
+
+#: bio_gen.lua
+msgid "until one day she got involved with a travelling magician"
+msgstr "bis sie eines Tages sich auf einen reisenden Magier eingelassen hat"
+
+#: bio_gen.lua
+msgid "until one day he met a man with two heads"
+msgstr "bis er eines Tages einen Mann mit zwei Köpfen traf"
+
+#: bio_gen.lua
+msgid "until one day she met a man with two heads"
+msgstr "bis sie eines Tages einen Mann mit zwei Köpfen traf"
+
+#: bio_gen.lua
+msgid "until one day he found a bird that could predict the future"
+msgstr "bis er eines Tages einen Vogel fand, der die Zukunft vorhersagen kann"
+
+#: bio_gen.lua
+msgid "until one day she found a bird that could predict the future"
+msgstr "bis sie eines Tages einen Vogel fand, der die Zukunft vorhersagen kann"
+
+#: bio_gen.lua
+msgid "until one day he ate some odd beans"
+msgstr "bis er eines Tages ein paar seltsame Bohnen aß"
+
+#: bio_gen.lua
+msgid "until one day she ate some odd beans"
+msgstr "bis sie eines Tages ein paar seltsame Bohnen aß"
+
+#: bio_gen.lua
+msgid "until one day he tried to learn the flute"
+msgstr "bis er eines Tages versuchte, Flöte zu lernen"
+
+#: bio_gen.lua
+msgid "until one day she tried to learn the flute"
+msgstr "bis sie eines Tages versuchte, Flöte zu lernen"
+
+#: bio_gen.lua
+msgid "until one day he was given a secret map"
+msgstr "bis er eines Tages eine geheime Karte erhielt"
+
+#: bio_gen.lua
+msgid "until one day she was given a secret map"
+msgstr "bis sie eines Tages eine geheime Karte erhielt"
+
+#: bio_gen.lua
+msgid "until one day he discovered a secret chamber"
+msgstr "bis er eines Tages eine Geheimkammer entdeckte"
+
+#: bio_gen.lua
+msgid "until one day she discovered a secret chamber"
+msgstr "bis sie eines Tages eine Geheimkammer entdeckte"
+
+#: bio_gen.lua
+msgid "until one day he saw a ghost"
+msgstr "bis er eines Tages einen Geist sah"
+
+#: bio_gen.lua
+msgid "until one day she saw a ghost"
+msgstr "bis sie eines Tages einen Geist sah"
+
+#: bio_gen.lua
+msgid "until one day he received a vision from the other side"
+msgstr "bis er eines Tages eine Vision von der anderen Seite empfing"
+
+#: bio_gen.lua
+msgid "until one day she received a vision from the other side"
+msgstr "bis sie eines Tages eine Vision von der anderen Seite empfing"
+
+#: bio_gen.lua
+msgid "until one day he had a dream that explained everything"
+msgstr "bis er eines Tages einen Traum hatte, der alles erklärte"
+
+#: bio_gen.lua
+msgid "until one day she had a dream that explained everything"
+msgstr "bis sie eines Tages einen Traum hatte, der alles erklärte"
+
+#: bio_gen.lua
+msgid "until one day he built a perpetual-motion machine"
+msgstr "bis er eines Tages ein Perpetuum mobile baute"
+
+#: bio_gen.lua
+msgid "until one day she built a perpetual-motion machine"
+msgstr "bis sie eines Tages ein Perpetuum mobile baute"
+
+#: bio_gen.lua
+msgid "until one day he learned the meaning of life"
+msgstr "bis er eines Tages den Sinn des Lebens lernte"
+
+#: bio_gen.lua
+msgid "until one day she learned the meaning of life"
+msgstr "bis sie eines Tages den Sinn des Lebens lernte"
+
+#. TR:
+#. @1 is an adjective (personality)
+#. @2 is a second adjective (personality)
+#. @3 is character's name
+#. @4 is an adjective related to life
+#. @5 is "until one day" + sentence.
+#. Ex:
+#. Gregarious and idealistic,
+#. Frark had lived an uneventful life,
+#. until one day she saw a fantastic opportunity....
 #: bio_gen.lua
 msgid ""
 "\n"
 " @1 and @2,\n"
 " @3 had lived @4 life,\n"
-" until one day @5 @6...."
+" @5...."
 msgstr ""
 "\n"
 " @1 und @2,\n"
 " hat @3 @4 Leben gelebt,\n"
-" bis @5 eines Tages @6 …"
+" @5 …"
 
 #: char_tab.lua
 msgid "Health Effects"
@@ -3646,6 +4004,12 @@ msgstr "Ihren Spielercharakter aufgeben, ohne eine Spur zu hinterlassen. Alles, 
 #: restart.lua
 msgid "This command is an alias for /restart. See there for further information."
 msgstr "Dieser Befehl ist ein Alias für /restart. Siehe dort für weitere Informationen."
+
+#~ msgid "he"
+#~ msgstr "er"
+
+#~ msgid "she"
+#~ msgstr "sie"
 
 #~ msgid "He"
 #~ msgstr "Er"

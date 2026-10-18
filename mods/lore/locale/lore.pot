@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 02:42+0200\n"
+"POT-Creation-Date: 2026-10-18 18:12+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,14 +16,6 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: bio_gen.lua
-msgid "he"
-msgstr ""
-
-#: bio_gen.lua
-msgid "she"
-msgstr ""
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1578,367 +1570,733 @@ msgid "a strange"
 msgstr ""
 
 #: bio_gen.lua
-msgid "made a bad bargain"
+msgid "until one day he made a bad bargain"
 msgstr ""
 
 #: bio_gen.lua
-msgid "made a deal with the wrong people"
+msgid "until one day she made a bad bargain"
 msgstr ""
 
 #: bio_gen.lua
-msgid "sold out and got swindled"
+msgid "until one day he made a deal with the wrong people"
 msgstr ""
 
 #: bio_gen.lua
-msgid "was made an offer too good to be true"
+msgid "until one day she made a deal with the wrong people"
 msgstr ""
 
 #: bio_gen.lua
-msgid "saw a fantastic opportunity"
+msgid "until one day he sold out and got swindled"
 msgstr ""
 
 #: bio_gen.lua
-msgid "took a gamble"
+msgid "until one day she sold out and got swindled"
 msgstr ""
 
 #: bio_gen.lua
-msgid "found a new way to make a living"
+msgid "until one day he was made an offer too good to be true"
 msgstr ""
 
 #: bio_gen.lua
-msgid "lost all hope"
+msgid "until one day she was made an offer too good to be true"
 msgstr ""
 
 #: bio_gen.lua
-msgid "fell into despair"
+msgid "until one day he saw a fantastic opportunity"
 msgstr ""
 
 #: bio_gen.lua
-msgid "discovered a great passion"
+msgid "until one day she saw a fantastic opportunity"
 msgstr ""
 
 #: bio_gen.lua
-msgid "found a source of great joy"
+msgid "until one day he took a gamble"
 msgstr ""
 
 #: bio_gen.lua
-msgid "was provoked to anger"
+msgid "until one day she took a gamble"
 msgstr ""
 
 #: bio_gen.lua
-msgid "lashed out"
+msgid "until one day he found a new way to make a living"
 msgstr ""
 
 #: bio_gen.lua
-msgid "snapped"
+msgid "until one day she found a new way to make a living"
 msgstr ""
 
 #: bio_gen.lua
-msgid "couldn't take it anymore"
+msgid "until one day he lost all hope"
 msgstr ""
 
 #: bio_gen.lua
-msgid "decided love was dead"
+msgid "until one day she lost all hope"
 msgstr ""
 
 #: bio_gen.lua
-msgid "felt like the world didn't care"
+msgid "until one day he fell into despair"
 msgstr ""
 
 #: bio_gen.lua
-msgid "was disgusted by life"
+msgid "until one day she fell into despair"
 msgstr ""
 
 #: bio_gen.lua
-msgid "became obsessed"
+msgid "until one day he discovered a great passion"
 msgstr ""
 
 #: bio_gen.lua
-msgid "stood up for the truth"
+msgid "until one day she discovered a great passion"
 msgstr ""
 
 #: bio_gen.lua
-msgid "spoke truth to power"
+msgid "until one day he found a source of great joy"
 msgstr ""
 
 #: bio_gen.lua
-msgid "took a stand"
+msgid "until one day she found a source of great joy"
 msgstr ""
 
 #: bio_gen.lua
-msgid "picked a fight with the wrong people"
+msgid "until one day he was provoked to anger"
 msgstr ""
 
 #: bio_gen.lua
-msgid "raged against the machine"
+msgid "until one day she was provoked to anger"
 msgstr ""
 
 #: bio_gen.lua
-msgid "fought for justice"
+msgid "until one day he lashed out"
 msgstr ""
 
 #: bio_gen.lua
-msgid "put everything toward the cause"
+msgid "until one day she lashed out"
 msgstr ""
 
 #: bio_gen.lua
-msgid "rose up against the oppressor"
+msgid "until one day he snapped"
 msgstr ""
 
 #: bio_gen.lua
-msgid "was persecuted by the intolerant"
+msgid "until one day she snapped"
 msgstr ""
 
 #: bio_gen.lua
-msgid "refused to conform"
+msgid "until one day he couldn't take it anymore"
 msgstr ""
 
 #: bio_gen.lua
-msgid "refused to hide anymore"
+msgid "until one day she couldn't take it anymore"
 msgstr ""
 
 #: bio_gen.lua
-msgid "chose to live differently"
+msgid "until one day he decided love was dead"
 msgstr ""
 
 #: bio_gen.lua
-msgid "saw things others did not see"
+msgid "until one day she decided love was dead"
 msgstr ""
 
 #: bio_gen.lua
-msgid "decided not live that way anymore"
+msgid "until one day he felt like the world didn't care"
 msgstr ""
 
 #: bio_gen.lua
-msgid "thought life needed shaking up"
+msgid "until one day she felt like the world didn't care"
 msgstr ""
 
 #: bio_gen.lua
-msgid "made a few minor changes"
+msgid "until one day he was disgusted by life"
 msgstr ""
 
 #: bio_gen.lua
-msgid "had an epiphany"
+msgid "until one day she was disgusted by life"
 msgstr ""
 
 #: bio_gen.lua
-msgid "took up a new hobby"
+msgid "until one day he became obsessed"
 msgstr ""
 
 #: bio_gen.lua
-msgid "got in too deep"
+msgid "until one day she became obsessed"
 msgstr ""
 
 #: bio_gen.lua
-msgid "chose the wrong path"
+msgid "until one day he stood up for the truth"
 msgstr ""
 
 #: bio_gen.lua
-msgid "thought no one would notice"
+msgid "until one day she stood up for the truth"
 msgstr ""
 
 #: bio_gen.lua
-msgid "got caught"
+msgid "until one day he spoke truth to power"
 msgstr ""
 
 #: bio_gen.lua
-msgid "got snitched on"
+msgid "until one day she spoke truth to power"
 msgstr ""
 
 #: bio_gen.lua
-msgid "bungled a sure thing"
+msgid "until one day he took a stand"
 msgstr ""
 
 #: bio_gen.lua
-msgid "fell on hard times"
+msgid "until one day she took a stand"
 msgstr ""
 
 #: bio_gen.lua
-msgid "did what needed to be done"
+msgid "until one day he picked a fight with the wrong people"
 msgstr ""
 
 #: bio_gen.lua
-msgid "did what it took to feed the family"
+msgid "until one day she picked a fight with the wrong people"
 msgstr ""
 
 #: bio_gen.lua
-msgid "picked the losing side"
+msgid "until one day he raged against the machine"
 msgstr ""
 
 #: bio_gen.lua
-msgid "took a chance to grab power"
+msgid "until one day she raged against the machine"
 msgstr ""
 
 #: bio_gen.lua
-msgid "ended up on the wrong side of history"
+msgid "until one day he fought for justice"
 msgstr ""
 
 #: bio_gen.lua
-msgid "offended a powerful man"
+msgid "until one day she fought for justice"
 msgstr ""
 
 #: bio_gen.lua
-msgid "offended a powerful woman"
+msgid "until one day he put everything toward the cause"
 msgstr ""
 
 #: bio_gen.lua
-msgid "provoked the jealousy a rival"
+msgid "until one day she put everything toward the cause"
 msgstr ""
 
 #: bio_gen.lua
-msgid "was just passing by, when"
+msgid "until one day he rose up against the oppressor"
 msgstr ""
 
 #: bio_gen.lua
-msgid "had an accident"
+msgid "until one day she rose up against the oppressor"
 msgstr ""
 
 #: bio_gen.lua
-msgid "was mistaken for someone else"
+msgid "until one day he was persecuted by the intolerant"
 msgstr ""
 
 #: bio_gen.lua
-msgid "was imprisoned on false charges"
+msgid "until one day she was persecuted by the intolerant"
 msgstr ""
 
 #: bio_gen.lua
-msgid "got caught up in someone else's mess"
+msgid "until one day he refused to conform"
 msgstr ""
 
 #: bio_gen.lua
-msgid "witnessed what was supposed to be a secret"
+msgid "until one day she refused to conform"
 msgstr ""
 
 #: bio_gen.lua
-msgid "made one bad decision"
+msgid "until one day he refused to hide anymore"
 msgstr ""
 
 #: bio_gen.lua
-msgid "said one wrong thing"
+msgid "until one day she refused to hide anymore"
 msgstr ""
 
 #: bio_gen.lua
-msgid "gave in to temptation"
+msgid "until one day he chose to live differently"
 msgstr ""
 
 #: bio_gen.lua
-msgid "had a momentary lapse of judgement"
+msgid "until one day she chose to live differently"
 msgstr ""
 
 #: bio_gen.lua
-msgid "started something too big"
+msgid "until one day he saw things others did not see"
 msgstr ""
 
 #: bio_gen.lua
-msgid "lost control"
+msgid "until one day she saw things others did not see"
 msgstr ""
 
 #: bio_gen.lua
-msgid "followed bad advice"
+msgid "until one day he decided not live that way anymore"
 msgstr ""
 
 #: bio_gen.lua
-msgid "had too much to drink"
+msgid "until one day she decided not live that way anymore"
 msgstr ""
 
 #: bio_gen.lua
-msgid "learned the truth too late"
+msgid "until one day he thought life needed shaking up"
 msgstr ""
 
 #: bio_gen.lua
-msgid "committed a simple indiscretion"
+msgid "until one day she thought life needed shaking up"
 msgstr ""
 
 #: bio_gen.lua
-msgid "had a great idea"
+msgid "until one day he made a few minor changes"
 msgstr ""
 
 #: bio_gen.lua
-msgid "misjudged the situation entirely"
+msgid "until one day she made a few minor changes"
 msgstr ""
 
 #: bio_gen.lua
-msgid "fell in love"
+msgid "until one day he had an epiphany"
 msgstr ""
 
 #: bio_gen.lua
-msgid "had an affair"
+msgid "until one day she had an epiphany"
 msgstr ""
 
 #: bio_gen.lua
-msgid "gave up everything for love"
+msgid "until one day he took up a new hobby"
 msgstr ""
 
 #: bio_gen.lua
-msgid "had a son"
+msgid "until one day she took up a new hobby"
 msgstr ""
 
 #: bio_gen.lua
-msgid "had a daughter"
+msgid "until one day he got in too deep"
 msgstr ""
 
 #: bio_gen.lua
-msgid "discovered a long-lost relative"
+msgid "until one day she got in too deep"
 msgstr ""
 
 #: bio_gen.lua
-msgid "got mixed up in a love triangle"
+msgid "until one day he chose the wrong path"
 msgstr ""
 
 #: bio_gen.lua
-msgid "got involved with a travelling magician"
+msgid "until one day she chose the wrong path"
 msgstr ""
 
 #: bio_gen.lua
-msgid "met a man with two heads"
+msgid "until one day he thought no one would notice"
 msgstr ""
 
 #: bio_gen.lua
-msgid "found a bird that could predict the future"
+msgid "until one day she thought no one would notice"
 msgstr ""
 
 #: bio_gen.lua
-msgid "ate some odd beans"
+msgid "until one day he got caught"
 msgstr ""
 
 #: bio_gen.lua
-msgid "tried to learn the flute"
+msgid "until one day she got caught"
 msgstr ""
 
 #: bio_gen.lua
-msgid "was given a secret map"
+msgid "until one day he got snitched on"
 msgstr ""
 
 #: bio_gen.lua
-msgid "discovered a secret chamber"
+msgid "until one day she got snitched on"
 msgstr ""
 
 #: bio_gen.lua
-msgid "saw a ghost"
+msgid "until one day he bungled a sure thing"
 msgstr ""
 
 #: bio_gen.lua
-msgid "received a vision from the other side"
+msgid "until one day she bungled a sure thing"
 msgstr ""
 
 #: bio_gen.lua
-msgid "had a dream that explained everything"
+msgid "until one day he fell on hard times"
 msgstr ""
 
 #: bio_gen.lua
-msgid "built a perpetual-motion machine"
+msgid "until one day she fell on hard times"
 msgstr ""
 
 #: bio_gen.lua
-msgid "learned the meaning of life"
+msgid "until one day he did what needed to be done"
 msgstr ""
 
+#: bio_gen.lua
+msgid "until one day she did what needed to be done"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he did what it took to feed the family"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she did what it took to feed the family"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he picked the losing side"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she picked the losing side"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he took a chance to grab power"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she took a chance to grab power"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he ended up on the wrong side of history"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she ended up on the wrong side of history"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he offended a powerful man"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she offended a powerful man"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he offended a powerful woman"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she offended a powerful woman"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he provoked the jealousy a rival"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she provoked the jealousy a rival"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he was just passing by, when"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she was just passing by, when"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he had an accident"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she had an accident"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he was mistaken for someone else"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she was mistaken for someone else"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he was imprisoned on false charges"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she was imprisoned on false charges"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he got caught up in someone else's mess"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she got caught up in someone else's mess"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he witnessed what was supposed to be a secret"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she witnessed what was supposed to be a secret"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he made one bad decision"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she made one bad decision"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he said one wrong thing"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she said one wrong thing"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he gave in to temptation"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she gave in to temptation"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he had a momentary lapse of judgement"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she had a momentary lapse of judgement"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he started something too big"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she started something too big"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he lost control"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she lost control"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he followed bad advice"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she followed bad advice"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he had too much to drink"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she had too much to drink"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he learned the truth too late"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she learned the truth too late"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he committed a simple indiscretion"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she committed a simple indiscretion"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he had a great idea"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she had a great idea"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he misjudged the situation entirely"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she misjudged the situation entirely"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he fell in love"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she fell in love"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he had an affair"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she had an affair"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he gave up everything for love"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she gave up everything for love"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he had a son"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she had a son"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he had a daughter"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she had a daughter"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he discovered a long-lost relative"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she discovered a long-lost relative"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he got mixed up in a love triangle"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she got mixed up in a love triangle"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he got involved with a travelling magician"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she got involved with a travelling magician"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he met a man with two heads"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she met a man with two heads"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he found a bird that could predict the future"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she found a bird that could predict the future"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he ate some odd beans"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she ate some odd beans"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he tried to learn the flute"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she tried to learn the flute"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he was given a secret map"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she was given a secret map"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he discovered a secret chamber"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she discovered a secret chamber"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he saw a ghost"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she saw a ghost"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he received a vision from the other side"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she received a vision from the other side"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he had a dream that explained everything"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she had a dream that explained everything"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he built a perpetual-motion machine"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she built a perpetual-motion machine"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day he learned the meaning of life"
+msgstr ""
+
+#: bio_gen.lua
+msgid "until one day she learned the meaning of life"
+msgstr ""
+
+#. TR:
+#. @1 is an adjective (personality)
+#. @2 is a second adjective (personality)
+#. @3 is character's name
+#. @4 is an adjective related to life
+#. @5 is "until one day" + sentence.
+#. Ex:
+#. Gregarious and idealistic,
+#. Frark had lived an uneventful life,
+#. until one day she saw a fantastic opportunity....
 #: bio_gen.lua
 msgid ""
 "\n"
 " @1 and @2,\n"
 " @3 had lived @4 life,\n"
-" until one day @5 @6...."
+" @5...."
 msgstr ""
 
 #: char_tab.lua
