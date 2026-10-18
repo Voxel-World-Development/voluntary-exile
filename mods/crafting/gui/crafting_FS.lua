@@ -1,7 +1,5 @@
 -- #TODO -----------------------------------------------------------------------
 
--- - remove commented get_hint_state() (replaced by init_hint_states())
-
 -- The following should be obsolete since 'Use this' or 'Save this' is to be
 -- switched by a setting instead of a dropdown in the crafting formspec:
 -- - commented code for the dropbox 'input_option' in FS_input_list() and
@@ -26,8 +24,7 @@ local get_trash = EXILE.get_detached_trash
     `no_craft_from_main` = set true if "main" is not in craftable_list
     `i_color` = color of input list's background
     `get_m_color` = returns color of main list's background
-    `get_r_bg` = returns background image(color) of a recipe
-    `hint_btn` = if hint button is displayed or not
+    `get_r_cbg` = returns background image(color) of a recipe
     )
 ]]
 local input_options = {
@@ -58,13 +55,9 @@ local input_options = {
 
             elseif not filter and p_recipe.possible then
                 -- possible
-                if cache.hint_btn then
-                    return "crafting_slot_possible" .. suffix
-                else
-                    -- effectively the same as craftable, because pressing
-                    -- the recipe button will result in the same state
-                    return "crafting_slot_craftable" .. suffix
-                end
+                -- effectively the same as craftable, because pressing
+                -- the recipe button will result in the same state
+                return "crafting_slot_craftable" .. suffix
             elseif p_recipe.craftable_partial
                 or hints and not filter and p_recipe.possible_partial then
 
@@ -82,19 +75,6 @@ local input_options = {
             else -- uncraftable but hint OFF, or unknows craftable state
                 return 'crafting_slot_empty.png'
             end
-        end,
-        has_hint_btn = function(player_meta) -- is the hint button enabled?
-            local player_settg = player_meta:get_string("crafting:hint_button")
-            if (player_settg ~= "") then -- > use existing player setting
-                return (player_settg == "true")
-            end
-            -- player setting does not yet exist
-            -- if present, use server setting, otherwise use Exile's default
-            local dflt_exile = false
-            local dflt_srv = core.settings:get_bool("exile_hint_button")
-            local result = (dflt_srv ~= nil) and dflt_srv or dflt_exile
-            player_meta:set_string("crafting:hint_button", tostring(result))
-            return result
         end,
     },
     [1] = {
@@ -126,9 +106,6 @@ local input_options = {
                 return 'crafting_slot_empty.png'
 
             end
-        end,
-        has_hint_btn = function(player_meta) -- is the hint button enabled?
-            return false
         end,
     },
     -- [3] = {
@@ -209,8 +186,9 @@ local default_option_idx = option_to_idx[default_option_name]
         `lang` = player's lang code for translation
 
         `craft_input` = table of inv to use to craft
-        `hint_btn` = hint button visible?
-        `possible_hint` = false --  is the "hint" button activated ?
+        `possible_hint` = true --  for "Use this": when showing recipes as
+                                   "craftable" also consider what's in the main
+                                   inventory list; always "true"
         `input_filter` = do put items in input panel trigger automatic filter ?
 
         `sorted` = true -- do we sort the recipes (color and order) ?
@@ -286,33 +264,6 @@ function crafting.register_cache_function (name, func)
     cache_func[name] = func
 end
 
--- local function get_hint_state(i_option, player_meta)
-    --[[ option to initiate with player's meta
-    if input_options[i_option].hint_btn then
-        --  it is on in player_settings (I left with on)
-        -- remember the setting. Note: new player will have 0 in meta
-        return (player_meta:get_int("crafting:possible_hint") == 1)
-    else
-        return false
-    end]]
-    -- option to initiate it with always false
---    return false
--- end
-
--- Updates whether the hint button and hints are enabled.
-local function init_hint_states(cache, player_meta)
-    -- hints require pressing a button? (default: false)
-    cache.hint_btn = input_options[cache.craft_input].has_hint_btn(player_meta)
-    -- updates hint's state
-    if cache.hint_btn then
-        -- start with hints disabled
-        cache.possible_hint = false
-    else
-        -- enable hints
-        cache.possible_hint = true
-    end
-end
-
 -- saves input option in cache and updates hints state accordingly
 local function set_cache_input_options(cache, option_name, player_meta)
     local idx = option_to_idx[option_name]
@@ -323,8 +274,6 @@ local function set_cache_input_options(cache, option_name, player_meta)
 
     if idx ~= cache.craft_input then
         cache.craft_input = idx
-        -- updates hint button's state
-        init_hint_states(cache, player_meta)
         -- assure refresh for input panel (background)
         cache.FS_input_list = nil
     end
@@ -369,6 +318,9 @@ local function new_cache(player, station)
 
     local option = meta:get("crafting:mode")
     set_cache_input_options(cache, option, meta)
+
+    -- enable hints
+    cache.possible_hint = true
 
     -- Automatic filter checkbox --
     cache.input_filter = false -- never active on opening.
@@ -444,13 +396,6 @@ EXILE.register_on_player_setting_change(
             -- initialization is done during cache generation
             if cache then
                 set_cache_input_options(cache, value, meta)
-            end
-        elseif meta_name == "crafting:hint_button" then
-            local cache = crafting.get_FS_cache(player)
-            -- no need to change if cache does not yet exists
-            -- initialization is done during cache generation
-            if cache then
-                init_hint_states(cache, meta)
             end
         elseif meta_name == "crafting:no_reorder" then
             local cache = crafting.get_FS_cache(player)
@@ -581,18 +526,8 @@ function crafting.make_crafting_formspec(player, cache)
         }
     )
     end
+
     output[#output + 1] = cache.FS_search
-
-    -- hint button - attached to search bar
-    if cache.hint_btn then
-        if cache.possible_hint then
-            output[#output + 1] = "style[hint;bgcolor=white; bgcolor_hovered=white; bgcolor_pressed=white]"
-        else
-            output[#output + 1] = "style[hint;bgimg=;bgcolor=black]"
-        end
-
-        output[#output + 1] = 'button[4.5,0;1.5,0.6;hint;'.. S("Hint") .. ']'
-    end
     output[#output + 1] = 'container_end[]'
 
     -- Craft buttons part -----------------------------------------------------
@@ -823,8 +758,6 @@ function crafting.close_crafting_formspec(player, cache)
 
     -- reset selection and clear "input_list" inventory into "main" inv
     cache:reset_selected_recipe(true, player)
-    -- switch recipe hints off if hints' button is enabled
-    cache.possible_hint = cache.hint_btn ~= true
     cache.input_filter = false -- disable filter
     -- reset recipes panel and item_hashes for next opening
     cache:reset_recipes() -- needed after getting back the inputs
@@ -915,20 +848,6 @@ function crafting.process_receive_fields(player, formname, fields)
         -- without forcing an update it only happens if at least one recipe
         -- gets hidden or becomes visible
         return cache:apply_filters(nil, true)
-    end
-
-    -- process "hint" button"
-    if fields.hint then
-        cache.possible_hint = not cache.possible_hint
-        --[[ activate that to save in player's meta
-        -- save in player's settings
-        local meta = player:get_meta()
-        meta:set_int("crafting:possible_hint", cache.possible_hint and 1 or 0)
-        ]]--
-
-        -- reset recipes panel, but keep existing cache's item_hashes
-        cache:reset_recipes(true)
-        return cache
     end
 
     -- process new craft tabs

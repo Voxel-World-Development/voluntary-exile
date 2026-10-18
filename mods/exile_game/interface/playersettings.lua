@@ -11,7 +11,6 @@ local temp_fromnum = { "Celsius", "Fahrenheit", "Kelvin" }
 local mtcraftmode = core.settings:get("exile_craft_mode") or "Use this"
 local craft_mode_tonum = { ["Save this"] = 1, ["Use this"] = 2 }
 local craft_mode_fromnum = { "Save this", "Use this" }
-local mthintbtn = core.settings:get_bool("exile_hint_button") or false
 local mthudopacity = tonumber(core.settings:get(
                                   "exile_hud_icon_transparency")) or 127
 local mtinvburst = core.settings:get_bool("exile_drop_on_full_inv") or false
@@ -57,26 +56,8 @@ local function get_form(playername, meta)
     local craft_mode = meta:get("crafting:mode") or mtcraftmode
     local craftnum = craft_mode_tonum[craft_mode] or craft_mode_tonum[mtcraftmode]
     local craft_mode_titles = S("'Save this'") .. "," .. S("'Use this'")
-    local hint_btn_plyr = meta:get("crafting:hint_button")
     local recipe_order = meta:get_string("crafting:no_reorder")
     local nomusic = tostring(meta:get("disable_music") or mtnomusic )
-
-    -- is player's hint button setting valid?
-    if hint_btn_plyr then
-        if (hint_btn_plyr ~= "true") and  (hint_btn_plyr ~= "false") then
-            hint_btn_plyr = nil
-        end
-    end
-    -- if not valid -> use server's default
-    if not hint_btn_plyr then hint_btn_plyr = tostring(mthintbtn) end
-
-    -- hint button setting only applies with 'Use this'
-    local hint_btn_formspec = ""
-    if craft_mode == "Use this" then
-        hint_btn_formspec = "checkbox[1.5,3.5;hint_button;  "
-        .. S("Recipe hints require pressing a button") .. ";"
-        .. hint_btn_plyr .. "]"
-    end
 
     local spec =
         "formspec_version[6]"..
@@ -99,24 +80,22 @@ local function get_form(playername, meta)
         "label[1,3;" .. S("Crafting mode") .. ":]" ..
         "dropdown[5,2.75;3,0.5;craftmode;" .. craft_mode_titles .. ";" ..
         craftnum .. ";true]" ..
-        -- Show hint button
-        hint_btn_formspec ..
         -- Fix order for recipes
-        "checkbox[1,4;recipe_order;  "..
+        "checkbox[1,3.5;recipe_order;  "..
         S("Keep fixed order for recipes")..";".. recipe_order.."]"..
         -- Music setting
-        "checkbox[1,4.5;nomusic;  "..S("Disable music")..";"..nomusic.."]"..
+        "checkbox[1,4;nomusic;  "..S("Disable music")..";"..nomusic.."]"..
         -- Temperature scale setting
-        "label[1,5.25;"..S("Temperature scale")..":]"..
-        "dropdown[5,5;3,0.5;tempscale;Celsius,Fahrenheit,Kelvin;"..
+        "label[1,4.75;"..S("Temperature scale")..":]"..
+        "dropdown[5,4.5;3,0.5;tempscale;Celsius,Fahrenheit,Kelvin;"..
         tempnum..";true]"..
         -- GUI theme setting
-        "label[1,5.75;"..S("GUI theme")..":]"..
-        "dropdown[5,5.5;3,0.5;gui_theme;"..themelist..";"..themenum..";true]"..
+        "label[1,5.25;"..S("GUI theme")..":]"..
+        "dropdown[5,5;3,0.5;gui_theme;"..themelist..";"..themenum..";true]"..
         -- HUD Opacity
-        "label[1,6.5;"..S("HUD Opacity")..":]"..
+        "label[1,6;"..S("HUD Opacity")..":]"..
         "scrollbaroptions[min=0;max=255;largestep=50]"..
-        "scrollbar[2,7;5,0.5;horizontal;HudOpac;"..opacity.."]"
+        "scrollbar[2,6.5;5,0.5;horizontal;HudOpac;"..opacity.."]"
     return spec
 end
 
@@ -307,10 +286,6 @@ local function process_receive_fields(player, formname, fields)
             core.show_formspec(playername, "player_settings",
                                get_form(playername, meta))
         end
-    end
-    if fields.hint_button then
-        meta:set_string("crafting:hint_button", fields.hint_button)
-        setchange(player, "crafting:hint_button", tobool(fields.hint_button), meta)
     end
     if fields.recipe_order then
         meta:set_string("crafting:no_reorder", fields.recipe_order)
