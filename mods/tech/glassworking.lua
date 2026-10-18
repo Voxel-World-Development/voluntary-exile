@@ -216,7 +216,18 @@ core.register_node(
     "tech:potash_source", {
         description = S("Potash Solution Source"),
         drawtype = "liquid",
-        tiles = {"tech_potash.png"},
+        tiles = {
+            {
+                name = "tech_potash_source.png",
+                backface_culling = false,
+                animation = {
+                    type = "vertical_frames",
+                    aspect_w = 16,
+                    aspect_h = 16,
+                    length = 6.0,
+                },
+            },
+        },
         --      use_texture_alpha = "blend",
         paramtype = "light",
         walkable = false,
@@ -243,13 +254,29 @@ core.register_node(
     "tech:potash_flowing", {
         description = S("Flowing Potash Solution"),
         drawtype = "flowingliquid",
-        tiles = {"tech_potash.png"},
-        special_tiles = {"tech_potash.png",
-                         "tech_potash.png",
-                         "tech_potash.png",
-                         "tech_potash.png",
-                         "tech_potash.png",
-                         "tech_potash.png",},
+        tiles = "tech_potash.png",
+        special_tiles = {
+            {
+                name = "tech_potash_flowing.png",
+                backface_culling = false,
+                animation = {
+                    type = "vertical_frames",
+                    aspect_w = 16,
+                    aspect_h = 16,
+                    length = 3.0,
+                },
+            },
+            {
+                name = "tech_potash_flowing.png",
+                backface_culling = false,
+                animation = {
+                    type = "vertical_frames",
+                    aspect_w = 16,
+                    aspect_h = 16,
+                    length = 3.0,
+                },
+            },
+        },
         use_texture_alpha = c_alpha.blend,
         paramtype = "light",
         paramtype2 = "flowingliquid",
