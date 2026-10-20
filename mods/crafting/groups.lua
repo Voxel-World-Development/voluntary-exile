@@ -68,11 +68,11 @@ local S = core.get_translator("crafting")
 -- initiate groups_table -------------------------------------------------------
 
 -- list of items by crafting group
+-- WARNING: it won't be filled until all mods are loaded, don't call it before...
 local groups_table = {}
 
 -- gives access to group_table from outside
--- give a list of all items in a group
--- #WARNING: it won't be filled until all mods are loaded, don't call it before...
+-- TODO maybe just do crafting.groups_table = groups_table...
 function crafting.get_group_items(g_name)
     return groups_table[g_name]
 end
