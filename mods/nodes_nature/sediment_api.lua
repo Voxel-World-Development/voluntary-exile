@@ -315,21 +315,6 @@ function sediment.register_stair_and_slab(sed)
     })
 end
 
-function sediment.register_slab(sed)
-    stairs.register_slab({
-        sed.name,
-        sediment.get_dry_name(sed.name),
-        {"mixing_spot","soil_mixing"},
-        "true",
-        {"mixing_spot","soil_mixing"},
-        sed.groups,
-        {sediment.get_dry_texture_name(sed.name)},
-        S("@1 Slab", sed.description),
-        EXILE.stack_max_bulky * 2,
-        sed.sound
-    })
-end
-
 sediment.do_slopes = do_slopes_for_node_name
 
 -- Soils
