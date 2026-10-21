@@ -17,46 +17,57 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. TR: place tip of undecomposed / undecayed compost (placing starts decomposition)
 #: compost.lua
 msgid "Set to decompose"
 msgstr ""
 
+#. TR: "dig" tip for compost; soil can be fertilized with compost
 #: compost.lua
 msgid "Fertilize soil"
 msgstr ""
 
+#. TR: compost, ready to use
 #: compost.lua
 msgid "Compost"
 msgstr ""
 
+#. TR: wet compost, ready to use, contains water
 #: compost.lua
 msgid "Wet compost"
 msgstr ""
 
+#. TR: compost, ready to use
 #: compost.lua
 msgid "Compost slab"
 msgstr ""
 
+#. TR: wet compost, ready to use, contains water
 #: compost.lua
 msgid "Wet compost slab"
 msgstr ""
 
+#. TR: "dig" tip for wet compost (fertilize and soak soil a the same time)
 #: compost.lua
 msgid "Fertilize and soak soil"
 msgstr ""
 
+#. TR: bunch of material for compost
 #: compost.lua
 msgid "Undecomposed compost"
 msgstr ""
 
+#. TR: wet bunch of material for compost
 #: compost.lua
 msgid "Wet undecomposed compost"
 msgstr ""
 
+#. TR: bunch of material for compost
 #: compost.lua
 msgid "Undecomposed compost slab"
 msgstr ""
 
+#. TR: wet bunch of material for compost
 #: compost.lua
 msgid "Wet undecomposed compost slab"
 msgstr ""

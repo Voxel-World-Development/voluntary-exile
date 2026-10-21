@@ -105,6 +105,7 @@ local base_undecomposed_compost = {
     tiles = {"nodes_nature_compost_undecomposed.png"},
     sounds = sediment.sounds.dirt,
     stack_max = EXILE.stack_max_bulky,
+    -- TR: place tip of undecomposed / undecayed compost (placing starts decomposition)
     _place_tip = S("Set to decompose"),
     on_timer = function(pos, elapsed)
         return decompose_compost(pos, elapsed)
@@ -139,14 +140,19 @@ local base_compost = {
             EXILE.item_pickup(user, pointed_thing)
         end
     end,
+    -- TR: "dig" tip for compost; soil can be fertilized with compost
     _dig_tip = S("Fertilize soil"),
 }
 
 -- decomposed compost
 local descr_decomposed = {
+        -- TR: compost, ready to use
         S("Compost"),
+        -- TR: wet compost, ready to use, contains water
         S("Wet compost"),
+        -- TR: compost, ready to use
         S("Compost slab"),
+        -- TR: wet compost, ready to use, contains water
         S("Wet compost slab"),
     }
 
@@ -165,6 +171,7 @@ for i, description in ipairs(descr_decomposed) do
         reg_compost.groups.compost = 2
         reg_compost.groups.wet_sediment = 1
 
+        -- TR: "dig" tip for wet compost (fertilize and soak soil a the same time)
         reg_compost._dig_tip = S("Fertilize and soak soil")
         reg_compost.on_use = function(itemstack, user, pointed_thing)
             if pointed_thing.type == "node" then
@@ -209,9 +216,13 @@ end
 
 -- undecomposed compost
 local descr_undecomposed = {
+        -- TR: bunch of material for compost
         S("Undecomposed compost"),
+        -- TR: wet bunch of material for compost
         S("Wet undecomposed compost"),
+        -- TR: bunch of material for compost
         S("Undecomposed compost slab"),
+        -- TR: wet bunch of material for compost
         S("Wet undecomposed compost slab"),
     }
 

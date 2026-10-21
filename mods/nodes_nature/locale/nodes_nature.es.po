@@ -13,46 +13,57 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.2.2\n"
 
+#. TR: place tip of undecomposed / undecayed compost (placing starts decomposition)
 #: compost.lua
 msgid "Set to decompose"
 msgstr "Poner a descomponer"
 
+#. TR: "dig" tip for compost; soil can be fertilized with compost
 #: compost.lua
 msgid "Fertilize soil"
 msgstr "Fertilizar la tierra"
 
+#. TR: compost, ready to use
 #: compost.lua
 msgid "Compost"
 msgstr "Compost"
 
+#. TR: wet compost, ready to use, contains water
 #: compost.lua
 msgid "Wet compost"
 msgstr "Compost Húmedo"
 
+#. TR: compost, ready to use
 #: compost.lua
 msgid "Compost slab"
 msgstr "Losa de Compost"
 
+#. TR: wet compost, ready to use, contains water
 #: compost.lua
 msgid "Wet compost slab"
 msgstr "Losa de Compost Húmedo"
 
+#. TR: "dig" tip for wet compost (fertilize and soak soil a the same time)
 #: compost.lua
 msgid "Fertilize and soak soil"
 msgstr "Fertilizar y empapar la tierra"
 
+#. TR: bunch of material for compost
 #: compost.lua
 msgid "Undecomposed compost"
 msgstr "Compost sin Descomponer"
 
+#. TR: wet bunch of material for compost
 #: compost.lua
 msgid "Wet undecomposed compost"
 msgstr "Compost Húmedo sin Descomponer"
 
+#. TR: bunch of material for compost
 #: compost.lua
 msgid "Undecomposed compost slab"
 msgstr "Losa de Compost sin Descomponer"
 
+#. TR: wet bunch of material for compost
 #: compost.lua
 msgid "Wet undecomposed compost slab"
 msgstr "Losa de Compost Húmedo sin Descomponer"
