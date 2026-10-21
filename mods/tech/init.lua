@@ -5,17 +5,6 @@ tech = {}
 
 -- Internationalization
 tech.S = core.get_translator("tech")
-
--- SC(S with Context) is to allow more precise context than just text
--- For example, "Limestone" can have a different translation
--- in bricks_and_mortar and in craft_stations or even in the same file
--- Having a "context" argument also let us
--- have automatic generation of context in .po files
-tech.SC = function(context, ...)
-    context = context or ""
-    return core.translate(context, ...)
-end
-
 tech.FS = function(...)
     return core.formspec_escape(tech.S(...))
 end

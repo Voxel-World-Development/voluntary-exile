@@ -26,7 +26,7 @@
 
 -- Internationalization
 local S = tech.S
-local SC = tech.SC
+local SC = EXILE.SC
 
 local random = math.random
 

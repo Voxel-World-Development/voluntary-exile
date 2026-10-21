@@ -17,10 +17,20 @@ EXILE = {
 
 }
 minimal = EXILE -- Compatibility for existing mods
+
+-- Internationalization
 EXILE.S = core.get_translator("exile_game")
 EXILE.FS = function(...)
     return core.formspec_escape(EXILE.S(...))
 end
+-- SC(S with Context) is to allow more precise context than just text
+-- is used for gendered biography
+EXILE.SC = function(context, ...)
+    context = context or ""
+    return core.translate(context, ...)
+end
+
+
 local modpath=core.get_modpath('exile_game')
 dofile(modpath..'/debug.lua')
 dofile(modpath..'/compat.lua')
