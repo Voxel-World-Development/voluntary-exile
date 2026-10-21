@@ -26,546 +26,1362 @@ msgid "she"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "male"
 msgid "Conventional"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Conventional"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Unconventional"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Unconventional"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Practical"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Practical"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Imaginative"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Imaginative"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Unadventurous"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Unadventurous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Adventurous"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Adventurous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Traditional"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Traditional"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Rebellious"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Rebellious"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Organized"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Organized"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Disorganized"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Disorganized"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Goal-driven"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Goal-driven"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Impulsive"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Impulsive"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Dutiful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Dutiful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Careless"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Careless"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Precise"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Precise"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Slapdash"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Slapdash"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Shy"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Shy"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Gregarious"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Gregarious"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Quiet"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Quiet"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Outgoing"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Outgoing"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Withdrawn"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Withdrawn"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Sociable"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Sociable"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Reserved"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Reserved"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Expressive"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Expressive"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Pleasant"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Pleasant"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Argumentative"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Argumentative"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Good-natured"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Good-natured"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Critical"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Critical"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Soft-hearted"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Soft-hearted"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Suspicious"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Suspicious"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Gullible"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Gullible"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Cynical"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Cynical"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Calm"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Calm"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Neurotic"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Neurotic"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Steady"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Steady"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Unstable"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Unstable"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Self-satisfied"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Self-satisfied"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Moody"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Moody"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Complacent"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Complacent"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "Paranoid"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "Paranoid"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "courageous"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "courageous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "temperate"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "temperate"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "charitable"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "charitable"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "extravagant"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "extravagant"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "magnanimous"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "magnanimous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "patient"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "patient"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "honest"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "honest"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "witty"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "witty"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "friendly"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "friendly"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "modest"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "modest"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "just"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "just"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "ambitious"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "ambitious"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "assertive"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "assertive"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "benevolent"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "benevolent"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "brave"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "brave"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "caring"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "caring"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "chaste"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "chaste"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "cautious"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "cautious"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "fastidious"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "fastidious"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "committed"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "committed"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "compassionate"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "compassionate"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "confident"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "confident"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "considerate"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "considerate"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "contented"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "contented"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "cooperative"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "cooperative"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "courteous"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "courteous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "creative"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "creative"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "curious"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "curious"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "defiant"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "defiant"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "dependable"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "dependable"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "determined"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "determined"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "devoted"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "devoted"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "diligent"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "diligent"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "discerning"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "discerning"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "discrete"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "discrete"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "disciplined"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "disciplined"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "eloquent"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "eloquent"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "empathic"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "empathic"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "enthusiastic"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "enthusiastic"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "faithful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "faithful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "flexible"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "flexible"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "focused"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "focused"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "tolerant"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "tolerant"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "forgiving"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "forgiving"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "strong"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "strong"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "frugal"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "frugal"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "gentle"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "gentle"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "graceful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "graceful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "grateful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "grateful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "helpful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "helpful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "honorable"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "honorable"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "hopeful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "hopeful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "humble"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "humble"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "comical"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "comical"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "idealistic"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "idealistic"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "virtuous"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "virtuous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "impartial"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "impartial"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "industrious"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "industrious"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "innocent"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "innocent"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "joyful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "joyful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "kind"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "kind"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "knowledgeable"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "knowledgeable"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "loving"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "loving"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "loyal"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "loyal"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "noble"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "noble"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "dignified"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "dignified"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "merciful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "merciful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "moderate"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "moderate"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "peaceful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "peaceful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "persistent"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "persistent"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "prudent"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "prudent"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "purposeful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "purposeful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "reliable"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "reliable"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "resolute"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "resolute"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "resourceful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "resourceful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "respectful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "respectful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "responsible"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "responsible"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "reverent"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "reverent"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "righteous"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "righteous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "selfless"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "selfless"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "sensitive"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "sensitive"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "contemplative"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "contemplative"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "sincere"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "sincere"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "sober"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "sober"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "spontaneous"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "spontaneous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "steadfast"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "steadfast"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "tactful"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "tactful"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "thrifty"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "thrifty"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "tough"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "tough"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "tranquil"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "tranquil"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "trusting"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "trusting"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "trustworthy"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "trustworthy"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "understanding"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "understanding"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "vigorous"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "vigorous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
 msgid "wise"
 msgstr ""
 
 #: bio_gen.lua
+msgctxt "female"
+msgid "wise"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "male"
+msgid "zealous"
+msgstr ""
+
+#: bio_gen.lua
+msgctxt "female"
 msgid "zealous"
 msgstr ""
 
