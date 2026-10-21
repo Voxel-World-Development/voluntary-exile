@@ -7,8 +7,9 @@
 
 ]]--
 
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 local function tiku_on_raise_lower(state, stname)
     local player = core.get_player_by_name(state.playername)
@@ -76,7 +77,7 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0,
     threshold = {  [0] = 10, 40, 60, 80 }, -- no effects on 0, tailing off
     warn = true,
-    label = NS("Tiku High"),
+    label = S("Tiku High"),
 
     on_add = tiku_on_raise_lower,
     on_raise = tiku_on_raise_lower,
@@ -99,7 +100,7 @@ player_api.register_state({
 
     -- Text labels (translation strings), nil entries will just be blank
     severity_txt = {
-        NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
+        S("(mild)"), S("(moderate)"), S("(severe)"), S("(extreme)")
     }, -- (Follows threshold levels, ie "who cares" is 0-20. "extreme" is 81+)
 
 })

@@ -1,4 +1,5 @@
-local S = core.get_translator("health")
+-- Internationalization
+local S = HEALTH.S
 
 HEALTH.internal_temp_table = {
     [0] = { h_adj = 0, r_adj = 0, mov_adj = 0 },
@@ -16,14 +17,13 @@ HEALTH.internal_temp_table = {
     --immediate death
 }
 
-
 local body_on_change = function(state, stname, old)
     local sev = state:get_severity(stname)
     if not sev or sev == old then return end -- no change
     if sev < 0 then
-        state:label(stname, HEALTH.S("Hypothermia"))
+        state:label(stname, S("Hypothermia"))
     elseif sev > 0 then
-        state:label(stname, HEALTH.S("Hyperthermia"))
+        state:label(stname, S("Hyperthermia"))
     elseif sev == 0 then
         state:label(stname)
     end

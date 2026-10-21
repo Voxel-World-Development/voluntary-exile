@@ -1,5 +1,6 @@
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 local function fungal_change_stats(state, stname, _previous_severity)
     local player = core.get_player_by_name(state.playername)
@@ -38,7 +39,7 @@ player_api.register_state({
     priority = 1,
     severity = 1, progress = 10, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
-    label = NS("Fungal Infection"),
+    label = S("Fungal Infection"),
     groups = { ["meta-stim"] = 1 },
 
     on_add = fungal_change_stats,

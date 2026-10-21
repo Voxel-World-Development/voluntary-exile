@@ -1,5 +1,6 @@
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 local function hangover_on_change(state, stname, _previous_severity)
     local player = core.get_player_by_name(state.playername)
@@ -37,7 +38,7 @@ player_api.register_state({
     priority = 1,
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = {  25, 50, 75 },
-    label = NS("Hangover"),
+    label = S("Hangover"),
     groups = { ["meta-stim"] = 1 },
 
     on_add = hangover_on_add,

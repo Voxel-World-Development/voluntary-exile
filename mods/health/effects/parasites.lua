@@ -1,5 +1,6 @@
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 -- Parasites manages its lone effect stack manually, in on_add/on_clear
 local function iparasites_on_add(state, stname, _previous_severity)
@@ -8,7 +9,7 @@ local function iparasites_on_add(state, stname, _previous_severity)
 end
 local function iparasites_on_timer(state, stname)
     if random() < 0.05 then -- chance to reveal it, avg 1 day to spot symptoms
-        state.list[stname].label = NS("Intestinal Parasites")
+        state.list[stname].label = S("Intestinal Parasites")
         state:warn(stname, true)
     end
     if random() < 0.001 then -- and the chance to recover on your own w/o meds
@@ -20,7 +21,7 @@ player_api.register_state({
     name = "intestinal_parasites",
     priority = 1,
     severity = 0,
-    --label = NS("Intestinal Parasites"),
+    --label = S("Intestinal Parasites"),
     severity_txt = { "", "", "", "" }, -- blank #TODO: remove default sev_txt?
     groups = { ["meta-stim"] = 1 },
 

@@ -1,7 +1,8 @@
 ----------------------------------
 
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 local function hepatox_on_timer(state, stname)
     local player = core.get_player_by_name(state.playername)
@@ -42,7 +43,7 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = { [0] = 0, 25, 50, 75 },
     warn = true,
-    label = NS("Hepatotoxicity"),
+    label = S("Hepatotoxicity"),
 
     on_clear = function(state)
         HEALTH.set_effect_stack(state.playername,"hepatotoxicity", nil)
@@ -59,7 +60,7 @@ player_api.register_state({
     },
 
     severity_txt = {
-        NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
+        S("(mild)"), S("(moderate)"), S("(severe)"), S("(extreme)")
     },
 
 })

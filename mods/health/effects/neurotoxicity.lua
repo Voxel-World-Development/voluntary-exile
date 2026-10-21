@@ -1,7 +1,8 @@
 ----------------------------------
 
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 local function neurotox_on_timer(state, stname)
     local player = core.get_player_by_name(state.playername)
@@ -44,7 +45,7 @@ player_api.register_state({
     severity = 0, progress = 0, min_progress = 0, max_progress = 100,
     threshold = { [0] = 0, 25, 50, 75 },
     warn = true,
-    label = NS("Neurotoxicity"),
+    label = S("Neurotoxicity"),
 
     on_clear = function(state)
         HEALTH.set_effect_stack(state.playername,"neurotoxicity", nil)
@@ -61,7 +62,7 @@ player_api.register_state({
     },
 
     severity_txt = {
-        NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
+        S("(mild)"), S("(moderate)"), S("(severe)"), S("(extreme)")
     },
 
 })

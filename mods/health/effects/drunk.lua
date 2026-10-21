@@ -1,7 +1,8 @@
 ----------------------------------
 
-local NS = function (s) return s end
 local random = math.random
+-- Internationalization
+local S = HEALTH.S
 
 local function drunk_on_change(state, stname)
     local player = core.get_player_by_name(state.playername)
@@ -54,7 +55,7 @@ player_api.register_state({
     priority = 1,
     severity = 0, progress = 0, min_progress = 0,
     threshold = { 40, 60, 80 },
-    label = NS("Drunk"),
+    label = S("Drunk"),
     warn = true,
 
     on_add = drunk_on_change,
@@ -70,7 +71,7 @@ player_api.register_state({
     timer_min = 3, timer_max = 6,
 
     severity_txt = {
-        NS("(mild)"), NS("(moderate)"), NS("(severe)"), NS("(extreme)")
+        S("(mild)"), S("(moderate)"), S("(severe)"), S("(extreme)")
     },
 
     effect_tables = { -- Severity 1-4
