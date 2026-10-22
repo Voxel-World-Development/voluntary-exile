@@ -217,7 +217,7 @@ one item in recipe has to only be used once, else the same input can be used mul
     With allow_partial, the function does not fail if items are missing,
     instead it will pick all available inputs for components (or rows) where
     there is no single option with enough inputs.]]
-local function pick_input_items(pr, inv, lists, count, criteria, allow_partial)
+local function pick_input_items(pr, inv, lists, craft_count, criteria, allow_partial)
     if not criteria then criteria = "craftable" end
     if criteria ~= "craftable" and criteria ~= "possible" then
         core.log("incorrect criteria given to pick_input_items" ..
@@ -226,7 +226,7 @@ local function pick_input_items(pr, inv, lists, count, criteria, allow_partial)
     end
 
     -- TODO check if useful
-    if not count then count = 1 end
+    if not craft_count then craft_count = 1 end
 
     -- TODO better check
     if type(lists) == "string" then
@@ -283,7 +283,7 @@ local function pick_input_items(pr, inv, lists, count, criteria, allow_partial)
         -- alternative options.
 
         -- check if we have enough full sets
-        local req_sets = count
+        local req_sets = craft_count
         local available_sets = 0
         for _, input_info in ipairs(options) do
             available_sets = available_sets + input_info[criteria .. "_max"]
@@ -356,7 +356,7 @@ local function pick_input_items(pr, inv, lists, count, criteria, allow_partial)
             core.log("warning", "pick_input_items(): Failed to find all"
             .. " expected inputs for component " .. i .. " for "
             .. pr.recipe.output .. ". Expected"
-            .. " to find enough for " .. count .. " sets.")
+            .. " to find enough for " .. craft_count .. " sets.")
             return
         end
     end
