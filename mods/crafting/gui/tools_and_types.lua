@@ -244,8 +244,6 @@ crafting.register_cache_function("set_craft_tabs",
     self.cTabs = cTabs or self.cTabs or get_craft_types(self.sTool)
     -- erases craft tabs formspec
     self.FS_ctabs = nil
-    -- reset qty to 1
-    self.qty = 1 -- single by default on opening
     -- reset recipes but keep current cache's item_hashes
     self:reset_recipes(true)
     -- set scrollbar to top
