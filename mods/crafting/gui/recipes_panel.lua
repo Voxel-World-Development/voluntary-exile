@@ -419,9 +419,11 @@ do
     --]]
     local function FS_display_recipe (cache, pr, x, y, craft_count)
         local fs={}
-        -- place recipe
-        local id = pr.recipe.id
+        -- get proper coords
         local bg_coords =  tostring(x) ..",".. y
+        local btn_coords =
+        tostring( x + 0.1 ) .. ","..
+        tostring( y + 0.1 )
 
         -- set background image
         local bg_image = cache:get_craft_mode().get_r_cbg(cache, pr)
@@ -430,9 +432,7 @@ do
         end
 
         -- Add button image
-        local btn_coords =
-        tostring( x + 0.1 ) .. ","..
-        tostring( y + 0.1 )
+        local id = pr.recipe.id
 
         -- copy of output to be displayed
         local display_o = ItemStack(pr.recipe.output)
