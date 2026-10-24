@@ -197,6 +197,7 @@ ____
     >   * `output_func`  - a function with no parameters. Used to override the default output's generation when we perform the craft.
     >    * `sound` - sound to be played when we use that recipe. Overrides default crafting type sound.
     >    * `_display` - string of image to display in recipe panel. This is needed to override default one taken from output's item.  
+    >    * `desc` - string, custom description to override default output's description. If not provided, output's ItemStack's description is used.
     >
     > `output`, `type` and `items`  are mandatory, the other ones are optionals.     
     >

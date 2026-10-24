@@ -362,6 +362,8 @@ end
                            if nil, crafting type's sound (if any) will be used.
     * `_display`     - string of image to display in recipe panel
                            if nil, ItemStack's inventory image is used.
+    * `desc`         - custom output's description.
+                           if nil, ItemStack's description is used.
     Register def in recipes_by_id[def.id]
     Returns id of recipe
     ]]
@@ -425,6 +427,11 @@ function crafting.register_recipe(def)
     local o_name = ItemStack(def.output):get_name()
     if core.registered_tools[o_name] and def.no_max ~= false then
         def.no_max = true
+    end
+
+    -- custom recipe's description
+    if def.desc and type(def.desc) ~= "string" then
+        recipe_error("field 'desc' doesn't have correct format")
     end
 
     -- custom sound per recipe
