@@ -344,10 +344,11 @@ end
                           * `function`: apply the function to generate the table
                        TODO: improve readability of recipes:
                                  'additional' is not 'replacing'
-    * `sound`        - specific sound spec to be played at crafting position,
-                       unless a sound has been registered with
-                       register.craft_type().
-                       TODO: the recipe's sound should have precedence
+    * `sound`        - sound spec to be played at crafting position.
+                       can be a string, table, or `false`.
+                       `false` will make the recipe be silent.
+                       Wrong format will be replaced by nil.
+                           if nil, crafting type's sound (if any) will be used.
     * `_display`     - string of image to display in recipe panel
     Register def in recipes_by_id[def.id]
     Returns id of recipe
