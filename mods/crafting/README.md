@@ -194,6 +194,7 @@ ____
 	>   * `level`  - level of station required.`1` by default
 	>   * `always_known` - If `true`, this recipe will never need to be unlocked. `true` by default
     >   * `replace` - A string, table or function used to give back items when crafting.
+    >   * `output_func`  - a function with no parameters. Used to override the default output's generation when we perform the craft.
     >    * `sound` - sound to be played when we use that recipe. Overrides default crafting type sound.
     >    * `_display` - string of image to display in recipe panel. This is needed to override default one taken from output's item.  
     >
