@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 13:49+0200\n"
+"POT-Creation-Date: 2026-10-24 21:46+0200\n"
 "PO-Revision-Date: 2026-09-24 22:05+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,40 +14,48 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 
 #: compost.lua
-msgid "Undecomposed Compost"
-msgstr "Unzersetzter Kompost"
-
-#: compost.lua
 msgid "Set to decompose"
 msgstr "Zum Zersetzen aufsetzen"
-
-#: compost.lua
-msgid "Compost"
-msgstr "Kompost"
 
 #: compost.lua
 msgid "Fertilize soil"
 msgstr "Boden düngen"
 
 #: compost.lua
-msgid "Wet Compost"
+msgid "Compost"
+msgstr "Kompost"
+
+#: compost.lua
+msgid "Wet compost"
 msgstr "Feuchter Kompost"
+
+#: compost.lua
+msgid "Compost slab"
+msgstr "Kompostplatte"
+
+#: compost.lua
+msgid "Wet compost slab"
+msgstr "Feuchter Kompostplatte"
 
 #: compost.lua
 msgid "Fertilize and soak soil"
 msgstr "Düngen und Boden gießen"
 
-#: compost.lua sediment_api.lua
-msgid "@1 Stair"
-msgstr "@1treppe"
-
-#: compost.lua sediment_api.lua
-msgid "@1 Slab"
-msgstr "@1platte"
+#: compost.lua
+msgid "Undecomposed compost"
+msgstr "Unzersetzter Kompost"
 
 #: compost.lua
-msgid "Wet Undecomposed Compost"
+msgid "Wet undecomposed compost"
 msgstr "Feuchter unzersetzter Kompost"
+
+#: compost.lua
+msgid "Undecomposed compost slab"
+msgstr "Unzersetzter Kompostplatte"
+
+#: compost.lua
+msgid "Wet undecomposed compost slab"
+msgstr "Feuchter unzersetzter Kompostplatte"
 
 #: data_plant.lua
 msgid "Riraemu"
@@ -764,6 +772,14 @@ msgstr "@1, feucht"
 #: sediment_api.lua
 msgid "Salty Wet @1"
 msgstr "@1, salzig, feucht"
+
+#: sediment_api.lua
+msgid "@1 Stair"
+msgstr "@1treppe"
+
+#: sediment_api.lua
+msgid "@1 Slab"
+msgstr "@1platte"
 
 #: sediment_api.lua
 msgid "Frosty Winter @1"

@@ -18,15 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: compost.lua
-msgid "Undecomposed Compost"
-msgstr ""
-
-#: compost.lua
 msgid "Set to decompose"
-msgstr ""
-
-#: compost.lua
-msgid "Compost"
 msgstr ""
 
 #: compost.lua
@@ -34,23 +26,39 @@ msgid "Fertilize soil"
 msgstr ""
 
 #: compost.lua
-msgid "Wet Compost"
+msgid "Compost"
+msgstr ""
+
+#: compost.lua
+msgid "Wet compost"
+msgstr ""
+
+#: compost.lua
+msgid "Compost slab"
+msgstr ""
+
+#: compost.lua
+msgid "Wet compost slab"
 msgstr ""
 
 #: compost.lua
 msgid "Fertilize and soak soil"
 msgstr ""
 
-#: compost.lua sediment_api.lua
-msgid "@1 Stair"
-msgstr ""
-
-#: compost.lua sediment_api.lua
-msgid "@1 Slab"
+#: compost.lua
+msgid "Undecomposed compost"
 msgstr ""
 
 #: compost.lua
-msgid "Wet Undecomposed Compost"
+msgid "Wet undecomposed compost"
+msgstr ""
+
+#: compost.lua
+msgid "Undecomposed compost slab"
+msgstr ""
+
+#: compost.lua
+msgid "Wet undecomposed compost slab"
 msgstr ""
 
 #: data_plant.lua
@@ -765,6 +773,14 @@ msgstr ""
 
 #: sediment_api.lua
 msgid "Salty Wet @1"
+msgstr ""
+
+#: sediment_api.lua
+msgid "@1 stair"
+msgstr ""
+
+#: sediment_api.lua
+msgid "@1 slab"
 msgstr ""
 
 #: sediment_api.lua

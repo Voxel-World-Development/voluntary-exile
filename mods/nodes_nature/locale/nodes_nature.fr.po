@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 13:49+0200\n"
+"POT-Creation-Date: 2026-10-24 21:46+0200\n"
 "PO-Revision-Date: 2026-09-19 13:57+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,40 +14,48 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 
 #: compost.lua
-msgid "Undecomposed Compost"
-msgstr "Compost non décomposé"
-
-#: compost.lua
 msgid "Set to decompose"
 msgstr "Mis à décomposer"
-
-#: compost.lua
-msgid "Compost"
-msgstr "Compost"
 
 #: compost.lua
 msgid "Fertilize soil"
 msgstr "Fertiliser le sol"
 
 #: compost.lua
-msgid "Wet Compost"
+msgid "Compost"
+msgstr "Compost"
+
+#: compost.lua
+msgid "Wet compost"
 msgstr "Compost humide"
+
+#: compost.lua
+msgid "Compost slab"
+msgstr "Dalle de Compost"
+
+#: compost.lua
+msgid "Wet compost slab"
+msgstr "Dalle de Compost humide"
 
 #: compost.lua
 msgid "Fertilize and soak soil"
 msgstr "Fertiliser et tremper le sol"
 
-#: compost.lua sediment_api.lua
-msgid "@1 Stair"
-msgstr "Escalier en @1"
-
-#: compost.lua sediment_api.lua
-msgid "@1 Slab"
-msgstr "Dalle de @1"
+#: compost.lua
+msgid "Undecomposed compost"
+msgstr "Compost non décomposé"
 
 #: compost.lua
-msgid "Wet Undecomposed Compost"
+msgid "Wet undecomposed compost"
 msgstr "Compost non décomposé humide"
+
+#: compost.lua
+msgid "Undecomposed compost slab"
+msgstr "Dalle de Compost non décomposé"
+
+#: compost.lua
+msgid "Wet undecomposed compost slab"
+msgstr "Dalle de Compost non décomposé humide"
 
 #: data_plant.lua
 msgid "Riraemu"
@@ -764,6 +772,14 @@ msgstr "@1 Humide"
 #: sediment_api.lua
 msgid "Salty Wet @1"
 msgstr "@1 Humide et salé"
+
+#: sediment_api.lua
+msgid "@1 Stair"
+msgstr "Escalier en @1"
+
+#: sediment_api.lua
+msgid "@1 Slab"
+msgstr "Dalle de @1"
 
 #: sediment_api.lua
 msgid "Frosty Winter @1"

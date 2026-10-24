@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 13:49+0200\n"
+"POT-Creation-Date: 2026-10-24 21:46+0200\n"
 "PO-Revision-Date: 2026-09-19 13:58+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,40 +14,48 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 
 #: compost.lua
-msgid "Undecomposed Compost"
-msgstr "Неразложившийся компост"
-
-#: compost.lua
 msgid "Set to decompose"
 msgstr "Установите для перегнивания"
-
-#: compost.lua
-msgid "Compost"
-msgstr "Компост"
 
 #: compost.lua
 msgid "Fertilize soil"
 msgstr "Удобрить почву"
 
 #: compost.lua
-msgid "Wet Compost"
+msgid "Compost"
+msgstr "Компост"
+
+#: compost.lua
+msgid "Wet compost"
 msgstr "Влажный компост"
+
+#: compost.lua
+msgid "Compost slab"
+msgstr "Плита - Компост"
+
+#: compost.lua
+msgid "Wet compost slab"
+msgstr "Плита - Влажный компост"
 
 #: compost.lua
 msgid "Fertilize and soak soil"
 msgstr "Вносите удобрения и поливайте почву"
 
-#: compost.lua sediment_api.lua
-msgid "@1 Stair"
-msgstr "Ступенька @1"
-
-#: compost.lua sediment_api.lua
-msgid "@1 Slab"
-msgstr "Плита - @1"
+#: compost.lua
+msgid "Undecomposed compost"
+msgstr "Неразложившийся компост"
 
 #: compost.lua
-msgid "Wet Undecomposed Compost"
+msgid "Wet undecomposed compost"
 msgstr "Влажный неразложившийся компост"
+
+#: compost.lua
+msgid "Undecomposed compost slab"
+msgstr "Плита - Неразложившийся компост"
+
+#: compost.lua
+msgid "Wet undecomposed compost slab"
+msgstr "Плита - Влажный неразложившийся компост"
 
 #: data_plant.lua
 msgid "Riraemu"
@@ -764,6 +772,14 @@ msgstr "Влажный @1"
 #: sediment_api.lua
 msgid "Salty Wet @1"
 msgstr "Солёный влажный @1"
+
+#: sediment_api.lua
+msgid "@1 Stair"
+msgstr "Ступенька @1"
+
+#: sediment_api.lua
+msgid "@1 Slab"
+msgstr "Плита - @1"
 
 #: sediment_api.lua
 msgid "Frosty Winter @1"
