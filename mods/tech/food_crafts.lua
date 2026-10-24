@@ -771,12 +771,15 @@ crafting.register_recipe({
 --IB })
 
 
---grind maraka flour
---see plant_crafts.lua for the alternative recipe.
---Both recipes are the same, and one could be removed if needed
+-- Grind maraka flour and oil
+-- replaces previous recipe from tech/plant_crafts.lua
 crafting.register_recipe({
         type = "mortar_and_pestle",
         output = "tech:maraka_flour_bitter",
+        _display = "tech_maraka_oil_and_flour.png",
+        desc = ItemStack("tech:maraka_flour_bitter"):get_description()
+               .. "\n+ " ..
+               ItemStack("tech:vegetable_oil"):get_description(),
         items = {'nodes_nature:maraka_fruit 12'},
         replace = "tech:vegetable_oil", -- additional output
         level = 1,
