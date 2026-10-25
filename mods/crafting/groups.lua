@@ -403,3 +403,25 @@ groups_func.does_match = function(self, item_name, groups)
     -- else everything ok, return true
     return true
 end
+
+--[[ Returns a list of all item names matching this grouptag
+    * `existing_list` is optional, if provided, item names will be added to it
+]]--
+groups_func.get_item_names = function(self, existing_list)
+    existing_list = existing_list or {}
+    -- get items matching group name, or item matching unit if nothing in name
+    -- (case of group:/pot for example)
+    -- TODO check this more closely: no better way to do it ?
+    local t = groups_table[self.name]
+            or groups_table[self.unit]
+    if not t then
+        core.log("no items defined for group: " .. self.tag )
+    else
+        for _, item_name in ipairs(t) do
+            if self:does_match(item_name) then
+                table.insert(existing_list, item_name)
+            end
+        end
+    end
+    return existing_list
+end
