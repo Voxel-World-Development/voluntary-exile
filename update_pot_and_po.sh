@@ -8,7 +8,7 @@ OPTIND=1  # Reset in case getopts has been used previously in the shell.
 # it is useful to have poEdit sort by file
 FILE_COMMENT="add-location=file"
 #to force reorder of .po files (default is ordering only new entries)
-FORCE_ORDER= false
+FORCE_ORDER=false
 
 # Parse the script options (looks for '-v')
 # -v for verbose log, or set VERBOSE=true as an environment variable
@@ -17,7 +17,7 @@ while getopts "vflo" opt; do
     case $opt in
         v) VERBOSE=true ;;
         l) FILE_COMMENT="add-location" ;;
-        o) FORCE_ORDER= true ;;
+        o) FORCE_ORDER=true ;;
         *) echo "Usage: $0 [-v]" >&2; exit 1 ;;
     esac
 done
@@ -115,7 +115,7 @@ for modpath in $MODS; do
                     # keep old translations #| msgid comments
                     # do not wrap long lines
                     # --qiet to not display progress bar
-                    msgmerge --update --backup=none --previous --sort-by-file --no-wrap --quiet "$po_file" "$POT_FILE"
+                    msgmerge --update --backup=none --previous --no-wrap --quiet "$po_file" "$POT_FILE"
                 
                 else 
                     msgmerge --no-wrap --quiet "$po_file" "$POT_FILE" -o "$po_file".tmp
