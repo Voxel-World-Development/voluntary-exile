@@ -152,7 +152,7 @@ item_funcs.__index = item_funcs
         * `description` = description of the item
         * `short` = description of the item to be displayed in recipe panel
         * `need` = the number we need for the recipe
-This will be used to display custom infotext on recipe panel
+  default methodes are included in metatable `item_funcs`
 ]]
 local function generate_item_details(input_item)
     local item_details
@@ -187,9 +187,8 @@ end
 --[[ Returns how many ItemStacks matches with `it` in `item_hash`
     * doesn't update the item
     * returns 0 if none present]]
---[[WARNING, tool should not be also used as ingredient, because else it could give false posive.
-For that, TODO maybe copy item_hash to modify it]]
-
+--[[WARNING: tool should not be also used as ingredient, because else it could give false positive.
+For that, TODO maybe copy item_ash to modify it when we validated an item]]
 -- returns have --, available (boolean)]]
 -- TODO (not sure yet if I keep sending the second info or not)
 local function get_have (it, item_hash)
@@ -213,7 +212,7 @@ local function get_have (it, item_hash)
     return have --, (have >= it.need)
 end
 
--- TODO returns to_pick (can be weight in custom recipe) for it in this stack
+-- Returns a boolean indicating if given `stack_name` matches with `it`
 local function match (it, stack_name)
     local gstats = it.gstats
     -- if it is not a group, just count the number of it I have in item_hash
@@ -227,7 +226,6 @@ end
 
 item_funcs.match = match
 
---unused
 item_funcs.take = function(it, input_stack, still_needed)
     -- if stack matches the item's conditions
     if it:match(input_stack:get_name()) then
@@ -247,6 +245,8 @@ item_funcs.get_have = get_have
 
 -- get max of this item we can craft
 -- returns state table {have= ..., max = ...}
+-- `have` field is how much fo that item we have
+-- `max` field is how many crafts (max) we could do with what we have
 local function get_state(it, item_hash)
     if not item_hash then
         core.log("in recipes.lua 'get_have' : item_hash is missing") -- #TODO better check
@@ -299,7 +299,8 @@ item_funcs.get_items_names = get_items_names
 local recipe_funcs = {}
 recipe_funcs.__index = recipe_funcs
 
--- returns input items in a unified format: list of lists of alternatives
+-- converts all Itemstacks from recipe's item list to recipe's item objects
+-- see `generate_item_details` function
 local function generate_items_table(recipe_items)
     local items_details = {}
     -- case string or function
