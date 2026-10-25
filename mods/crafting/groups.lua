@@ -246,10 +246,6 @@ Ex: "group:freshwater&1/pot>"
              - For crafting item candidates are looked up from groups_table and
                then checked for a second group `unit`, i.e. `unit` must be a
                group (see `does_match()`).
-    * `does_match`  is a function taking that gstats and an item as parameter
-    (+ its groups as optional param, else we go get them)
-    and returning `true` if item matches that grouptag, `false` else.
-    See `groups_func.does_match`.
     ]]
 --[[ unlike core default recipe behaviour, multiple groups like
     group:g1,g2
@@ -385,7 +381,7 @@ groups_func.does_match = function(self, item_name, groups)
     elseif type(groups) ~= "table" then
         core.log ("invalid groups table in groups_func.does_match. Returning nil")
     end
--- at this point, groups is not nil and a table
+    -- at this point, groups is not nil and a table
 
     -- 2) check main group
     local g_num = groups[self.name]
@@ -393,14 +389,12 @@ groups_func.does_match = function(self, item_name, groups)
     if not g_num or g_num <1 then
         return false
 
-        -- 3)
-        -- else check correct num if there is a num condition
+    -- 3) else check correct num if there is a num condition
     elseif not correct_groupnum(self, g_num) then
         return false
     end
 
-    -- 4)
-    -- check if correct unit is needed
+    -- 4) check if correct unit is needed
     if self.unit then
         if not groups[self.unit] or groups[self.unit]<1 then
             return false
