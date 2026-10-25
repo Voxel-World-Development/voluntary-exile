@@ -34,7 +34,27 @@ be used twice: `default:wood, group:wood`.
 
 ## API documentation
 
-### Groups
+____
+### 1. Groups
+____
+
+Groups can be used to replace input items in recipes.
+
+Example: 
+
+    items = {
+             "nodes_nature:tangkal_fruit 12", 
+             "group:freshwater/pot"
+            }
+
+or
+
+    items = {
+             {"group:woody_plant 3","tech:stick 6"},
+             "group:fibrous_plant 1"
+            }
+            
+Following functions and Class allows us to deal with that.
 
 * crafting.**get_group_items**(`g_name`)
     > Returns a list of all registered items being in that group
@@ -46,43 +66,72 @@ be used twice: `default:wood, group:wood`.
 * crafting.**is_group_desc_registered**(`name`)
     > Returns whether a description is already registerd for the given group.
 
+#### `group_stats` Class
+
+Instance is generated from a grouptag (given in recipe) with following function:
+
 * crafting.**get_group_stats**(`grouptag`)
 
-    > Returns a table of fields extracted from given string `grouptag`
-    >* `grouptag` is a string to be used in recipes Format is:   
+    > Generates and return a `group_stats` instance from given string `grouptag`.   
+    > Obtained instance will inherit of `group_stats` methods.
+    >* `grouptag` is a string to be used in recipes instead of ItemStacks. Format is:   
     >       
     >       "group:<groupname>&<groupnumcondition>/<unit> <count>"
     >
     > where:  
-    >    * `groupname` is mandatory name of the group.
-    >    * *(optional)* `groupnumcondition` is required group's number (ex: `"3"`) or condition (ex: `">2"` or `"<6"`)  
-    >    * *(optional)* `unit`  is the unit required (will be testes as second group).
-    >    * *(optional)* ` count` is the count of the ItemStack  
-    > Ex:    
+    >    * `groupname` is the mandatory name of the group.
+    >    * `groupnumcondition` *(optional)* is required group's number (ex: `"3"`) or condition (ex: `">2"` or `"<6"`)  
+    >    * `unit` *(optional)* is the unit required (will be tested as second group to match).    
+    > Having a `unit` without a `groupname` is currently used as equivalent of `groupname = "empty"`
+    >    * ` count` *(optional)* is the count of the ItemStack.    `
+    > 
+    >       Examples:    
     >    
-    >          "group:freshwater&1/pot 2"
+    >          "group:freshwater&3/pot 2"
     >
-    > Stands for *"I want 2 items with group "freshwater=1" and group "pot" as unit.*
+    >       Stands for *"I want 2 items with group "freshwater" =3 and group "pot"*  
+    >    
+    >          "group:freshwater/pot"
     >
-    > Returned table had following fields:
-    >    * `name` the name of the group (groupname). Ex: "freshwater"
-    >    * `tag` is "group:" .. name, without the ItemStack count.   
-    Ex: "group:freshwater&1/pot"
-    >    * `num_cmd` (can be nil !) condition ">" or "<".  
-    if no command, defautl condition is "="
-    >    * `num` (can be nil !) required group number
-    >    * `does_match`  is a function
-    >        * parameters are `self`, `item_name`, *(optional)* `item_groups`)  
-    >        * returning `true` if item matches that grouptag, `false` else.
-    >    * `unit` if present is the given unit. Ex: "pot"
-    >    * `name_desc` description of the name part
-    >    * `unit_desc` description of the unit part
-    > Both are generated if group description was not registered
-    >    * `desc` full description of the group, for recipe tooltip
+    >       Stands for *"I want 1 item with both groups "freshwater" (no specific value required) and "pot"*    
+    >    
+    >          "group:pot&>4 3"
+    >
+    >       Stands for *"I want 3 items with group "pot" >4
+    >    
+    >          "group:/pot"
+    >
+    >       Is équivalent to `"group:empty/pot"`
+    >    
+    >  
+    
+    >  Returned table/instance has following fields:
+    >    * `tag` is the grouptag without the ItemStack count. Ex: ``"group:freshwater&1/pot"``
+    >    * `name` the name of the main group (groupname). Ex: `"freshwater"
+    >    * `num_cmd` (can be nil !) is the condition ">" or "<".  
+    if no command, default condition is "="
+    >    * `num` (can be nil !) is the value to use with `num_cmd`
+    >    * `unit` if present is the given unit. Ex: `"pot"`
+    >    * `name_desc` description of the main group
+    >    * `unit_desc` description of the unit group    
+    > Both desc are generated if group description was not registered
+    >    * `desc` is the full description of the grouptag, for recipe's tooltip
 
+#### `group_stats` methods
 
+* groups_func.**does_match**(`self`, `item_name`, `groups`)  
+    > Returns `true` if `item_name` with groups in `groups` matches `self`, `false` else.    
+    > * `groups` is optional, if not provided, we will get the table froù `core.registered_items[item_name]`
+    > * `item_name` can also be omitted, but in that case, `groups` is mandatory...
+    
+* groups_func.**get_item_names**(`self`, `existing_list`)    
+    > Returns a list of all item names matching `self`
+    `false` else.    
+    > * `existing_list` is optional, if provided, item names will be added to it and updated `existing_list` is returned.
 
-### Crafting types
+____
+### 2. Crafting types
+____
 
 * crafting.**register_type**(`name`, `label`, `icon_item_name`, `sound`)
 	> Register a type `type` used for tabs and recipes sorting
@@ -110,7 +159,9 @@ be used twice: `default:wood, group:wood`.
 * crafting.**get_registered_types_names**()
     > Returns an array of all registered craft types names
 
-### Recipes
+____
+### 3. Recipes
+____
 
 * crafting.**get_recipes**()
     > Get global recipes table, with id as index
@@ -298,9 +349,9 @@ This is meant to have a custom recipe object per player, so we can change crafta
     Recipes are `player_recipe` objects    
     >* `sLevel` is optional. If not provided, level condition won't be checked
     
-
-### Craft (api.lua)
-
+____
+### 4. Performing Craft (api.lua)
+____
 
 * crafting.**register_on_craft**(`func`)
   > Register a function to be called at each craft
@@ -357,8 +408,9 @@ This is meant to have a custom recipe object per player, so we can change crafta
     >* `craft_count` is the number of output I have to craft
 	>* Returns `true` on success.
 
-
-### Filter (search field)
+____
+### 5. Filter (search field)
+____
 
 * crafting.**get_search_result**(`p_recipe`, `search`, `lang_code`, `combine`)
     > Modifies displayed setting of recipes in recipe_list
@@ -372,7 +424,9 @@ This is meant to have a custom recipe object per player, so we can change crafta
     >    
     > Return `true` is search was found, `false` else
 
-### GUI (inventory formspec and station formspec)
+____
+### 6. GUI (inventory formspec and station formspec)
+____
 
 * crafting.**make_crafting_formspec**(`player`, (optional)`cache`)
     > Generates the crafting formspec (common to stations and inventory formspec)
