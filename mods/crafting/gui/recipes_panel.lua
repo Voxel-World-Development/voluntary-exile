@@ -133,7 +133,17 @@ local function reset_recipes_states(cache, criteria)
     end
 end
 
--- updates one recipe state
+-- updates one player recipe's state
+--[[
+-- `p_recipe` is the player_recipe object (table) to update
+-- `criteria` is for now "possible" or "craftable", more could be added
+-- in following comments, replace "criteria" by its value:
+-- updates all pr_items `criteria_have` and `criteria_max` fields
+-- (see `item_funcs.get_state` for details)
+-- updates recipes `criteria_max` field (= max craftable count)
+-- updates recipes `criteria` field (`true` id max > 0)
+-- updates recipes `criteria_partial` field (`true` if I have some ingredients)
+--]]
 local function update_recipe_state(cache, p_recipe, criteria)
     if criteria ~= "possible" then -- craftable by default
         if not cache.item_hash then

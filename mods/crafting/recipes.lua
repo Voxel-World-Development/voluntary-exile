@@ -104,8 +104,17 @@ core.register_on_leaveplayer(function(player)
     end)
 
 
--- update craftable or possible state of a recipe
--- pr player_recipe table
+-- update craftable or possible state of a player recipe
+--[[
+-- `pr` is the player_recipe object (table) to update
+-- `criteria` is "craftable" if not provided
+-- in following comments, replace "criteria" by its value:
+-- updates all pr_items `criteria_have` and `criteria_max` fields
+-- (see `item_funcs.get_state` for details)
+-- updates recipes `criteria_max` field (= max craftable count)
+-- updates recipes `criteria` field (`true` id max > 0)
+-- updates recipes `criteria_partial` field (`true` if I have some ingredients)
+--]]
 local function update_state (pr, item_hash, criteria)
     if not criteria then criteria = "craftable" end
     if not item_hash then
