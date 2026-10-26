@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.0.1\n"
 
 #. TR: @1: creator of @2: a tool, bag or chest, ...
 #. Ex: "Thor's Hammer"
@@ -101,13 +101,31 @@ msgstr "@1 (@2)"
 msgid "Filter"
 msgstr "Filter"
 
-#: gui/crafting_FS.lua
+#: gui/crafting_FS.lua gui/selected_panel.lua
 msgid "Reset"
 msgstr "Zurücksetzen"
 
 #: gui/crafting_FS.lua
+msgid "Automatic Filter"
+msgstr "Automatikfilter"
+
+#: gui/crafting_FS.lua
+msgid "Protected items:"
+msgstr "Nicht nutzen:"
+
+#: gui/crafting_FS.lua
 msgid "Save this"
 msgstr "Nicht nutzen"
+
+#: gui/help_FS.lua
+msgid ""
+"In addition of the crafts allowed with bare hands,\n"
+"You will have access to more crafts by using an empty hand on a flat, clear surface."
+msgstr ""
+
+#: gui/help_FS.lua
+msgid "You will have access to other specific crafts by using a placed tool or crafting station."
+msgstr ""
 
 #: gui/recipes_panel.lua
 msgid "Will be crafted @1 times"
@@ -139,10 +157,43 @@ msgstr "Wählen Sie zuerst, was Sie fertigen möchten."
 msgid "Not enough room to transfer everything"
 msgstr "Nicht genug Platz um alles zu transferieren."
 
+#: gui/selected_panel.lua
+msgid "Those items will be used:"
+msgstr ""
+
+#. TR: item obtained after crafting, images are after the :
+#: gui/selected_panel.lua
+msgid "Obtained:"
+msgid_plural "Obtained:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: gui/selected_panel.lua
+msgid "Back to the list"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "@1 is the max"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "Again, @1 is the max"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "Number of crafts:"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "+/- per stack of output"
+msgstr ""
+
 #: gui/station_FS.lua
 msgid "Flat, clear Surface"
 msgstr "Ebene, freie Fläche"
 
+#. TR: @1 is the stations/node's short description
+#. ex: "You are using: Limestone Mortar and Pestle"
 #: gui/station_FS.lua
 msgid "You are using: @1"
 msgstr "Sie verwenden: @1"
@@ -159,6 +210,32 @@ msgstr "Verwendetes Werkzeug"
 msgid "@1:"
 msgstr "@1:"
 
+#~ msgid "Crafting"
+#~ msgstr "Fertigung"
+
+#, fuzzy
+#~| msgid "Flat, clear Surface"
+#~ msgid "You are using a flat, clear surface"
+#~ msgstr "Ebene, freie Fläche"
+
+#~ msgid "Bare Hands"
+#~ msgstr "Bloße Hände"
+
+#~ msgid "#Craft Type"
+#~ msgstr "Fertigungstyp"
+
+#~ msgid "Bag1"
+#~ msgstr "Tasche1"
+
+#~ msgid "Bag2"
+#~ msgstr "Tasche2"
+
+#~ msgid "Bag3"
+#~ msgstr "Tasche3"
+
+#~ msgid "Bag4"
+#~ msgstr "Tasche4"
+
 #~ msgid "Any @1"
 #~ msgstr "@1, beliebig"
 
@@ -172,3 +249,84 @@ msgstr "@1:"
 # formerly used as a unit
 #~ msgid "Pot"
 #~ msgstr "Krug"
+
+#~ msgid "Input Items"
+#~ msgstr "Eingabegegenstände"
+
+#~ msgid "Main"
+#~ msgstr "Haupt"
+
+#~ msgid "Maximum"
+#~ msgstr "Maximum"
+
+#~ msgid "Quantity"
+#~ msgstr "Menge"
+
+#~ msgid "Single"
+#~ msgstr "Einzel"
+
+#~ msgid "Stack"
+#~ msgstr "Stapel"
+
+#~ msgid "You can also have access to more advanced crafts by using a placed tool or crafting station."
+#~ msgstr "Oder nutzen Sie platzierte Werkzeuge oder Geräte"
+
+#~ msgid "You can have access to basic crafts by using an empty hand on a flat, clear surface."
+#~ msgstr "Nutzen Sie eine freie Hand an geeigneter Stelle"
+
+#~ msgid "basalt cobble"
+#~ msgstr "Basaltfeldstein"
+
+#~ msgid "bioluminescent"
+#~ msgstr "Bioluminiszierendes"
+
+#~ msgid "bundleable fiber"
+#~ msgstr "bündelbare Faser"
+
+#~ msgid "cana"
+#~ msgstr "Cana"
+
+#~ msgid "compostable"
+#~ msgstr "kompostierbar"
+
+#~ msgid "coquina cobble"
+#~ msgstr "Coquinafeldstein"
+
+#~ msgid "fibrous plant"
+#~ msgstr "faserige Pflanze"
+
+#~ msgid "fruit"
+#~ msgstr "Frucht"
+
+#~ msgid "granite cobble"
+#~ msgstr "Granitfeldstein"
+
+#~ msgid "gravel"
+#~ msgstr "Kies"
+
+#~ msgid "hard wood"
+#~ msgstr "Hartholz"
+
+#~ msgid "ironstone cobble"
+#~ msgstr "Eisensteinfeldstein"
+
+#~ msgid "jade cobble"
+#~ msgstr "Jadefeldstein"
+
+#~ msgid "limestone cobble"
+#~ msgstr "Kalksteinfeldstein"
+
+#~ msgid "log"
+#~ msgstr "Holzstamm"
+
+#~ msgid "pottery"
+#~ msgstr "Getöpfertes"
+
+#~ msgid "seed"
+#~ msgstr "Samen"
+
+#~ msgid "woodslab"
+#~ msgstr "Stammplatte"
+
+#~ msgid "woody plant"
+#~ msgstr "holzige Pflanze"

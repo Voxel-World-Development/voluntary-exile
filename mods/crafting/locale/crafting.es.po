@@ -44,7 +44,6 @@ msgstr "Compostable"
 #. TR: to be used as group name, in recipe's tooltips
 #. As in "Any kind of Hard Wood"
 #: groups.lua
-#, fuzzy
 msgid "Hard Wood"
 msgstr "Madera dura"
 
@@ -102,13 +101,31 @@ msgstr "@1 (@2)"
 msgid "Filter"
 msgstr "Filtrar"
 
-#: gui/crafting_FS.lua
+#: gui/crafting_FS.lua gui/selected_panel.lua
 msgid "Reset"
 msgstr "Reiniciar"
 
 #: gui/crafting_FS.lua
+msgid "Automatic Filter"
+msgstr ""
+
+#: gui/crafting_FS.lua
+msgid "Protected items:"
+msgstr ""
+
+#: gui/crafting_FS.lua
 msgid "Save this"
 msgstr "Guardar esto"
+
+#: gui/help_FS.lua
+msgid ""
+"In addition of the crafts allowed with bare hands,\n"
+"You will have access to more crafts by using an empty hand on a flat, clear surface."
+msgstr ""
+
+#: gui/help_FS.lua
+msgid "You will have access to other specific crafts by using a placed tool or crafting station."
+msgstr ""
 
 #: gui/recipes_panel.lua
 msgid "Will be crafted @1 times"
@@ -140,10 +157,43 @@ msgstr "Selecciona primero un producto a elaborar."
 msgid "Not enough room to transfer everything"
 msgstr "No hay espacio suficiente para transferir todo"
 
+#: gui/selected_panel.lua
+msgid "Those items will be used:"
+msgstr ""
+
+#. TR: item obtained after crafting, images are after the :
+#: gui/selected_panel.lua
+msgid "Obtained:"
+msgid_plural "Obtained:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: gui/selected_panel.lua
+msgid "Back to the list"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "@1 is the max"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "Again, @1 is the max"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "Number of crafts:"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "+/- per stack of output"
+msgstr ""
+
 #: gui/station_FS.lua
 msgid "Flat, clear Surface"
 msgstr "Superficie plana, despejada"
 
+#. TR: @1 is the stations/node's short description
+#. ex: "You are using: Limestone Mortar and Pestle"
 #: gui/station_FS.lua
 msgid "You are using: @1"
 msgstr "Estás utilizando: @1"
@@ -159,6 +209,17 @@ msgstr "Herramientas utilizadas"
 #: recipe_item.lua
 msgid "@1:"
 msgstr "@1:"
+
+#, fuzzy
+#~| msgid "Flat, clear Surface"
+#~ msgid "You are using a flat, clear surface"
+#~ msgstr "Superficie plana, despejada"
+
+#~ msgid "Bare Hands"
+#~ msgstr "Manos Desnudas"
+
+#~ msgid "Crafting?"
+#~ msgstr "¿Artesanía?"
 
 #~ msgid "Any @1"
 #~ msgstr "Cualquier @1"

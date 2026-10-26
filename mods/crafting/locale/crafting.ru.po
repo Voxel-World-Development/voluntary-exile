@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #. TR: @1: creator of @2: a tool, bag or chest, ...
 #. Ex: "Thor's Hammer"
@@ -101,13 +101,31 @@ msgstr "@1 (@2)"
 msgid "Filter"
 msgstr "Поиск"
 
-#: gui/crafting_FS.lua
+#: gui/crafting_FS.lua gui/selected_panel.lua
 msgid "Reset"
 msgstr "Начать заново"
 
 #: gui/crafting_FS.lua
+msgid "Automatic Filter"
+msgstr ""
+
+#: gui/crafting_FS.lua
+msgid "Protected items:"
+msgstr "Сохранить это"
+
+#: gui/crafting_FS.lua
 msgid "Save this"
 msgstr "Сохранить это"
+
+#: gui/help_FS.lua
+msgid ""
+"In addition of the crafts allowed with bare hands,\n"
+"You will have access to more crafts by using an empty hand on a flat, clear surface."
+msgstr ""
+
+#: gui/help_FS.lua
+msgid "You will have access to other specific crafts by using a placed tool or crafting station."
+msgstr ""
 
 #: gui/recipes_panel.lua
 msgid "Will be crafted @1 times"
@@ -139,10 +157,44 @@ msgstr "Сначала выберите предмет для изготовле
 msgid "Not enough room to transfer everything"
 msgstr "Не достаточно места, чтобы всё перенести."
 
+#: gui/selected_panel.lua
+msgid "Those items will be used:"
+msgstr ""
+
+#. TR: item obtained after crafting, images are after the :
+#: gui/selected_panel.lua
+msgid "Obtained:"
+msgid_plural "Obtained:"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: gui/selected_panel.lua
+msgid "Back to the list"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "@1 is the max"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "Again, @1 is the max"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "Number of crafts:"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "+/- per stack of output"
+msgstr ""
+
 #: gui/station_FS.lua
 msgid "Flat, clear Surface"
 msgstr "Плоская, свободная поверхность"
 
+#. TR: @1 is the stations/node's short description
+#. ex: "You are using: Limestone Mortar and Pestle"
 #: gui/station_FS.lua
 msgid "You are using: @1"
 msgstr "Вы используете: @1"
@@ -159,6 +211,17 @@ msgstr "Инструмент"
 msgid "@1:"
 msgstr ""
 
+#~ msgid "Crafting"
+#~ msgstr "Создание"
+
+#, fuzzy
+#~| msgid "Flat, clear Surface"
+#~ msgid "You are using a flat, clear surface"
+#~ msgstr "Плоская, свободная поверхность"
+
+#~ msgid "Bare Hands"
+#~ msgstr "Голые руки"
+
 #~ msgid "Any @1"
 #~ msgstr "Материал - @1"
 
@@ -172,3 +235,72 @@ msgstr ""
 # formerly used as a unit
 #~ msgid "Pot"
 #~ msgstr "Горшок"
+
+#~ msgid "Crafting?"
+#~ msgstr "Создание?"
+
+#~ msgid "Maximum"
+#~ msgstr "Максимум"
+
+#~ msgid "Quantity"
+#~ msgstr "Количество:"
+
+#~ msgid "Single"
+#~ msgstr "Один"
+
+#~ msgid "Stack"
+#~ msgstr "Стек"
+
+#~ msgid "Use first:"
+#~ msgstr "Использовать сначала:"
+
+#~ msgid "basalt cobble"
+#~ msgstr "базальтовый булыжник"
+
+#~ msgid "bioluminescent"
+#~ msgstr "биолюминесцентное растение"
+
+#~ msgid "bundleable fiber"
+#~ msgstr "растительные волокна"
+
+#~ msgid "cana"
+#~ msgstr "кана"
+
+#~ msgid "compostable"
+#~ msgstr "компост"
+
+#~ msgid "fibrous plant"
+#~ msgstr "волокнистое растение"
+
+#~ msgid "granite cobble"
+#~ msgstr "гранитный камень"
+
+#~ msgid "gravel"
+#~ msgstr "гравий"
+
+#~ msgid "hard wood"
+#~ msgstr "твёрдая древесина"
+
+#~ msgid "ironstone cobble"
+#~ msgstr "камень железняка"
+
+#~ msgid "jade cobble"
+#~ msgstr "нефритовый камень"
+
+#~ msgid "limestone cobble"
+#~ msgstr "булыжник известняка"
+
+#~ msgid "log"
+#~ msgstr "бревно"
+
+#~ msgid "pottery"
+#~ msgstr "керамика"
+
+#~ msgid "sand"
+#~ msgstr "песок"
+
+#~ msgid "woodslab"
+#~ msgstr "деревянная плита"
+
+#~ msgid "woody plant"
+#~ msgstr "древесное растение"

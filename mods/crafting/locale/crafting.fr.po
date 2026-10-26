@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.0.1\n"
 
 #. TR: @1: creator of @2: a tool, bag or chest, ...
 #. Ex: "Thor's Hammer"
@@ -101,13 +101,31 @@ msgstr "@1 (@2)"
 msgid "Filter"
 msgstr "Filtrer"
 
-#: gui/crafting_FS.lua
+#: gui/crafting_FS.lua gui/selected_panel.lua
 msgid "Reset"
 msgstr "Reset"
 
 #: gui/crafting_FS.lua
+msgid "Automatic Filter"
+msgstr "Filtre automatique"
+
+#: gui/crafting_FS.lua
+msgid "Protected items:"
+msgstr "Objets protégés :"
+
+#: gui/crafting_FS.lua
 msgid "Save this"
-msgstr "Protéger cela"
+msgstr ""
+
+#: gui/help_FS.lua
+msgid ""
+"In addition of the crafts allowed with bare hands,\n"
+"You will have access to more crafts by using an empty hand on a flat, clear surface."
+msgstr ""
+
+#: gui/help_FS.lua
+msgid "You will have access to other specific crafts by using a placed tool or crafting station."
+msgstr ""
 
 #: gui/recipes_panel.lua
 msgid "Will be crafted @1 times"
@@ -139,17 +157,50 @@ msgstr "D'abord, selectionnez un objet à fabriquer"
 msgid "Not enough room to transfer everything"
 msgstr "Il n'y a pas assez de place pour tout transférer"
 
+#: gui/selected_panel.lua
+msgid "Those items will be used:"
+msgstr "Ces objets seront utilisés:"
+
+#. TR: item obtained after crafting, images are after the :
+#: gui/selected_panel.lua
+msgid "Obtained:"
+msgid_plural "Obtained:"
+msgstr[0] "Obtenu :"
+msgstr[1] "Obtenus :"
+
+#: gui/selected_panel.lua
+msgid "Back to the list"
+msgstr "Retour à la liste"
+
+#: gui/selected_panel.lua
+msgid "@1 is the max"
+msgstr "@1 est le max"
+
+#: gui/selected_panel.lua
+msgid "Again, @1 is the max"
+msgstr "Encore une fois, @1 est le max"
+
+#: gui/selected_panel.lua
+msgid "Number of crafts:"
+msgstr "Nombre de fabrications :"
+
+#: gui/selected_panel.lua
+msgid "+/- per stack of output"
+msgstr "+/- par pile obtenue"
+
 #: gui/station_FS.lua
 msgid "Flat, clear Surface"
 msgstr "Surface plane dégagée"
 
+#. TR: @1 is the stations/node's short description
+#. ex: "You are using: Limestone Mortar and Pestle"
 #: gui/station_FS.lua
 msgid "You are using: @1"
 msgstr "Vous utilisez : @1"
 
 #: gui/station_FS.lua
 msgid "Crafted by: @1"
-msgstr " Fabriqué(e) par : @1"
+msgstr "Fabriqué(e) par : @1"
 
 #: gui/tools_and_types.lua
 msgid "Tool used"
@@ -161,3 +212,123 @@ msgstr "@1 :"
 
 #~ msgid "Any @1"
 #~ msgstr "Tout type de @1"
+
+#~ msgid "Crafting"
+#~ msgstr "Artisanat"
+
+#~ msgid "You are doing the best you can without any spot to settle on"
+#~ msgstr "Vous faites du mieux que vos pouvez sans endroit où vous poser"
+
+#~ msgid "You are using a flat, clear surface"
+#~ msgstr "Vous utilisez une surface plane dégagée"
+
+#~ msgid "Bare Hands"
+#~ msgstr "Mains nues"
+
+#~ msgid " Automatic Filter"
+#~ msgstr " Filtre automatique"
+
+#~ msgid "@1 @2"
+#~ msgid_plural "@1 @3"
+#~ msgstr[0] "@1 @2"
+#~ msgstr[1] "@1 @3"
+
+#~ msgid "Bag1"
+#~ msgstr "Sac n°1"
+
+#~ msgid "Bag2"
+#~ msgstr "Sac n°2"
+
+#~ msgid "Bag3"
+#~ msgstr "Sac n°3"
+
+#~ msgid "Bag4"
+#~ msgstr "Sac n°4"
+
+#~ msgid "Clear"
+#~ msgstr "Effacer"
+
+#~ msgid "Complete to get one (more) full stack"
+#~ msgstr "Complète pour obtenir un stack complet (de plus)"
+
+#~ msgid "In addition of using the inventory,"
+#~ msgstr "En plus de l'inventaire,"
+
+#~ msgid "Main"
+#~ msgstr "Principal"
+
+#~ msgid "Maximum"
+#~ msgstr "Le maximum"
+
+#~ msgid "Quantity"
+#~ msgstr "Quantité"
+
+#~ msgid "Search"
+#~ msgstr "Requête"
+
+#, fuzzy
+#~ msgid "Set to:"
+#~ msgstr "Modifier pour :"
+
+#~ msgid "Single"
+#~ msgstr "Un seul"
+
+#~ msgid "Stack"
+#~ msgstr "Une pile"
+
+#~ msgid "Use first:"
+#~ msgstr "Utiliser en priorité :"
+
+#~ msgid "You can also have access to more advanced crafts by using a placed tool or crafting station."
+#~ msgstr "Vous pouvez aussi accéder à de la fabrication plus avancée en utilisant un outil placé."
+
+#~ msgid "You can have access to basic crafts by using an empty hand on a flat, clear surface."
+#~ msgstr "Vous pouvez accéder à de la fabrication basique en utilisant une main libre sur une surface plane et dégagée."
+
+#~ msgid "basalt cobble"
+#~ msgstr "caillou de basalte"
+
+#~ msgid "bioluminescent"
+#~ msgstr "bioluminescent"
+
+#~ msgid "bundleable fiber"
+#~ msgstr "fibre empaquetable"
+
+#~ msgid "cana"
+#~ msgstr "canne"
+
+#~ msgid "fibrous plant"
+#~ msgstr "plante fibreuse"
+
+#~ msgid "granite cobble"
+#~ msgstr "caillou de granite"
+
+#~ msgid "gravel"
+#~ msgstr "gravier"
+
+#~ msgid "hard wood"
+#~ msgstr "bois dur"
+
+#~ msgid "ironstone cobble"
+#~ msgstr "caillou ferreux"
+
+#~ msgid "jade cobble"
+#~ msgstr "caillou de jade"
+
+#~ msgid "limestone cobble"
+#~ msgstr "caillou calcaire"
+
+#~ msgid "log"
+#~ msgstr "bûche"
+
+#~ msgid "pottery"
+#~ msgstr "poterie"
+
+#~ msgid "sand"
+#~ msgstr "sable"
+
+#~ msgid "woodslab"
+#~ msgstr "dalle de bois"
+
+#~ msgid "woody plant"
+#~ msgstr "plante ligneuse"

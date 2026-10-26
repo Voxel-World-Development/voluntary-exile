@@ -16,6 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #. TR: @1: creator of @2: a tool, bag or chest, ...
 #. Ex: "Thor's Hammer"
@@ -105,12 +106,30 @@ msgstr ""
 msgid "Filter"
 msgstr ""
 
-#: gui/crafting_FS.lua
+#: gui/crafting_FS.lua gui/selected_panel.lua
 msgid "Reset"
 msgstr ""
 
 #: gui/crafting_FS.lua
+msgid "Automatic Filter"
+msgstr ""
+
+#: gui/crafting_FS.lua
+msgid "Protected items:"
+msgstr ""
+
+#: gui/crafting_FS.lua
 msgid "Save this"
+msgstr ""
+
+#: gui/help_FS.lua
+msgid ""
+"In addition of the crafts allowed with bare hands,\n"
+"You will have access to more crafts by using an empty hand on a flat, clear surface."
+msgstr ""
+
+#: gui/help_FS.lua
+msgid "You will have access to other specific crafts by using a placed tool or crafting station."
 msgstr ""
 
 #: gui/recipes_panel.lua
@@ -143,10 +162,43 @@ msgstr ""
 msgid "Not enough room to transfer everything"
 msgstr ""
 
+#: gui/selected_panel.lua
+msgid "Those items will be used:"
+msgstr ""
+
+#. TR: item obtained after crafting, images are after the :
+#: gui/selected_panel.lua
+msgid "Obtained:"
+msgid_plural "Obtained:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: gui/selected_panel.lua
+msgid "Back to the list"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "@1 is the max"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "Again, @1 is the max"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "Number of crafts:"
+msgstr ""
+
+#: gui/selected_panel.lua
+msgid "+/- per stack of output"
+msgstr ""
+
 #: gui/station_FS.lua
 msgid "Flat, clear Surface"
 msgstr ""
 
+#. TR: @1 is the stations/node's short description
+#. ex: "You are using: Limestone Mortar and Pestle"
 #: gui/station_FS.lua
 msgid "You are using: @1"
 msgstr ""
