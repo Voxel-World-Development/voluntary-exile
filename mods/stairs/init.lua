@@ -172,6 +172,7 @@ end
 -- see `stairs.register_stair_and_slab` for params (table) fields
 function stairs.register_stair(params, droptype)
     local def = get_base_def(params, droptype, "stair")
+    -- TR: name for stair nodes (fallback)
     def.description = params[8].stair or S("Stair")
     def.node_box = {
         type = "fixed",
@@ -189,6 +190,7 @@ end
 -- Node will be called stairs:slab_<subname>
 function stairs.register_slab(params, droptype)
     local slab_def = get_base_def(params, droptype, "slab")
+    -- TR: name for slab nodes (fallback)
     slab_def.description = params[8].slab or S("Slab")
     slab_def.node_box = {
         type = "fixed",
@@ -262,6 +264,7 @@ end
 -- see `stairs.register_stair_and_slab` for params (table) fields
 function stairs.register_stair_inner(params, droptype)
     local def = get_base_def(params, droptype, "stair")
+    -- TR: name for inner stair nodes (fallback)
     def.description = params[8].inner_stair or S("Inner stair")
     def.node_box = {
         type = "fixed",
@@ -280,6 +283,7 @@ end
 -- see `stairs.register_stair_and_slab` for params (table) fields
 function stairs.register_stair_outer(params, droptype)
     local def = get_base_def(params, droptype, "stair")
+    -- TR: name for outer stair nodes (fallback)
     def.description = params[8].outer_stair or S("Outer stair")
     def.node_box = {
         type = "fixed",
