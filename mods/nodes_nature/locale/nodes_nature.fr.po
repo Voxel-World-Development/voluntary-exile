@@ -733,6 +733,14 @@ msgid "@1 brick stair"
 msgstr "Escalier en brique de @1"
 
 #: rock.lua
+msgid "Inner @1 brick stair"
+msgstr "Escalier en brique de @1 (intérieur)"
+
+#: rock.lua
+msgid "Outer @1 brick stair"
+msgstr "Escalier en brique de @1 (extérieur)"
+
+#: rock.lua
 msgid "@1 brick slab"
 msgstr "Dalle en brique de @1"
 
@@ -743,6 +751,14 @@ msgstr "Rocher de @1"
 #: rock.lua
 msgid "@1 block stair"
 msgstr "Escalier en bloc de @1"
+
+#: rock.lua
+msgid "Inner @1 block stair"
+msgstr "Escalier en bloc de @1 (intérieur)"
+
+#: rock.lua
+msgid "Outer @1 block stair"
+msgstr "Escalier en bloc de @1 (extérieur)"
 
 #: rock.lua
 msgid "@1 block slab"
@@ -787,6 +803,14 @@ msgstr "@1 Humide et salé"
 #: sediment_api.lua
 msgid "@1 stair"
 msgstr "Escalier en @1"
+
+#: sediment_api.lua
+msgid "Inner @1 stair"
+msgstr "Escalier en @1 (intérieur)"
+
+#: sediment_api.lua
+msgid "Outer @1 stair"
+msgstr "Escalier en @1 (extérieur)"
 
 #: sediment_api.lua
 msgid "@1 slab"
@@ -871,6 +895,14 @@ msgstr "Bûche de @1"
 #: trees.lua
 msgid "@1 log stair"
 msgstr "Escalier en bûche de @1"
+
+#: trees.lua
+msgid "Inner @1 log stair"
+msgstr "Escalier en bûche de @1 (intérieur)"
+
+#: trees.lua
+msgid "Outer @1 log stair"
+msgstr "Escalier en bûche de @1 (extérieur)"
 
 #: trees.lua
 msgid "@1 log slab"

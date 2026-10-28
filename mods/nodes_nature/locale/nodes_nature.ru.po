@@ -733,6 +733,14 @@ msgid "@1 brick stair"
 msgstr "Кирпичная лестница @1"
 
 #: rock.lua
+msgid "Inner @1 brick stair"
+msgstr "Кирпичная лестница @1 (внутренний угол)"
+
+#: rock.lua
+msgid "Outer @1 brick stair"
+msgstr "Кирпичная лестница @1 (внешний угол)"
+
+#: rock.lua
 msgid "@1 brick slab"
 msgstr "Кирпичная плита @1"
 
@@ -743,6 +751,14 @@ msgstr "Валун @1"
 #: rock.lua
 msgid "@1 block stair"
 msgstr "Лестница из блока @1"
+
+#: rock.lua
+msgid "Inner @1 block stair"
+msgstr "Лестница из блока @1 (внутренний угол)"
+
+#: rock.lua
+msgid "Outer @1 block stair"
+msgstr "Лестница из блока @1 (внешний угол)"
 
 #: rock.lua
 msgid "@1 block slab"
@@ -787,6 +803,14 @@ msgstr "Солёный влажный @1"
 #: sediment_api.lua
 msgid "@1 stair"
 msgstr "Ступенька @1"
+
+#: sediment_api.lua
+msgid "Inner @1 stair"
+msgstr "Ступенька @1 (внутренний угол)"
+
+#: sediment_api.lua
+msgid "Outer @1 stair"
+msgstr "Ступенька @1 (внешний угол)"
 
 #: sediment_api.lua
 msgid "@1 slab"
@@ -871,6 +895,14 @@ msgstr "Бревно @1"
 #: trees.lua
 msgid "@1 log stair"
 msgstr "Бревенчатая лестница @1"
+
+#: trees.lua
+msgid "Inner @1 log stair"
+msgstr "Бревенчатая лестница @1 (внутренний угол)"
+
+#: trees.lua
+msgid "Outer @1 log stair"
+msgstr "Бревенчатая лестница @1 (внешний угол)"
 
 #: trees.lua
 msgid "@1 log slab"

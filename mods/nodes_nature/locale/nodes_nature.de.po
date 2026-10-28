@@ -733,6 +733,14 @@ msgid "@1 brick stair"
 msgstr "@1ziegeltreppe"
 
 #: rock.lua
+msgid "Inner @1 brick stair"
+msgstr "Innere @1ziegeltreppe"
+
+#: rock.lua
+msgid "Outer @1 brick stair"
+msgstr "Äußere @1ziegeltreppe"
+
+#: rock.lua
 msgid "@1 brick slab"
 msgstr "@1ziegelplatte"
 
@@ -743,6 +751,14 @@ msgstr "@1brocken"
 #: rock.lua
 msgid "@1 block stair"
 msgstr "@1blocktreppe"
+
+#: rock.lua
+msgid "Inner @1 block stair"
+msgstr "Innere @1blocktreppe"
+
+#: rock.lua
+msgid "Outer @1 block stair"
+msgstr "Äußere @1blocktreppe"
 
 #: rock.lua
 msgid "@1 block slab"
@@ -787,6 +803,14 @@ msgstr "@1, salzig, feucht"
 #: sediment_api.lua
 msgid "@1 stair"
 msgstr "@1treppe"
+
+#: sediment_api.lua
+msgid "Inner @1 stair"
+msgstr "Innere @1treppe"
+
+#: sediment_api.lua
+msgid "Outer @1 stair"
+msgstr "Äußere @1treppe"
 
 #: sediment_api.lua
 msgid "@1 slab"
@@ -871,6 +895,14 @@ msgstr "@1-Stamm"
 #: trees.lua
 msgid "@1 log stair"
 msgstr "@1-Stammtreppe"
+
+#: trees.lua
+msgid "Inner @1 log stair"
+msgstr "Innere @1-stammtreppe"
+
+#: trees.lua
+msgid "Outer @1 log stair"
+msgstr "Äußere @1-stammtreppe"
 
 #: trees.lua
 msgid "@1 log slab"

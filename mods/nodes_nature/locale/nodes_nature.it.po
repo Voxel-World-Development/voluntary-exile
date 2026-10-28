@@ -731,6 +731,14 @@ msgid "@1 brick stair"
 msgstr ""
 
 #: rock.lua
+msgid "Inner @1 brick stair"
+msgstr ""
+
+#: rock.lua
+msgid "Outer @1 brick stair"
+msgstr ""
+
+#: rock.lua
 msgid "@1 brick slab"
 msgstr ""
 
@@ -740,6 +748,14 @@ msgstr ""
 
 #: rock.lua
 msgid "@1 block stair"
+msgstr ""
+
+#: rock.lua
+msgid "Inner @1 block stair"
+msgstr ""
+
+#: rock.lua
+msgid "Outer @1 block stair"
 msgstr ""
 
 #: rock.lua
@@ -784,6 +800,14 @@ msgstr ""
 
 #: sediment_api.lua
 msgid "@1 stair"
+msgstr ""
+
+#: sediment_api.lua
+msgid "Inner @1 stair"
+msgstr ""
+
+#: sediment_api.lua
+msgid "Outer @1 stair"
 msgstr ""
 
 #: sediment_api.lua
@@ -868,6 +892,14 @@ msgstr ""
 
 #: trees.lua
 msgid "@1 log stair"
+msgstr ""
+
+#: trees.lua
+msgid "Inner @1 log stair"
+msgstr ""
+
+#: trees.lua
+msgid "Outer @1 log stair"
 msgstr ""
 
 #: trees.lua
