@@ -119,11 +119,17 @@ local function get_tool_panel(cache, mode)
             "container[0.0,0.0]",
             "style_type[item_image_button;border=false;bgimg_middle=]"
         }
-    else
+    elseif mode == 1 then
         FS_tool_tabs = {
             "label[0,0;" .. S("Tool used") .. "]",
             "container[0,0.3]",
             "style_type[item_image_button;border=false;bgimg_middle=]"
+        }
+    else -- mode == 3, lili's version
+        FS_tool_tabs = {
+            'label[0,0;'..S("Tool used")..']',
+            'container[0.1,0.3]',
+            'style_type[item_image_button;border=false;bgimg_middle=]'
         }
     end
 
@@ -244,6 +250,8 @@ crafting.register_cache_function("set_craft_tabs",
     self.cTabs = cTabs or self.cTabs or get_craft_types(self.sTool)
     -- erases craft tabs formspec
     self.FS_ctabs = nil
+    -- reset selected recipe if any
+    self:reset_s_recipe()
     -- reset recipes but keep current cache's item_hashes
     self:reset_recipes(true)
     -- set scrollbar to top
@@ -267,3 +275,20 @@ crafting.register_cache_function("set_tool", function(self, tool)
         self:set_craft_tabs(1, get_craft_types(tool))
     end
 end)
+
+-- register events
+crafting.register_process(function(player, formname, fields, cache)
+        -- process new craft tabs
+        for i = 1, #(cache.cTabs), 1 do
+            if fields['sCraftTab_'..i] then
+                -- change tab
+                if cache.sTab ~=i then
+                    -- set new tab
+                    cache:set_craft_tabs(i, cache.cTabs)
+                    return cache -- indicates we need to refresh the form
+                end
+                -- else do nothing (return nil)
+            end
+        end
+    end
+)

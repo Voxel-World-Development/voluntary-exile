@@ -365,16 +365,17 @@ do
     -- generates tool tool_tip to be displayed in recipe panel
     -- `tool` is tool as defined in recipe def
     local function tool_tool_tip(pr_tool)
+        local tool = pr_tool.def
         local s = {} -- future tooltip for that item
         -- adds colors if needed
         local have = pr_tool.craftable_have
-        local need = pr_tool.need
+        local need = tool.need
         if have then
             local color = have >= need and "#6f6" or "#f66"
             s[#s +1] = color_esc(color)
         end
 
-        s[#s +1] = pr_tool.short
+        s[#s +1] = tool.short
         s[#s +1] = color_esc("#ffffff")
         return tofstring(s)
     end
@@ -385,6 +386,7 @@ do
     -- if not provided, behavior will be as if it was 1.
     -- it is unused in current v4's main code
     -- HOWEVER, it is currently used in alternative UI and may be used by mods
+    -- TODO provide external access
     --]]
     local function generate_tool_tip(pr, craft_count)
         local item_desc = pr.recipe.desc
@@ -395,6 +397,7 @@ do
         local t = {
             esc(item_desc .. "\n")
         }
+
         -- if we plan to do multiple crafts
         -- add a tooltip over the recipe's image
         if craft_count and craft_count > 1 then
@@ -448,7 +451,7 @@ do
         local bg_coords =  x .."," ..y
         local btn_coords = tostring(x + GAP) .. "," .. tostring(y + GAP)
 
-        -- set background image
+        -- set background image (color)
         local bg_image = cache:get_craft_mode().get_r_cbg(cache, pr)
         if bg_image then
             fs[#fs + 1] = "image["
@@ -467,6 +470,7 @@ do
 
         -- if we plan to do multiple crafts
         -- adjust display_count to be displayed on the recipe
+        -- leave 0 if non craftable and don't multiply by 1
         if craft_count and craft_count > 1 then
             display_count = o_count * craft_count
         end
@@ -521,13 +525,21 @@ do
             })
         return  tofstring(fs)
     end
+    crafting.register_cache_function("FS_display_recipe", FS_display_recipe)
 
     -- generates recipe_panel formspec at an offset defined by `x` and `y`
     -- for input mode `mode`
     crafting.register_cache_function("get_recipes_panel", function(self, x, y,
                                                                    mode)
+        -- if a recipe is selected, get special formspec
+        local s_pr = self.s_recipe
+        if self.s_recipe then
+            return self:FS_display_s_recipe(s_pr)
+        end
 
+        -- else display list of recipes
         local FS_recipes = {}         -- final fromspec
+
         -- this is for more clarity, choice of display settings
         --[[size of a square of recipe : 1*1 of image + 0.1 margins around,
         used to place them on a grid, including tabs]]
@@ -556,9 +568,15 @@ do
 
          -- max dimensions of recipes grid
         local nb_recipes=#display_list
+
         -- max displayed lines and columns
-        local lines_max = (mode ~= 2) and 3 or 4
+        -- can show 6 or 5 items accross without scrollbar
+        -- NOTE: with lili's current UI we are in mode 1, and should have 6
         local columns = (mode ~= 2) and 6 or 5
+        -- nb of lines of recipes displayed
+        -- NOTE: with lili's current UI we are in mode 1, and should have 3
+        local lines_max = (mode ~= 2) and 3 or 4
+
         -- total lines for all recipes and how many are displayed actually
         local lines_total = math.ceil(nb_recipes / columns)
         local lines_actual = math.max(1, math.min(lines_max, lines_total))
@@ -595,6 +613,7 @@ do
                 })
         end
 
+        -- #TODO add a frame, put a nice image in background
         -- create scroll container
         FS_recipes[#FS_recipes + 1] = tofstring(
             {
@@ -610,7 +629,6 @@ do
         local x1 = 0
         local y1 = 0
 
-        --#TODO make a version with unique list for non ordered list as asked by Meniptah
         -- display the recipes, using defined order.
         for i, pr in ipairs (display_list) do
             FS_recipes[#FS_recipes + 1] =
@@ -626,6 +644,111 @@ do
         FS_recipes[#FS_recipes + 1] = "scroll_container_end[]"
 
         return  tofstring(FS_recipes), panel_height
+    end)
+
+    -- `player_name` and `pInv` are optional and would be rebuild from player
+    -- generates recipe_panel formspec.
+    crafting.register_cache_function("get_recipes_panel_lili", function(self)
+        -- if a recipe is selected, get special formspec
+        local s_pr = self.s_recipe
+        if self.s_recipe then
+            return self:FS_display_s_recipe(s_pr)
+        end
+
+        -- else display list of recipes
+        local FS_recipes = {}         -- final fromspec
+
+        -- this is for more clarity, choice of display settings
+        --[[size of a square of recipe : 1*1 of image + 0.1 margins around,
+        used to place them on a grid, including tabs]]
+        local grid_size = 1.2 -- size of a tile of the grid
+        local line_number = 3 -- nb of lines of recipes displayed
+
+
+        -- Add recipes list -------------------------------------------------
+
+        --[[ get recipes lists to display
+            * `rawlist` is a list of lists to display
+            like {l1, l2, l3} to display in that order
+            * for each, recipes, `displayed` = true only if the recipes matching the filters parameter]]
+        local raw_list = get_recipes_lists (self)
+        --[[this gets the recipes to display
+        (some may be hidden in case of search/filter active)]]
+        local display_list={}
+        -- ipairs is important to keep the c_recipes/p_recipes/u_recipes order
+        for _, r_list in ipairs (raw_list) do
+            --displays all recipes matchng with search field
+            for i, pr in ipairs(r_list) do
+                -- display if this recipe matches the filter
+                if pr.displayed == true then
+                    display_list[#display_list + 1] = pr
+                end
+            end
+        end
+        local nb_recipes=#display_list
+
+        local columns = 6 -- can show 6 items accross without scrollbar
+
+        -- add scrollbar if needed
+        -- #TODO don't reset the recipe lists just because of the scrollbar
+        local sScroll = self.sScroll or 0 -- default to 0 for top of scroll
+        if nb_recipes > columns * line_number then
+            -- columns = columns -1 -- discard a line to make room for scrollbar
+            local scroll_max = math.ceil(nb_recipes / columns)-line_number
+
+            FS_recipes[#FS_recipes + 1] = tofstring(
+                {
+                    "scrollbaroptions[",
+                    "max=" .. tonumber(scroll_max) .. ";", -- max
+                    -- move with click/mouse scroll
+                    "smallstep=" .. 1 .. ";",
+                    -- move with page up/down key
+                    "largestep=" .. line_number .. ";",
+                    "thumbsize=1]"
+                })
+
+            FS_recipes[#FS_recipes + 1] = tofstring(
+                {
+                    "scrollbar[",
+                    "7.1,0.95;", -- position
+                    "0.5," .. (1.14*line_number).. ";", -- width/height
+                    "vertical;", -- orientation
+                    "recipes_scroll;", -- name
+                    sScroll .. "]" -- value
+                })
+        end
+
+        -- #TODO add a frame, put a nice image in background
+        -- create scroll container
+        FS_recipes[#FS_recipes + 1] = tofstring(
+            {
+                "scroll_container[0,0.75;", --X,Y position
+                tostring(columns + 1),",", -- Width
+                (1.25 * line_number), -- Height
+                ";recipes_scroll;vertical;", -- scrollbar name and orientation
+                grid_size , --optional scrollfactor
+                "]"
+            })
+
+        -- Add recipe buttons in container  ------------------------------
+        local x = 0
+        local y = 0
+
+        -- display the recipes, using defined order.
+        for i, pr in ipairs (display_list) do
+            FS_recipes[#FS_recipes + 1] =
+                FS_display_recipe(self, pr, x * grid_size, y * grid_size + 0.2)
+
+            x = x + 1
+            if x >= columns  then
+                x = 0
+                y = y + 1
+            end
+        end
+
+        FS_recipes[#FS_recipes + 1] = "scroll_container_end[]"
+
+        return  tofstring(FS_recipes)
     end)
 
     -- For the currently selected recipe, returns a table to offer up
@@ -753,11 +876,22 @@ local function item_hashes_reset(cache)
     cache.possible_hash = nil
 end
 
+local function get_pr_recipe_from_id(cache, id)
+    for _, r in pairs(cache.recipes) do
+        if r.recipe.id == id then
+            return r
+        end
+    end
+end
+
 -- reset recipes in cache (list and formspec)
 -- reorder
 -- keep_ih = "true" if we need to keep existings item_hashes
 local function reset_recipes (cache, keep_ih)
     if not keep_ih then
+        -- reset itemhashes
+        -- NOTE: when we display recipes, we update the state if we detect that
+        -- itemhash is nil
         item_hashes_reset(cache)
     end
     -- will force to resort recipes
@@ -767,6 +901,14 @@ local function reset_recipes (cache, keep_ih)
     cache.ipa_recipes = nil -- list of recipes with input partially available
     cache.u_recipes = nil -- list of uncraftable recipes to display
     cache.recipes = nil -- list of all 3 above reunited, unsorted
+    -- if we were on selected recipe formspec, update the recipe
+    if cache.s_recipe then
+        -- too_much is used to display alert text if we requested too much in
+        -- custom field. This is a hack to force the update in that case ^^
+        cache.too_much = nil
+        cache.stack_on = nil
+        cache.craft_count = nil
+    end
     -- erases recipes panel formspec part
     cache.FS_recipes = nil
     -- reset scroll bar to top
@@ -780,6 +922,94 @@ end
 
 crafting.register_cache_function("reset_recipes", reset_recipes)
 
+-- performs craft when `player` presses a button associated to p_recipe
+-- cache is player's crafting cache
+-- pr is a player recipe
+-- called only if pr.craftable is true
+local function craft_btn(cache, pr, player, player_name)
+    -- update player_recipe again, just in case something went wrong ?
+    -- #TODO check if needed here,
+    -- it is made again in perform_craft function if .craftable field is nil
+    -- diff here is that we also update cache.item_hash (if nil)
+    if pr.craftable == nil then --TODO should we get it if called only if pr.craftable is true ??
+        update_recipe_state(cache, pr)
+    end
+    -- Exit if we don't have enough ingredients to craft it
+    -- TODO should be update it first ?
+    if not pr.craftable then -- oups I try to craft an uncraftable recipe !
+        EXILE.warn_message(player_name, S("Missing required items!"))
+        -- #TODO we should go back to list in that cas
+        return false -- do not refresh recipe_panel
+    end
+
+    -- Else, try to craft
+    local ctype = cache.cTabs[cache.sTab]
+    local sLevel = cache.sLevel
+
+    if not crafting.can_craft(player_name, ctype,
+                              sLevel, pr.recipe) then
+        core.log("error", "[inventoryFS] Player clicked a "..
+                     "button they shouldn't have been able to")
+        return false -- don't update formspec
+    end
+
+    -- else, try to craft
+    -- cache:get_craft_input() is the input list
+    -- 'main' is the output list
+    if crafting.perform_craft(player_name, cache.pInv,
+                            cache:get_craft_input(), 'main',
+                            pr, ctype, cache.craft_count) then
+
+        -- udpate recipes
+        item_hashes_reset(cache) -- item_hash changed
+        --[[ uncommment to stop leaving the panel on crafting
+        -- update recipe state
+        update_recipe_state(cache, pr)
+        --]]
+        --[[ commment to stop leaving the panel on crafting]]
+        cache:reset_s_recipe()
+        --]]
+        cache.FS_recipes = nil -- force recipes panel redraw
+        -- update of recipe states will be made in get_recipes
+        -- when formspec will be updated
+        return true -- need to refresh formspec
+    end
+end
+
+-- What happens when we press a "recipe button" in formspec
+local function push_recipe_lili(cache, btn_id, player, player_name)
+    if type(btn_id) ~= "number" then
+        core.log ("btn_id is not a number in cache:craft_recipe")
+    end
+    local pr = cache.s_recipe
+    -- if no recipe is selected, we are in list formspec
+    -- pushing the button will select the recipe
+    if not pr then
+        pr = get_pr_recipe_from_id(cache, btn_id)
+        if not pr then
+            core.log("error in crafting mod, push_recipe_lili: no recipe matching btn_id ".. tostring(btn_id) .." was found")
+            return
+        end
+        -- if craftable, open a detailled panel for that recipe
+        if pr.craftable then
+            cache.s_recipe = pr -- save ref to selected player_recipe
+        else
+            EXILE.warn_message(player_name, S("Missing required items!"))
+            return false -- do not refresh recipe_panel
+        end
+    -- if a recipe is aready selected,
+    -- pushing the button will launch the craft
+    else
+        -- returns `true` if formspec refresh is needed.
+        return craft_btn(cache, pr, player, player_name)
+    end
+    cache.FS_recipes = nil -- force recipes panel redraw
+    -- update of recipe states will be made in get_recipes
+    -- when formspec will be updated
+    return true -- needed to refresh formspec
+end
+
+crafting.register_cache_function("push_recipe_lili", push_recipe_lili)
 
 -- Select or deselect player recipe with the given id.
 -- `id` must be a valid id of a player recipe.

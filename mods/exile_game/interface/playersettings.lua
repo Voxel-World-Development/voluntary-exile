@@ -9,8 +9,8 @@ local mttempscale = core.settings:get('exile_temp_scale') or "Celsius"
 local temp_tonum = { ["Celsius"] = "1", ["Fahrenheit"] = "2", ["Kelvin"] = "3" }
 local temp_fromnum = { "Celsius", "Fahrenheit", "Kelvin" }
 local mtcraftmode = core.settings:get("exile_craft_mode") or "Use this"
-local craft_mode_tonum = { ["Save this"] = 1, ["Use this"] = 2 }
-local craft_mode_fromnum = { "Save this", "Use this" }
+local craft_mode_tonum = { ["Save this"] = 1, ["Use this"] = 2, ["Selection panel"] = 3 }
+local craft_mode_fromnum = { "Save this", "Use this", "Selection panel" }
 local mthudopacity = tonumber(core.settings:get(
                                   "exile_hud_icon_transparency")) or 127
 local mtinvburst = core.settings:get_bool("exile_drop_on_full_inv") or false
@@ -55,7 +55,10 @@ local function get_form(playername, meta)
     local invburst = tostring(meta:get("drop_on_full_inv") or mtinvburst)
     local craft_mode = meta:get("crafting:mode") or mtcraftmode
     local craftnum = craft_mode_tonum[craft_mode] or craft_mode_tonum[mtcraftmode]
-    local craft_mode_titles = S("'Save this'") .. "," .. S("'Use this'")
+    local craft_mode_titles = S("'Save this'") .. ","
+                           .. S("'Use this'") .. ","
+                           .. S("'Selection panel'")
+
     local recipe_order = meta:get_string("crafting:no_reorder")
     local nomusic = tostring(meta:get("disable_music") or mtnomusic )
 

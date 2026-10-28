@@ -14,6 +14,7 @@ local c_color= "#3d5a74" -- craftable color
 local u_color = "#482d2d" -- uncraftable color
 local p_color = "#5a553c"-- possible color
 
+-- localization of exile_game function
 local get_trash = EXILE.get_detached_trash
 
 -- input inventory to use for crafting (player setting)
@@ -108,17 +109,48 @@ local input_options = {
             end
         end,
     },
-    -- [3] = {
-    --     label = " Use first",
-    --     craftable_lists = {"input_items",'main'},
-    --     i_color = c_color,
-    --     m_color = c_color
-    -- }
+    [3] = { -- identical to 1...
+        label = " Do not use",
+        craftable_lists = {'main'},
+        possible_lists = {},
+        total_lists = {'main'},
+        i_color = u_color,
+        get_m_color = function(cache) -- bgcolor behind main inventory
+            return c_color
+            -- replace by following line to get "no color"
+            -- return nil -- no color if "hint" disabled.
+        end,
+        get_r_cbg = function(cache, p_recipe)
+            local selected = (cache.selected_id == p_recipe.recipe.id)
+            local suffix = selected and "_selected.png" or ".png"
+
+            local status = p_recipe.craftable
+            if status then -- craftable
+                return "crafting_slot_craftable" .. suffix
+
+            elseif p_recipe.craftable_partial then -- some inputs missing
+                return "crafting_slot_partial" .. suffix
+
+            elseif status == false then -- uncraftable
+                return "crafting_slot_uncraftable" .. suffix
+
+            else -- unknows craftable state
+                return 'crafting_slot_empty.png'
+
+            end
+        end,
+    },
 }
 
 -- option "Use this" for new player by default, but setting has precedence
 local default_option_exile = "Use this"
-local option_to_idx = { ["Save this"] = 1, ["Use this"] = 2 }
+local option_to_idx =  {
+        ["Save this"] = 1,
+        ["Use this"] = 2,
+        ["Selection panel"] = 3
+    }
+-- TODO I can't because crafting depends on exile_game, but find a way to register that properly, with tab :)
+-- crafting.option_to_idx = option_to_idx -- to be used in exile_game/playersettings.lua formspec
 local default_option_server = core.settings:get("exile_craft_mode")
 local default_option_name = default_option_server or default_option_exile
 local default_option_idx = option_to_idx[default_option_name]
@@ -154,6 +186,9 @@ local default_option_idx = option_to_idx[default_option_name]
         `ipa_recipes` = nil : list of recipes with inputs partially available
         `u_recipes` = nil : list of uncraftable recipes to display
         `recipes` = nil : an unsorted list of 'player recipes', see recipes.lua
+        `s_recipe` =  selected player's recipe, nil if none selected
+        -- TODO: reunit that, currently, above is for Lili's version
+        -- under if Algor's
         `selected_id` = nil : id of selected recipe
 
         -- recipe panel
@@ -192,6 +227,7 @@ local default_option_idx = option_to_idx[default_option_name]
         `input_filter` = do put items in input panel trigger automatic filter ?
 
         `sorted` = true -- do we sort the recipes (color and order) ?
+        -- TODO I got rid of it, check if re-adding it breaks my version
         `to_sort` = true -- do I need to resort order of the recipes ?
         `order` -- do we want recipes to be ordered by crafting state ?
 
@@ -276,6 +312,11 @@ local function set_cache_input_options(cache, option_name, player_meta)
         cache.craft_input = idx
         -- assure refresh for input panel (background)
         cache.FS_input_list = nil
+        -- reset recipes_panel
+        cache.FS_recipes =nil
+        -- reset selected recipes
+        cache.selected_id = nil
+        cache.s_recipe = nil
     end
 end
 
@@ -457,13 +498,24 @@ function crafting.make_crafting_formspec(player, cache)
     if (cache.cTabs[cache.sTab] == "weaving_frame")
         or (cache.cTabs[cache.sTab] == "loom") then
         local tex = core.formspec_escape(player_api.get_current_texture(player))
-        local fs = {
-            "style[character; noclip=true]",
-            -- model overview
-            -- (QUESTION: not sure if I keep it: is it too heavy ?)
-            "model[9.4,5.2;1.3,1.95;character;character.b3d;".. tex ..
+        local fs
+        if mode == 3 then
+            fs = {
+                "style[character; noclip=true]",
+                -- model overview
+                -- (QUESTION: not sure if I keep it: is it too heavy ?)
+                "model[8.6,4.6;1.3,1.95;character;character.b3d;".. tex ..
                 ";-20,160;;true;;]"
-        }
+            }
+        else
+            fs = {
+                "style[character; noclip=true]",
+                -- model overview
+                -- (QUESTION: not sure if I keep it: is it too heavy ?)
+                "model[9.4,5.2;1.3,1.95;character;character.b3d;".. tex ..
+                    ";-20,160;;true;;]"
+            }
+        end
         output[#output + 1] = table.concat(fs)
     end
 
@@ -480,6 +532,14 @@ function crafting.make_crafting_formspec(player, cache)
     end
     output[#output + 1] = cache.FS_tool_panel
     output[#output + 1] = "container_end[]"
+
+    --[[ from lili's fork
+    -- help button to get help formspec
+    output[#output + 1] = "style[help;border=true; noclip =true]"
+    output[#output + 1] = "button[-1,0.9;0.8,0.8;help;?]"
+    --]]
+
+if mode ~=3 then -- Algor's version
 
     -- Recipes List part (Tabs + Recipes list block) --------------------------
     local recipes_y = 0.45
@@ -639,6 +699,77 @@ function crafting.make_crafting_formspec(player, cache)
         output[#output + 1] = "container_end[]"
     end
 
+else -- Lili's version
+    -- Recipes List part (Tabs + Recipes list block + Search/Filter) ---
+    ----------------------------------------------------------------
+    output[#output + 1] = 'container[3.5, 0.45]'
+
+    --[[comment to bring back the recipe button + part in button event]]
+    if not cache.FS_recipes then
+        -- in gui/recipes_panel.lua
+        cache.FS_recipes = cache:get_recipes_panel_lili()
+    end
+    --[[]]
+
+    -- if a recipe is selected, get special formspec
+    if cache.s_recipe then
+        output[#output + 1] = cache.FS_recipes
+        output[#output + 1] = 'container_end[]'
+    else
+        -- Craft tabs above the recipes panel -------------------
+        if not cache.FS_ctabs then
+            -- in gui/tools_and_types.lua
+            cache.FS_ctabs = cache:get_craft_tabs()
+        end
+        output[#output + 1] = cache.FS_ctabs
+        -- recipes list ------------------------------------------
+        --[[ uncomment to bring back the recipe button + part in button event
+        -- Recipes panel drawing, button if recipes are not uptodate
+        if cache.to_update then
+            -- recipe refrehs button
+            -- #TODO put a textarea : "Click on any tabs or button, including this one to get the matching recipes"
+            output[#output + 1]=  "style[refresh_r; border=true]"
+            output[#output + 1]= 'button[0,1;7,3.5;refresh_r;'
+                            .. S("Open recipes") ..']'
+        else
+            if not cache.FS_recipes then
+                -- in gui/recipes_panel.lua
+                cache.FS_recipes = cache:get_recipes_panel()
+            end
+            output[#output + 1] = cache.FS_recipes
+        end
+        -- and comment following line ]]
+        output[#output + 1] = cache.FS_recipes
+        output[#output + 1] = 'container_end[]'
+
+        -- Search field part ----------------------------------------
+        output[#output + 1] = 'container[3.5, 5.2]'
+        if cache.FS_search == nil then
+            -- Build search field to be in container
+            cache.FS_search = tofstring({
+                'style_type[image_button;border=false;bgimg_middle=0]',
+                'field_close_on_enter[crafting_search;false]',
+                'field[0,0;3.0,0.6;crafting_search;;'.. (cache.sSearch or "") .. ']',
+                'image_button[3.1,0;0.6,0.6;creative_search_icon.png;craft_filter;]',
+                'image_button[3.8,0;0.6,0.6;creative_clear_icon.png;search_reset;]',
+                "tooltip[craft_filter;" .. esc(S("Filter")) .. "]",
+                "tooltip[search_reset;" .. esc(S("Reset")) .. "]"
+            }
+        )
+        end
+
+        output[#output + 1] = cache.FS_search
+        -- #TODO hacky placement to test filter with other options
+        if cache.craft_input ~= 2 then
+            -- space at the end is important here
+            output[#output + 1] = 'checkbox[0,1.05;i_filter_lili; '
+                                .. S("Automatic Filter") .. ';'
+                                .. tostring(cache.input_filter) .. ']'
+        end
+        output[#output + 1] = 'container_end[]'
+    end
+end
+
     -- Input List part---------------------------------------------------------
 
     local pInv = player:get_inventory()
@@ -655,8 +786,14 @@ function crafting.make_crafting_formspec(player, cache)
         -- #TODO put as setting the color of craftable
         if mode == 2 then
             fs[#fs + 1] = "box[0,-0.4;2.7,3.4;" .. input_color .. "]"
-        else
+        elseif mode == 1 then
             fs[#fs + 1] = "box[0,0.25;1.9,2.6;" .. input_color .. "]"
+        else --mode == 3, Lili's version
+            fs[#fs + 1] = "box[0,0;2.7,3.25;" .. input_color .. "]"
+            -- label of protected panel
+            -- #TODO nicer font/writing, not in white
+            fs[#fs + 1] = "label[0.2,0.4;"..S('Protected items:').. "]"
+            -- #TODO translate above
         end
 
         -- label
@@ -676,7 +813,9 @@ function crafting.make_crafting_formspec(player, cache)
 
         -- create or resize inputs inventory list and draw formspec for
         -- input_itmes; 'Use this': 12   'Save this': 6
-        local input_size = (mode == 2) and 12 or 6
+        local input_size = (mode == 2) and 12
+                        or (mode == 1) and 6
+                        or (mode == 3) and 9
         if not inputs or #inputs ~= input_size then
             pInv:set_size('input_items', input_size)
         end
@@ -684,21 +823,26 @@ function crafting.make_crafting_formspec(player, cache)
         fs[#fs + 1] = 'style_type[list;size=.7,.7;spacing=.1]'
         if mode == 2 then
             fs[#fs + 1] = "list[current_player;input_items;0.2,-0.25;3,4;0]"
-        else
+        elseif mode == 1 then
             fs[#fs + 1] = "list[current_player;input_items;0.2,0.4;2,3;0]"
             fs[#fs + 1] = "image[0.6,2.6;0.7,0.7;crafting_locked.png]"
+        else -- mode ==3, Lili's version
+            fs[#fs + 1] = 'list[current_player;input_items;0.2,0.7;3,3;0]'
         end
 
         return tofstring(fs)
     end
 
+    -- #TODO check how to reset (or not) that part
+    -- do I really need to cache it ?
     if not cache.FS_input_list or not inputs then
         cache.FS_input_list = FS_input_list ()
     end
 
-    output[#output + 1] = 'container[.4,2.2]'
+    output[#output + 1] = (mode == 3) and 'container[.5,3.2]'
+                       or 'container[.4,2.2]'
     -- label
-    if mode ~= 2 then
+    if mode == 1 then
         output[#output + 1] = "label[0,0;" .. S("Save this") .. ":]"
     end
     output[#output + 1] = cache.FS_input_list
@@ -718,14 +862,28 @@ end
 
 -- Formspec actions ------------------------------------------------------------
 --------------------------------------------------------------------------------
--- allow external mod to call this page with specific craft tab
--- (used in player_api to let clothing tab send us to clothing craft tab)
--- #TODO make a function to get the number from the name and call this one with the name ?
-function crafting.set_page(player, selected_tab_number)
-    -- will register cache for player if cache is newly generated
-    local cache = get_FS_cache(player, true)
-    -- set tab to the selected tab number
-    cache:set_craft_tabs(selected_tab_number)
+
+-- give back items in input panel to main inventory
+local function get_inputs_back_in_inv(player)
+    -- Return Items in input_items list to player
+    local pInv = player:get_inventory()
+    if not pInv:is_empty('input_items') then
+        for i=1, pInv:get_size('input_items') do
+            local stack = pInv:get_stack('input_items', i)
+            if not stack:is_empty() then
+                -- Try to add to main inventory
+                local left = pInv:add_item('main', stack)
+                if not left:is_empty() then
+                    -- Drop item if no room in inventory
+                    core.item_drop(left, player, player:get_pos())
+                    -- warns the player it went on the ground
+                    EXILE.warn_inv_full(player)
+                end
+                -- Set stack to empty stack in input_items inventory
+                pInv:set_stack('input_items',i,ItemStack(''))
+            end
+        end
+    end
 end
 
 -- mark the formspec open
@@ -756,8 +914,14 @@ function crafting.close_crafting_formspec(player, cache)
         return nil
     end
 
-    -- reset selection and clear "input_list" inventory into "main" inv
-    cache:reset_selected_recipe(true, player)
+    if cache.craft_input ~=3 then --Algor's
+        -- reset selection and clear "input_list" inventory into "main" inv
+        cache:reset_selected_recipe(true, player)
+    else -- Lili's
+        -- get back items from input_panel
+        get_inputs_back_in_inv(player)
+    end
+
     cache.input_filter = false -- disable filter
     -- reset recipes panel and item_hashes for next opening
     cache:reset_recipes() -- needed after getting back the inputs
@@ -765,6 +929,17 @@ function crafting.close_crafting_formspec(player, cache)
     cache.open = nil
     -- reset station if leaving a non nil station
     cache_set_station(cache, nil)
+end
+
+-- function to run on crafting formspec events
+local crafting_process = {}
+
+function crafting.register_process(func)
+    if type(func) == "function" then
+        table.insert (crafting_process, func)
+    else
+        core.log("crafting.register_process: invalid function in parameter")
+    end
 end
 
 -- return the cache to update formspec if something changed, false else
@@ -791,6 +966,9 @@ function crafting.process_receive_fields(player, formname, fields)
 
         return false -- no need to refresh the formspec
     end
+
+    -- else mark formspec as open, if not already done (for sfinv needs)
+    cache.open = formname
 
     -- updates scrollbar value if it changed
     if fields.recipes_scroll then
@@ -850,17 +1028,11 @@ function crafting.process_receive_fields(player, formname, fields)
         return cache:apply_filters(nil, true)
     end
 
-    -- process new craft tabs
-    for i = 1, #(cache.cTabs), 1 do
-        if fields['sCraftTab_'..i] then
-            if cache.sTab ~=i then
-                cache:set_craft_tabs(i, cache.cTabs)
-                -- prevent accidental crafting of hidden recipes
-                cache:reset_selected_recipe()
-                return cache -- indicates we need to refresh the form
-            end
-            -- else do nothing (return nil)
-        end
+    -- process input filter (lili)
+    if fields.i_filter_lili then
+        cache.input_filter = (fields.i_filter_lili == "true")
+        -- #TODO improve that and the set_text_search to not recalculate all recipes craftable states
+        return cache:apply_filters()
     end
 
     -- process craft buttons
@@ -911,10 +1083,25 @@ function crafting.process_receive_fields(player, formname, fields)
                 return false
             end
         -- if we pushed a recipe button
-        elseif btn_type == 'sResult' then
-            if cache:push_recipe(tonumber(btn_id), player,  player_name) then
-                return cache
+        elseif btn_type == 'sResult' or btn_type == 'v' then
+            if cache.craft_input == 3 then -- lili
+                if cache:push_recipe_lili(tonumber(btn_id), player,  player_name) then
+                    return cache
+                end
+            else -- Algor
+                if cache:push_recipe(tonumber(btn_id), player,  player_name) then
+                    return cache
+                end
             end
+        end
+    end
+
+    local result
+    -- other registered functions
+    for _, func in pairs(crafting_process) do
+        result = func(player, formname, fields, cache)
+        if result ~= nil then -- #TODO check that part (nil/false confusion ?)
+            return result
         end
     end
 end
@@ -952,9 +1139,11 @@ core.register_on_player_inventory_action(function(player, action,
     local from_list = inventory_info.from_list -- for move
     local to_list = inventory_info.to_list -- for move
     local listname = inventory_info.listname -- for put and take
-    --if we get or drop things from main inventory, or move things between main and input_items, refresh recipes
-    -- do nothing if the move is inside the same list
-    if from_list == to_list and from_list ~= nil then
+
+    -- do nothing if the move is inside the input panel
+    -- but still act if the move is in main, to update preview
+    -- since order in inventory change the choice of ingredients
+    if from_list == "input_items" and to_list == "input_items" then
         return
     end
 

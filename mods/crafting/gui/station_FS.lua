@@ -43,6 +43,8 @@ local function get_station_info(station_name, pos)
     -- generate a title with desc and creator
     local title = nil
     if desc then
+        -- TR: @1 is the stations/node's short description
+        -- ex: "You are using: Limestone Mortar and Pestle"
         title = S("You are using: @1", desc)
     end
     if creator then
@@ -69,7 +71,12 @@ local function make_tool_formspec(player, cache)
     local fs = {"formspec_version[5]",
                 --"size[11.2,10.5]" ..
                 "size[11.4,10]",
-                "position[0.5,0.5]"}
+                "position[0.5,0.5]",
+                -- add player settings button (event dealing is in exile_game mod)
+                "style[player_settings;border=false; noclip =true]",
+                "image_button[11.5,-0.75;0.7,0.7;gear2.png;player_settings;]"
+            }
+
 
     -- initiates FS_cache[player_name] if non existant
     -- using station = nil
@@ -123,8 +130,14 @@ crafting.process_station_fields = process_station_fields
 -- used when inventory tab was opened with right click on a tool or on
 -- crafting ground
 core.register_on_player_receive_fields(function(player, formname, fields)
-        if formname ~= 'exile:crafting' then
+        if formname ~= "exile:crafting" then
             return false -- Not our form.
+        end
+        -- was settings button pushed ?
+        if fields.player_settings then
+            EXILE.show_player_settings(player:get_player_name(),
+                                                            player:get_meta())
+            return true -- don't call remaining functions
         else
             process_station_fields(player, formname, fields)
             return true
