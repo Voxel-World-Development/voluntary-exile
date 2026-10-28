@@ -58,6 +58,14 @@ msgid "@1 block with mortar stair"
 msgstr "@1block-mit-Mörtel-Treppe"
 
 #: bricks_and_mortar.lua
+msgid "Inner @1 block with mortar stair"
+msgstr "Innere @1block-mit-Mörtel-Treppe"
+
+#: bricks_and_mortar.lua
+msgid "Outer @1 block with mortar stair"
+msgstr "Äußere @1block-mit-Mörtel-Treppe"
+
+#: bricks_and_mortar.lua
 msgid "@1 brick with mortar"
 msgstr "@1ziegel mit Mörtel"
 
@@ -68,6 +76,14 @@ msgstr "@1ziegel-mit-Mörtel-Platte"
 #: bricks_and_mortar.lua
 msgid "@1 brick with mortar stair"
 msgstr "@1ziegel-mit-Mörtel-Treppe"
+
+#: bricks_and_mortar.lua
+msgid "Inner @1 brick with mortar stair"
+msgstr "Innere @1ziegel-mit-Mörtel-Treppe"
+
+#: bricks_and_mortar.lua
+msgid "Outer @1 brick with mortar stair"
+msgstr "Äußere @1ziegel-mit-Mörtel-Treppe"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
@@ -86,6 +102,14 @@ msgstr "Ziegel-und-Mörtel-Platte"
 #: bricks_and_mortar.lua
 msgid "Brick and mortar stair"
 msgstr "Ziegel-und-Mörtel-Treppe"
+
+#: bricks_and_mortar.lua
+msgid "Inner brick and mortar stair"
+msgstr "Innere Ziegel-und-Mörtel-Platte"
+
+#: bricks_and_mortar.lua
+msgid "Outer brick and mortar stair"
+msgstr "Äußere Ziegel-und-Mörtel-Platte"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
@@ -162,6 +186,14 @@ msgstr "Platte aus losen Ziegeln"
 #: bricks_and_mortar.lua
 msgid "Loose brick stair"
 msgstr "Treppe aus losen Ziegeln"
+
+#: bricks_and_mortar.lua
+msgid "Inner loose brick stair"
+msgstr "Innere Treppe aus losen Ziegeln"
+
+#: bricks_and_mortar.lua
+msgid "Outer loose brick stair"
+msgstr "Äußere Treppe aus losen Ziegeln"
 
 #: bricks_and_mortar.lua
 msgid "Loose bricks"
@@ -254,8 +286,24 @@ msgid "Tile stair"
 msgstr "Kacheltreppe"
 
 #: bricks_and_mortar.lua
+msgid "Inner tile stair"
+msgstr "Innere Kacheltreppe"
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair"
+msgstr "Äußere Kacheltreppe"
+
+#: bricks_and_mortar.lua
 msgid "Tile stair (loose)"
 msgstr "Kacheltreppe (lose)"
+
+#: bricks_and_mortar.lua
+msgid "Inner tile stair (loose)"
+msgstr "Innere Kacheltreppe (lose)"
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair (loose)"
+msgstr "Äußere Kacheltreppe (lose)"
 
 #: chairs.lua
 msgid "Sitting Mat"
@@ -703,6 +751,14 @@ msgid "Drystack stair"
 msgstr "Trockenmauertreppe"
 
 #: earthen_building.lua
+msgid "Inner drystack stair"
+msgstr "Innere Trockenmauertreppe"
+
+#: earthen_building.lua
+msgid "Outer drystack stair"
+msgstr "Äußere Trockenmauertreppe"
+
+#: earthen_building.lua
 msgid "Loose Wattle"
 msgstr "Loses Flechtwerk"
 
@@ -719,6 +775,14 @@ msgid "Mudbrick stair"
 msgstr "Lehmziegeltreppe"
 
 #: earthen_building.lua
+msgid "Inner mudbrick stair"
+msgstr "Innere Lehmziegeltreppe"
+
+#: earthen_building.lua
+msgid "Outer mudbrick stair"
+msgstr "Äußere Lehmziegeltreppe"
+
+#: earthen_building.lua
 msgid "Rammed earth"
 msgstr "Gerammte Erde"
 
@@ -729,6 +793,14 @@ msgstr "Gerammte-Erde-Platte"
 #: earthen_building.lua
 msgid "Rammed earth stair"
 msgstr "Gerammte-Erde-Treppe"
+
+#: earthen_building.lua
+msgid "Inner rammed earth stair"
+msgstr "Innere Gerammte-Erde-Treppe"
+
+#: earthen_building.lua
+msgid "Outer rammed earth stair"
+msgstr "Äußere Gerammte-Erde-Treppe"
 
 #: earthen_building.lua
 msgid "Reinforce a well wall"
@@ -749,6 +821,14 @@ msgstr "Dachstrohplatte"
 #: earthen_building.lua
 msgid "Thatch stair"
 msgstr "Dachstrohtreppe"
+
+#: earthen_building.lua
+msgid "Inner thatch stair"
+msgstr "Innere Dachstrohtreppe"
+
+#: earthen_building.lua
+msgid "Outer thatch stair"
+msgstr "Äußere Dachstrohtreppe"
 
 #: earthen_building.lua
 msgid "Wattle Door Frame"
@@ -1202,6 +1282,14 @@ msgstr "Schlackeplatte"
 #: ironworking.lua
 msgid "Slag stair"
 msgstr "Schlacketreppe"
+
+#: ironworking.lua
+msgid "Inner slag stair"
+msgstr "Innere Schlacketreppe"
+
+#: ironworking.lua
+msgid "Outer slag stair"
+msgstr "Äußere Schlacketreppe"
 
 #: lantern.lua
 msgid "Lantern Case"

@@ -57,6 +57,14 @@ msgid "@1 block with mortar stair"
 msgstr "Лестница из блоков с раствором @1"
 
 #: bricks_and_mortar.lua
+msgid "Inner @1 block with mortar stair"
+msgstr "Лестница из блоков с раствором @1 (внутренний угол)"
+
+#: bricks_and_mortar.lua
+msgid "Outer @1 block with mortar stair"
+msgstr "Лестница из блоков с раствором @1 (внешний угол)"
+
+#: bricks_and_mortar.lua
 msgid "@1 brick with mortar"
 msgstr "Кирпич с раствором @1"
 
@@ -67,6 +75,14 @@ msgstr "Плита из кирпичей с раствором @1"
 #: bricks_and_mortar.lua
 msgid "@1 brick with mortar stair"
 msgstr "Лестница из кирпичей с раствором @1"
+
+#: bricks_and_mortar.lua
+msgid "Inner @1 brick with mortar stair"
+msgstr "Лестница из кирпичей с раствором @1 (внутренний угол)"
+
+#: bricks_and_mortar.lua
+msgid "Outer @1 brick with mortar stair"
+msgstr "Лестница из кирпичей с раствором @1 (внешний угол)"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
@@ -86,6 +102,14 @@ msgstr "Плита из кирпича и раствора"
 #: bricks_and_mortar.lua
 msgid "Brick and mortar stair"
 msgstr "Лестница из кирпича и раствора"
+
+#: bricks_and_mortar.lua
+msgid "Inner brick and mortar stair"
+msgstr "Лестница из кирпича и раствора (внутренний угол)"
+
+#: bricks_and_mortar.lua
+msgid "Outer brick and mortar stair"
+msgstr "Лестница из кирпича и раствора (внешний угол)"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
@@ -169,6 +193,14 @@ msgstr ""
 
 #: bricks_and_mortar.lua
 msgid "Loose brick stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner loose brick stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer loose brick stair"
 msgstr ""
 
 #: bricks_and_mortar.lua
@@ -265,7 +297,23 @@ msgid "Tile stair"
 msgstr "Плиточная лестница"
 
 #: bricks_and_mortar.lua
+msgid "Inner tile stair"
+msgstr "Плиточная лестница (внутренний угол)"
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair"
+msgstr "Плиточная лестница (внешний угол)"
+
+#: bricks_and_mortar.lua
 msgid "Tile stair (loose)"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner tile stair (loose)"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair (loose)"
 msgstr ""
 
 #: chairs.lua
@@ -719,6 +767,14 @@ msgid "Drystack stair"
 msgstr "Лестница из сухого штабеля"
 
 #: earthen_building.lua
+msgid "Inner drystack stair"
+msgstr "Лестница из сухого штабеля (внутренний угол)"
+
+#: earthen_building.lua
+msgid "Outer drystack stair"
+msgstr "Лестница из сухого штабеля (внешний угол)"
+
+#: earthen_building.lua
 msgid "Loose Wattle"
 msgstr "Плетень с прорезями"
 
@@ -735,6 +791,14 @@ msgid "Mudbrick stair"
 msgstr "Лестница из глинобитного кирпича"
 
 #: earthen_building.lua
+msgid "Inner mudbrick stair"
+msgstr "Лестница из глинобитного кирпича (внутренний угол)"
+
+#: earthen_building.lua
+msgid "Outer mudbrick stair"
+msgstr "Лестница из глинобитного кирпича (внешний угол)"
+
+#: earthen_building.lua
 msgid "Rammed earth"
 msgstr "Утрамбованная земля"
 
@@ -745,6 +809,14 @@ msgstr "Плита из утрамбованной земли"
 #: earthen_building.lua
 msgid "Rammed earth stair"
 msgstr "Лестница из утрамбованной земли"
+
+#: earthen_building.lua
+msgid "Inner rammed earth stair"
+msgstr "Лестница из утрамбованной земли (внутренний угол)"
+
+#: earthen_building.lua
+msgid "Outer rammed earth stair"
+msgstr "Лестница из утрамбованной земли (внешний угол)"
 
 #: earthen_building.lua
 msgid "Reinforce a well wall"
@@ -765,6 +837,14 @@ msgstr "Плита из соломы"
 #: earthen_building.lua
 msgid "Thatch stair"
 msgstr "Лестница из соломы"
+
+#: earthen_building.lua
+msgid "Inner thatch stair"
+msgstr "Лестница из соломы (внутренний угол)"
+
+#: earthen_building.lua
+msgid "Outer thatch stair"
+msgstr "Лестница из соломы (внешний угол)"
 
 #: earthen_building.lua
 msgid "Wattle Door Frame"
@@ -1218,6 +1298,14 @@ msgstr "Шлаковая плита"
 #: ironworking.lua
 msgid "Slag stair"
 msgstr "Шлаковая лестница"
+
+#: ironworking.lua
+msgid "Inner slag stair"
+msgstr "Шлаковая лестница (внутренний угол)"
+
+#: ironworking.lua
+msgid "Outer slag stair"
+msgstr "Шлаковая лестница (внешний угол)"
 
 #: lantern.lua
 msgid "Lantern Case"

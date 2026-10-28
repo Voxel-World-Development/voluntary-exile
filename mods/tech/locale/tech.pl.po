@@ -128,6 +128,30 @@ msgctxt "tech:brick"
 msgid "Granite"
 msgstr ""
 
+#: bricks_and_mortar.lua
+msgid "Inner @1 block with mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner @1 brick with mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner brick and mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner loose brick stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner tile stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner tile stair (loose)"
+msgstr ""
+
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
@@ -155,6 +179,14 @@ msgid "Limestone"
 msgstr ""
 
 #: bricks_and_mortar.lua
+msgid "Loose Roof Tile"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Loose Roof Tile (unfired)"
+msgstr ""
+
+#: bricks_and_mortar.lua
 msgid "Loose brick slab"
 msgstr ""
 
@@ -171,15 +203,31 @@ msgid "Loose bricks (unfired)"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Loose Roof Tile"
-msgstr ""
-
-#: bricks_and_mortar.lua
-msgid "Loose Roof Tile (unfired)"
-msgstr ""
-
-#: bricks_and_mortar.lua
 msgid "Mortar board"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer @1 block with mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer @1 brick with mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer brick and mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer loose brick stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair (loose)"
 msgstr ""
 
 #: bricks_and_mortar.lua
@@ -702,6 +750,22 @@ msgid "Drystack stair"
 msgstr ""
 
 #: earthen_building.lua
+msgid "Inner drystack stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Inner mudbrick stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Inner rammed earth stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Inner thatch stair"
+msgstr ""
+
+#: earthen_building.lua
 msgid "Loose Wattle"
 msgstr ""
 
@@ -715,6 +779,22 @@ msgstr ""
 
 #: earthen_building.lua
 msgid "Mudbrick stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Outer drystack stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Outer mudbrick stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Outer rammed earth stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Outer thatch stair"
 msgstr ""
 
 #: earthen_building.lua
@@ -1147,6 +1227,10 @@ msgid "Grant key owner access."
 msgstr ""
 
 #: ironworking.lua
+msgid "Inner slag stair"
+msgstr ""
+
+#: ironworking.lua
 msgid "Iron Bloom"
 msgstr ""
 
@@ -1172,6 +1256,10 @@ msgstr ""
 
 #: ironworking.lua
 msgid "Molten Slag"
+msgstr ""
+
+#: ironworking.lua
+msgid "Outer slag stair"
 msgstr ""
 
 #: ironworking.lua

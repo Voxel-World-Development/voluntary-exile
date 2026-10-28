@@ -57,6 +57,14 @@ msgid "@1 block with mortar stair"
 msgstr "Escalera de Bloque de @1 con Mortero"
 
 #: bricks_and_mortar.lua
+msgid "Inner @1 block with mortar stair"
+msgstr "Escalera de Bloque de @1 con Mortero Interno"
+
+#: bricks_and_mortar.lua
+msgid "Outer @1 block with mortar stair"
+msgstr "Escalera de Bloque de @1 con Mortero Externo"
+
+#: bricks_and_mortar.lua
 msgid "@1 brick with mortar"
 msgstr "Ladrillo de @1 con Mortero"
 
@@ -67,6 +75,14 @@ msgstr "Losa de Ladrillo de @1 con Mortero "
 #: bricks_and_mortar.lua
 msgid "@1 brick with mortar stair"
 msgstr "Escalera de Ladrillo de @1 con Mortero"
+
+#: bricks_and_mortar.lua
+msgid "Inner @1 brick with mortar stair"
+msgstr "Escalera de Ladrillo de @1 con Mortero Interno"
+
+#: bricks_and_mortar.lua
+msgid "Outer @1 brick with mortar stair"
+msgstr "Escalera de Ladrillo de @1 con Mortero Externo"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
@@ -86,6 +102,14 @@ msgstr "Losa de Ladrillo con Mortero"
 #: bricks_and_mortar.lua
 msgid "Brick and mortar stair"
 msgstr "Escalera de Ladrillo con Mortero"
+
+#: bricks_and_mortar.lua
+msgid "Inner brick and mortar stair"
+msgstr "Escalera de Ladrillo con Mortero Interno"
+
+#: bricks_and_mortar.lua
+msgid "Outer brick and mortar stair"
+msgstr "Escalera de Ladrillo con Mortero Externo"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
 #: bricks_and_mortar.lua
@@ -167,10 +191,16 @@ msgid "Loose brick slab"
 msgstr "Ladrillos Sueltos"
 
 #: bricks_and_mortar.lua
-#, fuzzy
-#| msgid "Loose Bricks"
 msgid "Loose brick stair"
-msgstr "Ladrillos Sueltos"
+msgstr "Escalera de Ladrillos Sueltos"
+
+#: bricks_and_mortar.lua
+msgid "Inner loose brick stair"
+msgstr "Escalera de Ladrillos Sueltos Interno"
+
+#: bricks_and_mortar.lua
+msgid "Outer loose brick stair"
+msgstr "Escalera de Ladrillos Sueltos Externo"
 
 #: bricks_and_mortar.lua
 msgid "Loose bricks"
@@ -263,8 +293,24 @@ msgid "Tile stair"
 msgstr "Escalera de Baldosa"
 
 #: bricks_and_mortar.lua
+msgid "Inner tile stair"
+msgstr "Escalera de Baldosa Interno"
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair"
+msgstr "Escalera de Baldosa Externo"
+
+#: bricks_and_mortar.lua
 msgid "Tile stair (loose)"
 msgstr "Escalera de Baldosa (Suelta)"
+
+#: bricks_and_mortar.lua
+msgid "Inner tile stair (loose)"
+msgstr "Escalera de Baldosa (Suelta) Interno"
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair (loose)"
+msgstr "Escalera de Baldosa (Suelta) Externo"
 
 #: chairs.lua
 msgid "Sitting Mat"
@@ -714,6 +760,14 @@ msgid "Drystack stair"
 msgstr "Escalera de Piedra Seca"
 
 #: earthen_building.lua
+msgid "Inner drystack stair"
+msgstr "Escalera de Piedra Seca Interno"
+
+#: earthen_building.lua
+msgid "Outer drystack stair"
+msgstr "Escalera de Piedra Seca Externo"
+
+#: earthen_building.lua
 msgid "Loose Wattle"
 msgstr "Zarzo Suelto"
 
@@ -730,6 +784,14 @@ msgid "Mudbrick stair"
 msgstr "Escalera de Adobe"
 
 #: earthen_building.lua
+msgid "Inner mudbrick stair"
+msgstr "Escalera de Adobe Interno"
+
+#: earthen_building.lua
+msgid "Outer mudbrick stair"
+msgstr "Escalera de Adobe Externo"
+
+#: earthen_building.lua
 msgid "Rammed earth"
 msgstr "Tapial"
 
@@ -740,6 +802,14 @@ msgstr "Losa de Tapial"
 #: earthen_building.lua
 msgid "Rammed earth stair"
 msgstr "Escalera de Tapial"
+
+#: earthen_building.lua
+msgid "Inner rammed earth stair"
+msgstr "Escalera de Tapial Interno"
+
+#: earthen_building.lua
+msgid "Outer rammed earth stair"
+msgstr "Escalera de Tapial Externo"
 
 #: earthen_building.lua
 msgid "Reinforce a well wall"
@@ -760,6 +830,14 @@ msgstr "Losa de Paja"
 #: earthen_building.lua
 msgid "Thatch stair"
 msgstr "Escalera de Paja"
+
+#: earthen_building.lua
+msgid "Inner thatch stair"
+msgstr "Escalera de Paja Interno"
+
+#: earthen_building.lua
+msgid "Outer thatch stair"
+msgstr "Escalera de Paja Externo"
 
 #: earthen_building.lua
 msgid "Wattle Door Frame"
@@ -1213,6 +1291,14 @@ msgstr "Losa de Escoria"
 #: ironworking.lua
 msgid "Slag stair"
 msgstr "Escalera de Escoria"
+
+#: ironworking.lua
+msgid "Inner slag stair"
+msgstr "Escalera de Escoria Interno"
+
+#: ironworking.lua
+msgid "Outer slag stair"
+msgstr "Escalera de Escoria Externo"
 
 #: lantern.lua
 msgid "Lantern Case"
