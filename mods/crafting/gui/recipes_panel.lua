@@ -133,7 +133,8 @@ local function reset_recipes_states(cache, criteria)
     end
 end
 
--- updates one player recipe's state
+-- generates cache.item_hash if no present and
+-- updates p_recipe's state (using p_recipe:update_state)
 --[[
 -- `p_recipe` is the player_recipe object (table) to update
 -- `criteria` is for now "possible" or "craftable", more could be added
@@ -158,6 +159,8 @@ local function update_recipe_state(cache, p_recipe, criteria)
         p_recipe:update_state(cache.possible_hash, "possible")
     end
 end
+
+crafting.register_cache_function("update_recipe_state", update_recipe_state)
 
 --[[ updates recipes states.
     * renew item_hash if nil
