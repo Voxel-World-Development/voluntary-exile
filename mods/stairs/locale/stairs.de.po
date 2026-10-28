@@ -14,9 +14,17 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 
 #: init.lua
-msgid "Inner @1"
-msgstr "Innere @1"
+msgid "Stair"
+msgstr ""
 
 #: init.lua
-msgid "Outer @1"
-msgstr "Äußere @1"
+msgid "Slab"
+msgstr ""
+
+#: init.lua
+msgid "Inner stair"
+msgstr ""
+
+#: init.lua
+msgid "Outer stair"
+msgstr ""
