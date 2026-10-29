@@ -852,10 +852,11 @@ local function show(pname, ...)
     core.show_formspec(pname, "statecmd_output", fs)
 end
 
-local function state_check(name, param)
+local function state_check(name, param, caller)
         local st = player_api.get_state_by_name(name)
+        if not caller then caller = name end
         if param == "" then
-            show(name, dump(st.list) ..
+            show(caller, dump(st.list) ..
                  "\n\n Effect stacks: \n".. dump(HEALTH.get_effect_stacks(name)))
             return true, "Dumped all states for "..name
         end
@@ -867,7 +868,7 @@ local function state_check(name, param)
         local out ;  local text = "No effect"
 
         if change == "def" then
-            show(dump(statedefs[stname]))
+            show(caller, dump(statedefs[stname]))
             return true, "Dumped "..stname.." definition"
 
         elseif change == "raise" then
@@ -903,7 +904,7 @@ local function state_check(name, param)
                         "\n\nEffect stack for severity ",sev," : ",
                         dump(def.effect_tables[sev]) })
             end
-            show(name, output)
+            show(caller, output)
             return true, "State "..stname.." contents dumped"
 
         elseif change:sub(1,3) == "sub" then
@@ -942,11 +943,11 @@ end
     description = "Show/Raise/lower/clear a state's current level on a player.",
     privs = { debug = true },
     params = "<player> <statename> <raise/clear/lower/add #/ sub #/def/range/[show]>",
-    func = function(_, param)
+    func = function(name, param)
         local pname, remainder = unpack(param:split(" ", false, 1))
         local player = core.get_player_by_name(pname or "")
         if not player then return false, "No such player: "..(pname or "") end
-        state_check(pname, remainder or "")
+        state_check(pname, remainder or "", name)
     end
     })
 
