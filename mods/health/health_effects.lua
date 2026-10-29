@@ -166,7 +166,7 @@ function HEALTH.organ_failure(player, stname, param)
                                return
                            end
 
-                           local ran_dam =  random(dam_min, dam_max)
+                           local ran_dam =  random(dam_min, dam_max) * -1
                            modify_hp(player,ran_dam)
         end)
     end
