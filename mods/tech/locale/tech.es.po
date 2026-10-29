@@ -759,7 +759,7 @@ msgstr "Losa de Paja"
 
 #: earthen_building.lua
 msgid "Thatch Stair"
-msgstr "EScalera de Paja"
+msgstr "Escalera de Paja"
 
 #: earthen_building.lua
 msgid "Wattle Door Frame"
@@ -1294,7 +1294,7 @@ msgstr "Vacío"
 
 #: lightsource_api.lua
 msgid "Status: @1"
-msgstr "EStado: @1"
+msgstr "Estado: @1"
 
 #: plant_crafts.lua
 msgid "Plant Fibre"
