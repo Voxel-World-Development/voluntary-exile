@@ -721,19 +721,19 @@ msgid "Your stomach hurts terribly."
 msgstr "Ihr Magen tut furchtbar weh."
 
 #: rock.lua
-msgid "@1 Brick"
+msgid "@1 brick"
 msgstr "@1ziegel"
 
 #: rock.lua
-msgid "@1 Block"
+msgid "@1 block"
 msgstr "@1block"
 
 #: rock.lua
-msgid "@1 Brick Stair"
+msgid "@1 brick stair"
 msgstr "@1ziegeltreppe"
 
 #: rock.lua
-msgid "@1 Brick Slab"
+msgid "@1 brick slab"
 msgstr "@1ziegelplatte"
 
 #: rock.lua
@@ -741,11 +741,11 @@ msgid "@1 Boulder"
 msgstr "@1brocken"
 
 #: rock.lua
-msgid "@1 Block Stair"
+msgid "@1 block stair"
 msgstr "@1blocktreppe"
 
 #: rock.lua
-msgid "@1 Block Slab"
+msgid "@1 block slab"
 msgstr "@1blockplatte"
 
 #: rock.lua
@@ -785,11 +785,11 @@ msgid "Salty Wet @1"
 msgstr "@1, salzig, feucht"
 
 #: sediment_api.lua
-msgid "@1 Stair"
+msgid "@1 stair"
 msgstr "@1treppe"
 
 #: sediment_api.lua
-msgid "@1 Slab"
+msgid "@1 slab"
 msgstr "@1platte"
 
 #: sediment_api.lua
@@ -865,13 +865,13 @@ msgid "@1 Tree"
 msgstr "@1baum"
 
 #: trees.lua
-msgid "@1 Log"
+msgid "@1 log"
 msgstr "@1-Stamm"
 
 #: trees.lua
-msgid "@1 Log Stair"
+msgid "@1 log stair"
 msgstr "@1-Stammtreppe"
 
 #: trees.lua
-msgid "@1 Log Slab"
+msgid "@1 log slab"
 msgstr "@1-Stammplatte"

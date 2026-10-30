@@ -308,8 +308,8 @@ function sediment.register_stair_and_slab(sed)
         {"mixing_spot","soil_mixing"},
         {falling_node = 1, crumbly = sed.hardness, craft_ground = 1},
         {sediment.get_dry_texture_name(sed.name)},
-        S("@1 Stair", sed.description),
-        S("@1 Slab", sed.description),
+        S("@1 stair", sed.description),
+        S("@1 slab", sed.description),
         EXILE.stack_max_bulky * 2,
         sed.sound
     })

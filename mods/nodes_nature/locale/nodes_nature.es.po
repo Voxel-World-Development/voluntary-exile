@@ -721,19 +721,19 @@ msgid "Your stomach hurts terribly."
 msgstr "Te duele muchísimo el estómago."
 
 #: rock.lua
-msgid "@1 Brick"
+msgid "@1 brick"
 msgstr "Ladrillo de @1"
 
 #: rock.lua
-msgid "@1 Block"
+msgid "@1 block"
 msgstr "Bloque de @1"
 
 #: rock.lua
-msgid "@1 Brick Stair"
+msgid "@1 brick stair"
 msgstr "Escalera de Ladrillo de @1"
 
 #: rock.lua
-msgid "@1 Brick Slab"
+msgid "@1 brick slab"
 msgstr "Losa de Ladrillo de @1"
 
 #: rock.lua
@@ -741,11 +741,11 @@ msgid "@1 Boulder"
 msgstr "Roca de @1"
 
 #: rock.lua
-msgid "@1 Block Stair"
+msgid "@1 block stair"
 msgstr "Escalera de Bloque de @1"
 
 #: rock.lua
-msgid "@1 Block Slab"
+msgid "@1 block slab"
 msgstr "Losa de Bloque de @1"
 
 #: rock.lua
@@ -785,11 +785,11 @@ msgid "Salty Wet @1"
 msgstr "@1 Húmedo Salado"
 
 #: sediment_api.lua
-msgid "@1 Stair"
+msgid "@1 stair"
 msgstr "Escalera de @1"
 
 #: sediment_api.lua
-msgid "@1 Slab"
+msgid "@1 slab"
 msgstr "Losa de @1"
 
 #: sediment_api.lua
@@ -865,13 +865,13 @@ msgid "@1 Tree"
 msgstr "Árbol de @1"
 
 #: trees.lua
-msgid "@1 Log"
+msgid "@1 log"
 msgstr "Tronco de @1"
 
 #: trees.lua
-msgid "@1 Log Stair"
+msgid "@1 log stair"
 msgstr "Escalera de Tronco de @1"
 
 #: trees.lua
-msgid "@1 Log Slab"
+msgid "@1 log slab"
 msgstr "Losa de Tronco de @1"

@@ -721,19 +721,19 @@ msgid "Your stomach hurts terribly."
 msgstr "Ужасно болит живот."
 
 #: rock.lua
-msgid "@1 Brick"
+msgid "@1 brick"
 msgstr "Кирпич @1"
 
 #: rock.lua
-msgid "@1 Block"
+msgid "@1 block"
 msgstr "Блок @1"
 
 #: rock.lua
-msgid "@1 Brick Stair"
+msgid "@1 brick stair"
 msgstr "Кирпичная лестница @1"
 
 #: rock.lua
-msgid "@1 Brick Slab"
+msgid "@1 brick slab"
 msgstr "Кирпичная плита @1"
 
 #: rock.lua
@@ -741,11 +741,11 @@ msgid "@1 Boulder"
 msgstr "Валун @1"
 
 #: rock.lua
-msgid "@1 Block Stair"
+msgid "@1 block stair"
 msgstr "Лестница из блока @1"
 
 #: rock.lua
-msgid "@1 Block Slab"
+msgid "@1 block slab"
 msgstr "Плита из блока @1"
 
 #: rock.lua
@@ -785,11 +785,11 @@ msgid "Salty Wet @1"
 msgstr "Солёный влажный @1"
 
 #: sediment_api.lua
-msgid "@1 Stair"
+msgid "@1 stair"
 msgstr "Ступенька @1"
 
 #: sediment_api.lua
-msgid "@1 Slab"
+msgid "@1 slab"
 msgstr "Плита - @1"
 
 #: sediment_api.lua
@@ -865,13 +865,13 @@ msgid "@1 Tree"
 msgstr "Дерево @1"
 
 #: trees.lua
-msgid "@1 Log"
+msgid "@1 log"
 msgstr "Бревно @1"
 
 #: trees.lua
-msgid "@1 Log Stair"
+msgid "@1 log stair"
 msgstr "Бревенчатая лестница @1"
 
 #: trees.lua
-msgid "@1 Log Slab"
+msgid "@1 log slab"
 msgstr "Бревенчатая плита @1"

@@ -76,7 +76,7 @@ for i in ipairs(stone_list) do
     --drystone construction. (see tech for the mortared version)
     --Bricks are more portable.
     core.register_node(brick[1], {
-                           description = S("@1 Brick", desc),
+                           description = S("@1 brick", desc),
                            tiles = {brick[2]},
                            paramtype2 = "facedir",
                            stack_max = EXILE.stack_max_bulky *3,
@@ -88,7 +88,7 @@ for i in ipairs(stone_list) do
 
     --block is cut from stone with a chisel, can be masonry'd to brick
     core.register_node(block[1], {
-                           description = S("@1 Block", desc),
+                           description = S("@1 block", desc),
                            tiles = {block[2]},
                            stack_max = EXILE.stack_max_bulky *2,
                            groups = {cracky = hardness, falling_node = 1,
@@ -107,8 +107,8 @@ for i in ipairs(stone_list) do
         {cracky = hardness, falling_node = 1, oddly_breakable_by_hand = 1,
          craft_ground = 1},
         {brick[2]}, -- tiles
-        S("@1 Brick Stair",desc),
-        S("@1 Brick Slab",desc),
+        S("@1 brick stair",desc),
+        S("@1 brick slab",desc),
         EXILE.stack_max_bulky * 6,
         nodes_nature.node_sound_stone_defaults()
     })
@@ -192,7 +192,7 @@ for i in ipairs(rock_list) do
     --drystone construction. (see tech for the mortared version)
     --Bricks are more portable.
     core.register_node(brick[1], {
-                           description = S("@1 Brick", desc),
+                           description = S("@1 brick", desc),
                            tiles = {brick[2]},
                            paramtype2 = "facedir",
                            stack_max = EXILE.stack_max_bulky *3,
@@ -204,7 +204,7 @@ for i in ipairs(rock_list) do
 
     --block is a shaped boulder, so has similar properties
     core.register_node(block[1], {
-                           description = S("@1 Block", desc),
+                           description = S("@1 block", desc),
                            tiles = {block[2]},
                            --drawtype = "nodebox",
                            --paramtype = "light",
@@ -284,8 +284,8 @@ for i in ipairs(rock_list) do
         {cracky = hardness, falling_node = 1,
          oddly_breakable_by_hand = 1, craft_ground = 1},
         {brick[2]},
-        S("@1 Brick Stair", desc),
-        S("@1 Brick Slab", desc),
+        S("@1 brick stair", desc),
+        S("@1 brick slab", desc),
         EXILE.stack_max_bulky * 6,
         nodes_nature.node_sound_stone_defaults()
     })
@@ -300,8 +300,8 @@ for i in ipairs(rock_list) do
         {cracky = hardness, falling_node = 1,
          oddly_breakable_by_hand = 1, craft_ground = 1},
         {block[2]},
-        S("@1 Block Stair", desc),
-        S("@1 Block Slab", desc),
+        S("@1 block stair", desc),
+        S("@1 block slab", desc),
         EXILE.stack_max_bulky * 4,
         nodes_nature.node_sound_stone_defaults()
     })

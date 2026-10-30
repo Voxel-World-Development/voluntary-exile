@@ -723,19 +723,19 @@ msgid "Your stomach hurts terribly."
 msgstr ""
 
 #: rock.lua
-msgid "@1 Brick"
+msgid "@1 brick"
 msgstr ""
 
 #: rock.lua
-msgid "@1 Block"
+msgid "@1 block"
 msgstr ""
 
 #: rock.lua
-msgid "@1 Brick Stair"
+msgid "@1 brick stair"
 msgstr ""
 
 #: rock.lua
-msgid "@1 Brick Slab"
+msgid "@1 brick slab"
 msgstr ""
 
 #: rock.lua
@@ -743,11 +743,11 @@ msgid "@1 Boulder"
 msgstr ""
 
 #: rock.lua
-msgid "@1 Block Stair"
+msgid "@1 block stair"
 msgstr ""
 
 #: rock.lua
-msgid "@1 Block Slab"
+msgid "@1 block slab"
 msgstr ""
 
 #: rock.lua
@@ -867,13 +867,13 @@ msgid "@1 Tree"
 msgstr ""
 
 #: trees.lua
-msgid "@1 Log"
+msgid "@1 log"
 msgstr ""
 
 #: trees.lua
-msgid "@1 Log Stair"
+msgid "@1 log stair"
 msgstr ""
 
 #: trees.lua
-msgid "@1 Log Slab"
+msgid "@1 log slab"
 msgstr ""
