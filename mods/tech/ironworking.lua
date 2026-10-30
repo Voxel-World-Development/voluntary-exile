@@ -383,8 +383,8 @@ stairs.register_stair_and_slab({
     "anvil_mixing",
     {cracky = 3, falling_node = 1, crumbly = 1, craft_ground = 1},
     {"tech_iron_and_slag.png"},
-    S("Slag Stair"),
-    S("Slag Slab"),
+    S("Slag stair"),
+    S("Slag slab"),
     EXILE.stack_max_bulky * 8,
     nodes_nature.node_sound_stone_defaults()
 })

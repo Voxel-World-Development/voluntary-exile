@@ -45,27 +45,27 @@ msgid "Sleeping Spot"
 msgstr "Lugar para Dormir"
 
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar"
+msgid "@1 block with mortar"
 msgstr "Bloque de @1 con Mortero"
 
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar Slab"
+msgid "@1 block with mortar slab"
 msgstr "Losa de Bloque de @1 con Mortero"
 
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar Stair"
+msgid "@1 block with mortar stair"
 msgstr "Escalera de Bloque de @1 con Mortero"
 
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar"
+msgid "@1 brick with mortar"
 msgstr "Ladrillo de @1 con Mortero"
 
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar Slab"
+msgid "@1 brick with mortar slab"
 msgstr "Losa de Ladrillo de @1 con Mortero "
 
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar Stair"
+msgid "@1 brick with mortar stair"
 msgstr "Escalera de Ladrillo de @1 con Mortero"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
@@ -76,15 +76,15 @@ msgid "Basalt"
 msgstr "Basalto"
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar"
+msgid "Brick and mortar"
 msgstr "Ladrillo con Mortero"
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar Slab"
+msgid "Brick and mortar slab"
 msgstr "Losa de Ladrillo con Mortero"
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar Stair"
+msgid "Brick and mortar stair"
 msgstr "Escalera de Ladrillo con Mortero"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
@@ -163,21 +163,21 @@ msgstr "Piedra Caliza"
 #: bricks_and_mortar.lua
 #, fuzzy
 #| msgid "Loose Bricks"
-msgid "Loose Brick Slab"
+msgid "Loose brick slab"
 msgstr "Ladrillos Sueltos"
 
 #: bricks_and_mortar.lua
 #, fuzzy
 #| msgid "Loose Bricks"
-msgid "Loose Brick Stair"
+msgid "Loose brick stair"
 msgstr "Ladrillos Sueltos"
 
 #: bricks_and_mortar.lua
-msgid "Loose Bricks"
+msgid "Loose bricks"
 msgstr "Ladrillos Sueltos"
 
 #: bricks_and_mortar.lua
-msgid "Loose Bricks (unfired)"
+msgid "Loose bricks (unfired)"
 msgstr "Ladrillos Sueltos (sin cocer)"
 
 #: bricks_and_mortar.lua
@@ -239,31 +239,31 @@ msgid "Slaked Lime (ruined)"
 msgstr "Cal Apagada (arruinada)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Block"
+msgid "Tile block"
 msgstr "Bloque de Baldosa"
 
 #: bricks_and_mortar.lua
-msgid "Tile Block (Loose)"
+msgid "Tile block (loose)"
 msgstr "Bloque de Baldosa (Suelto)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Block (unfired)"
+msgid "Tile block (unfired)"
 msgstr "Bloque de Baldosa (sin cocer)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Slab"
+msgid "Tile slab"
 msgstr "Losa de Baldosa"
 
 #: bricks_and_mortar.lua
-msgid "Tile Slab (Loose)"
+msgid "Tile slab (loose)"
 msgstr "Losa de Baldosa (Suelta)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Stair"
+msgid "Tile stair"
 msgstr "Escalera de Baldosa"
 
 #: bricks_and_mortar.lua
-msgid "Tile Stair (Loose)"
+msgid "Tile stair (loose)"
 msgstr "Escalera de Baldosa (Suelta)"
 
 #: chairs.lua
@@ -706,11 +706,11 @@ msgid "Drystack"
 msgstr "Piedra Seca"
 
 #: earthen_building.lua
-msgid "Drystack Slab"
+msgid "Drystack slab"
 msgstr "Losa de Piedra Seca"
 
 #: earthen_building.lua
-msgid "Drystack Stair"
+msgid "Drystack stair"
 msgstr "Escalera de Piedra Seca"
 
 #: earthen_building.lua
@@ -722,23 +722,23 @@ msgid "Mudbrick"
 msgstr "Adobe"
 
 #: earthen_building.lua
-msgid "Mudbrick Slab"
+msgid "Mudbrick slab"
 msgstr "Losa de Adobe"
 
 #: earthen_building.lua
-msgid "Mudbrick Stair"
+msgid "Mudbrick stair"
 msgstr "Escalera de Adobe"
 
 #: earthen_building.lua
-msgid "Rammed Earth"
+msgid "Rammed earth"
 msgstr "Tapial"
 
 #: earthen_building.lua
-msgid "Rammed Earth Slab"
+msgid "Rammed earth slab"
 msgstr "Losa de Tapial"
 
 #: earthen_building.lua
-msgid "Rammed Earth Stair"
+msgid "Rammed earth stair"
 msgstr "Escalera de Tapial"
 
 #: earthen_building.lua
@@ -754,11 +754,11 @@ msgid "Thatch"
 msgstr "Paja"
 
 #: earthen_building.lua
-msgid "Thatch Slab"
+msgid "Thatch slab"
 msgstr "Losa de Paja"
 
 #: earthen_building.lua
-msgid "Thatch Stair"
+msgid "Thatch stair"
 msgstr "Escalera de Paja"
 
 #: earthen_building.lua
@@ -1207,11 +1207,11 @@ msgid "Slag"
 msgstr "Escoria"
 
 #: ironworking.lua
-msgid "Slag Slab"
+msgid "Slag slab"
 msgstr "Losa de Escoria"
 
 #: ironworking.lua
-msgid "Slag Stair"
+msgid "Slag stair"
 msgstr "Escalera de Escoria"
 
 #: lantern.lua

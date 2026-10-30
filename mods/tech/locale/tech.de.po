@@ -46,27 +46,27 @@ msgid "Sleeping Spot"
 msgstr "Schlafplatz"
 
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar"
+msgid "@1 block with mortar"
 msgstr "@1block mit Mörtel"
 
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar Slab"
+msgid "@1 block with mortar slab"
 msgstr "@1block-mit-Mörtel-Platte"
 
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar Stair"
+msgid "@1 block with mortar stair"
 msgstr "@1block-mit-Mörtel-Treppe"
 
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar"
+msgid "@1 brick with mortar"
 msgstr "@1ziegel mit Mörtel"
 
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar Slab"
+msgid "@1 brick with mortar slab"
 msgstr "@1ziegel-mit-Mörtel-Platte"
 
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar Stair"
+msgid "@1 brick with mortar stair"
 msgstr "@1ziegel-mit-Mörtel-Treppe"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
@@ -76,15 +76,15 @@ msgid "Basalt"
 msgstr "Basalt"
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar"
+msgid "Brick and mortar"
 msgstr "Ziegel und Mörtel"
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar Slab"
+msgid "Brick and mortar slab"
 msgstr "Ziegel-und-Mörtel-Platte"
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar Stair"
+msgid "Brick and mortar stair"
 msgstr "Ziegel-und-Mörtel-Treppe"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
@@ -156,19 +156,19 @@ msgid "Limestone"
 msgstr "Kalkstein"
 
 #: bricks_and_mortar.lua
-msgid "Loose Brick Slab"
+msgid "Loose brick slab"
 msgstr "Platte aus losen Ziegeln"
 
 #: bricks_and_mortar.lua
-msgid "Loose Brick Stair"
+msgid "Loose brick stair"
 msgstr "Treppe aus losen Ziegeln"
 
 #: bricks_and_mortar.lua
-msgid "Loose Bricks"
+msgid "Loose bricks"
 msgstr "Lose Ziegel"
 
 #: bricks_and_mortar.lua
-msgid "Loose Bricks (unfired)"
+msgid "Loose bricks (unfired)"
 msgstr "Lose Ziegel (ungebrannt)"
 
 #: bricks_and_mortar.lua
@@ -230,31 +230,31 @@ msgid "Slaked Lime (ruined)"
 msgstr "Löschkalk (ruiniert)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Block"
+msgid "Tile block"
 msgstr "Kachelblock"
 
 #: bricks_and_mortar.lua
-msgid "Tile Block (Loose)"
+msgid "Tile block (loose)"
 msgstr "Kachelblock (lose)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Block (unfired)"
+msgid "Tile block (unfired)"
 msgstr "Kachelblock (ungebrannt)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Slab"
+msgid "Tile slab"
 msgstr "Kachelplatte"
 
 #: bricks_and_mortar.lua
-msgid "Tile Slab (Loose)"
+msgid "Tile slab (loose)"
 msgstr "Kachelplatte (lose)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Stair"
+msgid "Tile stair"
 msgstr "Kacheltreppe"
 
 #: bricks_and_mortar.lua
-msgid "Tile Stair (Loose)"
+msgid "Tile stair (loose)"
 msgstr "Kacheltreppe (lose)"
 
 #: chairs.lua
@@ -695,11 +695,11 @@ msgid "Drystack"
 msgstr "Trockenmauer"
 
 #: earthen_building.lua
-msgid "Drystack Slab"
+msgid "Drystack slab"
 msgstr "Trockenmauerplatte"
 
 #: earthen_building.lua
-msgid "Drystack Stair"
+msgid "Drystack stair"
 msgstr "Trockenmauertreppe"
 
 #: earthen_building.lua
@@ -711,23 +711,23 @@ msgid "Mudbrick"
 msgstr "Lehmziegel"
 
 #: earthen_building.lua
-msgid "Mudbrick Slab"
+msgid "Mudbrick slab"
 msgstr "Lehmziegelplatte"
 
 #: earthen_building.lua
-msgid "Mudbrick Stair"
+msgid "Mudbrick stair"
 msgstr "Lehmziegeltreppe"
 
 #: earthen_building.lua
-msgid "Rammed Earth"
+msgid "Rammed earth"
 msgstr "Gerammte Erde"
 
 #: earthen_building.lua
-msgid "Rammed Earth Slab"
+msgid "Rammed earth slab"
 msgstr "Gerammte-Erde-Platte"
 
 #: earthen_building.lua
-msgid "Rammed Earth Stair"
+msgid "Rammed earth stair"
 msgstr "Gerammte-Erde-Treppe"
 
 #: earthen_building.lua
@@ -743,11 +743,11 @@ msgid "Thatch"
 msgstr "Dachstroh"
 
 #: earthen_building.lua
-msgid "Thatch Slab"
+msgid "Thatch slab"
 msgstr "Dachstrohplatte"
 
 #: earthen_building.lua
-msgid "Thatch Stair"
+msgid "Thatch stair"
 msgstr "Dachstrohtreppe"
 
 #: earthen_building.lua
@@ -1196,11 +1196,11 @@ msgid "Slag"
 msgstr "Schlacke"
 
 #: ironworking.lua
-msgid "Slag Slab"
+msgid "Slag slab"
 msgstr "Schlackeplatte"
 
 #: ironworking.lua
-msgid "Slag Stair"
+msgid "Slag stair"
 msgstr "Schlacketreppe"
 
 #: lantern.lua

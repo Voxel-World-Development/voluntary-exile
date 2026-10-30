@@ -34,8 +34,8 @@ stairs.register_stair_and_slab({
     {cracky = 3, crumbly = 1, oddly_breakable_by_hand = 1,
      falling_node = 1, craft_ground = 1},
     {"tech_drystack.png"},
-    S("Drystack Stair"),
-    S("Drystack Slab"),
+    S("Drystack stair"),
+    S("Drystack slab"),
     EXILE.stack_max_bulky *3,
     nodes_nature.node_sound_stone_defaults()
 })
@@ -63,8 +63,8 @@ stairs.register_stair_and_slab({
     {"brick_makers_bench_mixing","mixing_spot"},
     {crumbly = 2, cracky = 3, oddly_breakable_by_hand = 1, craft_ground = 1},
     {"tech_mudbrick.png"},
-    S("Mudbrick Stair"),
-    S("Mudbrick Slab"),
+    S("Mudbrick stair"),
+    S("Mudbrick slab"),
     EXILE.stack_max_bulky *4,
     nodes_nature.node_sound_dirt_defaults(),
     nil,
@@ -75,7 +75,7 @@ stairs.register_stair_and_slab({
 --RAMMED EARTH
 
 core.register_node('tech:rammed_earth', {
-                           description = S('Rammed Earth'),
+                           description = S('Rammed earth'),
                            tiles = {
                                "tech_rammed_earth.png",
                                "tech_rammed_earth_side.png",
@@ -107,8 +107,8 @@ stairs.register_stair_and_slab({
         "tech_rammed_earth_side.png",
         "tech_rammed_earth_side.png"
     },
-    S("Rammed Earth Stair"),
-    S("Rammed Earth Slab"),
+    S("Rammed earth stair"),
+    S("Rammed earth slab"),
     EXILE.stack_max_bulky *3,
     nodes_nature.node_sound_dirt_defaults()
 })
@@ -457,8 +457,8 @@ stairs.register_stair_and_slab({
     "hand_mixing",
     {snappy=3, flammable=1, fall_damage_add_percent = -15, support = 1},
     {"tech_thatch.png"},
-    S("Thatch Stair"),
-    S("Thatch Slab"),
+    S("Thatch stair"),
+    S("Thatch slab"),
     EXILE.stack_max_bulky * 8,
     nodes_nature.node_sound_leaves_defaults()
 })

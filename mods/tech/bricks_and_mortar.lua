@@ -437,7 +437,7 @@ crafting.register_recipe({
 --step one bricks, it's same deal as pottery
 
 core.register_node('tech:loose_brick_unfired', {
-        description = S('Loose Bricks (unfired)'),
+        description = S('Loose bricks (unfired)'),
         tiles = {"tech_roof_tiles_unfired.png"},
         stack_max = EXILE.stack_max_bulky *4,
         drawtype = "nodebox",
@@ -487,7 +487,7 @@ core.register_node('tech:loose_brick_unfired', {
 })
 
 core.register_node('tech:fired_bricks', {
-        description = S('Loose Bricks'),
+        description = S('Loose bricks'),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_bulky *4,
         drawtype = "nodebox",
@@ -535,8 +535,8 @@ stairs.register_stair_and_slab({"fired_bricks",
     "brick_makers_bench_mixing",
     {cracky = 2, craft_ground = 1},
     {"tech_roof_tiles.png"},
-    S("Loose Brick Stair"),
-    S("Loose Brick Slab"),
+    S("Loose brick stair"),
+    S("Loose brick slab"),
     EXILE.stack_max_medium,
     nodes_nature.node_sound_stone_defaults(),
     nil,
@@ -546,7 +546,7 @@ stairs.register_stair_and_slab({"fired_bricks",
 --------------------------------------
 
 core.register_node("tech:fired_bricks_mortar", {
-                           description = S("Brick and Mortar"),
+                           description = S("Brick and mortar"),
                            tiles = {"tech_bricks_and_mortar.png"},
                            stack_max = EXILE.stack_max_bulky * 4,
                            paramtype2 = "facedir",
@@ -563,8 +563,8 @@ stairs.register_stair_and_slab({"fired_bricks_mortar",
     "brick_makers_bench_mixing",
     {cracky = 2, craft_ground = 1},
     {"tech_bricks_and_mortar.png"},
-    S("Brick and Mortar Stair"),
-    S("Brick and Mortar Slab"),
+    S("Brick and mortar stair"),
+    S("Brick and mortar slab"),
     EXILE.stack_max_medium,
     nodes_nature.node_sound_stone_defaults(),
     nil,
@@ -889,7 +889,7 @@ crafting.register_recipe({
 -- solid block of tiles, fired, matches the roof tiles, can make tiled stairs
 
 core.register_node("tech:tile_block_unfired", {
-        description = S("Tile Block (unfired)"),
+        description = S("Tile block (unfired)"),
         tiles = {"tech_roof_tiles_unfired.png"},
         stack_max = EXILE.stack_max_medium/2,
         drawtype = "normal",
@@ -922,7 +922,7 @@ local loose_tile_after_place_node = function(pos, placer, _itemstack, _pt)
 end
 
 core.register_node("tech:tile_block_loose", {
-        description = S("Tile Block (Loose)"),
+        description = S("Tile block (loose)"),
         tiles = {loose_tile_texture},
         stack_max = EXILE.stack_max_medium/2,
         drawtype = "normal",
@@ -938,7 +938,7 @@ core.register_node("tech:tile_block_loose", {
 })
 
 core.register_node("tech:tile_block", {
-        description = S("Tile Block"),
+        description = S("Tile block"),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_medium/2,
         drawtype = "normal",
@@ -969,8 +969,8 @@ stairs.register_stair_and_slab({
     "brick_makers_bench_mixing",
     {cracky = 3, oddly_breakable_by_hand = 3, craft_ground = 1},
     {loose_tile_texture},
-    S("Tile Stair (Loose)"),
-    S("Tile Slab (Loose)"),
+    S("Tile stair (loose)"),
+    S("Tile slab (loose)"),
     EXILE.stack_max_medium,
     nodes_nature.node_sound_stone_defaults()
 })
@@ -1005,8 +1005,8 @@ stairs.register_stair_and_slab({
     "brick_makers_bench_mixing",
     {cracky = 3, craft_ground = 1},
     {"tech_roof_tiles.png"},
-    S("Tile Stair"),
-    S("Tile Slab"),
+    S("Tile stair"),
+    S("Tile slab"),
     EXILE.stack_max_medium,
     nodes_nature.node_sound_stone_defaults(),
     nil,
@@ -1039,7 +1039,7 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
         --Bricks
         core.register_node(
             "tech:"..name.."_brick_mortar", {
-                description = S("@1 Brick with Mortar", desc),
+                description = S("@1 brick with mortar", desc),
                 tiles = {brick.tiles[1].."^tech_mortar_brick.png"},
                 drop = brick.name,
                 paramtype2 = "facedir",
@@ -1051,7 +1051,7 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
         --block
         core.register_node(
             "tech:"..name.."_block_mortar", {
-                description = S("@1 Block with Mortar", desc),
+                description = S("@1 block with mortar", desc),
                 tiles = {block.tiles[1].."^tech_mortar_block.png"},
                 paramtype2 = "facedir",
                 drop = block.name,
@@ -1070,8 +1070,8 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
             brick_mortar_recycle_type,
             {cracky = hardness, craft_ground = 1},
             {brick.tiles[1].."^tech_mortar_brick.png"},
-            S("@1 Brick with Mortar Stair", desc),
-            S("@1 Brick with Mortar Slab", desc),
+            S("@1 brick with mortar stair", desc),
+            S("@1 brick with mortar slab", desc),
             EXILE.stack_max_bulky * 6,
             nodes_nature.node_sound_stone_defaults()
         })
@@ -1088,8 +1088,8 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
                 block_mortar_recycle_type,
                 {cracky = hardness, craft_ground = 1},
                 {block.tiles[1].."^tech_mortar_block.png"},
-                S("@1 Block with Mortar Stair", desc),
-                S("@1 Block with Mortar Slab", desc),
+                S("@1 block with mortar stair", desc),
+                S("@1 block with mortar slab", desc),
                 EXILE.stack_max_bulky * 4,
                 nodes_nature.node_sound_stone_defaults()
             })

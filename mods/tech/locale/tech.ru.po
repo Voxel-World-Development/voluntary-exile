@@ -45,27 +45,27 @@ msgid "Sleeping Spot"
 msgstr "Спальное место"
 
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar"
+msgid "@1 block with mortar"
 msgstr "Блок с раствором @1"
 
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar Slab"
+msgid "@1 block with mortar slab"
 msgstr "Плита из блоков с раствором @1"
 
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar Stair"
+msgid "@1 block with mortar stair"
 msgstr "Лестница из блоков с раствором @1"
 
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar"
+msgid "@1 brick with mortar"
 msgstr "Кирпич с раствором @1"
 
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar Slab"
+msgid "@1 brick with mortar slab"
 msgstr "Плита из кирпичей с раствором @1"
 
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar Stair"
+msgid "@1 brick with mortar stair"
 msgstr "Лестница из кирпичей с раствором @1"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
@@ -76,15 +76,15 @@ msgid "Basalt"
 msgstr "Базальт"
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar"
+msgid "Brick and mortar"
 msgstr "Кирпич с раствором"
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar Slab"
+msgid "Brick and mortar slab"
 msgstr "Плита из кирпича и раствора"
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar Stair"
+msgid "Brick and mortar stair"
 msgstr "Лестница из кирпича и раствора"
 
 #. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
@@ -164,19 +164,19 @@ msgid "Limestone"
 msgstr "Известняк"
 
 #: bricks_and_mortar.lua
-msgid "Loose Brick Slab"
+msgid "Loose brick slab"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Loose Brick Stair"
+msgid "Loose brick stair"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Loose Bricks"
+msgid "Loose bricks"
 msgstr "Обожженные кирпичи"
 
 #: bricks_and_mortar.lua
-msgid "Loose Bricks (unfired)"
+msgid "Loose bricks (unfired)"
 msgstr "Кирпичи (необожженные)"
 
 #: bricks_and_mortar.lua
@@ -241,31 +241,31 @@ msgid "Slaked Lime (ruined)"
 msgstr "Гашеная известь (испорченная)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Block"
+msgid "Tile block"
 msgstr "Плиточный блок"
 
 #: bricks_and_mortar.lua
-msgid "Tile Block (Loose)"
+msgid "Tile block (loose)"
 msgstr "Плиточный блок (рыхлый)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Block (unfired)"
+msgid "Tile block (unfired)"
 msgstr "Плиточный блок (необожженный)"
 
 #: bricks_and_mortar.lua
-msgid "Tile Slab"
+msgid "Tile slab"
 msgstr "Плиточная плита"
 
 #: bricks_and_mortar.lua
-msgid "Tile Slab (Loose)"
+msgid "Tile slab (loose)"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Tile Stair"
+msgid "Tile stair"
 msgstr "Плиточная лестница"
 
 #: bricks_and_mortar.lua
-msgid "Tile Stair (Loose)"
+msgid "Tile stair (loose)"
 msgstr ""
 
 #: chairs.lua
@@ -711,11 +711,11 @@ msgid "Drystack"
 msgstr "Сухой штабель"
 
 #: earthen_building.lua
-msgid "Drystack Slab"
+msgid "Drystack slab"
 msgstr "Плита из сухого штабеля"
 
 #: earthen_building.lua
-msgid "Drystack Stair"
+msgid "Drystack stair"
 msgstr "Лестница из сухого штабеля"
 
 #: earthen_building.lua
@@ -727,23 +727,23 @@ msgid "Mudbrick"
 msgstr "Глинобитный кирпич"
 
 #: earthen_building.lua
-msgid "Mudbrick Slab"
+msgid "Mudbrick slab"
 msgstr "Глинобитная плита"
 
 #: earthen_building.lua
-msgid "Mudbrick Stair"
+msgid "Mudbrick stair"
 msgstr "Лестница из глинобитного кирпича"
 
 #: earthen_building.lua
-msgid "Rammed Earth"
+msgid "Rammed earth"
 msgstr "Утрамбованная земля"
 
 #: earthen_building.lua
-msgid "Rammed Earth Slab"
+msgid "Rammed earth slab"
 msgstr "Плита из утрамбованной земли"
 
 #: earthen_building.lua
-msgid "Rammed Earth Stair"
+msgid "Rammed earth stair"
 msgstr "Лестница из утрамбованной земли"
 
 #: earthen_building.lua
@@ -759,11 +759,11 @@ msgid "Thatch"
 msgstr "Солома"
 
 #: earthen_building.lua
-msgid "Thatch Slab"
+msgid "Thatch slab"
 msgstr "Плита из соломы"
 
 #: earthen_building.lua
-msgid "Thatch Stair"
+msgid "Thatch stair"
 msgstr "Лестница из соломы"
 
 #: earthen_building.lua
@@ -1212,11 +1212,11 @@ msgid "Slag"
 msgstr "Шлак"
 
 #: ironworking.lua
-msgid "Slag Slab"
+msgid "Slag slab"
 msgstr "Шлаковая плита"
 
 #: ironworking.lua
-msgid "Slag Stair"
+msgid "Slag stair"
 msgstr "Шлаковая лестница"
 
 #: lantern.lua
