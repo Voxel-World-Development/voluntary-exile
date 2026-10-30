@@ -163,17 +163,10 @@ local function allow_cloth_equip (player, inventory, stack, to_slot)
         if to_slot and to_slot ~= rightplace then
             return 0 -- This is the wrong slot
         end
-        -- else, if I am already wearing the same thing
-        if inventory:get_stack(rightplace, 1):get_name() == stack:get_name() then
-            EXILE.send_message(
-                player:get_player_name(),
-                S("You already wear that!"))
-            return 0 -- no move is allowed
-        else
-            -- 1 item is allowed to move
-            -- destination is `rightplace`
-            return 1, rightplace
-        end
+        -- else, everthing good, allow:
+        -- 1 item is allowed to move
+        -- destination is `rightplace`
+        return 1, rightplace
     end
 end
 

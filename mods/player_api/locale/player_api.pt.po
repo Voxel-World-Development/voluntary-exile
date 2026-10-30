@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-15 16:52+0200\n"
+"POT-Creation-Date: 2026-10-30 15:10+0100\n"
 "PO-Revision-Date: 2026-09-24 19:15+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -99,10 +99,6 @@ msgstr ""
 
 #: clothing/equip.lua
 msgid "You can't equip a blanket outside of a bed."
-msgstr ""
-
-#: clothing/equip.lua
-msgid "You already wear that!"
 msgstr ""
 
 #: clothing/equip.lua
