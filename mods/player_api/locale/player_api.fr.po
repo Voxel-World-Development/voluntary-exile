@@ -43,7 +43,7 @@ msgstr "Bas"
 
 #: clothing/cloth_definitions.lua
 msgid "Footwear"
-msgstr ""
+msgstr "Chaussures"
 
 #: clothing/cloth_definitions.lua
 msgid "Cape"
@@ -63,11 +63,11 @@ msgstr "Équiper le vêtement"
 
 #: clothing/cloth_definitions.lua
 msgid "Purple Stripe Summer T-shirt"
-msgstr ""
+msgstr "T-shirt d'été rayé violet"
 
 #: clothing/cloth_definitions.lua
 msgid "Fresh Summer Denim Shorts"
-msgstr ""
+msgstr "Short Denim d'été aéré"
 
 #: clothing/cloth_definitions.lua
 msgid "Common Black Shoes"
@@ -75,15 +75,15 @@ msgstr "Chaussures noires banales"
 
 #: clothing/cloth_definitions.lua
 msgid "Pink Bow"
-msgstr ""
+msgstr "Nœud papillon rose"
 
 #: clothing/cloth_definitions.lua
 msgid "Classic Green Sweater"
-msgstr ""
+msgstr "Pull classique vert"
 
 #: clothing/cloth_definitions.lua
 msgid "Fine Blue Pants"
-msgstr ""
+msgstr "Pantalon bleu élégant"
 
 #: clothing/equip.lua
 msgid "Clothing"
@@ -103,15 +103,15 @@ msgstr "Vous ne pouvez pas équiper une couverture en dehors d'un lit."
 
 #: clothing/equip.lua
 msgid "@1 equipped!"
-msgstr "@1 équipé !"
+msgstr "Nouveau vêtement équipé :  @1"
 
 #: hand.lua
 msgid "Your hand"
-msgstr ""
+msgstr "Votre main"
 
 #: hand.lua
 msgid "Dig / Punch / Stun small animals / Grab animals"
-msgstr ""
+msgstr "Creuser/ Frappper / Assommer de petits animaux / Capturer des animaux"
 
 #: hand.lua
 msgid "Split certain blocks"
@@ -127,7 +127,16 @@ msgstr ""
 
 #: hand.lua
 msgid "Check your inventory!"
-msgstr ""
+msgstr "Vérifiez votre inventaire !"
 
 #~ msgid "You already wear that!"
 #~ msgstr "Vos portez déjà la même chose !"
+
+#~ msgid "Craft"
+#~ msgstr "Fabrication"
+
+#~ msgid "Crafting: "
+#~ msgstr "Artisanat : "
+
+#~ msgid "Inventory is full : the clothing you wore was thrown on the floor!"
+#~ msgstr "L'inventaire est plein ! le vêtement que vous portez a été jeté au sol."
