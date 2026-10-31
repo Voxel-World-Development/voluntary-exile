@@ -44,27 +44,45 @@ msgstr ""
 msgid "Sleeping Spot"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone block with mortar", "Basalt block with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "@1 block with mortar"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone block with mortar slab", "Basalt block with mortar slab"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "@1 block with mortar slab"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone block with mortar stair", "Basalt block with mortar stair"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "@1 block with mortar stair"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone brick with mortar", "Basalt brick with mortar"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "@1 brick with mortar"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone brick with mortar slab", "Basalt brick with mortar slab"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "@1 brick with mortar slab"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone brick with mortar stair", "Basalt brick with mortar stair"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "@1 brick with mortar stair"
 msgstr ""
 
@@ -128,11 +146,17 @@ msgctxt "tech:brick"
 msgid "Granite"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Inner Sandstone block with mortar stair", "Inner Basalt block with mortar stair"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Inner @1 block with mortar stair"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Inner Sandstone brick with mortar stair", "Inner Basalt brick with mortar stair"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Inner @1 brick with mortar stair"
 msgstr ""
 
@@ -206,11 +230,17 @@ msgstr ""
 msgid "Mortar board"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Outer Sandstone block with mortar stair", "Outer Basalt block with mortar stair"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Outer @1 block with mortar stair"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Outer Sandstone brick with mortar stair", "Outer Basalt brick with mortar stair"
 #: bricks_and_mortar.lua
+msgctxt "tech:brick"
 msgid "Outer @1 brick with mortar stair"
 msgstr ""
 
