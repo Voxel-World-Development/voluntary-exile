@@ -113,7 +113,10 @@ end
 -- see `stairs.register_stair_and_slab` for params (table) fields
 -- group_type is "stair" or "slab"
 local function get_base_def(params, droptype, group_type)
-    if type(params[10]) ~= "number" then
+    if type(params[8]) ~= "table" then
+        params[8] = {}  -- descriptions, all entries optional
+    end
+    if type(params[9]) ~= "number" then  -- stack_max
                 print(dump(params))
     end
     local new_groups = table.copy(params[6]) -- groups
@@ -121,15 +124,15 @@ local function get_base_def(params, droptype, group_type)
     new_groups[group_type] = 1
     return {
         drawtype = "nodebox",
-        -- 7: images, 12: worldaligntex
-        tiles = set_faces(params[7], params[12]),
-        stack_max = params[10],
+        -- 7: images, 11: worldaligntex
+        tiles = set_faces(params[7], params[11]),
+        stack_max = params[9],
         paramtype = "light",
         paramtype2 = "facedir",
         drop = droptype,
         is_ground_content = false,
         groups = new_groups,
-        sounds = params[11],
+        sounds = params[10],
         on_place = function(itemstack, placer, pointed_thing)
             if pointed_thing.type ~= "node" then
                 return itemstack
@@ -169,7 +172,7 @@ end
 -- see `stairs.register_stair_and_slab` for params (table) fields
 function stairs.register_stair(params, droptype)
     local def = get_base_def(params, droptype, "stair")
-    def.description = params[8] -- desc_stair
+    def.description = params[8].stair or S("Stair")
     def.node_box = {
         type = "fixed",
         fixed = {
@@ -186,7 +189,7 @@ end
 -- Node will be called stairs:slab_<subname>
 function stairs.register_slab(params, droptype)
     local slab_def = get_base_def(params, droptype, "slab")
-    slab_def.description = params[9] -- desc_slab
+    slab_def.description = params[8].slab or S("Slab")
     slab_def.node_box = {
         type = "fixed",
         fixed = {-0.5, -0.5, -0.5, 0.5, 0, 0.5},
@@ -259,7 +262,7 @@ end
 -- see `stairs.register_stair_and_slab` for params (table) fields
 function stairs.register_stair_inner(params, droptype)
     local def = get_base_def(params, droptype, "stair")
-    def.description = S("Inner @1",  params[8]) -- desc_stair
+    def.description = params[8].inner_stair or S("Inner stair")
     def.node_box = {
         type = "fixed",
         fixed = {
@@ -277,9 +280,7 @@ end
 -- see `stairs.register_stair_and_slab` for params (table) fields
 function stairs.register_stair_outer(params, droptype)
     local def = get_base_def(params, droptype, "stair")
-    --#TODO being able to split description for translation would be great
-    -- Outer clay stairs could be "stairs + outer + clay" in French
-    def.description = S("Outer @1",  params[8]) -- desc_stair
+    def.description = params[8].outer_stair or S("Outer stair")
     def.node_box = {
         type = "fixed",
         fixed = {
@@ -303,18 +304,24 @@ end
         [5] = recyle_station, -- where to recycle it, ex: "masonry_bench_bricks"
         [6] = groups, -- ex: {cracky = hardness, falling_node = 1}
         [7] = images, -- for tiles, ex: {brick[2]}
-        [8] = desc_stair, -- desc for stairs, ex: S("@1 Brick Stair",desc)
-        [9] = desc_slab, -- desc for stairs, ex: S("@1 Brick Slab",desc)
-        [10] = stack_size, -- ex: EXILE.stack_max_bulky * 6
-        [11] = sounds, - ex: nodes_nature.node_sound_stone_defaults()
-        [12] = worldaligntex,
-        [13] = droptypemain
+        [8] = descriptions, -- table with optional descriptions assigned to
+                             `stair`, `inner_stair` and `outer_stair`
+                             ex: {   stair = S("Clay stair"),
+                                     inner_stair = S("Inner clay stair"),
+                                     outer_stair = S("Outer clay stair"),
+                                     slab = S("Clay slab")}
+                             defaults are S("Stair"), S("Inner stair"),
+                                 S("Outer stair") and S("Slab")
+        [9] = stack_max, -- ex: EXILE.stack_max_bulky * 6
+        [10] = sounds, - ex: nodes_nature.node_sound_stone_defaults()
+        [11] = worldaligntex,
+        [12] = droptypemain
     }
 --]]
 function stairs.register_stair_and_slab(params)
     local droptype = nil
     local droptypesub = ""
-    local droptypemain = params[13]
+    local droptypemain = params[12]
     if droptypemain ~= nil then
         -- 50% chance to drop the whole node if no stair/slabs exist
         droptype = { max_items = 1,items = {

@@ -107,8 +107,10 @@ for i in ipairs(stone_list) do
         {cracky = hardness, falling_node = 1, oddly_breakable_by_hand = 1,
          craft_ground = 1},
         {brick[2]}, -- tiles
-        S("@1 brick stair",desc),
-        S("@1 brick slab",desc),
+        {   stair = S("@1 brick stair", desc),
+            inner_stair = S("Inner @1 brick stair", desc),
+            outer_stair = S("Outer @1 brick stair", desc),
+            slab = S("@1 brick slab", desc)},
         EXILE.stack_max_bulky * 6,
         nodes_nature.node_sound_stone_defaults()
     })
@@ -284,8 +286,10 @@ for i in ipairs(rock_list) do
         {cracky = hardness, falling_node = 1,
          oddly_breakable_by_hand = 1, craft_ground = 1},
         {brick[2]},
-        S("@1 brick stair", desc),
-        S("@1 brick slab", desc),
+        {   stair = S("@1 brick stair", desc),
+            inner_stair = S("Inner @1 brick stair", desc),
+            outer_stair = S("Outer @1 brick stair", desc),
+            slab = S("@1 brick slab", desc)},
         EXILE.stack_max_bulky * 6,
         nodes_nature.node_sound_stone_defaults()
     })
@@ -300,8 +304,10 @@ for i in ipairs(rock_list) do
         {cracky = hardness, falling_node = 1,
          oddly_breakable_by_hand = 1, craft_ground = 1},
         {block[2]},
-        S("@1 block stair", desc),
-        S("@1 block slab", desc),
+        {   stair = S("@1 block stair", desc),
+            inner_stair = S("Inner @1 block stair", desc),
+            outer_stair = S("Outer @1 block stair", desc),
+            slab = S("@1 block slab", desc)},
         EXILE.stack_max_bulky * 4,
         nodes_nature.node_sound_stone_defaults()
     })

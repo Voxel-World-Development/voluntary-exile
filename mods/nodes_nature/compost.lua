@@ -202,8 +202,7 @@ for i, description in ipairs(descr_decomposed) do
             {"mixing_spot","soil_mixing"},
             reg_compost.groups,
             reg_compost.tiles,
-            "param8_dummy",
-            description,
+            {slab = description},
             EXILE.stack_max_bulky * 2,
             reg_compost.sounds
         })
@@ -252,8 +251,7 @@ for i, description in ipairs(descr_undecomposed) do
             {"mixing_spot","soil_mixing"},
             reg_compost.groups,
             reg_compost.tiles,
-            "param8_dummy",
-            description,
+            {slab = description},
             EXILE.stack_max_bulky * 2,
             reg_compost.sounds
         })

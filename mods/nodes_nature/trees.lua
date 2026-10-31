@@ -732,8 +732,10 @@ function trees.register_tree(name,def)
          flammable = log_def.groups.flammable - 2,
          woodslab = 1, craft_ground = 1},
         log_def.tiles,
-        S("@1 log stair", def.description),
-        S("@1 log slab", def.description),
+        {   stair = S("@1 log stair", def.description),
+            inner_stair = S("Inner @1 log stair", def.description),
+            outer_stair = S("Outer @1 log stair", def.description),
+            slab = S("@1 log slab", def.description)},
         log_def.stack_max * 2, -- twice log_def stackmax
         log_def.sounds
     })
