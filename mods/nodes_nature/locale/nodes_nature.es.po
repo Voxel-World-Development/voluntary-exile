@@ -168,52 +168,256 @@ msgstr "Tulatula"
 msgid "Tulatula Pods"
 msgstr "Vainas de Tulatula"
 
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
 #: data_rock.lua
+msgctxt "nn:stone"
 msgid "Sandstone"
 msgstr "Piedra Arenisca"
 
+#. TR: used with products made of sandstone
+#. ex: "Sandstone block", "Sandstone brick slab"
 #: data_rock.lua
+msgctxt "nn:stone_prod"
+msgid "Sandstone"
+msgstr "Piedra Arenisca"
+
+#. TR: English lower case form, used with products made of sandstone
+#. ex: "Inner sandstone brick stair", "Outer sandstone brick stair"
+#: data_rock.lua
+msgctxt "nn:stone_prod_lc"
+msgid "sandstone"
+msgstr "Piedra Arenisca"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:stone"
 msgid "Siltstone"
 msgstr "Piedra Limolita"
 
+#. TR: used with products made of siltstone
+#. ex: "Siltstone block", "Siltstone brick slab"
 #: data_rock.lua
+msgctxt "nn:stone_prod"
+msgid "Siltstone"
+msgstr "Piedra Limolita"
+
+#. TR: English lower case form, used with products made of siltstone
+#. ex: "Inner siltstone brick stair", "Outer siltstone brick stair"
+#: data_rock.lua
+msgctxt "nn:stone_prod_lc"
+msgid "siltstone"
+msgstr "Piedra Limolita"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:stone"
 msgid "Claystone"
 msgstr "Piedra Arcillosa"
 
+#. TR: used with products made of claystone
+#. ex: "Claystone block", "Claystone brick slab"
 #: data_rock.lua
+msgctxt "nn:stone_prod"
+msgid "Claystone"
+msgstr "Piedra Arcillosa"
+
+#. TR: English lower case form, used with products made of claystone
+#. ex: "Inner claystone brick stair", "Outer claystone brick stair"
+#: data_rock.lua
+msgctxt "nn:stone_prod_lc"
+msgid "claystone"
+msgstr "Piedra Arcillosa"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:stone"
 msgid "Conglomerate"
 msgstr "Conglomerado"
 
+#. TR: used with products made of conglomerate
+#. ex: "Conglomerate block", "Conglomerate brick slab"
 #: data_rock.lua
+msgctxt "nn:stone_prod"
+msgid "Conglomerate"
+msgstr "Conglomerado"
+
+#. TR: English lower case form, used with products made of conglomerate
+#. ex: "Inner conglomerate brick stair", "Outer conglomerate brick stair"
+#: data_rock.lua
+msgctxt "nn:stone_prod_lc"
+msgid "conglomerate"
+msgstr "Conglomerado"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
 msgid "Coquina"
 msgstr "Coquina"
 
+#. TR: used with products made of coquina
+#. ex: "Coquina boulder", "Coquina brick slab"
 #: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Coquina"
+msgstr "Coquina"
+
+#. TR: English lower case form, used with products made of coquina
+#. ex: "Inner coquina brick stair", "Outer coquina block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "coquina"
+msgstr "Coquina"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
 msgid "Limestone"
 msgstr "Piedra Caliza"
 
+#. TR: used with products made of limestone
+#. ex: "Limestone boulder", "Limestone brick slab"
 #: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Limestone"
+msgstr "Piedra Caliza"
+
+#. TR: English lower case form, used with products made of limestone
+#. ex: "Inner limestone brick stair", "Outer limestone block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "limestone"
+msgstr "Piedra Caliza"
+
+#. TR: raw, unprocessed form in its natural deposit, that forms around
+#. groundwater level (not iron ore!), displayed with the zoom key
+#: data_rock.lua
+msgctxt "nn:rock"
 msgid "Ironstone"
 msgstr "Piedra Ferruginosa"
 
+#. TR: used with products made of ironstone
+#. ex: "Ironstone boulder", "Ironstone brick slab"
 #: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Ironstone"
+msgstr "Piedra Ferruginosa"
+
+#. TR: English lower case form, used with products made of ironstone
+#. ex: "Inner ironstone brick stair", "Outer ironstone block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "ironstone"
+msgstr "Piedra Ferruginosa"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
 msgid "Granite"
 msgstr "Granito"
 
+#. TR: used with products made of granite
+#. ex: "Granite boulder", "Granite brick slab"
 #: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Granite"
+msgstr "Granito"
+
+#. TR: English lower case form, used with products made of granite
+#. ex: "Inner granite brick stair", "Outer granite block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "granite"
+msgstr "Granito"
+
+#. TR: raw, unprocessed form in its natural deposit, volcanic rock
+#. that often forms hexagonal pillars (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
 msgid "Basalt"
 msgstr "Basalto"
 
+#. TR: used with products made of basalt
+#. ex: "Basalt boulder", "Basalt brick slab"
 #: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Basalt"
+msgstr "Basalto"
+
+#. TR: English lower case form, used with products made of basalt
+#. ex: "Inner basalt brick stair", "Outer basalt block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "basalt"
+msgstr "Basalto"
+
+#. TR: raw, unprocessed form in its natural deposit, porous volcanic
+#. slag with higher density than pumice (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
 msgid "Scoria"
 msgstr "Escoria"
 
+#. TR: used with products made of scoria
+#. ex: "Scoria boulder", "Scoria brick slab"
 #: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Scoria"
+msgstr "Escoria"
+
+#. TR: English lower case form, used with products made of scoria
+#. ex: "Inner scoria brick stair", "Outer scoria block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "scoria"
+msgstr "Escoria"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
 msgid "Gneiss"
 msgstr "Gneis"
 
+#. TR: used with products made of gneiss
+#. ex: "Gneiss boulder", "Gneiss brick slab"
 #: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Gneiss"
+msgstr "Gneis"
+
+#. TR: English lower case form, used with products made of gneiss
+#. ex: "Inner gneiss brick stair", "Outer gneiss block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "gneiss"
+msgstr "Gneis"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
 msgid "Jade"
+msgstr "Jade"
+
+#. TR: used with products made of jade
+#. ex: "Jade boulder", "Jade brick slab"
+#: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Jade"
+msgstr "Jade"
+
+#. TR: English lower case form, used with products made of jade
+#. ex: "Inner jade brick stair", "Outer jade block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "jade"
 msgstr "Jade"
 
 #: data_rock.lua sediment_data.lua
@@ -720,51 +924,111 @@ msgstr "Esta planta tiene un sabor desagradable y mohoso."
 msgid "Your stomach hurts terribly."
 msgstr "Te duele muchísimo el estómago."
 
+#. TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
 #: rock.lua
+msgctxt "nn:stone_prod"
 msgid "@1 brick"
 msgstr "Ladrillo de @1"
 
+#. TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
 #: rock.lua
+msgctxt "nn:stone_prod"
 msgid "@1 block"
 msgstr "Bloque de @1"
 
+#. TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
 #: rock.lua
+msgctxt "nn:stone_prod"
 msgid "@1 brick stair"
 msgstr "Escalera de Ladrillo de @1"
 
+#. TR: "@1" is one of "sandstone", "claystone", "siltstone" or "conglomerate"
 #: rock.lua
+msgctxt "nn:stone_prod_lc"
 msgid "Inner @1 brick stair"
 msgstr "Escalera de Ladrillo de @1 Interno"
 
+#. TR: "@1" is one of "sandstone", "claystone", "siltstone" or "conglomerate"
 #: rock.lua
+msgctxt "nn:stone_prod_lc"
 msgid "Outer @1 brick stair"
 msgstr "Escalera de Ladrillo de @1 Externo"
 
+#. TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
 #: rock.lua
+msgctxt "nn:stone_prod"
 msgid "@1 brick slab"
 msgstr "Losa de Ladrillo de @1"
 
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
 #: rock.lua
+msgctxt "nn:rock_prod"
 msgid "@1 Boulder"
 msgstr "Roca de @1"
 
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
 #: rock.lua
+msgctxt "nn:rock_prod"
+msgid "@1 brick"
+msgstr "Ladrillo de @1"
+
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+#: rock.lua
+msgctxt "nn:rock_prod"
+msgid "@1 block"
+msgstr "Bloque de @1"
+
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+#: rock.lua
+msgctxt "nn:rock_prod"
+msgid "@1 brick stair"
+msgstr "Escalera de Ladrillo de @1"
+
+#. TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
+#: rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "Inner @1 brick stair"
+msgstr "Escalera de Ladrillo de @1 Interno"
+
+#. TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
+#: rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "Outer @1 brick stair"
+msgstr "Escalera de Ladrillo de @1 Externo"
+
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+#: rock.lua
+msgctxt "nn:rock_prod"
+msgid "@1 brick slab"
+msgstr "Losa de Ladrillo de @1"
+
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+#: rock.lua
+msgctxt "nn:rock_prod"
 msgid "@1 block stair"
 msgstr "Escalera de Bloque de @1"
 
+#. TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
 #: rock.lua
+msgctxt "nn:rock_prod_lc"
 msgid "Inner @1 block stair"
 msgstr "Escalera de Bloque de @1 Interno"
 
+#. TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
 #: rock.lua
+msgctxt "nn:rock_prod_lc"
 msgid "Outer @1 block stair"
 msgstr "Escalera de Bloque de @1 Externo"
 
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
 #: rock.lua
+msgctxt "nn:rock_prod"
 msgid "@1 block slab"
 msgstr "Losa de Bloque de @1"
 
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
 #: rock.lua
+msgctxt "nn:rock_prod"
 msgid "@1 Cobble"
 msgstr "Canto de @1"
 

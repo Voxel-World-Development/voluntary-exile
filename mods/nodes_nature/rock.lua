@@ -2,7 +2,7 @@
 --STONE
 
 -- Internationalization
-local S = nodes_nature.S
+local SC = EXILE.SC
 
 -- Load tables from data_rock.lua
 local stone_list = nodes_nature.stone_list
@@ -30,6 +30,9 @@ end
 for i in ipairs(stone_list) do
     local name = stone_list[i][1]
     local desc = stone_list[i][2]
+    local desc_raw = desc.stone -- raw
+    local desc_prod = desc.stone_prod -- for translation context of things made of ...
+    local desc_prod_lc = desc.stone_prod_lc -- English lower case verion of desc_prod
     local hardness = stone_list[i][3]
     --local type = stone_list[i][4]
     -- #TODO: what was this for?
@@ -64,7 +67,7 @@ for i in ipairs(stone_list) do
 
     --register raw
     core.register_node(raw[1], {
-                           description = desc,
+                           description = desc_raw,
                            tiles = {raw[2]},
                            stack_max = EXILE.stack_max_bulky,
                            groups = g,
@@ -76,7 +79,8 @@ for i in ipairs(stone_list) do
     --drystone construction. (see tech for the mortared version)
     --Bricks are more portable.
     core.register_node(brick[1], {
-                           description = S("@1 brick", desc),
+    -- TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
+                           description = SC("nn:stone_prod", "@1 brick", desc_prod),
                            tiles = {brick[2]},
                            paramtype2 = "facedir",
                            stack_max = EXILE.stack_max_bulky *3,
@@ -88,7 +92,8 @@ for i in ipairs(stone_list) do
 
     --block is cut from stone with a chisel, can be masonry'd to brick
     core.register_node(block[1], {
-                           description = S("@1 block", desc),
+    -- TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
+                           description = SC("nn:stone_prod", "@1 block", desc_prod),
                            tiles = {block[2]},
                            stack_max = EXILE.stack_max_bulky *2,
                            groups = {cracky = hardness, falling_node = 1,
@@ -107,10 +112,15 @@ for i in ipairs(stone_list) do
         {cracky = hardness, falling_node = 1, oddly_breakable_by_hand = 1,
          craft_ground = 1},
         {brick[2]}, -- tiles
-        {   stair = S("@1 brick stair", desc),
-            inner_stair = S("Inner @1 brick stair", desc),
-            outer_stair = S("Outer @1 brick stair", desc),
-            slab = S("@1 brick slab", desc)},
+        {
+            -- TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
+            stair = SC("nn:stone_prod", "@1 brick stair", desc_prod),
+            -- TR: "@1" is one of "sandstone", "claystone", "siltstone" or "conglomerate"
+            inner_stair = SC("nn:stone_prod_lc", "Inner @1 brick stair", desc_prod_lc),
+            -- TR: "@1" is one of "sandstone", "claystone", "siltstone" or "conglomerate"
+            outer_stair = SC("nn:stone_prod_lc", "Outer @1 brick stair", desc_prod_lc),
+            -- TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
+            slab = SC("nn:stone_prod", "@1 brick slab", desc_prod)},
         EXILE.stack_max_bulky * 6,
         nodes_nature.node_sound_stone_defaults()
     })
@@ -128,6 +138,9 @@ end
 for i in ipairs(rock_list) do
     local name = rock_list[i][1]
     local desc = rock_list[i][2]
+    local desc_raw = desc.rock -- raw
+    local desc_prod = desc.rock_prod -- for translation context of things made of ...
+    local desc_prod_lc = desc.rock_prod_lc -- English lower case verion of desc_prod
     local hardness = rock_list[i][3]
     -- brick and block patterns
     local brickpattern = rock_list[i][4]
@@ -153,7 +166,7 @@ for i in ipairs(rock_list) do
 
     --register raw
     core.register_node(raw[1], {
-                           description = desc,
+                           description = desc_raw,
                            tiles = {raw[2]},
                            stack_max = EXILE.stack_max_bulky,
                            groups = g,
@@ -163,7 +176,8 @@ for i in ipairs(rock_list) do
 
     --boulder
     core.register_node(boulder,{
-                           description = S("@1 Boulder", desc),
+    -- TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+                           description = SC("nn:rock_prod", "@1 Boulder", desc_prod),
                            exile_crafting = {
                                material = name,
                            },
@@ -194,7 +208,8 @@ for i in ipairs(rock_list) do
     --drystone construction. (see tech for the mortared version)
     --Bricks are more portable.
     core.register_node(brick[1], {
-                           description = S("@1 brick", desc),
+    -- TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+                           description = SC("nn:rock_prod", "@1 brick", desc_prod),
                            tiles = {brick[2]},
                            paramtype2 = "facedir",
                            stack_max = EXILE.stack_max_bulky *3,
@@ -206,7 +221,8 @@ for i in ipairs(rock_list) do
 
     --block is a shaped boulder, so has similar properties
     core.register_node(block[1], {
-                           description = S("@1 block", desc),
+    -- TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+                           description = SC("nn:rock_prod", "@1 block", desc_prod),
                            tiles = {block[2]},
                            --drawtype = "nodebox",
                            --paramtype = "light",
@@ -286,10 +302,16 @@ for i in ipairs(rock_list) do
         {cracky = hardness, falling_node = 1,
          oddly_breakable_by_hand = 1, craft_ground = 1},
         {brick[2]},
-        {   stair = S("@1 brick stair", desc),
-            inner_stair = S("Inner @1 brick stair", desc),
-            outer_stair = S("Outer @1 brick stair", desc),
-            slab = S("@1 brick slab", desc)},
+        {
+            -- TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+            stair = SC("nn:rock_prod", "@1 brick stair", desc_prod),
+            -- TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
+            inner_stair = SC("nn:rock_prod_lc", "Inner @1 brick stair", desc_prod_lc),
+            -- TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
+            outer_stair = SC("nn:rock_prod_lc", "Outer @1 brick stair", desc_prod_lc),
+            -- TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+            slab = SC("nn:rock_prod", "@1 brick slab", desc_prod)
+        },
         EXILE.stack_max_bulky * 6,
         nodes_nature.node_sound_stone_defaults()
     })
@@ -304,10 +326,16 @@ for i in ipairs(rock_list) do
         {cracky = hardness, falling_node = 1,
          oddly_breakable_by_hand = 1, craft_ground = 1},
         {block[2]},
-        {   stair = S("@1 block stair", desc),
-            inner_stair = S("Inner @1 block stair", desc),
-            outer_stair = S("Outer @1 block stair", desc),
-            slab = S("@1 block slab", desc)},
+        {
+            -- TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+            stair = SC("nn:rock_prod", "@1 block stair", desc_prod),
+            -- TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
+            inner_stair = SC("nn:rock_prod_lc", "Inner @1 block stair", desc_prod_lc),
+            -- TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
+            outer_stair = SC("nn:rock_prod_lc", "Outer @1 block stair", desc_prod_lc),
+            -- TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+            slab = SC("nn:rock_prod", "@1 block slab", desc_prod)
+        },
         EXILE.stack_max_bulky * 4,
         nodes_nature.node_sound_stone_defaults()
     })
@@ -320,13 +348,15 @@ for i in ipairs(rock_list) do
     cobble_groups[name.."_cobble"] = 1
 
     -- register translated name for the cobble group in recipes
-    crafting.register_group_desc(name .. "_cobble",  S("@1 Cobble", desc))
+    -- TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+    crafting.register_group_desc(name .. "_cobble",  SC("nn:rock_prod", "@1 Cobble", desc_prod))
 
     -- cobbles
     for cobble_nr = 1, 3 do
         core.register_node(
             cobble..cobble_nr,{
-                description = S("@1 Cobble", desc),
+                -- TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+                description = SC("nn:rock_prod", "@1 Cobble", desc_prod),
                 exile_crafting = {
                     material = name,
                 },
