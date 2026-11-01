@@ -129,8 +129,10 @@ function ncrafting.on_dig_pottery(pos, node, digger, length)
     local firing = meta:get_int("firing")
     if firing < length and firing > 0 then
         node.name = "tech:broken_pottery"
-        digger:punch(digger, 1, {full_punch_interval = 1,  -- OOH, BURN!
-                                 damage_groups = { fleshy = 1 }, nil })
+        if digger and core.is_player(digger) then
+            digger:punch(digger, 1, {full_punch_interval = 1,  -- OOH, BURN!
+                                     damage_groups = { fleshy = 1 }, nil })
+        end
         core.set_node(pos, node)
     else
         core.node_dig(pos, node, digger)
