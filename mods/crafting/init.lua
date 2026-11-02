@@ -30,6 +30,9 @@ crafting = {
     -- hash of node identifiers to display the crafting type in the interface
 }
 
+-- dirty temp thing to indicates exile_meals that I am on the fork code
+crafting.on_fork = true
+
 local crafting_path = core.get_modpath("crafting")
 -- define group system for recipes
 dofile(crafting_path .. "/groups.lua")
