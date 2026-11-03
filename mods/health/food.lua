@@ -108,8 +108,9 @@ local function food_do(user, name, st, fooddo_table, which)
                         progress = math.random(progress[1], progress[2])
                     end
                     if which == "harm" then
-                        st:raise_progress(effect.tg, progress.prg)
-                    else st:lower_progress(effect.tg, progress.prg)
+                        st:add_progress(effect.tg, progress.prg)
+                    elseif not st:remove_progress(effect.tg, progress.prg) then
+                            st:clear(effect.tg)
                     end
                 else
                     local sev = effect.sv
@@ -123,7 +124,8 @@ local function food_do(user, name, st, fooddo_table, which)
                     while sev > 0 do
                         if which == "harm" then
                             st:raise_severity(effect.tg)
-                        else st:lower_severity(effect.tg)
+                        elseif not st:lower_severity(effect.tg) then
+                            st:clear(effect.tg)
                         end
                         sev = sev - 1
                     end

@@ -579,14 +579,18 @@ local function cap_progress(self, state)
     local stbl = self.list[state]
     if def.min_progress and stbl.progress < def.min_progress then
         stbl.progress = def.min_progress
+        return true
     end
     if def.max_progress and stbl.progress > def.max_progress then
         stbl.progress = def.max_progress
+        return true
     end
 end
 
 -- +/- adjustment to progress. raises or lowers severity at thresholds
 -- For convenience, this will add the state to the player if he doesn't have it
+-- Returns true if the change was wholly made without reaching the progress
+--  cap, false if the cap was hit
 function pstate.add_progress(self, state, adjustment)
     if adjustment == 0 then return true end
 
@@ -606,18 +610,18 @@ function pstate.add_progress(self, state, adjustment)
     local old_pr = stbl.progress
     local sev = progress_to_severity(state, stbl)
     stbl.progress = stbl.progress + adjustment
-    cap_progress(self, state)
+    local capped = cap_progress(self, state)
     local newsev = progress_to_severity(state, stbl)
     if sev ~= newsev then
         change_severity(self, state, newsev)
     end
 
     do_callbacks(self, statedefs[state].on_progress, state, old_pr)
-    return true
+    return not capped
 end
 function pstate.remove_progress(self, state, adjustment)
     adjustment = adjustment * -1
-    pstate.add_progress(self, state, adjustment)
+    return pstate.add_progress(self, state, adjustment)
 end
 function pstate.get_progress(self, state)
     local stbl = self.list[state]
@@ -635,7 +639,7 @@ function pstate.set_progress(self, state, new_pr)
         stbl.progress = new_pr
         return true
     end
-    if old_pr == new_pr then return end -- nothing to do, else
+    if old_pr == new_pr then return true end -- nothing to do, else
     pstate.add_progress(self, state, new_pr - old_pr) -- change, do callbacks
     return true
 end
@@ -643,6 +647,7 @@ end
 
 -- Raises progress immediately by one severity level
 -- Or just bumps severity up by one
+-- Returns true if severity was changed, false if the change was disallowed
 function pstate.raise_severity(self, state)
     if self:run_on_group(pstate.raise_severity, state) then
         return true end

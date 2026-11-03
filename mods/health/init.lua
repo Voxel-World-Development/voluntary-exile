@@ -436,8 +436,8 @@ local effect_stack = {}
 --  Each stack contains an alteration table keyed to the names below
 --  Ename is the handle for your effects.
 
--- For example: HEALTH.set_effect_stack(player, "Diabeetus", { ["t"] = 8 })
---   And to clear it: HEALTH.set_effect_stack(player, "Diabeetus", nil)
+-- For example: HEALTH.set_effect_stack(playername, "Diabeetus", { ["t"] = 8 })
+--   And to clear it: HEALTH.set_effect_stack(playername, "Diabeetus", nil)
 
 -- Abbreviations to compact large tables in player state defs
 local es_names = {
