@@ -55,7 +55,7 @@ local function get_form(playername, meta)
     local opacity = tostring(meta:get("hud_opacity") or mthudopacity)
     local invburst = tostring(meta:get("drop_on_full_inv") or mtinvburst)
     local craft_mode = meta:get("crafting:mode") or mtcraftmode
-    local craftnum = craft_mode_tonum[craft_mode] or temp_tonum[mtcraftmode]
+    local craftnum = craft_mode_tonum[craft_mode] or craft_mode_tonum[mtcraftmode]
     local craft_mode_titles = S("'Save this'") .. "," .. S("'Use this'")
     local hint_btn_plyr = meta:get("crafting:hint_button")
     local recipe_order = meta:get_string("crafting:no_reorder")
