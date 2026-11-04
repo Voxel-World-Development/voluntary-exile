@@ -83,11 +83,11 @@ end
 local function update_list_input_state(r_table, item_hash, criteria)
     -- #TODO go back to unchecked list in that case ?
     if not item_hash then
-        core.log("in crafting: in 'update_list_input_state' : item_hash is missing") -- #TODO better check
+        core.log("in crafting: in 'update_list_input_state': item_hash is missing") -- #TODO better check
         return
     end
     if not r_table or type(r_table) ~= "table" then
-        core.log("in crafting: in 'update_list_input_state' : recipe list to update is missing or wrong format")
+        core.log("in crafting: in 'update_list_input_state': recipe list to update is missing or wrong format")
         return
     end
     if criteria ~= "possible" then
@@ -411,28 +411,38 @@ do
     -- Display individual recipe slot
     -- Returns associated formspec string
     --[[
-    -- `craft_count` is the requested craft count, if any is set
+    -- x,y is the position of background image
+    -- `size` (optional) is the width/height of the recipe's slot
+            1 is the default if nothing is provided
+    -- `craft_count` (optional) is the requested craft count
     -- if not provided, behavior will be as if it was 1.
-    -- it is unused in current v4's main code
+    -- it is unused in current v4's main game
     -- HOWEVER, it is currently used in alternative UI
     -- and may be used by mods
     --]]
-    local function FS_display_recipe (cache, pr, x, y, craft_count)
-        local form_table={}
-        -- place recipe
-        local id = pr.recipe.id
-        local bg_coords =  tostring(x) ..','.. y
+    local function FS_display_recipe (cache, pr, x, y, size, craft_count)
+        -- initiate size parameters
+        size = size or 1 -- width/height of the background
+        local GAP = 0.1 -- button padding
+        local btn_size = size - (GAP * 2) -- width/height of the button
+        -- initiate formspec
+        local fs={}
+
+        -- get proper coords
+        local bg_coords =  x .."," ..y
+        local btn_coords = tostring(x + GAP) .. "," .. tostring(y + GAP)
 
         -- set background image
         local bg_image = cache:get_craft_mode().get_r_cbg(cache, pr)
         if bg_image then
-            form_table[#form_table + 1] = "image[" .. bg_coords .. ";1,1;" .. bg_image .. "]"
+            fs[#fs + 1] = "image["
+                                    .. bg_coords .. ";"
+                                    .. size .. "," .. size ..";"
+                                    .. bg_image .. "]"
         end
 
         -- Add button image
-        local btn_coords =
-        tostring( x + 0.1 ) .. ','..
-        tostring( y + 0.1 )
+        local id = pr.recipe.id
 
         -- copy of output to be displayed
         local display_o = ItemStack(pr.recipe.output)
@@ -445,50 +455,55 @@ do
             display_count = o_count * craft_count
         end
 
+        -- if there is a _display field set for this recipe, use it
         if pr.recipe._display then
             -- get fake "inventory image" and display it
-            form_table[#form_table + 1] = tofstring({
+            fs[#fs + 1] = tofstring({
                 "style_type[image_button;border=false;bgimg_middle=]",
-                'image_button[',
+                "image_button[",
                 btn_coords,
-                ';.8,.8;',
+                ";" .. btn_size .. "," .. btn_size .. ";",
                 esc(pr.recipe._display),
-                ';sResult_',
+                ";sResult_",
                 id,
-                ';]'
+                ";]"
             })
             -- add a label with the output number
-            if display_count > 1 then -- don't display if 0
-                local label_coords = tostring( x + 0.2 ) .. ','
-                                .. tostring( y + 0.75 )
-                form_table[#form_table + 1] = "label["
-                                        .. label_coords ..";"
+            if display_count > 1 then -- don't display if 0 or 1
+                -- padding is scaled with btn_size
+                -- 0,05 x padding with btn_size 0.8
+                -- 0,15 y padding with btn_size  0.8
+                local x_label =  x + GAP + 0.0625 * btn_size
+                local y_label =  y + GAP + btn_size - 0.1625 * btn_size
+                fs[#fs + 1] = "label["
+                                        .. x_label .."," .. y_label ..";"
                                         .. tostring(display_count) .. "]"
             end
+        -- else, use output field to get the image
         else
             if display_count ~= o_count then
                 display_o:set_count(display_count)
             end
-            form_table[#form_table + 1] = tofstring({
+            fs[#fs + 1] = tofstring({
                 "style_type[item_image_button;border=false;bgimg_middle=]",
-                'item_image_button[',
+                "item_image_button[",
                 btn_coords,
-                ';.8,.8;',
+                ";" .. btn_size .. "," .. btn_size .. ";",
                 display_o:to_string(),
-                ';sResult_',
+                ";sResult_",
                 id,
-                ';]'
+                ";]"
             })
         end
 
-        form_table[#form_table + 1] = tofstring({
-            'tooltip[sResult_',
+        fs[#fs + 1] = tofstring({
+            "tooltip[sResult_",
             id,
-            ';',
+            ";",
             generate_tool_tip(pr, craft_count),
-            ']'
+            "]"
             })
-        return  tofstring(form_table)
+        return  tofstring(fs)
     end
 
     -- generates recipe_panel formspec at an offset defined by `x` and `y`
@@ -568,11 +583,11 @@ do
         FS_recipes[#FS_recipes + 1] = tofstring(
             {
                 "scroll_container[" .. x .. "," .. y .. ";",
-                tostring(columns + 1),',', -- Width
+                tostring(columns + 1),",", -- Width
                 panel_height, -- Height
-                ';recipes_scroll;vertical;', -- scrollbar name and orientation
+                ";recipes_scroll;vertical;", -- scrollbar name and orientation
                 grid_size/3 , --optional scrollfactor
-                ']'
+                "]"
             })
 
         -- Add recipe buttons in container  ------------------------------
@@ -592,7 +607,7 @@ do
             end
         end
 
-        FS_recipes[#FS_recipes + 1] = 'scroll_container_end[]'
+        FS_recipes[#FS_recipes + 1] = "scroll_container_end[]"
 
         return  tofstring(FS_recipes), panel_height
     end)
@@ -751,7 +766,7 @@ crafting.register_cache_function("reset_recipes", reset_recipes)
 
 
 -- Select or deselect player recipe with the given id.
--- 'id' must be a valid id of a player recipe.
+-- `id` must be a valid id of a player recipe.
 -- Returns true when inventory lists might have changed, while nil
 -- indicates no change.
 local function push_recipe(cache, id, player, player_name)
@@ -875,7 +890,7 @@ crafting.register_cache_function("push_recipe", push_recipe)
 
 -- Checks whether the currently selected recipe can be crafted in the specified
 -- quantity and executes it if possible.
--- NOTE 'qty' is actually an index to choose from the table returned by
+-- NOTE `qty` is actually an index to choose from the table returned by
 -- get_output_quantities().
 -- Returns true on success, which means changes in inventory, nil otherwise.
 local function craft_selected(cache, qty)
