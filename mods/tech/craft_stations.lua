@@ -136,15 +136,22 @@ crafting.register_type('soil_mixing',
                        S("Mixing"),
                        "stairs:stair_loam",         -- tab for shovel
                        "nodes_nature_dirt_footstep")
+-- replaced chopping bock and initially had adze included
 crafting.register_type('axe',
-                       S("Crafting"),           -- includes adze - replace chopping bock
+                       S("Crafting"),
                        "tech:axe_iron",
                        {name = "nodes_nature_dig_choppy", pitch={0.9,1.3}})
+-- adze needs to be separated from axe for some recipes
+crafting.register_type("adze",
+                      S("Crafting"),
+                      "tech:adze_basalt",
+                      {name = "nodes_nature_dig_choppy", pitch={0.9,1.3}})
 crafting.register_type('axe_mixing',
                        S("Mixing"),
                        "stairs:stair_tangkal_log",
                        {name = "nodes_nature_dig_choppy", pitch={0.9,1.3}})
-crafting.register_type('cobble')        -- Replacing grinding stone
+-- Replacing grinding stone
+crafting.register_type('cobble')
 crafting.register_type('pickaxe',
                        S("Pickaxe"),
                        "tech:pickaxe_iron")    -- nothing yet
