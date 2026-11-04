@@ -198,7 +198,7 @@ crafting.register_recipe({
 
 --sticks from tree
 crafting.register_recipe({
-        type = {"chopping_block","axe"},
+        type = {"chopping_block","axe", "adze"},
         output = "tech:stick 24",
         items = {"group:log"},
         level = 1,
@@ -207,7 +207,7 @@ crafting.register_recipe({
 
 --sticks from log slabs
 crafting.register_recipe({
-        type = {"chopping_block","axe"},
+        type = {"chopping_block","axe", "adze"},
         output = "tech:stick 12",
         items = {"group:woodslab"},
         level = 1,

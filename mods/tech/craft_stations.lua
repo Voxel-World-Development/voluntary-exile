@@ -671,7 +671,7 @@ local function generate_mortar_def(mat)
         def.sounds = nodes_nature.node_sound_wood_defaults()
         def.recipes = {
             {
-                type = {"axe"},
+                type = {"adze"},
                 output = "tech:mortar_pestle_wooden",
                 items = {"group:log 2"},
                 level = 1,
@@ -977,7 +977,7 @@ core.register_node(
 })
 
 crafting.register_recipe({  -- from wood
-        type   = {"axe", "carpentry_bench"},
+        type   = {"axe", "adze", "carpentry_bench"},
         output = "tech:spinning_wheel",
         items  = {"group:log 2"},
         level  = 1,
@@ -1030,7 +1030,7 @@ core.register_node(
 })
 
 crafting.register_recipe({ -- from wood and fibre for mechanisms
-        type   = {"axe", "carpentry_bench"} ,
+        type   = {"axe", "adze", "carpentry_bench"} ,
         output = "tech:loom",
         items  = {"group:log 2", "tech:coarse_fibre 12"},
         level  = 1,

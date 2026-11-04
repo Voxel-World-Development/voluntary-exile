@@ -1344,7 +1344,7 @@ crafting.register_recipe({
 })
 -- wooden bowl
 crafting.register_recipe({
-        type = {"axe"},
+        type = {"adze"},
         output = "tech:food_bowl_wooden 3",
         items = {"group:log"},
         level = 1,

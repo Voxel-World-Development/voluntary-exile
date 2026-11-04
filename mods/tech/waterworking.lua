@@ -206,7 +206,7 @@ crafting.register_group_desc("pot", S("Water Pot"))
 --[[Clay pot/watering_can is cooked, so not registered as recipe
     see pottery.lua for them]]
 crafting.register_recipe({
-        type = {"chopping_block","axe"},
+        type = {"chopping_block","adze"},
         output = "tech:wooden_water_pot",
         items = {'group:log 2'},
         level = 1,
@@ -215,7 +215,7 @@ crafting.register_recipe({
 
 -- Wooden watering_can recipe -- TODO move both in woodworking ?
 crafting.register_recipe({
-        type = {"carpentry_bench","axe"},
+        type = {"carpentry_bench","adze"},
         output = "tech:wooden_watering_can",
         items = {'group:log 2'},
         level = 1,

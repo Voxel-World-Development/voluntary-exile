@@ -1010,7 +1010,7 @@ crafting.register_recipe({ -- skip stick craft step
 
 --small fire from logs - level 1 using adze
 crafting.register_recipe({
-        type = {"axe"},
+        type = {"axe", "adze"},
         output = "tech:small_wood_fire_unlit 2",
         items = {
             crafting.mix({"group:woody_plant 6",
@@ -1022,7 +1022,7 @@ crafting.register_recipe({
 })
 --Large fire - level 1 using adze -- can't split logs but can make large fares from sticks and plants
 crafting.register_recipe({
-        type = {"axe"},
+        type = {"axe", "adze"},
         output = "tech:large_wood_fire_unlit 2",
         items = {
             crafting.mix({"group:woody_plant 12",
