@@ -137,7 +137,7 @@ for _, ndef in pairs(core.registered_nodes) do
     elseif ndef.exile_crafting and ndef.exile_crafting.craft_types and ndef.name:match("placed") then
         local craftypes = ndef.exile_crafting.craft_types
         for _,ctype in ipairs(craftypes) do
-            if ctype == "axe" then
+            if ctype == "axe" or ctype == "adze" then
                 craftypes[#craftypes + 1] = "ucsign"
                 break
             end
