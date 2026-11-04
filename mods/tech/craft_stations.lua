@@ -125,19 +125,19 @@ crafting.register_type("hammer_mixing",
                        S("Mixing"),
                        "nodes_nature:limestone_boulder",
                        {name = "tech_rock_crush", pitch = {0.7, 0.95}})
-crafting.register_type('shovel',
+crafting.register_type("shovel",
                        S("Crafting"),
                        "tech:shovel_iron")     -- farming tools - including digging stick; replace threshing spot
 crafting.register_type("shovel_agriculture",
                        S("Agriculture"),
                        "nodes_nature:loam_agricultural_soil", -- compost, etc.
                        "nodes_nature_dirt_footstep")
-crafting.register_type('soil_mixing',
+crafting.register_type("soil_mixing",
                        S("Mixing"),
                        "stairs:stair_loam",         -- tab for shovel
                        "nodes_nature_dirt_footstep")
 -- replaced chopping bock and initially had adze included
-crafting.register_type('axe',
+crafting.register_type("axe",
                        S("Crafting"),
                        "tech:axe_iron",
                        {name = "nodes_nature_dig_choppy", pitch={0.9,1.3}})
@@ -146,24 +146,24 @@ crafting.register_type("adze",
                       S("Crafting"),
                       "tech:adze_basalt",
                       {name = "nodes_nature_dig_choppy", pitch={0.9,1.3}})
-crafting.register_type('axe_mixing',
+crafting.register_type("axe_mixing",
                        S("Mixing"),
                        "stairs:stair_tangkal_log",
                        {name = "nodes_nature_dig_choppy", pitch={0.9,1.3}})
 -- Replacing grinding stone
-crafting.register_type('cobble')
-crafting.register_type('pickaxe',
+crafting.register_type("cobble")
+crafting.register_type("pickaxe",
                        S("Pickaxe"),
                        "tech:pickaxe_iron")    -- nothing yet
 -- food-based crafting stations
-crafting.register_type('breadmaking',
+crafting.register_type("breadmaking",
                         S("Breadmaking"),
                         "tech_breadmaking_crafticon.png",
                         {name = "nodes_nature_mud", gain = 0.15})
 
 -- location limit craft spots --------------------
--- grouplist/banlistg {{group1, group_number}, {'stone', 1}}
--- nodelist/banlistn {node_name, 'nodes_nature:sandstone'}
+-- grouplist/banlistg {{group1, group_number}, {"stone", 1}}
+-- nodelist/banlistn {node_name, "nodes_nature:sandstone"}
 -- msg string "stone or sandstone"
 local function on_place_loclim_spot(itemstack, placer, pointed_thing,
                                     grouplist, nodelist, msg, banlistg,
@@ -256,8 +256,8 @@ core.register_node(
         description   = S("Crafting Spot"),
         tiles         = {"tech_station_crafting_spot.png"},
         exile_crafting = {
-            craft_types  = {'hand','hand_tools','hand_pottery','hand_mixing',
-                            'weaving_frame','threshing_spot'},
+            craft_types  = {"hand","hand_tools","hand_pottery","hand_mixing",
+                            "weaving_frame","threshing_spot"},
             craft_level  = 2,
         },
         drawtype      = "nodebox",
@@ -294,7 +294,7 @@ core.register_node(
     "tech:mixing_spot", {
         description   = S("Mixing Spot"),
         exile_crafting = {
-            craft_types  = 'mixing_spot',
+            craft_types  = "mixing_spot",
             craft_level  = 1,
         },
         tiles         = {"tech_station_mixing_spot.png"},
@@ -333,7 +333,7 @@ core.register_node(
         description       = S("Threshing Spot"),
         tiles             = {"tech_station_threshing_spot.png"},
         exile_crafting    = {
-            craft_types  = {'threshing_spot','soil_mixing'},
+            craft_types  = {"threshing_spot","soil_mixing"},
             craft_level      = 2,
         },
         drawtype          = "nodebox",
@@ -365,7 +365,7 @@ core.register_node(
                 -- TR: to be used in "Cannot place here! Needs a whole block of: @1"
                 on_place_loclim_spot(itemstack, placer, pointed_thing, {},
                                      {}, S("dry ground"),
-                                     {{'puts_out_fire', 1}}, {})
+                                     {{"puts_out_fire", 1}}, {})
         end,
         on_punch          = function(pos, _node, _player)
             core.remove_node(pos)
@@ -380,7 +380,7 @@ core.register_node(
     "tech:weaving_spot",{
         description   = S("Weaving Spot"),
         exile_crafting = {
-            craft_types       = 'weaving_frame',
+            craft_types       = "weaving_frame",
             craft_level  = 1,
         },
         tiles         = {"tech_station_weaving_spot.png"},
@@ -412,7 +412,7 @@ core.register_node(
             -- TR: to be used in "Cannot place here! Needs a whole block of: @1"
             return on_place_loclim_spot(itemstack, placer, pointed_thing, {},
                                         {}, S("dry ground"),
-                                        {{'puts_out_fire', 1}}, {})
+                                        {{"puts_out_fire", 1}}, {})
         end,
         on_punch      = function(pos, _node, _player)
             core.remove_node(pos)
@@ -424,7 +424,7 @@ core.register_node(
     "tech:grinding_spot",{
         description   = S("Grinding Spot"),
         exile_crafting = {
-            craft_types       = 'grinding_stone',
+            craft_types       = "grinding_stone",
             craft_level  = 2,
         },
         tiles         = {"tech_station_grinding_spot.png"},
@@ -455,9 +455,9 @@ core.register_node(
         on_place = function(itemstack, placer, pointed_thing)
             -- TR: to be used in "Cannot place here! Needs a whole block of: @1"
             return on_place_loclim_spot(itemstack, placer,
-                                        pointed_thing, {{'stone', 1},
-                                            {'masonry', 1}, {'boulder', 1}},
-                                        {'nodes_nature:sandstone'},
+                                        pointed_thing, {{"stone", 1},
+                                            {"masonry", 1}, {"boulder", 1}},
+                                        {"nodes_nature:sandstone"},
                                         S("hard stone, masonry, or sandstone"))
         end,
         on_punch      = function(pos, _node, _player)
@@ -470,7 +470,7 @@ core.register_node(
     "tech:hammering_spot",{
         description   = S("Hammering Spot"),
         exile_crafting = {
-            craft_types       = 'hammer',
+            craft_types       = "hammer",
             craft_level  = 2,
         },
         tiles         = {"tech_station_hammering_spot.png"},
@@ -502,8 +502,8 @@ core.register_node(
             -- TR: to be used in "Cannot place here! Needs a whole block of: @1"
             return on_place_loclim_spot(
                 itemstack, placer, pointed_thing,
-                {{'stone', 1}, {'masonry', 1}, {'boulder', 1},
-                    {'soft_stone', 1}, {'tree', 1}, {'log', 1}},
+                {{"stone", 1}, {"masonry", 1}, {"boulder", 1},
+                    {"soft_stone", 1}, {"tree", 1}, {"log", 1}},
                 {}, S("stone, masonry, tree, or a log"))
         end,
         on_punch      = function(pos, _node, _player)
@@ -568,7 +568,7 @@ end
     * `def` is the definition table to pass to core.register_node
     * `recipe` can be added to def to give crafting recipe
     NOTE:
-      * 'mortar_and_pestle' and 'breadmaking' craft types are added any case
+      * "mortar_and_pestle" and "breadmaking" craft types are added any case
       * it will look and behave like a limestone mortar and pestle by default
 ]]
 function tech.register_mortar_pestle(name, def)
@@ -582,8 +582,8 @@ function tech.register_mortar_pestle(name, def)
     -- set up exile crafting
     local exile_crafting = def.exile_crafting or {}
     local craft_types = exile_crafting.craft_types or {}
-    craft_types[#craft_types + 1] = 'mortar_and_pestle'
-    craft_types[#craft_types + 1] = 'breadmaking'
+    craft_types[#craft_types + 1] = "mortar_and_pestle"
+    craft_types[#craft_types + 1] = "breadmaking"
     exile_crafting.craft_types = craft_types
     exile_crafting.craft_level = exile_crafting.craft_level or 1
     def.exile_crafting = exile_crafting
@@ -673,14 +673,14 @@ local function generate_mortar_def(mat)
             {
                 type = {"axe"},
                 output = "tech:mortar_pestle_wooden",
-                items = {'group:log 2'},
+                items = {"group:log 2"},
                 level = 1,
                 always_known = true,
             },
             {
                 type = {"carpentry_bench"},
                 output = "tech:mortar_pestle_wooden",
-                items = {'group:log 1'}, -- cheaper
+                items = {"group:log 1"}, -- cheaper
                 level = 1,
                 always_known = true,
             },
@@ -722,14 +722,14 @@ end
 --IB-20240226 -- crafting.register_recipe({
 --IB-20240226 --        type   = "grinding_stone",
 --IB-20240226 --        output = "tech:mortar_pestle_basalt",
---IB-20240226 --        items  = {'nodes_nature:limestone_boulder', "group:limestone_cobble", 'nodes_nature:sand'},
+--IB-20240226 --        items  = {"nodes_nature:limestone_boulder", "group:limestone_cobble", "nodes_nature:sand"},
 --IB-20240226 --        level  = 1,
 --IB-20240226 --        always_known = true,
 --IB-20240226 --        })
 --IB-20240226 -- crafting.register_recipe({
 --IB-20240226 --        type   = "grinding_stone",
 --IB-20240226 --        output = "tech:mortar_pestle_granite",
---IB-20240226 --        items  = {'nodes_nature:granite_boulder', "group:granite_cobble", 'nodes_nature:sand'},
+--IB-20240226 --        items  = {"nodes_nature:granite_boulder", "group:granite_cobble", "nodes_nature:sand"},
 --IB-20240226 --        level  = 1,
 --IB-20240226 --        always_known = true,
 --IB-20240226 --        })
@@ -787,7 +787,7 @@ core.register_node(
 crafting.register_recipe({ -- from sticks
         type   = {"crafting_spot", "hand_tools"},
         output = "tech:brick_makers_bench",
-        items  = {'tech:stick 24'},
+        items  = {"tech:stick 24"},
         level  = 1,
         always_known = true,
 })
@@ -835,7 +835,7 @@ core.register_node(
 crafting.register_recipe({ -- crafted from ingots, using hammer
         type   = {"hammer"},
         output = "tech:anvil",
-        items  = {'tech:iron_ingot 4'},
+        items  = {"tech:iron_ingot 4"},
         level  = 1,
         always_known = true,
         sound = {name="tech_metal_dig", pitch={0.6,0.85}}
@@ -881,7 +881,7 @@ core.register_node(
 crafting.register_recipe({ -- from logs for bench and iron for tools
         type   = {"anvil"},
         output = "tech:carpentry_bench",
-        items  = {'tech:iron_ingot 4', 'group:hard_wood 2'},
+        items  = {"tech:iron_ingot 4", "group:hard_wood 2"},
         level  = 1,
         always_known = true,
 })
@@ -931,7 +931,7 @@ core.register_node(
 crafting.register_recipe({ -- from logs for bench and iron for tools
         type   = {"anvil"},
         output = "tech:masonry_bench",
-        items  = {'tech:iron_ingot 4', 'group:hard_wood 2'},
+        items  = {"tech:iron_ingot 4", "group:hard_wood 2"},
         level  = 1,
         always_known = true,
 })
@@ -979,7 +979,7 @@ core.register_node(
 crafting.register_recipe({  -- from wood
         type   = {"axe", "carpentry_bench"},
         output = "tech:spinning_wheel",
-        items  = {'group:log 2'},
+        items  = {"group:log 2"},
         level  = 1,
         always_known = true,
 })
@@ -1032,7 +1032,7 @@ core.register_node(
 crafting.register_recipe({ -- from wood and fibre for mechanisms
         type   = {"axe", "carpentry_bench"} ,
         output = "tech:loom",
-        items  = {'group:log 2', 'tech:coarse_fibre 12'},
+        items  = {"group:log 2", "tech:coarse_fibre 12"},
         level  = 1,
         always_known = true,
 })
@@ -1078,7 +1078,7 @@ core.register_node(
 crafting.register_recipe({ -- from bricks for the main structure and iron for the tools
         type   = {"brick_makers_bench"},
         output = "tech:glass_furnace",
-        items  = {'tech:iron_ingot', 'tech:loose_brick 3', 'tech:lime_mortar'},
+        items  = {"tech:iron_ingot", "tech:loose_brick 3", "tech:lime_mortar"},
         level  = 1,
         always_known = true,
 })
@@ -1094,7 +1094,7 @@ core.register_node(
     "tech:weaving_frame",{
         description   = S("Weaving Frame"),
         exile_crafting = {
-            craft_types = {'weaving_frame','weaving_frame_mixing'},
+            craft_types = {"weaving_frame","weaving_frame_mixing"},
             craft_level = 1,
         },
         drawtype      = "nodebox",
@@ -1137,8 +1137,8 @@ core.register_node(
 --IB-20240226    crafting.register_recipe({ --weaving_frame
 --IB-20240226    type   = {"crafting_spot","hand_create"},
 --IB-20240226    output = "tech:weaving_frame",
---IB-20240226 --         items  = {'tech:stick 12', 'group:fibrous_plant 8'},
---IB-20240226    items  = {'tech:stick 6', 'group:fibrous_plant 4'},
+--IB-20240226 --         items  = {"tech:stick 12", "group:fibrous_plant 8"},
+--IB-20240226    items  = {"tech:stick 6", "group:fibrous_plant 4"},
 --IB-20240226    level  = 1,
 --IB-20240226    always_known = true,
 --IB-20240226    })
@@ -1148,7 +1148,7 @@ core.register_node(
 --IB-20240226 crafting.register_recipe({
 --IB-20240226   type   = {"crafting_spot", "chopping_block", "hand_create"},
 --IB-20240226   output = "tech:chopping_block",
---IB-20240226   items  = {'group:log'},
+--IB-20240226   items  = {"group:log"},
 --IB-20240226   level  = 1,
 --IB-20240226   always_known = true,
 --IB-20240226   })
@@ -1159,7 +1159,7 @@ core.register_node(
     "tech:grinding_stone_granite",{
         description = S("Granite Grinding Stone"),
         exile_crafting = {
-            craft_types       = 'grinding_stone',
+            craft_types       = "grinding_stone",
             craft_level  = 1,
         },
         drawtype = "mesh",
@@ -1199,7 +1199,7 @@ core.register_node(
     "tech:grinding_stone_limestone",{
         description = S("Limestone Grinding Stone"),
         exile_crafting = {
-            craft_types       = 'grinding_stone',
+            craft_types       = "grinding_stone",
             craft_level  = 1,
         },
         drawtype = "mesh",
@@ -1240,7 +1240,7 @@ core.register_node(
     "tech:grinding_stone_basalt",{
         description = S("Basalt Grinding Stone"),
         exile_crafting = {
-            craft_types       = 'grinding_stone',
+            craft_types       = "grinding_stone",
             craft_level  = 1,
         },
         drawtype = "mesh",
@@ -1282,7 +1282,7 @@ if legacy_stations == true then
         "tech:chopping_block", {
             description   = S("Chopping Block"),
             exile_crafting = {
-                craft_types       = 'chopping_block',
+                craft_types       = "chopping_block",
                 craft_level  = 1,
             },
             tiles         = {
@@ -1320,7 +1320,7 @@ if legacy_stations == true then
         "tech:hammering_block", {
             description   = S("Hammering Block"),
             exile_crafting = {
-                craft_types       = 'hammering_block',
+                craft_types       = "hammering_block",
                 craft_level  = 1,
             },
             tiles         = {
@@ -1353,16 +1353,16 @@ end
 if legacy_station_recipes == true then
     --grinding_stone from craft spot
     crafting.register_recipe({ --chopping_block
-            type   = {"crafting_spot", "chopping_block", "hand",'knife'},
+            type   = {"crafting_spot", "chopping_block", "hand","knife"},
             output = "tech:chopping_block",
-            items  = {'group:log'},
+            items  = {"group:log"},
             level  = 1,
             always_known = true,
     })
     crafting.register_recipe({ --hammering block
             type   = "chopping_block",
             output = "tech:hammering_block",
-            items  = {'group:log'},
+            items  = {"group:log"},
             level  = 1,
             always_known = true,
     })
