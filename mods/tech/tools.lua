@@ -547,7 +547,7 @@ local function register_adze(suffix, def)
             description = S("Placed @1 adze", def.description),
             inventory_image = "tech_tool_adze_"..suffix..".png",
             exile_crafting = {
-                craft_types = {"axe","knife_wattle","axe_mixing"},
+                craft_types = {"adze","knife_wattle","axe_mixing"},
                 craft_level = 1,
                 good_on = {
                     {"stone", 1}, {"masonry", 1}, {"soft_stone", 1},
