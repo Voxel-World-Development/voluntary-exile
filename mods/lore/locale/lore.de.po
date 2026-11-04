@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-29 02:42+0200\n"
-"PO-Revision-Date: 2026-10-02 23:56+0200\n"
+"PO-Revision-Date: 2026-10-03 15:31+0200\n"
 "Last-Translator: Algor3 <Algor3@noreply.codeberg.org>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -64,12 +64,12 @@ msgstr "Einfallsreich"
 #: bio_gen.lua
 msgctxt "male"
 msgid "Unadventurous"
-msgstr "Abenteuermüde"
+msgstr "Unabenteuerlich"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "Unadventurous"
-msgstr "Abenteuermüde"
+msgstr "Unabenteuerlich"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -124,12 +124,12 @@ msgstr "Unorganisiert"
 #: bio_gen.lua
 msgctxt "male"
 msgid "Goal-driven"
-msgstr "Zielgerichtet"
+msgstr "Zielorientiert"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "Goal-driven"
-msgstr "Zielgerichtet"
+msgstr "Zielorientiert"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -154,12 +154,12 @@ msgstr "Pflichtbewusst"
 #: bio_gen.lua
 msgctxt "male"
 msgid "Careless"
-msgstr "Sorglos"
+msgstr "Unvorsichtig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "Careless"
-msgstr "Sorglos"
+msgstr "Unvorsichtig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -214,12 +214,12 @@ msgstr "Still"
 #: bio_gen.lua
 msgctxt "male"
 msgid "Outgoing"
-msgstr "Ausgehend"
+msgstr "Kontaktfreudig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "Outgoing"
-msgstr "Ausgehend"
+msgstr "Kontaktfreudig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -274,12 +274,12 @@ msgstr "Angenehm"
 #: bio_gen.lua
 msgctxt "male"
 msgid "Argumentative"
-msgstr "Debattierfreudig"
+msgstr "Streitlustig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "Argumentative"
-msgstr "Debattierfreudig"
+msgstr "Streitlustig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -374,12 +374,12 @@ msgstr "Beständig"
 #: bio_gen.lua
 msgctxt "male"
 msgid "Unstable"
-msgstr "Instabil"
+msgstr "Unbeständig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "Unstable"
-msgstr "Instabil"
+msgstr "Unbeständig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -434,22 +434,22 @@ msgstr "mutig"
 #: bio_gen.lua
 msgctxt "male"
 msgid "temperate"
-msgstr "temperiert"
+msgstr "ausgeglichen"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "temperate"
-msgstr "temperiert"
+msgstr "ausgeglichen"
 
 #: bio_gen.lua
 msgctxt "male"
 msgid "charitable"
-msgstr "großzügig"
+msgstr "wohltätig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "charitable"
-msgstr "großzügig"
+msgstr "wohltätig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -464,12 +464,12 @@ msgstr "extravagant"
 #: bio_gen.lua
 msgctxt "male"
 msgid "magnanimous"
-msgstr "edelmütig"
+msgstr "großmütig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "magnanimous"
-msgstr "edelmütig"
+msgstr "großmütig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -494,12 +494,12 @@ msgstr "ehrlich"
 #: bio_gen.lua
 msgctxt "male"
 msgid "witty"
-msgstr "klug"
+msgstr "originell"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "witty"
-msgstr "klug"
+msgstr "originell"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -544,12 +544,12 @@ msgstr "ehrgeizig"
 #: bio_gen.lua
 msgctxt "male"
 msgid "assertive"
-msgstr "bestimmt"
+msgstr "durchsetzungsstark"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "assertive"
-msgstr "bestimmt"
+msgstr "durchsetzungsstark"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -564,12 +564,12 @@ msgstr "gütig"
 #: bio_gen.lua
 msgctxt "male"
 msgid "brave"
-msgstr "mutig"
+msgstr "tapfer"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "brave"
-msgstr "mutig"
+msgstr "tapfer"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -654,12 +654,12 @@ msgstr "rücksichtsvoll"
 #: bio_gen.lua
 msgctxt "male"
 msgid "contented"
-msgstr "umstritten"
+msgstr "zufrieden"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "contented"
-msgstr "umstritten"
+msgstr "zufrieden"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -704,12 +704,12 @@ msgstr "neugierig"
 #: bio_gen.lua
 msgctxt "male"
 msgid "defiant"
-msgstr "abweichlerisch"
+msgstr "trotzig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "defiant"
-msgstr "abweichlerisch"
+msgstr "trotzig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -734,22 +734,22 @@ msgstr "entschlossen"
 #: bio_gen.lua
 msgctxt "male"
 msgid "devoted"
-msgstr "gläubig"
+msgstr "hingebungsvoll"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "devoted"
-msgstr "gläubig"
+msgstr "hingebungsvoll"
 
 #: bio_gen.lua
 msgctxt "male"
 msgid "diligent"
-msgstr "gewissenhaft"
+msgstr "fleißig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "diligent"
-msgstr "gewissenhaft"
+msgstr "fleißig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -784,12 +784,12 @@ msgstr "diszipliniert"
 #: bio_gen.lua
 msgctxt "male"
 msgid "eloquent"
-msgstr "eloquent"
+msgstr "wortgewandt"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "eloquent"
-msgstr "eloquent"
+msgstr "wortgewandt"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -814,12 +814,12 @@ msgstr "enthusiastisch"
 #: bio_gen.lua
 msgctxt "male"
 msgid "faithful"
-msgstr "hingebungsvoll"
+msgstr "treu"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "faithful"
-msgstr "hingebungsvoll"
+msgstr "treu"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -874,12 +874,12 @@ msgstr "stark"
 #: bio_gen.lua
 msgctxt "male"
 msgid "frugal"
-msgstr "bescheiden"
+msgstr "genügsam"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "frugal"
-msgstr "bescheiden"
+msgstr "genügsam"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -894,12 +894,12 @@ msgstr "sanftmütig"
 #: bio_gen.lua
 msgctxt "male"
 msgid "graceful"
-msgstr "gnädig"
+msgstr "anmutig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "graceful"
-msgstr "gnädig"
+msgstr "anmutig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -914,12 +914,12 @@ msgstr "dankbar"
 #: bio_gen.lua
 msgctxt "male"
 msgid "helpful"
-msgstr "hilfreich"
+msgstr "hilfsbereit"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "helpful"
-msgstr "hilfreich"
+msgstr "hilfsbereit"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -994,12 +994,12 @@ msgstr "unvoreingenommen"
 #: bio_gen.lua
 msgctxt "male"
 msgid "industrious"
-msgstr "emsig"
+msgstr "hart arbeitend"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "industrious"
-msgstr "emsig"
+msgstr "hart arbeitend"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1034,22 +1034,22 @@ msgstr "nett"
 #: bio_gen.lua
 msgctxt "male"
 msgid "knowledgeable"
-msgstr "wissend"
+msgstr "sachkundig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "knowledgeable"
-msgstr "wissend"
+msgstr "sachkundig"
 
 #: bio_gen.lua
 msgctxt "male"
 msgid "loving"
-msgstr "liebend"
+msgstr "liebevoll"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "loving"
-msgstr "liebend"
+msgstr "liebevoll"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1064,12 +1064,12 @@ msgstr "loyal"
 #: bio_gen.lua
 msgctxt "male"
 msgid "noble"
-msgstr "nobel"
+msgstr "edel"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "noble"
-msgstr "nobel"
+msgstr "edel"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1084,12 +1084,12 @@ msgstr "würdevoll"
 #: bio_gen.lua
 msgctxt "male"
 msgid "merciful"
-msgstr "gradenvoll"
+msgstr "barmherzig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "merciful"
-msgstr "gradenvoll"
+msgstr "barmherzig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1124,12 +1124,12 @@ msgstr "beständig"
 #: bio_gen.lua
 msgctxt "male"
 msgid "prudent"
-msgstr "besonnen"
+msgstr "umsichtig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "prudent"
-msgstr "besonnen"
+msgstr "umsichtig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1244,12 +1244,12 @@ msgstr "nachdenklich"
 #: bio_gen.lua
 msgctxt "male"
 msgid "sincere"
-msgstr "ehrlich"
+msgstr "aufrichtig"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "sincere"
-msgstr "ehrlich"
+msgstr "aufrichtig"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1294,12 +1294,12 @@ msgstr "taktvoll"
 #: bio_gen.lua
 msgctxt "male"
 msgid "thrifty"
-msgstr "geizig"
+msgstr "sparsam"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "thrifty"
-msgstr "geizig"
+msgstr "sparsam"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -1314,22 +1314,22 @@ msgstr "zäh"
 #: bio_gen.lua
 msgctxt "male"
 msgid "tranquil"
-msgstr "abgeklärt"
+msgstr "friedvoll"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "tranquil"
-msgstr "abgeklärt"
+msgstr "friedvoll"
 
 #: bio_gen.lua
 msgctxt "male"
 msgid "trusting"
-msgstr "vertrauend"
+msgstr "vertrauensvoll"
 
 #: bio_gen.lua
 msgctxt "female"
 msgid "trusting"
-msgstr "vertrauend"
+msgstr "vertrauensvoll"
 
 #: bio_gen.lua
 msgctxt "male"
@@ -3588,6 +3588,8 @@ msgid ""
 "  You can scarcely hear the sound of them reading the list of your crimes over the louder jeering of your kinsmen, but it's already too late to protest your innocence. \n"
 "  You are stripped of all possessions and given a writ describing your assorted crimes and the punishment that is to be given, and then you are pushed through a gateway to die in the cursed land of the Ancients, as an.."
 msgstr ""
+"  Du kannst kaum hören, wie sie die Liste Deiner Verbrechen vortragen unter dem noch lauteren Spott Deiner Verwandten, aber es ist bereits zu spät, Deine Unschuld zu beteuern. \n"
+"  Dir wird all Dein Besitz genommen und Du erhältst ein Schriftstück, das Deine verschiedenen Verbrechen und zu verhängende Strafen beschreibt, und dann wirst Du durch ein Tor gestoßen, um in dem verfluchten Land der Ahnen zu sterben als ein .."
 
 #: login.lua
 msgid ""
@@ -3603,7 +3605,7 @@ msgstr "Dieser Befehl zeigt die aktuelle Nachricht des Tages."
 
 #: login.lua
 msgid "This command prints the login queue for all players."
-msgstr ""
+msgstr "Dieser Befehl zeigt die Login-Warteschlage aller Spielern."
 
 #: restart.lua
 msgid "@1 gave up the ghost."
