@@ -140,8 +140,7 @@ core.register_on_leaveplayer(function(player)
 local function update_state (pr, item_hash, criteria)
     if not criteria then criteria = "craftable" end
     if not item_hash then
-        core.log("in recipe.lua in 'get_state' : item_hash is missing") -- #TODO better check
-        return
+        error("`item_hash` parameter is missing", 2)
     end
     local max, pr_states = pr.recipe:find_max_craftable (item_hash)
     local partial = false -- do I have some of the items/tool
