@@ -284,8 +284,8 @@ local function pick_input_items(pr, inv, lists, craft_count, criteria, allow_par
         -- check if we have enough full sets
         local req_sets = craft_count
         local available_sets = 0
-        for _, input_info in ipairs(options) do
-            available_sets = available_sets + input_info[criteria .. "_max"]
+        for _, pr_it in ipairs(options) do
+            available_sets = available_sets + pr_it[criteria .. "_max"]
             if available_sets >= req_sets then break end
         end
 
@@ -293,32 +293,32 @@ local function pick_input_items(pr, inv, lists, craft_count, criteria, allow_par
         if available_sets >= req_sets then
             -- We iterate over alternative input options and take as much full
             -- sets as available until we reach the required amount of sets.
-            for _, input_info in ipairs(options) do
+            for _, pr_it in ipairs(options) do
 
                 -- skip input options without a ful set of inputs
-                local set_count = input_info[criteria .. "_max"]
+                local set_count = pr_it[criteria .. "_max"]
                 if set_count > 0 then
                     -- dont take more that required
                     if set_count > req_sets then
                         set_count = req_sets
                     end
 
-                    local to_take = set_count * input_info.need
+                    local to_take = set_count * pr_it.need
 
                     -- only move those we don't already have if "possible"
                     if criteria == "possible" then
-                        to_take = to_take - input_info.craftable_have
+                        to_take = to_take - pr_it.craftable_have
                     end
 
                     if to_take > 0 then
-                        local pick_table = pick_item(input_info, inv, lists, to_take)
+                        local pick_table = pick_item(pr_it, inv, lists, to_take)
                         if not pick_table then
                             -- missing inputs unexpectedly -> return nil
-                            -- input_info[criteria .. "_max"] was inconsistent
+                            -- pr_it[criteria .. "_max"] was inconsistent
                             core.log("warning", "pick_input_items(): Failed to"
                             .. " find all matching inputs that should be there"
                             .. " according to input infos for "
-                            .. input_info.name .. ". expected: "
+                            .. pr_it.name .. ". expected: "
                             .. to_take .. " for " .. set_count .. " sets")
                             return
                         end
@@ -335,23 +335,23 @@ local function pick_input_items(pr, inv, lists, craft_count, criteria, allow_par
             end
         elseif allow_partial then
             -- not enough -> but allowed to take all available
-            for _, input_info in ipairs(options) do
-                local available = input_info[criteria .. "_have"]
+            for _, pr_it in ipairs(options) do
+                local available = pr_it[criteria .. "_have"]
 
                 -- only move those we don't already have if "possible"
                 if criteria == "possible" then
-                    available = available - input_info.craftable_have
+                    available = available - pr_it.craftable_have
                 end
 
                 if available > 0 then
-                    local pick_table = pick_item(input_info, inv, lists, available)
+                    local pick_table = pick_item(pr_it, inv, lists, available)
                     if pick_table then add_to_found_table(pick_table) end
                 end
             end
         end
 
         if req_sets > 0 and not allow_partial then -- failed
-            -- at least one input_info[criteria .. "_max"] was inconsistent
+            -- at least one pr_it[criteria .. "_max"] was inconsistent
             core.log("warning", "pick_input_items(): Failed to find all"
             .. " expected inputs for component " .. i .. " for "
             .. pr.recipe.output .. ". Expected"
