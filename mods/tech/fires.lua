@@ -989,8 +989,10 @@ core.register_node(
 crafting.register_recipe({
         type = {"crafting_spot","chopping_block","hand","knife"},
         output = "tech:small_wood_fire_unlit",
-        items = {{"group:woody_plant 3","tech:stick 6"},
-            "group:fibrous_plant 1"},
+        items = {
+                    crafting.mix({"group:woody_plant 3","tech:stick 6"}),
+                    "group:fibrous_plant 1"
+                },
         level = 1,
         always_known = true,
 })
@@ -999,7 +1001,8 @@ crafting.register_recipe({
 crafting.register_recipe({ -- skip stick craft step
         type = {"crafting_spot","chopping_block","hand","knife"},
         output = "tech:large_wood_fire_unlit",
-        items = {{"group:woody_plant 6","tech:stick 12"},
+        items = {
+            crafting.mix({"group:woody_plant 6","tech:stick 12"}),
             "group:fibrous_plant 2"},
         level = 1,
         always_known = true,
