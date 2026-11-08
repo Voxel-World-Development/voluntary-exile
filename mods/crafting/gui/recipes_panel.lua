@@ -323,52 +323,55 @@ end
 do
     local esc = core.formspec_escape
     local color_esc = core.get_color_escape_sequence
+    local colors = crafting.colors
+
+    local function get_tooltip_color(have, need)
+        -- no info ? return default
+        if not have then return colors.default_text end
+        -- else, compare with need
+        local color
+        if have >= need then -- enough to craft
+            color = colors.tooltip_yes
+        elseif have > 0 then -- some available, but not enough
+            color = colors.tooltip_partial
+        else
+            color = colors.tooltip_no -- none available
+        end
+        return color
+    end
 
     -- generates item tool_tip to be displayed in recipe panel
     local function item_tool_tip(pr_it)
-        local item = pr_it.def
+        local need = pr_it.need
         local have = pr_it.craftable_have
-        if item.get_tooltip then
-            return item:get_tooltip(have)
-        end
-        -- else use default tooltip
-        local s = {} -- future tooltip for that item
-        local h
-        -- adds colors if needed
-        local need = pr_it.get_needed()
+        local color -- no color by default
         if have then
-            local color = "#f66" -- default color if none available
-            if have >= need then -- enough to craft
-                color = "#6f6"
-            elseif have > 0 then -- some available, but not enough to craft
-                color = "#fb6"
-            end
-            s[#s +1] = color_esc(color)
-            h = have
-        else -- replace "have" number by "?" if we don't know
-            h = "?"
+            color = get_tooltip_color(have, need)
         end
-
-        s[#s +1] = S("@1:", item.short) -- to deal with space before : in other languages
-                    .. " "..  h .."/".. need .. " "
-                    .. color_esc("#ffffff")
-        return tofstring(s)
+        -- generated colored message
+        return tofstring({
+            color and color_esc(color),
+            pr_it:get_tooltip(have),
+            -- NOTE: pr_it.def:get_tooltip(have) would be faster
+            -- but does it worth the loss of code clarity ?
+            color and color_esc(colors.default_text),
+            -- end with default color for following strings
+        })
     end
 
     -- generates tool tool_tip to be displayed in recipe panel
     -- `tool` is tool as defined in recipe def
     local function tool_tool_tip(pr_tool)
-        local tool = pr_tool.def
         local s = {} -- future tooltip for that item
         -- adds colors if needed
         local have = pr_tool.craftable_have
-        local need = pr_tool.get_needed()
+        local need = pr_tool.need
         if have then
             local color = have >= need and "#6f6" or "#f66"
             s[#s +1] = color_esc(color)
         end
 
-        s[#s +1] = tool.short
+        s[#s +1] = pr_tool.short
         s[#s +1] = color_esc("#ffffff")
         return tofstring(s)
     end
@@ -408,7 +411,7 @@ do
             for j, item in ipairs(row) do
                 -- adds "or" if not the first of the line
                 if j ~= 1 then
-                    tool_tip = tool_tip .. S("or") .. " "
+                    tool_tip = tool_tip .. " " .. S("or") .. " "
                 end
                 tool_tip = tool_tip .. item_tool_tip(item)
             end

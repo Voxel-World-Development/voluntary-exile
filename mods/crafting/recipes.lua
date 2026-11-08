@@ -2,21 +2,43 @@ local crafting = crafting
 
 -- check craftable states , get details of recipes per player and itemhash -----
 --------------------------------------------------------------------------------
+
+-- required is the weight or number of `it` we need to pick
+--[[ weight system is used to mix different items in recipes
+--   allowing us to mix A and B when we had "16 itemA or 24 itemB" recipes
+--   It is used in lili's fork of exile_meals mod for salads.
+--   idea would be to use it in main game, I really want it for compost...
+--   Example:
+--   instead of requesting "16 itemA" or "24 itemB",
+--   we request for a hidden weight of 48, A worthing 2 and B worthing 3
+--  `required` would then be 48
+--
+--   in the future, we could decide for realistic real weights,
+--   currently it is only abstract weight and the recipes using it display a %
+--   Ex: "40%"" instead of "3/7" in recipe's tooltip
+--]]
+--[[ TODO: this function is not really needed
+           since it:pick_item would also work
+           But is doing a local function here faster ?
+--]]
+local function pick_item(it, inv, lists, required, allow_partial)
+    return it.def:pick_item(inv, lists, required, allow_partial)
+end
+
 local function generate_pr_item(recipe_item)
     -- could happen if called with recipe.tool and we have no tool
     if recipe_item == nil then
         return nil
     else
-        return {
-             def = recipe_item,
-             --[[ we can add following fields with "criteria_" as prefix
-                [criteria.. "_have"] - number I have
-                [criteria.. "_have"] - max craft number
-             ]]
-             -- acces functions to avoid accidentally update original recipe
-             get_name = function() return recipe_item.name end,
-             get_needed = function() return recipe_item.need end
+        local new = {
+            def = recipe_item,
+            --[[ we can add following fields with "criteria_" as prefix
+               [criteria.. "_have"] - number I have
+               [criteria.. "_have"] - max craft number
+            ]]
         }
+        setmetatable(new, recipe_item)
+        return new
     end
 end
 
@@ -185,50 +207,6 @@ player_recipe.reset_state = function(pr, criteria)
     end
 end
 
--- required is the number of item/weight we need to make with that item
-local function pick_item(it, inv, lists, required, allow_partial)
-    -- to write to pick item
-    local picked_table ={}
-    local to_take = ItemStack(it)
-    local name = to_take:get_name()
-    --print("Attempting to pick ",itemName)
-
-    -- parse list my order of priority
-    for _, list in ipairs(lists) do
-        picked_table[list] = {}
-        -- search stacks in provided inv lists
-        for i = 1, inv:get_size(list) do
-            local stack = inv:get_stack(list, i)
-            --print("Checking ",stack:get_name()," ",stack:get_count())
-            local found, still_needed = it:take(stack, required)
-            if found then
-                required = still_needed
-                -- add itemstack to the ones to take from that list
-                table.insert(picked_table[list], found)
-                -- if I don't need more, stop parsing the list
-                if required <= 0 then
-                    break
-                end
-            end
-        end
-        -- if I don't need more, stop parsing the lists
-        if required <= 0 then
-            break
-        end
-    end
-
-    -- if I couldn't find enough, return nil
-    if required > 0 and not allow_partial then
-        core.log("I couldn't find in inventory the ingredient I was supposed to take"
-        .. " I was looking for " .. name
-        .. ". I needed: " .. to_take:get_count()
-        .. " and " .. tostring(required) .. " are missing.")
-        return nil
-    else
-        return picked_table
-    end
-end
-
 --pItems list of take functions to run
 --[[WARNING it.have will remain the same,
 one item in recipe has to only be used once, else the same input can be used multiple times]]
@@ -262,11 +240,10 @@ local function pick_input_items(pr, inv, lists, count, criteria, allow_partial)
         -- move tool if needed
         local tool = pr.pr_tool
         if tool then
-            local it = tool.def
-            local missing = tool.get_needed() - tool.craftable_have
+            local missing = tool.need - tool.craftable_have
             if missing > 0 then
                 -- if this part is found, add it to found_table
-                found_table = pick_item(it, inv, lists, missing, allow_partial)
+                found_table = pick_item(tool, inv, lists, missing, allow_partial)
                 if not found_table and not allow_partial then
                     core.log("I couldn't find the tool to move")
                     return nil
@@ -327,8 +304,7 @@ local function pick_input_items(pr, inv, lists, count, criteria, allow_partial)
                         set_count = req_sets
                     end
 
-                    local def = input_info.def
-                    local to_take = set_count * def.need
+                    local to_take = set_count * input_info.need
 
                     -- only move those we don't already have if "possible"
                     if criteria == "possible" then
@@ -336,14 +312,14 @@ local function pick_input_items(pr, inv, lists, count, criteria, allow_partial)
                     end
 
                     if to_take > 0 then
-                        local pick_table = pick_item(def, inv, lists, to_take)
+                        local pick_table = pick_item(input_info, inv, lists, to_take)
                         if not pick_table then
                             -- missing inputs unexpectedly -> return nil
                             -- input_info[criteria .. "_max"] was inconsistent
                             core.log("warning", "pick_input_items(): Failed to"
                             .. " find all matching inputs that should be there"
                             .. " according to input infos for "
-                            .. input_info:get_name() .. ". expected: "
+                            .. input_info.name .. ". expected: "
                             .. to_take .. " for " .. set_count .. " sets")
                             return
                         end
@@ -369,8 +345,7 @@ local function pick_input_items(pr, inv, lists, count, criteria, allow_partial)
                 end
 
                 if available > 0 then
-                    local def = input_info.def
-                    local pick_table = pick_item(def, inv, lists, available)
+                    local pick_table = pick_item(input_info, inv, lists, available)
                     if pick_table then add_to_found_table(pick_table) end
                 end
             end

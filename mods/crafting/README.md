@@ -286,9 +286,7 @@ This is meant to have a custom recipe object per player, so we can change crafta
     * `pr_items` = table of input items, each item beeing a table with following format :
 
         * `def` = item as in recipe's registration  
-        *+ acces functions to avoid accidentally update original recipe:*
-        * `get_name`() = function to acces the item's name
-        * `get_needed`() = function to access required number  
+  
         *+ we can add following fields with "criteria_" as prefix*
         * `criteria.. "_have"` - number I have
         * `criteria.. "_max"` - max craft number

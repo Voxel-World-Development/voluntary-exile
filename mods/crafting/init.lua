@@ -33,6 +33,7 @@ crafting = {
 local crafting_path = core.get_modpath("crafting")
 -- define group system for recipes
 dofile(crafting_path .. "/groups.lua")
+dofile(crafting_path .. "/recipe_item.lua")
 dofile(crafting_path .. "/recipes_def.lua")
 dofile(crafting_path .. "/recipes_unlock.lua")
 dofile(crafting_path .. "/recipes.lua")

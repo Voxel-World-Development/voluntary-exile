@@ -32,6 +32,15 @@
 --          inventory if moved into the input_items inventory.
 --
 
+-- colors for formspec
+crafting.colors = {
+    default_text = "#ffffff", -- TODO: make it setable by theme ?
+    -- tooltips for items (ingredients of recipes)
+    tooltip_yes = "#6f6", -- when I have all ingredients
+    tooltip_no = "#f66", -- when I have none
+    tooltip_partial = "#fb6", -- when I have some ingredients
+}
+
 local crafting_path = core.get_modpath("crafting")
 dofile(crafting_path .. "/gui/crafting_FS.lua")
 dofile(crafting_path .. "/gui/apply_filters.lua")

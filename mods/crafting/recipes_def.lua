@@ -138,172 +138,15 @@ function crafting.get_recipes_per_output(output)
     return list
 end
 
-
--- Recipe's item Class --------------------------------------------------------
-
-local item_funcs = {}
-item_funcs.__index = item_funcs
-
---[[ generate a list per input item of a recipe
-* Returns `item_details` - a table with
-    * index : item's name
-    * value : a list with those parameters :
-        * `name` = name of the item
-        * `gstats` = groups stats if item is a group, nil else
-        * `description` = description of the item
-        * `short` = description of the item to be displayed in recipe panel
-        * `need` = the number we need for the recipe
-  default methodes are included in metatable `item_funcs`
-]]
-local function generate_item_details(input_item)
-    local item_details
-    -- if item is a function, use that one to generate
-    if type(input_item) == "function" then
-        -- custom table generation
-        item_details = input_item()
-    -- else if no input_item or type is not string
-    -- (maybe format is alread transdormed if the caller used the same item table for many recipes)
-    elseif type(input_item) ~= "string"  then
-        return nil
-    else -- else, use default generation
-        local gstats = crafting.get_group_stats(input_item)
-        local stack = ItemStack(input_item)
-        local short_desc, input_tag
-        if gstats then
-            short_desc =  gstats.desc
-            input_tag = gstats.tag
-        else
-            local def = table.copy(stack:get_definition())
-            short_desc = def._orig_desc or def.description
-            input_tag = def.name
-        end
-        item_details = {
-            name = input_tag,
-            gstats = gstats, -- nil if not a group
-            short = short_desc,
-            need = stack:get_count()
-        }
-    end
-    -- adds item_functs dedicated default functions
-    setmetatable(item_details, item_funcs)
-    return item_details
-end
-
---[[ Returns how many ItemStacks matches with `it` in `item_hash`
-    * doesn't update the item
-    * returns 0 if none present]]
---[[WARNING: tool should not be also used as ingredient, because else it could give false positive.
-For that, TODO maybe copy item_ash to modify it when we validated an item]]
--- returns have --, available (boolean)]]
--- TODO (not sure yet if I keep sending the second info or not)
-local function get_have (it, item_hash)
-    if not item_hash then
-        core.log("in recipes.lua 'get_have' : item_hash is missing") -- #TODO better check
-        return
-    end
-    local have = 0
-    local gstats = it.gstats
-    -- if it is not a group, just count the number of it I have in item_hash
-    if not gstats then
-        have = item_hash[it.name] and item_hash[it.name].count or 0
-    -- else parse item_hash to find matching items with it group
-    else
-        for name, t in pairs(item_hash) do
-            if t.groups and gstats:does_match(nil, t.groups) then
-                have = have + t.count
-            end
-        end
-    end
-    return have --, (have >= it.need)
-end
-
--- Returns a boolean indicating if given `stack_name` matches with `it`
-local function match (it, stack_name)
-    local gstats = it.gstats
-    -- if it is not a group, just count the number of it I have in item_hash
-    if not gstats then
-        return (it.name == stack_name)
-    -- else parse item_hash to find matching items with it group
-    else
-        return gstats:does_match(stack_name)
-    end
-end
-
-item_funcs.match = match
-
-item_funcs.take = function(it, input_stack, still_needed)
-    -- if stack matches the item's conditions
-    if it:match(input_stack:get_name()) then
-        local found = ItemStack(input_stack)
-        if found:get_count() > still_needed then
-            found:set_count(still_needed)
-        end
-        -- return found ItemStack and still_needed
-        return found, still_needed - found:get_count()
-    end
-end
-
--- default function, can be overriden by it.take function is defined
--- return 1) number took of input_stack + 2) current have
--- have what I initially have (for loops ?)
-item_funcs.get_have = get_have
-
--- get max of this item we can craft
--- returns state table {have= ..., max = ...}
--- `have` field is how much fo that item we have
--- `max` field is how many crafts (max) we could do with what we have
-local function get_state(it, item_hash)
-    if not item_hash then
-        error("item_hash was not provided", 2)
-    end
-    local it_state = {}
-    it_state.have = it:get_have(item_hash)
-    if it_state.have >= it.need then
-        it_state.max = math.floor(it_state.have/it.need)
-    else
-        it_state.max  = 0
-    end
-    return it_state
-end
-
-item_funcs.get_state = get_state
-
-
---[[ Returns a list of all item names matching this input
-    * find every variant (item name) of a recipe item, including groups
-    * `existing_list is optional, if provided, item names will be added to it`
-]]--
-local function get_items_names(r_item, existing_list)
-    existing_list = existing_list or {}
-    local group_stats = r_item.gstats
-    if group_stats then
-        -- get items matching group name, or item matching unit if nothing in name
-        -- (case of group:/pot for example)
-        local t = crafting.get_group_items(group_stats.name)
-                or crafting.get_group_items(group_stats.unit)
-        if not t then
-            core.log("no items defined for group: " .. group_stats.tag )
-        else
-            for _,it in ipairs(t) do
-                if group_stats:does_match(it) then
-                    table.insert(existing_list, it)
-                end
-            end
-        end
-    else
-        table.insert(existing_list, r_item.name)
-    end
-    return existing_list
-end
-
-item_funcs.get_items_names = get_items_names
-
--- recipe class --
+-- Recipe class ----------------------------------------------------------------
 
 local recipe_funcs = {}
 recipe_funcs.__index = recipe_funcs
 
--- converts all Itemstacks from recipe's item list to recipe's item objects
+-- see recipe_item.lua to get class methods and following generation function
+local generate_item_details = crafting.generate_item_details --TODO useful ?
+
+-- converts all Itemstacks from recipe's item list to recipe's item objects.
 -- see `generate_item_details` function
 local function generate_items_table(recipe_items)
     local items_details = {}
@@ -484,7 +327,7 @@ local function check_recipe_def(def)
         local result={}
         for i, row in ipairs(recipe_items) do
             for j,r_item in ipairs(row) do
-                get_items_names(r_item, result)
+                r_item:get_items_names(result)
             end
         end
         return result
@@ -557,7 +400,7 @@ recipe_funcs.find_max_craftable = function(recipe, item_hash)
     -- test tool
     if recipe.tool then
         states.tool = {}
-        states.tool.have = get_have(recipe.tool, item_hash)
+        states.tool.have = recipe.tool:get_have(item_hash)
         if states.tool.have < recipe.tool.need then
             max_count = 0  -- no tool, no craft !
         end
@@ -570,8 +413,8 @@ recipe_funcs.find_max_craftable = function(recipe, item_hash)
         local row_max = 0
         -- adds the max for each item in the or list
         --   for a combined max per row
-        for j, it in ipairs(row) do
-            local it_state = get_state(it, item_hash)
+        for j, input in ipairs(row) do
+            local it_state = input:get_state(item_hash)
             row_max = row_max + it_state.max
             -- store state
             states.items[i][j] = it_state

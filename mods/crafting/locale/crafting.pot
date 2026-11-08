@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 05:33+0100\n"
+"POT-Creation-Date: 2026-11-09 05:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -96,10 +96,6 @@ msgid "Save this"
 msgstr ""
 
 #: gui/recipes_panel.lua
-msgid "@1:"
-msgstr ""
-
-#: gui/recipes_panel.lua
 msgid "Will be crafted @1 times"
 msgstr ""
 
@@ -111,7 +107,7 @@ msgstr ""
 msgid "will not be consumed"
 msgstr ""
 
-#: gui/recipes_panel.lua
+#: gui/recipes_panel.lua recipe_item.lua
 msgid "or"
 msgstr ""
 
@@ -143,4 +139,8 @@ msgstr ""
 
 #: gui/tools_and_types.lua
 msgid "Tool used"
+msgstr ""
+
+#: recipe_item.lua
+msgid "@1:"
 msgstr ""
