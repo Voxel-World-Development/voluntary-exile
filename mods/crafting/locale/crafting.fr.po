@@ -81,13 +81,13 @@ msgstr "fibre empaquetable"
 #. As in "Any kind of Fruit"
 #: groups.lua
 msgid "Fruit"
-msgstr ""
+msgstr "fruit"
 
 #. TR: to be used as group name, in recipe's tooltips
 #. As in "Any kind of Seed"
 #: groups.lua
 msgid "Seed"
-msgstr ""
+msgstr "graine"
 
 #: groups.lua
 msgid "Empty @1"
@@ -103,19 +103,19 @@ msgstr "Filtrer"
 
 #: gui/crafting_FS.lua
 msgid "Reset"
-msgstr ""
+msgstr "Reset"
 
 #: gui/crafting_FS.lua
 msgid "Save this"
-msgstr ""
+msgstr "Protéger cela"
 
 #: gui/recipes_panel.lua
 msgid "Will be crafted @1 times"
-msgstr ""
+msgstr "Sera fabriqué @1 fois"
 
 #: gui/recipes_panel.lua
 msgid "Tool ("
-msgstr ""
+msgstr "Outil ("
 
 #: gui/recipes_panel.lua
 msgid "will not be consumed"
@@ -129,15 +129,15 @@ msgstr "ou"
 #. Ex: "Stick: Craft 5 x 2."
 #: gui/recipes_panel.lua
 msgid "@1: Craft @2@3."
-msgstr ""
+msgstr "@1: Fabriquer @2@3"
 
 #: gui/recipes_panel.lua
 msgid "First, select an item to craft."
-msgstr ""
+msgstr "D'abord, selectionnez un objet à fabriquer"
 
 #: gui/recipes_panel.lua
 msgid "Not enough room to transfer everything"
-msgstr ""
+msgstr "Il n'y a pas assez de place pour tout transférer"
 
 #: gui/station_FS.lua
 msgid "Flat, clear Surface"
