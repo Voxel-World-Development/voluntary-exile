@@ -408,12 +408,12 @@ do
         -- add recipe's tooltip part 2 : inputs
         for _, row in ipairs(pr.pr_items) do
             local tool_tip ="\n"
-            for j, item in ipairs(row) do
+            for j, pr_it in ipairs(row) do
                 -- adds "or" if not the first of the line
                 if j ~= 1 then
                     tool_tip = tool_tip .. " " .. S("or") .. " "
                 end
-                tool_tip = tool_tip .. item_tool_tip(item)
+                tool_tip = tool_tip .. item_tool_tip(pr_it)
             end
             t[#t+1] = esc(tool_tip)
         end
