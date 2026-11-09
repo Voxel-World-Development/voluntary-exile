@@ -24,62 +24,61 @@ msgid "Missing required items!"
 msgstr "Отсутствуют необходимые предметы!"
 
 #: groups.lua
-msgid "@1 (@2)"
-msgstr "@1 (@2)"
-
-#: groups.lua
-msgid "Any @1"
-msgstr "Материал - @1"
-
-#: groups.lua
-#, fuzzy
-#| msgid "Any empty @1"
-msgid "Any Empty @1"
-msgstr "Любой пустой @1"
-
-#: groups.lua
-msgid "Bioluminescent"
-msgstr "Биолюминесцентное растение"
-
-#: groups.lua
-msgid "Bundleable Fiber"
-msgstr "Растительные волокна"
-
-#: groups.lua
-msgid "Compostable"
-msgstr "Компост"
+msgid "Log"
+msgstr "бревно"
 
 #: groups.lua
 msgid "Fibrous Plant"
 msgstr "Волокнистое растение"
 
 #: groups.lua
-msgid "Fruit"
-msgstr "Фрукт"
+msgid "Compostable"
+msgstr "Компост"
 
 #: groups.lua
 msgid "Hard Wood"
 msgstr "Твёрдая древесина"
 
 #: groups.lua
-msgid "Log"
-msgstr "бревно"
-
-#: groups.lua
-msgid "Pottery"
-msgstr "Керамика"
-
-#: groups.lua
-msgid "Seed"
-msgstr "Семя"
+msgid "Woody Plant"
+msgstr "Древесное растение"
 
 #: groups.lua
 msgid "Woodslab"
 msgstr "Деревянная плита"
 
 #: groups.lua
-msgid "Woody Plant"
-msgstr "Древесное растение"
+msgid "Bioluminescent"
+msgstr "Биолюминесцентное растение"
+
+#: groups.lua
+msgid "Pottery"
+msgstr "Керамика"
+
+#: groups.lua
+msgid "Bundleable Fiber"
+msgstr "Растительные волокна"
+
+#: groups.lua
+msgid "Fruit"
+msgstr "Фрукт"
+
+#: groups.lua
+msgid "Seed"
+msgstr "Семя"
+
+#: groups.lua
+#, fuzzy
+msgid "Any Empty @1"
+msgstr "Любой пустой @1"
+
+#: groups.lua
+msgid "@1 (@2)"
+msgstr "@1 (@2)"
+
+#: groups.lua
+msgid "Any @1"
+msgstr "Материал - @1"
 
 #: gui/crafting_FS.lua
 msgid "Filter"
@@ -97,6 +96,22 @@ msgstr "Сохранить это"
 msgid "@1:"
 msgstr ""
 
+#: gui/recipes_panel.lua
+msgid "Will be crafted @1 times"
+msgstr "Будет изготовлен @1 раз"
+
+#: gui/recipes_panel.lua
+msgid "Tool ("
+msgstr "Инструмент("
+
+#: gui/recipes_panel.lua
+msgid "will not be consumed"
+msgstr "не будет потерян"
+
+#: gui/recipes_panel.lua
+msgid "or"
+msgstr "или"
+
 #. TR: @1:item description, @2@3: calculated amount
 #. Ex: "Stick: Craft 5 x 2."
 #: gui/recipes_panel.lua
@@ -111,26 +126,6 @@ msgstr "Сначала выберите предмет для изготовле
 msgid "Not enough room to transfer everything"
 msgstr "Не достаточно места, чтобы всё перенести."
 
-#: gui/recipes_panel.lua
-msgid "Tool ("
-msgstr "Инструмент("
-
-#: gui/recipes_panel.lua
-msgid "Will be crafted @1 times"
-msgstr "Будет изготовлен @1 раз"
-
-#: gui/recipes_panel.lua
-msgid "or"
-msgstr "или"
-
-#: gui/recipes_panel.lua
-msgid "will not be consumed"
-msgstr "не будет потерян"
-
-#: gui/station_FS.lua
-msgid "Crafted by: @1"
-msgstr "Создатель: @1"
-
 #: gui/station_FS.lua
 msgid "Flat, clear Surface"
 msgstr "Плоская, свободная поверхность"
@@ -138,6 +133,10 @@ msgstr "Плоская, свободная поверхность"
 #: gui/station_FS.lua
 msgid "You are using: @1"
 msgstr "Вы используете: @1"
+
+#: gui/station_FS.lua
+msgid "Crafted by: @1"
+msgstr "Создатель: @1"
 
 #: gui/tools_and_types.lua
 msgid "Tool used"

@@ -24,62 +24,61 @@ msgid "Missing required items!"
 msgstr "Il manque des objets requis!"
 
 #: groups.lua
-msgid "@1 (@2)"
-msgstr "@1 (@2)"
-
-#: groups.lua
-msgid "Any @1"
-msgstr "Tout type de @1"
-
-#: groups.lua
-#, fuzzy
-#| msgid "Any @1"
-msgid "Any Empty @1"
-msgstr "Tout type de @1"
-
-#: groups.lua
-msgid "Bioluminescent"
-msgstr "bioluminescent"
-
-#: groups.lua
-msgid "Bundleable Fiber"
-msgstr "fibre empaquetable"
-
-#: groups.lua
-msgid "Compostable"
-msgstr "compostable"
+msgid "Log"
+msgstr "bûche"
 
 #: groups.lua
 msgid "Fibrous Plant"
 msgstr "plante fibreuse"
 
 #: groups.lua
-msgid "Fruit"
-msgstr ""
+msgid "Compostable"
+msgstr "compostable"
 
 #: groups.lua
 msgid "Hard Wood"
 msgstr "bois dur"
 
 #: groups.lua
-msgid "Log"
-msgstr "bûche"
-
-#: groups.lua
-msgid "Pottery"
-msgstr "poterie"
-
-#: groups.lua
-msgid "Seed"
-msgstr ""
+msgid "Woody Plant"
+msgstr "plante ligneuse"
 
 #: groups.lua
 msgid "Woodslab"
 msgstr "dalle de bois"
 
 #: groups.lua
-msgid "Woody Plant"
-msgstr "plante ligneuse"
+msgid "Bioluminescent"
+msgstr "bioluminescent"
+
+#: groups.lua
+msgid "Pottery"
+msgstr "poterie"
+
+#: groups.lua
+msgid "Bundleable Fiber"
+msgstr "fibre empaquetable"
+
+#: groups.lua
+msgid "Fruit"
+msgstr ""
+
+#: groups.lua
+msgid "Seed"
+msgstr ""
+
+#: groups.lua
+#, fuzzy
+msgid "Any Empty @1"
+msgstr "Tout type de @1"
+
+#: groups.lua
+msgid "@1 (@2)"
+msgstr "@1 (@2)"
+
+#: groups.lua
+msgid "Any @1"
+msgstr "Tout type de @1"
 
 #: gui/crafting_FS.lua
 msgid "Filter"
@@ -97,6 +96,22 @@ msgstr ""
 msgid "@1:"
 msgstr "@1 :"
 
+#: gui/recipes_panel.lua
+msgid "Will be crafted @1 times"
+msgstr ""
+
+#: gui/recipes_panel.lua
+msgid "Tool ("
+msgstr ""
+
+#: gui/recipes_panel.lua
+msgid "will not be consumed"
+msgstr "ne sera pas consommé"
+
+#: gui/recipes_panel.lua
+msgid "or"
+msgstr "ou"
+
 #. TR: @1:item description, @2@3: calculated amount
 #. Ex: "Stick: Craft 5 x 2."
 #: gui/recipes_panel.lua
@@ -111,26 +126,6 @@ msgstr ""
 msgid "Not enough room to transfer everything"
 msgstr ""
 
-#: gui/recipes_panel.lua
-msgid "Tool ("
-msgstr ""
-
-#: gui/recipes_panel.lua
-msgid "Will be crafted @1 times"
-msgstr ""
-
-#: gui/recipes_panel.lua
-msgid "or"
-msgstr "ou"
-
-#: gui/recipes_panel.lua
-msgid "will not be consumed"
-msgstr "ne sera pas consommé"
-
-#: gui/station_FS.lua
-msgid "Crafted by: @1"
-msgstr " Fabriqué(e) par : @1"
-
 #: gui/station_FS.lua
 msgid "Flat, clear Surface"
 msgstr "Surface plane dégagée"
@@ -138,6 +133,10 @@ msgstr "Surface plane dégagée"
 #: gui/station_FS.lua
 msgid "You are using: @1"
 msgstr "Vous utilisez : @1"
+
+#: gui/station_FS.lua
+msgid "Crafted by: @1"
+msgstr " Fabriqué(e) par : @1"
 
 #: gui/tools_and_types.lua
 msgid "Tool used"

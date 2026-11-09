@@ -24,60 +24,60 @@ msgid "Missing required items!"
 msgstr "Es fehlen benötigte Gegenstände!"
 
 #: groups.lua
-msgid "@1 (@2)"
-msgstr "@1 (@2)"
-
-#: groups.lua
-msgid "Any @1"
-msgstr "@1, beliebig"
-
-#: groups.lua
-msgid "Any Empty @1"
-msgstr "@1, beliebig (leer)"
-
-#: groups.lua
-msgid "Bioluminescent"
-msgstr "Bioluminiszierendes"
-
-#: groups.lua
-msgid "Bundleable Fiber"
-msgstr "Bündelbare Faser"
-
-#: groups.lua
-msgid "Compostable"
-msgstr "Kompostierbares"
+msgid "Log"
+msgstr "Holzstamm"
 
 #: groups.lua
 msgid "Fibrous Plant"
 msgstr "Faserige Pflanze"
 
 #: groups.lua
-msgid "Fruit"
-msgstr "Frucht"
+msgid "Compostable"
+msgstr "Kompostierbares"
 
 #: groups.lua
 msgid "Hard Wood"
 msgstr "Hartholz"
 
 #: groups.lua
-msgid "Log"
-msgstr "Holzstamm"
-
-#: groups.lua
-msgid "Pottery"
-msgstr "Getöpfertes"
-
-#: groups.lua
-msgid "Seed"
-msgstr "Samen"
+msgid "Woody Plant"
+msgstr "Holzige Pflanze"
 
 #: groups.lua
 msgid "Woodslab"
 msgstr "Stammplatte"
 
 #: groups.lua
-msgid "Woody Plant"
-msgstr "Holzige Pflanze"
+msgid "Bioluminescent"
+msgstr "Bioluminiszierendes"
+
+#: groups.lua
+msgid "Pottery"
+msgstr "Getöpfertes"
+
+#: groups.lua
+msgid "Bundleable Fiber"
+msgstr "Bündelbare Faser"
+
+#: groups.lua
+msgid "Fruit"
+msgstr "Frucht"
+
+#: groups.lua
+msgid "Seed"
+msgstr "Samen"
+
+#: groups.lua
+msgid "Any Empty @1"
+msgstr "@1, beliebig (leer)"
+
+#: groups.lua
+msgid "@1 (@2)"
+msgstr "@1 (@2)"
+
+#: groups.lua
+msgid "Any @1"
+msgstr "@1, beliebig"
 
 #: gui/crafting_FS.lua
 msgid "Filter"
@@ -95,6 +95,22 @@ msgstr "Nicht nutzen"
 msgid "@1:"
 msgstr "@1:"
 
+#: gui/recipes_panel.lua
+msgid "Will be crafted @1 times"
+msgstr "Wird @1 Mal gefertigt"
+
+#: gui/recipes_panel.lua
+msgid "Tool ("
+msgstr "Werkzeug ("
+
+#: gui/recipes_panel.lua
+msgid "will not be consumed"
+msgstr "wird nicht verbraucht"
+
+#: gui/recipes_panel.lua
+msgid "or"
+msgstr "oder"
+
 #. TR: @1:item description, @2@3: calculated amount
 #. Ex: "Stick: Craft 5 x 2."
 #: gui/recipes_panel.lua
@@ -109,26 +125,6 @@ msgstr "Wählen Sie zuerst, was Sie fertigen möchten."
 msgid "Not enough room to transfer everything"
 msgstr "Nicht genug Platz um alles zu transferieren."
 
-#: gui/recipes_panel.lua
-msgid "Tool ("
-msgstr "Werkzeug ("
-
-#: gui/recipes_panel.lua
-msgid "Will be crafted @1 times"
-msgstr "Wird @1 Mal gefertigt"
-
-#: gui/recipes_panel.lua
-msgid "or"
-msgstr "oder"
-
-#: gui/recipes_panel.lua
-msgid "will not be consumed"
-msgstr "wird nicht verbraucht"
-
-#: gui/station_FS.lua
-msgid "Crafted by: @1"
-msgstr "Gefertigt durch"
-
 #: gui/station_FS.lua
 msgid "Flat, clear Surface"
 msgstr "Ebene, freie Fläche"
@@ -136,6 +132,10 @@ msgstr "Ebene, freie Fläche"
 #: gui/station_FS.lua
 msgid "You are using: @1"
 msgstr "Sie verwenden: @1"
+
+#: gui/station_FS.lua
+msgid "Crafted by: @1"
+msgstr "Gefertigt durch"
 
 #: gui/tools_and_types.lua
 msgid "Tool used"
