@@ -110,16 +110,38 @@ end
 -- Missing descriptions will emit a warning in get_desc() during start-up and
 -- the group name with `_` replaced by a space will be used as fallback.
 local groups_desc = {
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Log"
     log = S("Log"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Fibrous Plant"
     fibrous_plant = S("Fibrous Plant"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Compostable"
     compostable = S("Compostable"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Hard Wood"
     hard_wood = S("Hard Wood"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Woody Plant"
     woody_plant = S("Woody Plant"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Woodslab"
     woodslab = S("Woodslab"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Bioluminescent"
     bioluminescent = S("Bioluminescent"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Pottery"
     pottery = S("Pottery"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Bundleable Fiber"
     bundleable_fiber = S("Bundleable Fiber"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Fruit"
     fruit = S("Fruit"),
+    -- TR: to be used as group name, in recipe's tooltips
+    -- As in "Any kind of Seed"
     seed = S("Seed")
 }
 

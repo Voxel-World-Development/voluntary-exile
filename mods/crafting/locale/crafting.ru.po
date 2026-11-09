@@ -23,46 +23,68 @@ msgstr "@2, принадлежащий @1"
 msgid "Missing required items!"
 msgstr "Отсутствуют необходимые предметы!"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Log"
 #: groups.lua
 msgid "Log"
 msgstr "бревно"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Fibrous Plant"
 #: groups.lua
 msgid "Fibrous Plant"
 msgstr "Волокнистое растение"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Compostable"
 #: groups.lua
 msgid "Compostable"
 msgstr "Компост"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Hard Wood"
 #: groups.lua
 msgid "Hard Wood"
 msgstr "Твёрдая древесина"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Woody Plant"
 #: groups.lua
 msgid "Woody Plant"
 msgstr "Древесное растение"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Woodslab"
 #: groups.lua
 msgid "Woodslab"
 msgstr "Деревянная плита"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Bioluminescent"
 #: groups.lua
 msgid "Bioluminescent"
 msgstr "Биолюминесцентное растение"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Pottery"
 #: groups.lua
 msgid "Pottery"
 msgstr "Керамика"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Bundleable Fiber"
 #: groups.lua
 msgid "Bundleable Fiber"
 msgstr "Растительные волокна"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Fruit"
 #: groups.lua
 msgid "Fruit"
 msgstr "Фрукт"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Seed"
 #: groups.lua
 msgid "Seed"
 msgstr "Семя"

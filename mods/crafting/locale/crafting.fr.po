@@ -23,46 +23,68 @@ msgstr "@2 de @1"
 msgid "Missing required items!"
 msgstr "Il manque des objets requis!"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Log"
 #: groups.lua
 msgid "Log"
 msgstr "bûche"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Fibrous Plant"
 #: groups.lua
 msgid "Fibrous Plant"
 msgstr "plante fibreuse"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Compostable"
 #: groups.lua
 msgid "Compostable"
 msgstr "compostable"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Hard Wood"
 #: groups.lua
 msgid "Hard Wood"
 msgstr "bois dur"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Woody Plant"
 #: groups.lua
 msgid "Woody Plant"
 msgstr "plante ligneuse"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Woodslab"
 #: groups.lua
 msgid "Woodslab"
 msgstr "dalle de bois"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Bioluminescent"
 #: groups.lua
 msgid "Bioluminescent"
 msgstr "bioluminescent"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Pottery"
 #: groups.lua
 msgid "Pottery"
 msgstr "poterie"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Bundleable Fiber"
 #: groups.lua
 msgid "Bundleable Fiber"
 msgstr "fibre empaquetable"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Fruit"
 #: groups.lua
 msgid "Fruit"
 msgstr ""
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Seed"
 #: groups.lua
 msgid "Seed"
 msgstr ""

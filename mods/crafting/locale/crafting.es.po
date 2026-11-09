@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 03:23+0100\n"
+"POT-Creation-Date: 2026-11-09 05:54+0100\n"
 "PO-Revision-Date: 2026-09-20 14:41+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -23,47 +23,69 @@ msgstr "@2 de @1"
 msgid "Missing required items!"
 msgstr "¡Faltan productos necesarios!"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Log"
 #: groups.lua
 msgid "Log"
 msgstr "Tronco"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Fibrous Plant"
 #: groups.lua
 msgid "Fibrous Plant"
 msgstr "Planta Fibrosa"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Compostable"
 #: groups.lua
 msgid "Compostable"
 msgstr "Compostable"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Hard Wood"
 #: groups.lua
 #, fuzzy
 msgid "Hard Wood"
 msgstr "Madera dura"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Woody Plant"
 #: groups.lua
 msgid "Woody Plant"
 msgstr "Planta Leñosa"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Woodslab"
 #: groups.lua
 msgid "Woodslab"
 msgstr "Tabla de Madera"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Bioluminescent"
 #: groups.lua
 msgid "Bioluminescent"
 msgstr "Bioluminiscente"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Pottery"
 #: groups.lua
 msgid "Pottery"
 msgstr "Cerámica"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Bundleable Fiber"
 #: groups.lua
 msgid "Bundleable Fiber"
 msgstr "Fibra Agrupable"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Fruit"
 #: groups.lua
 msgid "Fruit"
 msgstr "Fruta"
 
+#. TR: to be used as group name, in recipe's tooltips
+#. As in "Any kind of Seed"
 #: groups.lua
 msgid "Seed"
 msgstr "Semilla"
