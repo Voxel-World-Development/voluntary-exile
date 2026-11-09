@@ -346,12 +346,18 @@ core.register_lbm({
         end
 })
 
+-- compost item desc generation
+local mix_desc = crafting.get_group_desc("compostable") .. ", "
+            .. crafting.get_group_desc("fruit") .. ", "
+            .. crafting.get_group_desc("seed")
+mix_desc = core.get_translator("crafting")("Any @1", mix_desc)
+
 crafting.register_recipe({
         type = "shovel_agriculture",
         output = "nodes_nature:compost_undecomposed",
         items = {
             crafting.mix(
-                {"group:compostable 16", "group:fruit 32", "group:seed 288"}, nil)
+                {"group:compostable 16", "group:fruit 32", "group:seed 288"}, mix_desc)
         },
         level = 1,
         always_known = true,
@@ -362,7 +368,7 @@ crafting.register_recipe({
         output = "stairs:slab_compost_undecomposed",
         items = {
             crafting.mix(
-                {"group:compostable 8","group:fruit 16","group:seed 144"}, nil)
+                {"group:compostable 8","group:fruit 16","group:seed 144"}, mix_desc)
         },
         -- items = {{"group:compostable 8","group:fruit 16","group:seed 144"}},
         level = 1,
@@ -374,7 +380,8 @@ crafting.register_recipe({
         output = "nodes_nature:compost_undecomposed",
         items = {
             crafting.mix(
-                {"group:compostable 8","group:fruit 16","group:seed 144"}),
+                {"group:compostable 8","group:fruit 16","group:seed 144"},
+                mix_desc),
             "tech:wood_ash"
         },
         level = 1,
@@ -386,7 +393,7 @@ crafting.register_recipe({
         output = "nodes_nature:compost_undecomposed 2",
         items = {
             crafting.mix(
-                {"group:compostable 16", "group:fruit 32", "group:seed 288"}),
+                {"group:compostable 16", "group:fruit 32", "group:seed 288"}, mix_desc),
             "tech:wood_ash_block"
         },
         level = 1,

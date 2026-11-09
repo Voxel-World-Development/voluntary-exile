@@ -247,6 +247,7 @@ local function get_desc(name)
     end
     return desc
 end
+crafting.get_group_desc = get_desc
 
 -- returns table of details relating to information/parameters noted in a string
 --[[
