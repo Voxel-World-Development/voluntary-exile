@@ -329,12 +329,12 @@ function crafting.get_group_stats(grouptag)
     if stats.unit then
         -- no main group , i.e. empty pot, bowl, ..., like in "group:/pot"?
         if stats.name_desc == "" then
-            stats.desc = S("Any Empty @1", stats.unit_desc)
+            stats.desc = S("Empty @1", stats.unit_desc)
         else
             stats.desc = S("@1 (@2)", stats.name_desc, stats.unit_desc)
         end
     else
-        stats.desc = S("Any @1", stats.name_desc)
+        stats.desc = stats.name_desc
     end
 
     -- separate num and condition command

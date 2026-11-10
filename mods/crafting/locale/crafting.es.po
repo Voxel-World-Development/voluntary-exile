@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 05:44+0100\n"
+"POT-Creation-Date: 2026-11-10 03:23+0100\n"
 "PO-Revision-Date: 2026-09-20 14:41+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -69,17 +69,12 @@ msgid "Seed"
 msgstr "Semilla"
 
 #: groups.lua
-#, fuzzy
-msgid "Any Empty @1"
-msgstr "Cualquier @1 vacío"
+msgid "Empty @1"
+msgstr "@1 vacío"
 
 #: groups.lua
 msgid "@1 (@2)"
 msgstr "@1 (@2)"
-
-#: groups.lua
-msgid "Any @1"
-msgstr "Cualquier @1"
 
 #: gui/crafting_FS.lua
 msgid "Filter"
@@ -142,6 +137,9 @@ msgstr "Herramientas utilizadas"
 #: recipe_item.lua
 msgid "@1:"
 msgstr "@1:"
+
+#~ msgid "Any @1"
+#~ msgstr "Cualquier @1"
 
 #~ msgid "Hint"
 #~ msgstr "Pista"

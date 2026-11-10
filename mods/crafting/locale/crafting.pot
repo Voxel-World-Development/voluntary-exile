@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 05:44+0100\n"
+"POT-Creation-Date: 2026-11-10 03:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,15 +72,11 @@ msgid "Seed"
 msgstr ""
 
 #: groups.lua
-msgid "Any Empty @1"
+msgid "Empty @1"
 msgstr ""
 
 #: groups.lua
 msgid "@1 (@2)"
-msgstr ""
-
-#: groups.lua
-msgid "Any @1"
 msgstr ""
 
 #: gui/crafting_FS.lua
