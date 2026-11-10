@@ -435,10 +435,12 @@ end
 local function get_w_item_desc(item_or)
     local desc
     for _, item in pairs(item_or) do
+        local i_desc = ItemStack(item):get_count() .. " "
+                       .. esc(get_item_desc(item))
         if not desc then
-            desc = esc(get_item_desc(item))
+            desc = i_desc
         else
-            desc = desc .. " " .. S("or") .. " " .. esc(get_item_desc(item))
+            desc = desc .. " " .. S("or") .. " " .. i_desc
         end
     end
     return desc
