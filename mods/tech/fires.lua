@@ -1012,7 +1012,10 @@ crafting.register_recipe({ -- skip stick craft step
 crafting.register_recipe({
         type = {"axe"},
         output = "tech:small_wood_fire_unlit 2",
-        items = {{"group:woody_plant 6","tech:stick 12","group:woodslab"},
+        items = {
+            crafting.mix({"group:woody_plant 6",
+                          "tech:stick 12",
+                          "group:woodslab"}),
             "group:fibrous_plant 2"},
         level = 1,
         always_known = true,
@@ -1021,7 +1024,10 @@ crafting.register_recipe({
 crafting.register_recipe({
         type = {"axe"},
         output = "tech:large_wood_fire_unlit 2",
-        items = {{"group:woody_plant 12","tech:stick 24","group:woodslab 2"},
+        items = {
+            crafting.mix({"group:woody_plant 12",
+                          "tech:stick 24",
+                          "group:woodslab 2"}),
             "group:fibrous_plant 4"},
         level = 1,
         always_known = true,
@@ -1031,7 +1037,10 @@ crafting.register_recipe({
 crafting.register_recipe({
         type = {"axe"},
         output = "tech:large_wood_fire_unlit 2",
-        items = {{"group:woody_plant 12","tech:stick 24","group:log"},
+        items = {
+            crafting.mix({"group:woody_plant 12",
+                          "tech:stick 24",
+                          "group:log"}),
             "group:fibrous_plant 4"},
         level = 2,
         always_known = true,
