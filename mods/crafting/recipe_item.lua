@@ -436,7 +436,7 @@ local function get_w_item_desc(item_or)
     local desc
     for _, item in pairs(item_or) do
         local i_desc = esc(get_item_desc(item)) ..
-                       " (" .. ItemStack(item):get_count() .. ")"
+                       " (≤" .. ItemStack(item):get_count() .. ")"
         if not desc then
             desc = i_desc
         else
