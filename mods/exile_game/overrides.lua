@@ -40,11 +40,9 @@ end
 -- fool-proof approach to avoid circular dependency with crafting
 local craft_station_on_rightclick = nil
 function EXILE.set_craft_station_on_rightclick(func)
-    craft_station_on_rightclick = function (pos, tool_node, clicker,
-                                            empty_stack, pointed_thing,
-                                            no_default_tool)
-        func(pos, tool_node, clicker, empty_stack, pointed_thing,
-             no_default_tool)
+    craft_station_on_rightclick = function (pos, station_node, clicker,
+                                            empty_stack, pointed_thing)
+        func(pos, station_node, clicker, empty_stack, pointed_thing)
     end
 end
 
@@ -61,39 +59,16 @@ local hand_on_place = function(clicker, pointed_thing)
         return false
     end
 
-    -- position invalid?
     local under = pointed_thing.under
-    if not vector.check(under) then return false end
-
-    -- ground not appropriate?
-    local node = core.get_node(under)
-    if not node.name
-        or (core.get_item_group(node.name, "craft_ground") == 0)
-        or (core.get_item_group(node.name, "stair") > 0)
-        or (core.get_item_group(node.name, "natural_slope") > 0) then
-
-        return false
-    end
-    -- not slabs with inappropriate orientation?
-    if (core.get_item_group(node.name, "slab") > 0)
-        and (node.param2 > 3) and (node.param2 < 20) then
-
-        return false
-    end
-
-    -- no space to sit on top/in front of pointed face?
-    local above = pointed_thing.above
-    if not vector.check(above) or not EXILE.pos_group(above, "air") then
-        return false
-    end
-
     -- not pointed onto top of a node?
-    if vector.direction(above, under).y ~= -1 then return false end
+    if vector.direction(pointed_thing.above, under).y ~= -1 then
+         return false
+    end
 
-    -- ground supports crafting? -> open station with nil as tool name
+    -- ground supports crafting?
+    ---> open station with "crafting:flat_surface" as station name
     if not craft_station_on_rightclick then return false end
-    local tool_node = {}
-    craft_station_on_rightclick(under, tool_node, clicker,
+    craft_station_on_rightclick(under, nil, clicker,
                                 ItemStack(), pointed_thing)
     return true
 end
@@ -273,17 +248,15 @@ function core.item_place(itemstack, placer, pointed_thing, param2)
 
         local mp = multi_placing[placer:get_player_name()]
         if not mp or mp:has_ended() then
+            -- hand_on_place opens crafting when the player pointed on top of a flat empty crafting ground node.
+            -- returns: false if conditions are not met or true otherwise
             if hand_on_place(placer, pointed_thing) then
                 return itemstack, nil
             end
 
-            -- open `freehand crafting station`; suppress default hand tool,
-            -- if position is valid
-            local under = pointed_thing.under
-            if not vector.check(under) then return itemstack, nil end
-            local tool_node = {name = "tech:bare_hands"}
-            craft_station_on_rightclick(under, tool_node, placer, ItemStack(),
-                                        pointed_thing, true)
+            -- open `freehand crafting station`;
+            craft_station_on_rightclick(nil, nil, placer, ItemStack(),
+                                        pointed_thing)
         end
     end
 

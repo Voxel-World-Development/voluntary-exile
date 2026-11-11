@@ -51,10 +51,8 @@ do
             end
 
             -- open `freehand crafting station`,
-            -- suppress default hand tool
-            local tool_node = {name = "tech:bare_hands"}
-            crafting.crafting_item_on_rightclick(nil, tool_node, user,
-                                              ItemStack(), pointed_thing, true)
+            crafting.crafting_item_on_rightclick(nil, nil, user,
+                                                          ItemStack(), pointed_thing)
         end,
     })
 end

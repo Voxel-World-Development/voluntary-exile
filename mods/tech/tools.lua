@@ -24,16 +24,26 @@ local base_punch_int = EXILE.hand_punch_int
 
 -----------------------------------
 
+-- Tool use (to craft)
+
+-- TODO do an external function using itemstack to get the station
+-- TODO could be done with right click, then rightclick + sneak to place tool
+local function craft_with (itemstack, player, pointed_thing)
+    -- if we point to a craft ground, open placed_tool formspec
+    if not (pointed_thing and pointed_thing.under) then return end
+    local pos = pointed_thing.under
+    if crafting.is_ground_station(pointed_thing) then
+        -- NOTE: right now, I just open old formspec
+        -- Idea is to adapt it later
+        local name = itemstack:get_name() -- TODO
+        crafting.open_station_formspec(player, name.."_placed", pos)
+    end
+end
+
 --Tool placing
 
 --Places a tool
 local function place_tool(itemstack, placer, pointed_thing)
-    -- check if the pointed item has on_rightclick ... (will run it automatically)
-    local to_return = EXILE.on_rightclick(itemstack, placer, pointed_thing)
-    if to_return ~= false then
-        -- if not false then return the result (rightclick ran successfully)
-        return to_return
-    end
     local idef = itemstack:get_definition()
     local placed_name = idef._tool_placed or itemstack:get_name().."_placed" -- get placed name
     local place_item = ItemStack(placed_name)
@@ -78,6 +88,21 @@ local function place_tool(itemstack, placer, pointed_thing)
     core.log("action", pname.." placed "..placed_name.." at "..
              ppos.x.."/"..ppos.y.."/"..ppos.z)
     return itemstack
+end
+
+local function on_place_tool(itemstack, placer, pointed_thing)
+    if placer:get_player_control().sneak then
+        return place_tool(itemstack, placer, pointed_thing)
+    else
+        -- check if the pointed item has on_rightclick ... (will run it automatically)
+        local to_return = EXILE.on_rightclick(itemstack, placer, pointed_thing)
+        if to_return ~= false then
+            -- if not false then return the result (rightclick ran successfully)
+            return to_return
+        end
+        -- following will be run onlin if pointed_thing had no on_rightclick
+        return craft_with(itemstack, placer, pointed_thing)
+    end
 end
 
 local function on_dig_tool(pos, node, digger)
@@ -275,9 +300,7 @@ core.register_tool("tech:stone_chopper",
             EXILE.swap_tool(player, wielded_item, "tech:stone_etcher")
             return false
         end,
-        on_place = function(itemstack, placer, pointed_thing)
-            return place_tool(itemstack, placer, pointed_thing)
-        end,
+        on_place = on_place_tool,
         }
     )
 
@@ -415,9 +438,7 @@ core.register_tool("tech:digging_stick",
         _use_tip = S("Till soil slowly"),
         _on_use_item = till_soil,
         _place_tip = S("Place tool for farming crafts"),
-        on_place = function(itemstack, placer, pointed_thing)
-            return place_tool(itemstack, placer, pointed_thing)
-        end,
+        on_place = on_place_tool,
         }
     )
 
@@ -535,10 +556,9 @@ local function register_adze(suffix, def)
             sound = {breaks = "tech_tool_breaks"},
             _dig_tip = S("Cut softwood logs"),
             _place_tip = S("Place tool for woodworking crafts"),
-            on_place = function(itemstack, placer, pointed_thing)
-                return place_tool(itemstack, placer, pointed_thing)
-            end,
+            on_place = on_place_tool,
     })
+
     -- register placed
     core.register_node(
         name.."_placed", {
@@ -670,9 +690,7 @@ local function register_hammer(suffix, desc)
         " or Place on solid surface for hammering crafts"),
         --]]
         _place_tip = S("Place tool for hammering crafts"),
-        on_place = function(itemstack, placer, pointed_thing)
-            return place_tool(itemstack, placer, pointed_thing)
-        end,
+        on_place = on_place_tool,
         groups = {club = 1, craftedby = 1},
         sound = {breaks = "tech_tool_breaks"},
     })
@@ -826,9 +844,7 @@ core.register_tool("tech:axe_iron",
         _place_tip = S("Place tool for woodworking crafts"),
         groups = {axe = 1, craftedby = 1},
         sound = {breaks = "tech_tool_breaks"},
-        on_place = function(itemstack, placer, pointed_thing)
-            return place_tool(itemstack, placer, pointed_thing)
-        end,
+        on_place = on_place_tool,
         }
     )
 
@@ -907,9 +923,7 @@ core.register_tool("tech:shovel_iron",
         _on_use_item = till_soil,
         _use_tip = S("Till soil"),
         _place_tip = S("Place tool for farming crafts"),
-        on_place = function(itemstack, placer, pointed_thing)
-            return place_tool(itemstack, placer, pointed_thing)
-        end,
+        on_place = on_place_tool,
         }
     )
 
@@ -1020,9 +1034,7 @@ core.register_tool("tech:pickaxe_iron",
         _place_tip = S("Place tool for hammering crafts"),
         groups = {pickaxe = 1, craftedby = 1},
         sound = {breaks = "tech_tool_breaks"},
-        on_place = function(itemstack, placer, pointed_thing)
-            return place_tool(itemstack, placer, pointed_thing)
-        end,
+        on_place = on_place_tool,
         }
     )
 
@@ -1100,9 +1112,7 @@ core.register_tool("tech:hoe_iron",
         _use_tip = S("Till soil quickly"),
         _on_use_item = till_soil,
         _place_tip = S("Place tool for farming crafts"),
-        on_place = function(itemstack, placer, pointed_thing)
-            return place_tool(itemstack, placer, pointed_thing)
-        end,
+        on_place = on_place_tool,
         }
     )
 

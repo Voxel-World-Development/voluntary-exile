@@ -321,14 +321,13 @@ local function set_cache_input_options(cache, option_name, player_meta)
 end
 
 -- save station's info in cache and update tool list/reset tabs if needed;
--- `no_default` is to suppress adding the default tool to the tool list
-local function cache_set_station(cache, station, no_default)
+local function cache_set_station(cache, station)
     -- add station's info to cache
     cache.station = station
     -- set tools and craft tabs (in tools_and_types.lua)
     local station_name = station and station.name
     -- generates corresponding tools list
-    cache.tool_list = crafting.generate_tools_list(station_name, no_default)
+    cache.tool_list = crafting.generate_tools_list(station_name)
     -- set tool panel and crafting tabs
     cache:set_tool(station_name) -- recipes panel will be reset here
 end
@@ -418,13 +417,12 @@ local get_FS_cache = crafting.get_FS_cache
     `title`: string to be displayed above the formspec
     }
     * `cache` is optional, will be get from player if missing
-    * `no_default` is to suppress adding the default tool to the tool list
 --]]
-function crafting.set_station(player, station, cache, no_default)
+function crafting.set_station(player, station, cache)
     -- get cache if not given
     cache = cache or get_FS_cache(player, true, station)
     -- updates station info if we changed station
-    cache_set_station(cache, station, no_default)
+    cache_set_station(cache, station)
     return cache
 end
 

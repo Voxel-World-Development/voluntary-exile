@@ -1,4 +1,7 @@
 local S = core.get_translator("crafting")
+local FS = function(...)
+    return core.formspec_escape(S(...))
+end
 local tofstring = function(t) return table.concat(t,"") end
 
 -- Crafting formspec on tool station -------------------------------------------
@@ -9,13 +12,15 @@ local tofstring = function(t) return table.concat(t,"") end
 -- `title`: string to be displayed above the formspec
 -- pos is needed to get the meta for the creator (craftedby meta)
 local function get_station_info(station_name, pos)
-    -- if no station's name, use default flat block title
+    -- if no station's name, use default "no station" title
     -- #TODO could be improve later
-    local desc = nil
     if station_name == nil then
-        desc = core.formspec_escape(S("Flat, clear Surface"))
-        return {title = S("You are using: @1", desc)}
+        return {title = S("You are doing the best you can without any spot to settle on")}
+    elseif
+        station_name == "crafting:flat_surface" then
+        return {name = station_name, title = FS("You are using a flat, clear surface")}
     end
+
     -- get placed_tool's description and creator
     -- we get item's description because we want "lili's hammer"
     -- not "lili's placed hammer"
@@ -25,8 +30,9 @@ local function get_station_info(station_name, pos)
 
     -- generate a tab title with placed_tool's info
     local creator = nil
+    local desc = nil
     -- if station is registered and has a groups field
-    if idef then
+    if pos and idef then
         desc = ItemStack(idef.name):get_short_description()
         -- if no pos, no craftedby meta
         if pos and idef.groups then
@@ -144,36 +150,51 @@ core.register_on_player_receive_fields(function(player, formname, fields)
         end
 end)
 
--- Display crafting FS on right click on a tool node `item`,
--- or with item ==`{}` for crafting by hands only on a solid flat surface aka
--- tech:hand, which is also the default
--- or everywhere else, freehand with item == {name = 'tech:bare_hands'}.
--- By default the default tool tech:hand is added automatically. Use
--- `no_default_tool` = true to suppress it.
-function crafting.crafting_item_on_rightclick(pos, item, clicker,
-                                              itemstack, pointed_thing,
-                                              no_default_tool)
-    if type(item) ~= "table" then
-        core.log("crafting.crafting_item_on_rightclick: invalid node provided")
-        return
+-- reopen station crafting formspec when we quit player_settings formspec
+-- If it was open from there and formspec is not already closed
+-- (we currently don't close it - except for sfnv - on player_setting opening)
+core.register_on_player_receive_fields(function(player, formname, fields)
+    if formname ~= "player_settings" then
+        return false -- Not our form.
     end
-    -- did a player click?
-    if not core.is_player(clicker) then return end
+    if fields.quit then
+        local cache = crafting.get_FS_cache(player)
+        if cache then
+            local crafting_fs = cache.open
+            -- if formspec is open and not sfinv
+            if crafting_fs == "exile:crafting" then
+                -- reshow formspec on closing
+                show_station_formspec(player, cache)
+            end
+        end
+    end
+end)
 
-    -- station must be nil or refer to an item with crafting properties defined
-    local station_name = item.name
-    if station_name ~= nil then
-         local def = core.registered_items[station_name]
-         if not def or not def.exile_crafting then
-             error("invalid crafting tool: " .. station_name)
-         end
-    end
+-- optional pos used to display "crafted_by" of station at pos if any
+-- TODO: name to be improve, or reunit with open_formspec
+function crafting.open_station_formspec(player, station_name, pos)
+    -- TODO: useful ? how to secure formspec ?
+    if not core.is_player(player) then return end
     -- updates station's name and title (table)
     local station = get_station_info(station_name, pos)
     -- set station
-    local cache = crafting.set_station(clicker, station, nil, no_default_tool)
+    local cache = crafting.set_station(player, station)
     -- generates and shows station's formspec
-    show_station_formspec(clicker, cache)
+    show_station_formspec(player, cache)
+end
+
+-- Display crafting FS on right click on a station node.
+-- if node is {}, we use crafting.default_tool (bare hands)
+function crafting.crafting_item_on_rightclick(pos, _node, clicker,
+                                              itemstack, pointed_thing)
+
+    -- did a player click?
+    if not core.is_player(clicker) then return end
+
+    local station_name = crafting.get_station(pointed_thing)
+
+    -- generates and shows station's formspec
+    crafting.open_station_formspec(clicker, station_name, pos)
 
     return itemstack
 end
