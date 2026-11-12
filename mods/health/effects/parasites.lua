@@ -8,7 +8,8 @@ local function iparasites_on_add(state, stname, _previous_severity)
     HEALTH.set_effect_stack(state.playername, stname, stats)
 end
 local function iparasites_on_timer(state, stname)
-    if state:get_severity(stname) < 1 then state:clear(stname) end
+    if not state:is(stname) then return end -- Cleared elsewhere
+    if state:get_severity(stname) < 1 then state:clear(stname) return end
     if random() < 0.05 then -- chance to reveal it, avg 1 day to spot symptoms
         state.list[stname].label = S("Intestinal Parasites")
         state:warn(stname, true)
