@@ -74,7 +74,8 @@ local function wet_soil(player, pos, suffix)
     else
         -- replace with watered version
         -- keeping the node orientation
-        core.set_node(pos, {name = wet_node_name, param2 = node.param2})
+        node.name = wet_node_name
+        core.swap_node(pos, node) -- retain meta for root count
         return true
     end
 
