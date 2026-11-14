@@ -1,7 +1,7 @@
 local c_alpha = EXILE.compat_alpha
 
 local S = ropes.S
-local SC = ropes.SC
+local SC = EXILE.SC
 
 local function rope_box_tiles(count, tint)
     return {

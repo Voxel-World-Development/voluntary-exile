@@ -4,7 +4,8 @@
 tech = {}
 
 -- Internationalization
-tech.S = core.get_translator("tech")
+tech.S, tech.PS = core.get_translator("tech")
+
 tech.FS = function(...)
     return core.formspec_escape(tech.S(...))
 end
