@@ -44,8 +44,14 @@ local function get_after_destruct(name, renewable)
         end
         if core.get_item_group(node.name, "dry_sediment") > 0 then
             local rt = nodes_nature.replacement_types
-            local wet = tgcr.find_replacement(node.name, rt.REPLACEMENT_WET)
-            if node.name ~= wet then
+            local wet
+
+            if name == "salt_water" then
+                wet = tgcr.find_replacement(node.name, rt.REPLACEMENT_SALTY)
+            else
+                wet = name tgcr.find_replacement(node.name, rt.REPLACEMENT_WET)
+            end
+            if wet and node.name ~= wet then
                 node.name = wet
                 EXILE.switch_node(pos, node)
                 return
