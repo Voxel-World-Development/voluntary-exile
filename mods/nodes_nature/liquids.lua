@@ -49,7 +49,7 @@ local function get_after_destruct(name, renewable)
             if name == "salt_water" then
                 wet = tgcr.find_replacement(node.name, rt.REPLACEMENT_SALTY)
             else
-                wet = name tgcr.find_replacement(node.name, rt.REPLACEMENT_WET)
+                wet = tgcr.find_replacement(node.name, rt.REPLACEMENT_WET)
             end
             if wet and node.name ~= wet then
                 node.name = wet
