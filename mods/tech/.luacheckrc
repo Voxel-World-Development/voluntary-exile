@@ -28,6 +28,6 @@ return {
 
 
     globals = {
-        "tech", "lightsource", "lightsource_description"
+        "tech", "lightsource", "lightsource_description", "lever"
     }
 }
