@@ -36,6 +36,9 @@ local function craft_with (itemstack, player, pointed_thing)
         -- NOTE: right now, I just open old formspec
         -- Idea is to adapt it later
         local name = itemstack:get_name() -- TODO
+        if name == "tech:stone_chopper" then
+            name = "tech:stone_knife"
+        end
         crafting.open_station_formspec(player, name.."_placed", pos)
     end
 end
