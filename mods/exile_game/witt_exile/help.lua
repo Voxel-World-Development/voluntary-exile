@@ -148,6 +148,9 @@ function what_is_this_uwu.get_node_tiles(node_name)
     end
 
     local tiles = node.tiles or {}
+    if type(tiles) == "string" then -- handle the string variant of tiles def
+        tiles = { tiles }
+    end
 
     if node.inventory_image:sub(1, 14) == "[inventorycube" then
         return node.inventory_image .. "^[resize:146x146", "node", node
