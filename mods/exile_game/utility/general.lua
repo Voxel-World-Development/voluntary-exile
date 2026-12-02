@@ -197,26 +197,27 @@ end
 
 -- calculate for a range between two numbers
 -- accepts decimals unlike math.random
--- can have `min` be a table - expects number values however
+-- can have `min` be a table - otherwise expects numbers
+-- order of min and max functionally does not matter unless you're trying to do debug lol
 local function float_in_range(min, max)
-		-- explode table
-		if type(min) == "table" then
-				max = min[2] or min.max
-				min = min[1] or min.min
-		end
-		-- error checking
-		if type(min) ~= "number" then
-				error("EXILE.float_in_range: provided minimum number is NOT a number, got type '"
-					..type(min).."'")
-		end
-		if type(max) ~= "number" then
-				error("EXILE.float_in_range: provided maximum number is NOT a number, got type '"
-					..type(max).."'")
-		end
-		-- due to BEDMAS/PEMDAS/BODMAS;
-		-- the random will multiply the difference before
-		-- its added to the minimum
-		return min + math.random() * (max - min)
+    -- explode table
+    if type(min) == "table" then
+        max = min[2] or min.max
+        min = min[1] or min.min
+    end
+    -- error checking
+    if type(min) ~= "number" then
+        error("EXILE.float_in_range: provided minimum number is NOT a number, got type '"
+          ..type(min).."'")
+    end
+    if type(max) ~= "number" then
+        error("EXILE.float_in_range: provided maximum number is NOT a number, got type '"
+          ..type(max).."'")
+    end
+    -- due to BEDMAS/PEMDAS/BODMAS;
+    -- the random will multiply the difference before
+    -- its added to the minimum
+    return min + math.random() * (max - min)
 end
 
 EXILE.float_in_range = float_in_range
