@@ -134,8 +134,7 @@ local wickdef =  {
     --inventory_image = "tech_wattle.png",
     --wield_image = "tech_wattle.png",
     stack_max = EXILE.stack_max_bulky * 3,
-    groups = {choppy = 3, oddly_breakable_by_hand = 1,
-    },
+    groups = {choppy = 3, oddly_breakable_by_hand = 1},
     sounds = nodes_nature.node_sound_wood_defaults(),
 }
 
@@ -170,6 +169,7 @@ for i = 1, #soiltable do
         local sedname = "nodes_nature:"..soiltable[i]..wtable[j]
         wdef2.groups = table.copy(core.registered_nodes[sedname].groups)
         wdef2.groups["falling_node"] = nil
+        wdef2.groups.lined = 1
 
         wdef2.description = wwdesc[j]
 

@@ -290,6 +290,9 @@ local function set_roots(pos, meta, pdef, nr)
     if not groups then return end -- can't even check groups!
     -- salty wet sediment or not a sediment at all
     if groups.wet_sediment == 2 or not groups.sediment then return end
+    -- lined soil: lets forbid it for now
+    -- TODO: Mantar will bring a better fix what to do will be decided
+    if groups.lined == 1 then return end
     -- not a rooted soil (let's root it!)
     if not groups.roots then
         -- a sloped sediment
