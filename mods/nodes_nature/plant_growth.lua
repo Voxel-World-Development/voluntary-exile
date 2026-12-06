@@ -286,13 +286,14 @@ end
 -- pos and meta should be the soil pos and meta
 local function set_roots(pos, meta, pdef, nr)
     local sdef = EXILE.get_nodedef(pos) -- soil def
-    if not (sdef and sdef.groups) then return end -- can't even check groups!
+    local groups = sdef and sdef.groups or nil
+    if not groups then return end -- can't even check groups!
     -- salty wet sediment or not a sediment at all
-    if sdef.groups.wet_sediment == 2 or not sdef.groups.sediment then return end
+    if groups.wet_sediment == 2 or not groups.sediment then return end
     -- not a rooted soil (let's root it!)
-    if not sdef.groups.roots then
+    if not groups.roots then
         -- a sloped sediment
-        if sdef.groups.natural_slope then
+        if groups.natural_slope then
             core.set_node(pos, {name = sdef.drop.."_roots"})
         else
             core.set_node(pos, {name = sdef.name.."_roots"})
