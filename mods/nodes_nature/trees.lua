@@ -646,7 +646,7 @@ function trees.register_tree(name,def)
     -- tree log (when a tree trunk is cut)
     local log_def = def.log_def or {}
     log_def.name = name.."_log"
-    log_def.description = log_def.description or S("@1 Log",def.description)
+    log_def.description = log_def.description or S("@1 log",def.description)
     log_def.groups = log_def.groups or {}
     log_def.groups.log = 1
     log_def.groups.choppy = log_def.groups.choppy or def.groups.choppy
@@ -732,8 +732,10 @@ function trees.register_tree(name,def)
          flammable = log_def.groups.flammable - 2,
          woodslab = 1, craft_ground = 1},
         log_def.tiles,
-        S("@1 Log Stair", def.description),
-        S("@1 Log Slab", def.description),
+        {   stair = S("@1 log stair", def.description),
+            inner_stair = S("Inner @1 log stair", def.description),
+            outer_stair = S("Outer @1 log stair", def.description),
+            slab = S("@1 log slab", def.description)},
         log_def.stack_max * 2, -- twice log_def stackmax
         log_def.sounds
     })

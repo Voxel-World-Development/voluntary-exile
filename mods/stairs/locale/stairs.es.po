@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-12 00:25+0200\n"
+"POT-Creation-Date: 2026-10-28 23:44+0100\n"
 "PO-Revision-Date: 2026-09-20 16:06+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,10 +13,22 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.2.2\n"
 
+#. TR: name for stair nodes (fallback)
 #: init.lua
-msgid "Inner @1"
-msgstr "@1 Interno"
+msgid "Stair"
+msgstr ""
 
+#. TR: name for slab nodes (fallback)
 #: init.lua
-msgid "Outer @1"
-msgstr "@1 Externo"
+msgid "Slab"
+msgstr ""
+
+#. TR: name for inner stair nodes (fallback)
+#: init.lua
+msgid "Inner stair"
+msgstr ""
+
+#. TR: name for outer stair nodes (fallback)
+#: init.lua
+msgid "Outer stair"
+msgstr ""

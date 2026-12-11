@@ -437,7 +437,7 @@ crafting.register_recipe({
 --step one bricks, it's same deal as pottery
 
 core.register_node('tech:loose_brick_unfired', {
-        description = S('Loose Bricks (unfired)'),
+        description = S('Loose bricks (unfired)'),
         tiles = {"tech_roof_tiles_unfired.png"},
         stack_max = EXILE.stack_max_bulky *4,
         drawtype = "nodebox",
@@ -487,7 +487,7 @@ core.register_node('tech:loose_brick_unfired', {
 })
 
 core.register_node('tech:fired_bricks', {
-        description = S('Loose Bricks'),
+        description = S('Loose bricks'),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_bulky *4,
         drawtype = "nodebox",
@@ -535,8 +535,10 @@ stairs.register_stair_and_slab({"fired_bricks",
     "brick_makers_bench_mixing",
     {cracky = 2, craft_ground = 1},
     {"tech_roof_tiles.png"},
-    S("Loose Brick Stair"),
-    S("Loose Brick Slab"),
+    {   stair = S("Loose brick stair"),
+        inner_stair = S("Inner loose brick stair"),
+        outer_stair = S("Outer loose brick stair"),
+        slab = S("Loose brick slab")},
     EXILE.stack_max_medium,
     nodes_nature.node_sound_stone_defaults(),
     nil,
@@ -546,7 +548,7 @@ stairs.register_stair_and_slab({"fired_bricks",
 --------------------------------------
 
 core.register_node("tech:fired_bricks_mortar", {
-                           description = S("Brick and Mortar"),
+                           description = S("Brick and mortar"),
                            tiles = {"tech_bricks_and_mortar.png"},
                            stack_max = EXILE.stack_max_bulky * 4,
                            paramtype2 = "facedir",
@@ -563,8 +565,10 @@ stairs.register_stair_and_slab({"fired_bricks_mortar",
     "brick_makers_bench_mixing",
     {cracky = 2, craft_ground = 1},
     {"tech_bricks_and_mortar.png"},
-    S("Brick and Mortar Stair"),
-    S("Brick and Mortar Slab"),
+    {   stair = S("Brick and mortar stair"),
+        inner_stair = S("Inner brick and mortar stair"),
+        outer_stair = S("Outer brick and mortar stair"),
+        slab = S("Brick and mortar slab")},
     EXILE.stack_max_medium,
     nodes_nature.node_sound_stone_defaults(),
     nil,
@@ -889,7 +893,7 @@ crafting.register_recipe({
 -- solid block of tiles, fired, matches the roof tiles, can make tiled stairs
 
 core.register_node("tech:tile_block_unfired", {
-        description = S("Tile Block (unfired)"),
+        description = S("Tile block (unfired)"),
         tiles = {"tech_roof_tiles_unfired.png"},
         stack_max = EXILE.stack_max_medium/2,
         drawtype = "normal",
@@ -922,7 +926,7 @@ local loose_tile_after_place_node = function(pos, placer, _itemstack, _pt)
 end
 
 core.register_node("tech:tile_block_loose", {
-        description = S("Tile Block (Loose)"),
+        description = S("Tile block (loose)"),
         tiles = {loose_tile_texture},
         stack_max = EXILE.stack_max_medium/2,
         drawtype = "normal",
@@ -938,7 +942,7 @@ core.register_node("tech:tile_block_loose", {
 })
 
 core.register_node("tech:tile_block", {
-        description = S("Tile Block"),
+        description = S("Tile block"),
         tiles = {"tech_roof_tiles.png"},
         stack_max = EXILE.stack_max_medium/2,
         drawtype = "normal",
@@ -969,8 +973,10 @@ stairs.register_stair_and_slab({
     "brick_makers_bench_mixing",
     {cracky = 3, oddly_breakable_by_hand = 3, craft_ground = 1},
     {loose_tile_texture},
-    S("Tile Stair (Loose)"),
-    S("Tile Slab (Loose)"),
+    {   stair = S("Tile stair (loose)"),
+        inner_stair = S("Inner tile stair (loose)"),
+        outer_stair = S("Outer tile stair (loose)"),
+        slab = S("Tile slab (loose)")},
     EXILE.stack_max_medium,
     nodes_nature.node_sound_stone_defaults()
 })
@@ -1005,8 +1011,10 @@ stairs.register_stair_and_slab({
     "brick_makers_bench_mixing",
     {cracky = 3, craft_ground = 1},
     {"tech_roof_tiles.png"},
-    S("Tile Stair"),
-    S("Tile Slab"),
+    {   stair = S("Tile stair"),
+        inner_stair = S("Inner tile stair"),
+        outer_stair = S("Outer tile stair"),
+        slab = S("Tile slab")},
     EXILE.stack_max_medium,
     nodes_nature.node_sound_stone_defaults(),
     nil,
@@ -1029,8 +1037,9 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
 
     for i in ipairs(list) do
         local name = list[i][1]
-        local desc = list[i][2]
-        local hardness = list[i][3]
+        local hardness = list[i][2]
+        local desc = list[i][3].brick
+        local desc_lc = list[i][3].brick_lc
         local brick = core.registered_nodes["nodes_nature:"..name.."_brick"]
         local block = core.registered_nodes["nodes_nature:"..name.."_block"]
 
@@ -1039,7 +1048,9 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
         --Bricks
         core.register_node(
             "tech:"..name.."_brick_mortar", {
-                description = S("@1 Brick with Mortar", desc),
+                -- TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+                -- ex: "Sandstone brick with mortar", "Basalt brick with mortar"
+                description = SC("tech:brick", "@1 brick with mortar", desc),
                 tiles = {brick.tiles[1].."^tech_mortar_brick.png"},
                 drop = brick.name,
                 paramtype2 = "facedir",
@@ -1051,7 +1062,9 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
         --block
         core.register_node(
             "tech:"..name.."_block_mortar", {
-                description = S("@1 Block with Mortar", desc),
+                -- TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+                -- ex: "Sandstone block with mortar", "Basalt block with mortar"
+                description = SC("tech:brick", "@1 block with mortar", desc),
                 tiles = {block.tiles[1].."^tech_mortar_block.png"},
                 paramtype2 = "facedir",
                 drop = block.name,
@@ -1070,8 +1083,19 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
             brick_mortar_recycle_type,
             {cracky = hardness, craft_ground = 1},
             {brick.tiles[1].."^tech_mortar_brick.png"},
-            S("@1 Brick with Mortar Stair", desc),
-            S("@1 Brick with Mortar Slab", desc),
+            {
+                -- TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+                -- ex: "Sandstone brick with mortar stair", "Basalt brick with mortar stair"
+                stair = SC("tech:brick", "@1 brick with mortar stair", desc),
+                -- TR: "@1": a material, i.e. one of "claystone", ..., "sandstone", "coquina", ..., "jade"
+                -- ex: "Inner sandstone brick with mortar stair", "Inner basalt brick with mortar stair"
+                inner_stair = SC("tech:brick_lc", "Inner @1 brick with mortar stair", desc_lc),
+                -- TR: "@1": a material, i.e. one of "claystone", ..., "sandstone", "coquina", ..., "jade"
+                -- ex: "Outer sandstone brick with mortar stair", "Outer basalt brick with mortar stair"
+                outer_stair = SC("tech:brick_lc", "Outer @1 brick with mortar stair", desc_lc),
+                -- TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+                -- ex: "Sandstone brick with mortar slab", "Basalt brick with mortar slab"
+                slab = SC("tech:brick", "@1 brick with mortar slab", desc)},
             EXILE.stack_max_bulky * 6,
             nodes_nature.node_sound_stone_defaults()
         })
@@ -1088,8 +1112,19 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
                 block_mortar_recycle_type,
                 {cracky = hardness, craft_ground = 1},
                 {block.tiles[1].."^tech_mortar_block.png"},
-                S("@1 Block with Mortar Stair", desc),
-                S("@1 Block with Mortar Slab", desc),
+                {
+                    -- TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+                    -- ex: "Sandstone block with mortar stair", "Basalt block with mortar stair"
+                    stair = SC("tech:brick", "@1 block with mortar stair", desc),
+                    -- TR: "@1": a material, i.e. one of "claystone", ..., "sandstone", "coquina", ..., "jade"
+                    -- ex: "Inner sandstone block with mortar stair", "Inner basalt block with mortar stair"
+                    inner_stair = SC("tech:brick_lc", "Inner @1 block with mortar stair", desc_lc),
+                    -- TR: "@1": a material, i.e. one of "claystone", ..., "sandstone", "coquina", ..., "jade"
+                    -- ex: "Outer sandstone block with mortar stair", "Outer basalt block with mortar stair"
+                    outer_stair = SC("tech:brick_lc", "Outer @1 block with mortar stair", desc_lc),
+                    -- TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+                    -- ex: "Sandstone block with mortar slab", "Basalt block with mortar slab"
+                    slab = SC("tech:brick", "@1 block with mortar slab", desc)},
                 EXILE.stack_max_bulky * 4,
                 nodes_nature.node_sound_stone_defaults()
             })
@@ -1098,35 +1133,134 @@ local function register_mortar_nodes (list, _mortar_type, brick_mortar_type,
 end
 
 
+-- descriptions / translation hints
+
 local sediments = {
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"claystone", SC("tech:brick", "Claystone"), 3},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"siltstone", SC("tech:brick", "Siltstone"), 3},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"sandstone", SC("tech:brick", "Sandstone"), 3},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"conglomerate", SC("tech:brick", "Conglomerate"), 3},
+    {   "claystone", 3,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Claystone brick with mortar", "Claystone block with mortar stair"
+            brick = SC("tech:brick", "Claystone"),
+            -- TR: lowercase version of Claystone, for inner and outer mortared stairs
+            -- ex: "Inner claystone block with mortar stair"
+            brick_lc = SC("tech:brick_lc", "claystone")
+        }
+    },
+    {   "siltstone", 3,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Siltstone block with mortar", "Siltstone brick with mortar slab"
+            brick = SC("tech:brick", "Siltstone"),
+            -- TR: lowercase version of Siltstone, for inner and outer mortared stairs
+            -- ex: "Outer siltstone brick with mortar stair"
+            brick_lc = SC("tech:brick_lc", "siltstone")
+        }
+    },
+    {   "sandstone", 3,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Sandstone brick with mortar", "Sandstone block with mortar slab"
+            brick = SC("tech:brick", "Sandstone"),
+            -- TR: lowercase version of Sandstone, for inner and outer mortared stairs
+            -- ex: "Inner sandstone brick with mortar stair"
+            brick_lc = SC("tech:brick_lc", "sandstone")
+        }
+    },
+    {   "conglomerate", 3,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Conglomerate block with mortar", "Conglomerate brick with mortar stair"
+            brick = SC("tech:brick", "Conglomerate"),
+            -- TR: lowercase version of Conglomerate, for inner and outer mortared stairs
+            -- ex: "Outer conglomerate block with mortar stair"
+            brick_lc = SC("tech:brick_lc", "conglomerate")
+        }
+    },
 }
 
 local stones = {
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"coquina", SC("tech:brick", "Coquina"), 3},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"limestone", SC("tech:brick", "Limestone"), 3},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"ironstone", SC("tech:brick", "Ironstone"), 3},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"granite", SC("tech:brick", "Granite"), 1},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"basalt", SC("tech:brick", "Basalt"), 2},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"scoria", SC("tech:brick", "Scoria"), 3},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"gneiss", SC("tech:brick", "Gneiss"), 1},
-    -- TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
-    {"jade", SC("tech:brick", "Jade"), 1},
+    {   "coquina", 3,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Coquina brick with mortar", "Coquina block with mortar stair"
+            brick = SC("tech:brick", "Coquina"),
+            -- TR: lowercase version of Coquina, for inner and outer mortared stairs
+            -- ex: "Inner coquina block with mortar stair"
+            brick_lc = SC("tech:brick_lc", "coquina")
+        }
+    },
+    {   "limestone", 3,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Limestone block with mortar", "Limestone brick with mortar slab"
+            brick = SC("tech:brick", "Limestone"),
+            -- TR: lowercase version of Limestone, for inner and outer mortared stairs
+            -- ex: "Outer limestone brick with mortar stair"
+            brick_lc = SC("tech:brick_lc", "limestone")
+        }
+    },
+    {   "ironstone", 3,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Ironstone brick with mortar", "Ironstone block with mortar slab"
+            brick = SC("tech:brick", "Ironstone"),
+            -- TR: lowercase version of Ironstone, for inner and outer mortared stairs
+            -- ex: "Inner ironstone brick with mortar stair"
+            brick_lc = SC("tech:brick_lc", "ironstone")
+        }
+    },
+    {   "granite", 1,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Granite block with mortar", "Granite brick with mortar stair"
+            brick = SC("tech:brick", "Granite"),
+            -- TR: lowercase version of Granite, for inner and outer mortared stairs
+            -- ex: "Outer granite block with mortar stair"
+            brick_lc = SC("tech:brick_lc", "granite")
+        }
+    },
+    {   "basalt", 2,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Basalt brick with mortar", "Basalt block with mortar stair"
+            brick = SC("tech:brick", "Basalt"),
+            -- TR: lowercase version of Basalt, for inner and outer mortared stairs
+            -- ex: "Inner basalt block with mortar stair"
+            brick_lc = SC("tech:brick_lc", "basalt")
+        }
+    },
+    {   "scoria", 3,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Scoria block with mortar", "Scoria brick with mortar slab"
+            brick = SC("tech:brick", "Scoria"),
+            -- TR: lowercase version of Scoria, for inner and outer mortared stairs
+            -- ex: "Outer scoria brick with mortar stair"
+            brick_lc = SC("tech:brick_lc", "scoria")
+        }
+    },
+    {   "gneiss", 1,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Gneiss brick with mortar", "Gneiss block with mortar slab"
+            brick = SC("tech:brick", "Gneiss"),
+            -- TR: lowercase version of Gneiss, for inner and outer mortared stairs
+            -- ex: "Inner gneiss brick with mortar stair"
+            brick_lc = SC("tech:brick_lc", "gneiss")
+        }
+    },
+    {   "jade", 1,
+        {
+            -- TR: for mortared bricks and blocks, except for inner/outer stairs
+            -- ex: "Jade block with mortar", "Jade brick with mortar stair"
+            brick = SC("tech:brick", "Jade"),
+            -- TR: lowercase version of Jade, for inner and outer mortared stairs
+            -- ex: "Outer jade block with mortar stair"
+            brick_lc = SC("tech:brick_lc", "jade")
+        }
+    },
 }
+
 local bmb = 'brick_makers_bench'
 local bmb_blocks = 'brick_makers_bench_blocks'
 local bmb_bricks = 'brick_makers_bench_bricks'

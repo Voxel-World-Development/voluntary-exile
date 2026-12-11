@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 13:49+0200\n"
+"POT-Creation-Date: 2026-10-24 21:46+0200\n"
 "PO-Revision-Date: 2026-09-19 14:00+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,77 +13,88 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.2.2\n"
 
-#: compost.lua sediment_api.lua
-msgid "@1 Slab"
-msgstr "Losa de @1"
-
-#: compost.lua sediment_api.lua
-msgid "@1 Stair"
-msgstr "Escalera de @1"
-
-#: compost.lua
-msgid "Compost"
-msgstr "Compost"
-
-#: compost.lua
-msgid "Fertilize and soak soil"
-msgstr "Fertilizar y empapar la tierra"
-
-#: compost.lua
-msgid "Fertilize soil"
-msgstr "Fertilizar la tierra"
-
+#. TR: place tip of undecomposed / undecayed compost (placing starts decomposition)
 #: compost.lua
 msgid "Set to decompose"
 msgstr "Poner a descomponer"
 
+#. TR: "dig" tip for compost; soil can be fertilized with compost
 #: compost.lua
-msgid "Undecomposed Compost"
-msgstr "Compost sin Descomponer"
+msgid "Fertilize soil"
+msgstr "Fertilizar la tierra"
 
+#. TR: compost, ready to use
 #: compost.lua
-msgid "Wet Compost"
+msgid "Compost"
+msgstr "Compost"
+
+#. TR: wet compost, ready to use, contains water
+#: compost.lua
+msgid "Wet compost"
 msgstr "Compost Húmedo"
 
+#. TR: compost, ready to use
 #: compost.lua
-msgid "Wet Undecomposed Compost"
+msgid "Compost slab"
+msgstr "Losa de Compost"
+
+#. TR: wet compost, ready to use, contains water
+#: compost.lua
+msgid "Wet compost slab"
+msgstr "Losa de Compost Húmedo"
+
+#. TR: "dig" tip for wet compost (fertilize and soak soil a the same time)
+#: compost.lua
+msgid "Fertilize and soak soil"
+msgstr "Fertilizar y empapar la tierra"
+
+#. TR: bunch of material for compost
+#: compost.lua
+msgid "Undecomposed compost"
+msgstr "Compost sin Descomponer"
+
+#. TR: wet bunch of material for compost
+#: compost.lua
+msgid "Wet undecomposed compost"
 msgstr "Compost Húmedo sin Descomponer"
 
-#: data_plant.lua
-msgid "Amma"
-msgstr "Amma"
+#. TR: bunch of material for compost
+#: compost.lua
+msgid "Undecomposed compost slab"
+msgstr "Losa de Compost sin Descomponer"
+
+#. TR: wet bunch of material for compost
+#: compost.lua
+msgid "Wet undecomposed compost slab"
+msgstr "Losa de Compost Húmedo sin Descomponer"
 
 #: data_plant.lua
-msgid "Amma Nut"
-msgstr "Nuez de Amma"
+msgid "Riraemu"
+msgstr "Riraemu"
+
+#: data_plant.lua
+msgid "Opaeko"
+msgstr "Opaeko"
 
 #: data_plant.lua
 msgid "Aongao"
 msgstr "Aongao"
 
 #: data_plant.lua
-msgid "Daoja"
-msgstr "Daoja"
+msgid "Nagaeo"
+msgstr "Nagaeo"
 
 #: data_plant.lua
-msgid "Daoja Berry"
-msgstr "Baya de Daoja"
+msgid "Koaeako"
+msgstr "Koaeako"
 
 #: data_plant.lua
 msgid "Imoaru"
 msgstr "Imoaru"
 
 #: data_plant.lua
-msgid "Kagum"
-msgstr "Kagum"
-
-#: data_plant.lua
-msgid "Kagum Pod"
-msgstr "Vaina de Kagum"
-
-#: data_plant.lua
-msgid "Koaeako"
-msgstr "Koaeako"
+msgid "Tangkal"
+msgstr "Tangkal"
 
 #: data_plant.lua
 msgid "Maraka"
@@ -94,20 +105,8 @@ msgid "Maraka Nut"
 msgstr "Nuez de Maraka"
 
 #: data_plant.lua
-msgid "Nagaeo"
-msgstr "Nagaeo"
-
-#: data_plant.lua
-msgid "Opaeko"
-msgstr "Opaeko"
-
-#: data_plant.lua
 msgid "Panasee"
 msgstr "Panasee"
-
-#: data_plant.lua
-msgid "Riraemu"
-msgstr "Riraemu"
 
 #: data_plant.lua
 msgid "Sasaran"
@@ -116,18 +115,6 @@ msgstr "Sasaran"
 #: data_plant.lua
 msgid "Sasaran Cone"
 msgstr "Cono de Sasaran"
-
-#: data_plant.lua
-msgid "Tangkal"
-msgstr "Tangkal"
-
-#: data_plant.lua
-msgid "Tulatula"
-msgstr "Tulatula"
-
-#: data_plant.lua
-msgid "Tulatula Pods"
-msgstr "Vainas de Tulatula"
 
 #: data_plant.lua
 msgid "Warungaree"
@@ -142,108 +129,316 @@ msgid "Yalovy"
 msgstr "Yalovy"
 
 #: data_plant.lua
+msgid "Yalovy Shrub"
+msgstr "Arbusto de Yalovy"
+
+#: data_plant.lua
 msgid "Yalovy Cone"
 msgstr "Cono de Yalovy"
 
 #: data_plant.lua
-msgid "Yalovy Shrub"
-msgstr "Arbusto de Yalovy"
+msgid "Kagum"
+msgstr "Kagum"
 
-#: data_rock.lua sediment_data.lua
-msgid "Barren Grassland Soil"
-msgstr "Tierra de Pradera Estéril"
+#: data_plant.lua
+msgid "Kagum Pod"
+msgstr "Vaina de Kagum"
 
+#: data_plant.lua
+msgid "Amma"
+msgstr "Amma"
+
+#: data_plant.lua
+msgid "Amma Nut"
+msgstr "Nuez de Amma"
+
+#: data_plant.lua
+msgid "Daoja"
+msgstr "Daoja"
+
+#: data_plant.lua
+msgid "Daoja Berry"
+msgstr "Baya de Daoja"
+
+#: data_plant.lua
+msgid "Tulatula"
+msgstr "Tulatula"
+
+#: data_plant.lua
+msgid "Tulatula Pods"
+msgstr "Vainas de Tulatula"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
 #: data_rock.lua
+msgctxt "nn:stone"
+msgid "Sandstone"
+msgstr "Piedra Arenisca"
+
+#. TR: used with products made of sandstone
+#. ex: "Sandstone block", "Sandstone brick slab"
+#: data_rock.lua
+msgctxt "nn:stone_prod"
+msgid "Sandstone"
+msgstr "Piedra Arenisca"
+
+#. TR: English lower case form, used with products made of sandstone
+#. ex: "Inner sandstone brick stair", "Outer sandstone brick stair"
+#: data_rock.lua
+msgctxt "nn:stone_prod_lc"
+msgid "sandstone"
+msgstr "Piedra Arenisca"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:stone"
+msgid "Siltstone"
+msgstr "Piedra Limolita"
+
+#. TR: used with products made of siltstone
+#. ex: "Siltstone block", "Siltstone brick slab"
+#: data_rock.lua
+msgctxt "nn:stone_prod"
+msgid "Siltstone"
+msgstr "Piedra Limolita"
+
+#. TR: English lower case form, used with products made of siltstone
+#. ex: "Inner siltstone brick stair", "Outer siltstone brick stair"
+#: data_rock.lua
+msgctxt "nn:stone_prod_lc"
+msgid "siltstone"
+msgstr "Piedra Limolita"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:stone"
+msgid "Claystone"
+msgstr "Piedra Arcillosa"
+
+#. TR: used with products made of claystone
+#. ex: "Claystone block", "Claystone brick slab"
+#: data_rock.lua
+msgctxt "nn:stone_prod"
+msgid "Claystone"
+msgstr "Piedra Arcillosa"
+
+#. TR: English lower case form, used with products made of claystone
+#. ex: "Inner claystone brick stair", "Outer claystone brick stair"
+#: data_rock.lua
+msgctxt "nn:stone_prod_lc"
+msgid "claystone"
+msgstr "Piedra Arcillosa"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:stone"
+msgid "Conglomerate"
+msgstr "Conglomerado"
+
+#. TR: used with products made of conglomerate
+#. ex: "Conglomerate block", "Conglomerate brick slab"
+#: data_rock.lua
+msgctxt "nn:stone_prod"
+msgid "Conglomerate"
+msgstr "Conglomerado"
+
+#. TR: English lower case form, used with products made of conglomerate
+#. ex: "Inner conglomerate brick stair", "Outer conglomerate brick stair"
+#: data_rock.lua
+msgctxt "nn:stone_prod_lc"
+msgid "conglomerate"
+msgstr "Conglomerado"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
+msgid "Coquina"
+msgstr "Coquina"
+
+#. TR: used with products made of coquina
+#. ex: "Coquina boulder", "Coquina brick slab"
+#: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Coquina"
+msgstr "Coquina"
+
+#. TR: English lower case form, used with products made of coquina
+#. ex: "Inner coquina brick stair", "Outer coquina block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "coquina"
+msgstr "Coquina"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
+msgid "Limestone"
+msgstr "Piedra Caliza"
+
+#. TR: used with products made of limestone
+#. ex: "Limestone boulder", "Limestone brick slab"
+#: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Limestone"
+msgstr "Piedra Caliza"
+
+#. TR: English lower case form, used with products made of limestone
+#. ex: "Inner limestone brick stair", "Outer limestone block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "limestone"
+msgstr "Piedra Caliza"
+
+#. TR: raw, unprocessed form in its natural deposit, that forms around
+#. groundwater level (not iron ore!), displayed with the zoom key
+#: data_rock.lua
+msgctxt "nn:rock"
+msgid "Ironstone"
+msgstr "Piedra Ferruginosa"
+
+#. TR: used with products made of ironstone
+#. ex: "Ironstone boulder", "Ironstone brick slab"
+#: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Ironstone"
+msgstr "Piedra Ferruginosa"
+
+#. TR: English lower case form, used with products made of ironstone
+#. ex: "Inner ironstone brick stair", "Outer ironstone block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "ironstone"
+msgstr "Piedra Ferruginosa"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
+msgid "Granite"
+msgstr "Granito"
+
+#. TR: used with products made of granite
+#. ex: "Granite boulder", "Granite brick slab"
+#: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Granite"
+msgstr "Granito"
+
+#. TR: English lower case form, used with products made of granite
+#. ex: "Inner granite brick stair", "Outer granite block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "granite"
+msgstr "Granito"
+
+#. TR: raw, unprocessed form in its natural deposit, volcanic rock
+#. that often forms hexagonal pillars (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
 msgid "Basalt"
 msgstr "Basalto"
+
+#. TR: used with products made of basalt
+#. ex: "Basalt boulder", "Basalt brick slab"
+#: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Basalt"
+msgstr "Basalto"
+
+#. TR: English lower case form, used with products made of basalt
+#. ex: "Inner basalt brick stair", "Outer basalt block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "basalt"
+msgstr "Basalto"
+
+#. TR: raw, unprocessed form in its natural deposit, porous volcanic
+#. slag with higher density than pumice (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
+msgid "Scoria"
+msgstr "Escoria"
+
+#. TR: used with products made of scoria
+#. ex: "Scoria boulder", "Scoria brick slab"
+#: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Scoria"
+msgstr "Escoria"
+
+#. TR: English lower case form, used with products made of scoria
+#. ex: "Inner scoria brick stair", "Outer scoria block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "scoria"
+msgstr "Escoria"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
+msgid "Gneiss"
+msgstr "Gneis"
+
+#. TR: used with products made of gneiss
+#. ex: "Gneiss boulder", "Gneiss brick slab"
+#: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Gneiss"
+msgstr "Gneis"
+
+#. TR: English lower case form, used with products made of gneiss
+#. ex: "Inner gneiss brick stair", "Outer gneiss block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "gneiss"
+msgstr "Gneis"
+
+#. TR: raw, unprocessed form in its natural deposit
+#. (displayed with the zoom key)
+#: data_rock.lua
+msgctxt "nn:rock"
+msgid "Jade"
+msgstr "Jade"
+
+#. TR: used with products made of jade
+#. ex: "Jade boulder", "Jade brick slab"
+#: data_rock.lua
+msgctxt "nn:rock_prod"
+msgid "Jade"
+msgstr "Jade"
+
+#. TR: English lower case form, used with products made of jade
+#. ex: "Inner jade brick stair", "Outer jade block stair"
+#: data_rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "jade"
+msgstr "Jade"
+
+#: data_rock.lua sediment_data.lua
+msgid "Sand"
+msgstr "Arena"
+
+#: data_rock.lua sediment_data.lua
+msgid "Silt"
+msgstr "Limo"
 
 #: data_rock.lua sediment_data.lua
 msgid "Clay"
 msgstr "Arcilla"
-
-#: data_rock.lua
-msgid "Clay Agricultural Soil"
-msgstr "Tierra Agricola Arcillosa"
-
-#: data_rock.lua
-msgid "Claystone"
-msgstr "Piedra Arcillosa"
-
-#: data_rock.lua sediment_data.lua
-msgid "Coastal Grassland Soil"
-msgstr "Tierra de Pradera Costera"
-
-#: data_rock.lua sediment_data.lua
-msgid "Coastal Shrubland Soil"
-msgstr "Tierra de Matorral Costera"
-
-#: data_rock.lua
-msgid "Conglomerate"
-msgstr "Conglomerado"
-
-#: data_rock.lua
-msgid "Coquina"
-msgstr "Coquina"
-
-#: data_rock.lua sediment_data.lua
-msgid "Dry Woodland Soil"
-msgstr "Tierra de Dehesa Seca"
-
-#: data_rock.lua sediment_data.lua
-msgid "Duneland Soil"
-msgstr "Tierra de Dunas"
-
-#: data_rock.lua sediment_data.lua
-msgid "Forest Soil"
-msgstr "Tierra de Bosque"
-
-#: data_rock.lua
-msgid "Gneiss"
-msgstr "Gneis"
-
-#: data_rock.lua
-msgid "Granite"
-msgstr "Granito"
-
-#: data_rock.lua sediment_data.lua
-msgid "Grassland Soil"
-msgstr "Tierra de Pradera"
 
 #: data_rock.lua sediment_data.lua
 msgid "Gravel"
 msgstr "Grava"
 
 #: data_rock.lua sediment_data.lua
-msgid "Highland Soil"
-msgstr "Tierra de Montaña"
-
-#: data_rock.lua
-msgid "Ironstone"
-msgstr "Piedra Ferruginosa"
-
-#: data_rock.lua
-msgid "Jade"
-msgstr "Jade"
-
-#: data_rock.lua
-msgid "Limestone"
-msgstr "Piedra Caliza"
-
-#: data_rock.lua sediment_data.lua
 msgid "Loam"
 msgstr "Marga"
-
-#: data_rock.lua
-msgid "Loamy Agricultural Soil"
-msgstr "Tierra Agricola Marga"
-
-#: data_rock.lua sediment_data.lua
-msgid "Marshland Soil"
-msgstr "Tierra de Marisma"
-
-#: data_rock.lua sediment_data.lua
-msgid "Open Woodland Soil"
-msgstr "Tierra de Dehesa Abierta"
 
 #: data_rock.lua sediment_data.lua
 msgid "Red Ochre"
@@ -258,44 +453,16 @@ msgid "Rich Woodland Soil"
 msgstr "Tierra de Dehesa Fértil"
 
 #: data_rock.lua sediment_data.lua
-msgid "Sand"
-msgstr "Arena"
-
-#: data_rock.lua
-msgid "Sandstone"
-msgstr "Piedra Arenisca"
-
-#: data_rock.lua
-msgid "Sandy Agricultural Soil"
-msgstr "Tierra Agricola Arenosa"
-
-#: data_rock.lua
-msgid "Scoria"
-msgstr "Escoria"
+msgid "Forest Soil"
+msgstr "Tierra de Bosque"
 
 #: data_rock.lua sediment_data.lua
-msgid "Shrubland Soil"
-msgstr "Tierra de Matorral"
+msgid "Woodland Soil"
+msgstr "Tierra de Dehesa"
 
 #: data_rock.lua sediment_data.lua
-msgid "Silt"
-msgstr "Limo"
-
-#: data_rock.lua
-msgid "Siltstone"
-msgstr "Piedra Limolita"
-
-#: data_rock.lua
-msgid "Silty Agricultural Soil"
-msgstr "Tierra Agricola Limosa"
-
-#: data_rock.lua
-msgid "Stony Agricultural Soil"
-msgstr "Tierra Agricola Rocosa"
-
-#: data_rock.lua sediment_data.lua
-msgid "Swamp Forest Soil"
-msgstr "Tierra de Bosque Empantanado"
+msgid "Open Woodland Soil"
+msgstr "Tierra de Dehesa Abierta"
 
 #: data_rock.lua sediment_data.lua
 msgid "Upland Forest Soil"
@@ -306,20 +473,76 @@ msgid "Upland Woodland Soil"
 msgstr "Tierra de Alta Dehesa"
 
 #: data_rock.lua sediment_data.lua
-msgid "Woodland Soil"
-msgstr "Tierra de Dehesa"
+msgid "Marshland Soil"
+msgstr "Tierra de Marisma"
+
+#: data_rock.lua sediment_data.lua
+msgid "Swamp Forest Soil"
+msgstr "Tierra de Bosque Empantanado"
+
+#: data_rock.lua sediment_data.lua
+msgid "Coastal Shrubland Soil"
+msgstr "Tierra de Matorral Costera"
+
+#: data_rock.lua sediment_data.lua
+msgid "Coastal Grassland Soil"
+msgstr "Tierra de Pradera Costera"
+
+#: data_rock.lua sediment_data.lua
+msgid "Grassland Soil"
+msgstr "Tierra de Pradera"
+
+#: data_rock.lua sediment_data.lua
+msgid "Shrubland Soil"
+msgstr "Tierra de Matorral"
+
+#: data_rock.lua sediment_data.lua
+msgid "Barren Grassland Soil"
+msgstr "Tierra de Pradera Estéril"
+
+#: data_rock.lua sediment_data.lua
+msgid "Duneland Soil"
+msgstr "Tierra de Dunas"
+
+#: data_rock.lua sediment_data.lua
+msgid "Highland Soil"
+msgstr "Tierra de Montaña"
+
+#: data_rock.lua sediment_data.lua
+msgid "Dry Woodland Soil"
+msgstr "Tierra de Dehesa Seca"
+
+#: data_rock.lua
+msgid "Clay Agricultural Soil"
+msgstr "Tierra Agricola Arcillosa"
+
+#: data_rock.lua
+msgid "Silty Agricultural Soil"
+msgstr "Tierra Agricola Limosa"
+
+#: data_rock.lua
+msgid "Sandy Agricultural Soil"
+msgstr "Tierra Agricola Arenosa"
+
+#: data_rock.lua
+msgid "Stony Agricultural Soil"
+msgstr "Tierra Agricola Rocosa"
+
+#: data_rock.lua
+msgid "Loamy Agricultural Soil"
+msgstr "Tierra Agricola Marga"
 
 #: dripping_water.lua
 msgid "Water drop"
 msgstr "Gota de agua"
 
 #: init.lua
-msgid "Blocks"
-msgstr "Bloques"
+msgid "Threshing"
+msgstr "Trilla"
 
 #: init.lua
-msgid "Blocks & Mortar"
-msgstr "Bloques y Mortero"
+msgid "Crafting"
+msgstr "Artesanía"
 
 #: init.lua
 msgid "Bricks"
@@ -330,36 +553,52 @@ msgid "Bricks & Mortar"
 msgstr "Ladrillos y Mortero"
 
 #: init.lua
-msgid "Crafting"
-msgstr "Artesanía"
+msgid "Blocks"
+msgstr "Bloques"
+
+#: init.lua
+msgid "Blocks & Mortar"
+msgstr "Bloques y Mortero"
 
 #: init.lua
 msgid "Mixing"
 msgstr "Mezcla"
-
-#: init.lua
-msgid "Threshing"
-msgstr "Trilla"
 
 #: leaf_mark.lua
 msgid "Leaf Marker"
 msgstr "Marcador de Hojas"
 
 #: life.lua
+msgid "Node is protected"
+msgstr "El nodo está protegido"
+
+#: life.lua
 msgid "Glow Worm"
 msgstr "Luciérnaga"
 
-#: life.lua
-msgid "Node is protected"
-msgstr "El nodo está protegido"
+#: liquids.lua
+msgid "Salt Water"
+msgstr "Agua Salada"
+
+#: liquids.lua
+msgid "Freshwater"
+msgstr "Agua Fresca"
+
+#: liquids.lua
+msgid "@1 Source"
+msgstr "Manantial de @1"
 
 #: liquids.lua
 msgid "@1 Flowing"
 msgstr "Flujo de @1"
 
 #: liquids.lua
-msgid "@1 Source"
-msgstr "Manantial de @1"
+msgid "Salt water is not safe to drink."
+msgstr "El agua salada no es potable."
+
+#: liquids.lua
+msgid "Snow"
+msgstr "Nieve"
 
 #: liquids.lua
 msgid ""
@@ -370,76 +609,32 @@ msgstr ""
 " o come si estás desesperado"
 
 #: liquids.lua
+msgid "Snow Block"
+msgstr "Bloque de Nieve"
+
+#: liquids.lua
 msgid "Eat if you're desperate"
 msgstr "Come si estás desesperado"
-
-#: liquids.lua
-msgid "Flowing Lava"
-msgstr "Flujo de Lava"
-
-#: liquids.lua
-msgid "Freshwater"
-msgstr "Agua Fresca"
 
 #: liquids.lua
 msgid "Ice"
 msgstr "Hielo"
 
 #: liquids.lua
-msgid "Lava Source"
-msgstr "Manantial de Lava"
-
-#: liquids.lua
-msgid "Salt Water"
-msgstr "Agua Salada"
-
-#: liquids.lua
-msgid "Salt water is not safe to drink."
-msgstr "El agua salada no es potable."
-
-#: liquids.lua
 msgid "Sea Ice"
 msgstr "Hielo Marino"
 
 #: liquids.lua
-msgid "Snow"
-msgstr "Nieve"
+msgid "Lava Source"
+msgstr "Manantial de Lava"
 
 #: liquids.lua
-msgid "Snow Block"
-msgstr "Bloque de Nieve"
+msgid "Flowing Lava"
+msgstr "Flujo de Lava"
 
 #: plant_api.lua
-msgid "@1 Dry Fruit"
-msgstr "Fruta Seca de @1"
-
-#: plant_api.lua trees.lua
-msgid "@1 Fruit"
-msgstr "Fruta de @1"
-
-#: plant_api.lua plants_and_mushrooms.lua
-msgid "@1 Root"
-msgstr "Raíz de @1"
-
-#: plant_api.lua
-msgid "@1 Seeds"
-msgstr "Semillas de @1"
-
-#: plant_api.lua
-msgid "@1 Spores"
-msgstr "Esporas de @1"
-
-#: plant_api.lua
-msgid "Dead @1"
-msgstr "@1 Muerto"
-
-#: plant_api.lua
-msgid "Dead Fruiting @1"
-msgstr "@1 Muerto Fructificando"
-
-#: plant_api.lua
-msgid "Dead Fruitless @1"
-msgstr "@1 Muerto sin Frutos"
+msgid "Young @1"
+msgstr "Brote de @1"
 
 #: plant_api.lua
 msgid "Flowering @1"
@@ -450,228 +645,44 @@ msgid "Fruiting @1"
 msgstr "@1 Fructificando"
 
 #: plant_api.lua
+msgid "Dead Fruitless @1"
+msgstr "@1 Muerto sin Frutos"
+
+#: plant_api.lua
+msgid "Dead @1"
+msgstr "@1 Muerto"
+
+#: plant_api.lua
+msgid "Dead Fruiting @1"
+msgstr "@1 Muerto Fructificando"
+
+#: plant_api.lua
+msgid "@1 Dry Fruit"
+msgstr "Fruta Seca de @1"
+
+#: plant_api.lua trees.lua
+msgid "@1 Fruit"
+msgstr "Fruta de @1"
+
+#: plant_api.lua
 msgid "Fruitless @1"
 msgstr "@1 sin Frutos"
 
 #: plant_api.lua
-msgid "Young @1"
-msgstr "Brote de @1"
+msgid "@1 Spores"
+msgstr "Esporas de @1"
 
-#: plants_and_mushrooms.lua
-msgid "Alaf"
-msgstr "Alaf"
+#: plant_api.lua
+msgid "@1 Seeds"
+msgstr "Semillas de @1"
 
-#: plants_and_mushrooms.lua
-msgid "Anperla"
-msgstr "Anperla"
-
-#: plants_and_mushrooms.lua
-msgid "Anperla tuber"
-msgstr "Tubérculo de Anperla"
-
-#: plants_and_mushrooms.lua
-msgid "Badyl"
-msgstr "Badyl"
+#: plant_api.lua plants_and_mushrooms.lua
+msgid "@1 Root"
+msgstr "Raíz de @1"
 
 #: plants_and_mushrooms.lua
 msgid "Barshocha"
 msgstr "Barshocha"
-
-#: plants_and_mushrooms.lua
-msgid "Bronach"
-msgstr "Bronach"
-
-#: plants_and_mushrooms.lua
-msgid "Cana"
-msgstr "Caña"
-
-#: plants_and_mushrooms.lua
-msgid "Cantapo"
-msgstr "Cantapo"
-
-#: plants_and_mushrooms.lua
-msgid "Chalin"
-msgstr "Chalin"
-
-#: plants_and_mushrooms.lua
-msgid "Damo"
-msgstr "Damo"
-
-#: plants_and_mushrooms.lua
-msgid "Drapacho"
-msgstr "Drapacho"
-
-#: plants_and_mushrooms.lua
-msgid "Fretin"
-msgstr "Fretin"
-
-#: plants_and_mushrooms.lua
-msgid "Galanta"
-msgstr "Galanta"
-
-#: plants_and_mushrooms.lua
-msgid "Gemedi"
-msgstr "Gemedi"
-
-#: plants_and_mushrooms.lua
-msgid "Gevaari"
-msgstr "Gevaari"
-
-#: plants_and_mushrooms.lua
-msgid "Gitiri"
-msgstr "Gitiri"
-
-#: plants_and_mushrooms.lua
-msgid "Hakimi"
-msgstr "Hakimi"
-
-#: plants_and_mushrooms.lua
-msgid "Hardy Rhuya"
-msgstr "Rhuya Endurecida"
-
-#: plants_and_mushrooms.lua
-msgid "Jalakin"
-msgstr "Jalakin"
-
-#: plants_and_mushrooms.lua
-msgid "Jarno"
-msgstr "Jarno"
-
-#: plants_and_mushrooms.lua
-msgid "Jepiha"
-msgstr "Jepiha"
-
-#: plants_and_mushrooms.lua
-msgid "Jogalan"
-msgstr "Jogalan"
-
-#: plants_and_mushrooms.lua
-msgid "Kemta"
-msgstr "Kemta"
-
-#: plants_and_mushrooms.lua
-msgid "Lambakap"
-msgstr "Lambakap"
-
-#: plants_and_mushrooms.lua
-msgid "Mahal"
-msgstr "Mahal"
-
-#: plants_and_mushrooms.lua
-msgid "Malina"
-msgstr "Malina"
-
-#: plants_and_mushrooms.lua
-msgid "Malinka"
-msgstr "Malinka"
-
-#: plants_and_mushrooms.lua
-msgid "Marbhan"
-msgstr "Marbhan"
-
-#: plants_and_mushrooms.lua
-msgid "Merki"
-msgstr "Merki"
-
-#: plants_and_mushrooms.lua
-msgid "Momo"
-msgstr "Momo"
-
-#: plants_and_mushrooms.lua
-msgid "Momo Pepper"
-msgstr "Pimiento de Momo"
-
-#: plants_and_mushrooms.lua
-msgid "Moss"
-msgstr "Musgo"
-
-#: plants_and_mushrooms.lua
-msgid "Muhle"
-msgstr "Muhle"
-
-#: plants_and_mushrooms.lua
-msgid "Muhle Berries"
-msgstr "Bayas de Muhle"
-
-#: plants_and_mushrooms.lua
-msgid "Nebiyi"
-msgstr "Nebiyi"
-
-#: plants_and_mushrooms.lua
-msgid "Obesa"
-msgstr "Obesa"
-
-#: plants_and_mushrooms.lua
-msgid "Orom"
-msgstr "Orom"
-
-#: plants_and_mushrooms.lua
-msgid "Orylsar"
-msgstr "Orylsar"
-
-#: plants_and_mushrooms.lua
-msgid "Reshedaar"
-msgstr "Reshedaar"
-
-#: plants_and_mushrooms.lua
-msgid "Rhuya"
-msgstr "Rhuya"
-
-#: plants_and_mushrooms.lua
-msgid "Saguati"
-msgstr "Saguati"
-
-#: plants_and_mushrooms.lua
-msgid "Salia"
-msgstr "Salia"
-
-#: plants_and_mushrooms.lua
-msgid "Sari"
-msgstr "Sari"
-
-#: plants_and_mushrooms.lua
-msgid "Serebro"
-msgstr "Serebro"
-
-#: plants_and_mushrooms.lua
-msgid "Tanai"
-msgstr "Tanai"
-
-#: plants_and_mushrooms.lua
-msgid "Tashvish"
-msgstr "Tashvish"
-
-#: plants_and_mushrooms.lua
-msgid "This plant has a foul musty flavor."
-msgstr "Esta planta tiene un sabor desagradable y mohoso."
-
-#: plants_and_mushrooms.lua
-msgid "Thoka"
-msgstr "Thoka"
-
-#: plants_and_mushrooms.lua
-msgid "Tiken"
-msgstr "Tiken"
-
-#: plants_and_mushrooms.lua
-msgid "Tikusati"
-msgstr "Tikusati"
-
-#: plants_and_mushrooms.lua
-msgid "Tsaplop"
-msgstr "Tsaplop"
-
-#: plants_and_mushrooms.lua
-msgid "Urimi"
-msgstr "Urimi"
-
-#: plants_and_mushrooms.lua
-msgid "Vansano"
-msgstr "Vansano"
-
-#: plants_and_mushrooms.lua
-msgid "Veke"
-msgstr "Veke"
 
 #: plants_and_mushrooms.lua
 msgid "Vortecha"
@@ -686,12 +697,120 @@ msgid "Wiha Berries"
 msgstr "Bayas de Wiha"
 
 #: plants_and_mushrooms.lua
+msgid "Momo"
+msgstr "Momo"
+
+#: plants_and_mushrooms.lua
+msgid "Momo Pepper"
+msgstr "Pimiento de Momo"
+
+#: plants_and_mushrooms.lua
+msgid "Galanta"
+msgstr "Galanta"
+
+#: plants_and_mushrooms.lua
+msgid "Vansano"
+msgstr "Vansano"
+
+#: plants_and_mushrooms.lua
+msgid "Anperla"
+msgstr "Anperla"
+
+#: plants_and_mushrooms.lua
+msgid "Anperla tuber"
+msgstr "Tubérculo de Anperla"
+
+#: plants_and_mushrooms.lua
+msgid "Jepiha"
+msgstr "Jepiha"
+
+#: plants_and_mushrooms.lua
+msgid "Hakimi"
+msgstr "Hakimi"
+
+#: plants_and_mushrooms.lua
+msgid "Jarno"
+msgstr "Jarno"
+
+#: plants_and_mushrooms.lua
+msgid "Serebro"
+msgstr "Serebro"
+
+#: plants_and_mushrooms.lua
+msgid "Orom"
+msgstr "Orom"
+
+#: plants_and_mushrooms.lua
+msgid "Veke"
+msgstr "Veke"
+
+#: plants_and_mushrooms.lua
+msgid "Tikusati"
+msgstr "Tikusati"
+
+#: plants_and_mushrooms.lua
+msgid "Malinka"
+msgstr "Malinka"
+
+#: plants_and_mushrooms.lua
+msgid "Malina"
+msgstr "Malina"
+
+#: plants_and_mushrooms.lua
 msgid "Yellow Malina"
 msgstr "Malina Amarilla"
 
 #: plants_and_mushrooms.lua
-msgid "Your stomach hurts terribly."
-msgstr "Te duele muchísimo el estómago."
+msgid "Gevaari"
+msgstr "Gevaari"
+
+#: plants_and_mushrooms.lua
+msgid "Obesa"
+msgstr "Obesa"
+
+#: plants_and_mushrooms.lua
+msgid "Salia"
+msgstr "Salia"
+
+#: plants_and_mushrooms.lua
+msgid "Fretin"
+msgstr "Fretin"
+
+#: plants_and_mushrooms.lua
+msgid "Urimi"
+msgstr "Urimi"
+
+#: plants_and_mushrooms.lua
+msgid "Rhuya"
+msgstr "Rhuya"
+
+#: plants_and_mushrooms.lua
+msgid "Hardy Rhuya"
+msgstr "Rhuya Endurecida"
+
+#: plants_and_mushrooms.lua
+msgid "Lambakap"
+msgstr "Lambakap"
+
+#: plants_and_mushrooms.lua
+msgid "Reshedaar"
+msgstr "Reshedaar"
+
+#: plants_and_mushrooms.lua
+msgid "Mahal"
+msgstr "Mahal"
+
+#: plants_and_mushrooms.lua
+msgid "Merki"
+msgstr "Merki"
+
+#: plants_and_mushrooms.lua
+msgid "Nebiyi"
+msgstr "Nebiyi"
+
+#: plants_and_mushrooms.lua
+msgid "Marbhan"
+msgstr "Marbhan"
 
 #: plants_and_mushrooms.lua
 msgid "Zufani"
@@ -701,35 +820,215 @@ msgstr "Zufani"
 msgid "Zufani Amber"
 msgstr "Ambar de Zufani"
 
+#: plants_and_mushrooms.lua
+msgid "Tsaplop"
+msgstr "Tsaplop"
+
+#: plants_and_mushrooms.lua
+msgid "Jogalan"
+msgstr "Jogalan"
+
+#: plants_and_mushrooms.lua
+msgid "Gitiri"
+msgstr "Gitiri"
+
+#: plants_and_mushrooms.lua
+msgid "Orylsar"
+msgstr "Orylsar"
+
+#: plants_and_mushrooms.lua
+msgid "Badyl"
+msgstr "Badyl"
+
+#: plants_and_mushrooms.lua
+msgid "Drapacho"
+msgstr "Drapacho"
+
+#: plants_and_mushrooms.lua
+msgid "Bronach"
+msgstr "Bronach"
+
+#: plants_and_mushrooms.lua
+msgid "Sari"
+msgstr "Sari"
+
+#: plants_and_mushrooms.lua
+msgid "Tanai"
+msgstr "Tanai"
+
+#: plants_and_mushrooms.lua
+msgid "Cantapo"
+msgstr "Cantapo"
+
+#: plants_and_mushrooms.lua
+msgid "Kemta"
+msgstr "Kemta"
+
+#: plants_and_mushrooms.lua
+msgid "Jalakin"
+msgstr "Jalakin"
+
+#: plants_and_mushrooms.lua
+msgid "Thoka"
+msgstr "Thoka"
+
+#: plants_and_mushrooms.lua
+msgid "Alaf"
+msgstr "Alaf"
+
+#: plants_and_mushrooms.lua
+msgid "Muhle"
+msgstr "Muhle"
+
+#: plants_and_mushrooms.lua
+msgid "Muhle Berries"
+msgstr "Bayas de Muhle"
+
+#: plants_and_mushrooms.lua
+msgid "Damo"
+msgstr "Damo"
+
+#: plants_and_mushrooms.lua
+msgid "Tashvish"
+msgstr "Tashvish"
+
+#: plants_and_mushrooms.lua
+msgid "Moss"
+msgstr "Musgo"
+
+#: plants_and_mushrooms.lua
+msgid "Cana"
+msgstr "Caña"
+
+#: plants_and_mushrooms.lua
+msgid "Gemedi"
+msgstr "Gemedi"
+
+#: plants_and_mushrooms.lua
+msgid "Chalin"
+msgstr "Chalin"
+
+#: plants_and_mushrooms.lua
+msgid "Tiken"
+msgstr "Tiken"
+
+#: plants_and_mushrooms.lua
+msgid "Saguati"
+msgstr "Saguati"
+
+#: plants_and_mushrooms.lua
+msgid "This plant has a foul musty flavor."
+msgstr "Esta planta tiene un sabor desagradable y mohoso."
+
+#: plants_and_mushrooms.lua
+msgid "Your stomach hurts terribly."
+msgstr "Te duele muchísimo el estómago."
+
+#. TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
 #: rock.lua
-msgid "@1 Block"
+msgctxt "nn:stone_prod"
+msgid "@1 brick"
+msgstr "Ladrillo de @1"
+
+#. TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
+#: rock.lua
+msgctxt "nn:stone_prod"
+msgid "@1 block"
 msgstr "Bloque de @1"
 
+#. TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
 #: rock.lua
-msgid "@1 Block Slab"
-msgstr "Losa de Bloque de @1"
+msgctxt "nn:stone_prod"
+msgid "@1 brick stair"
+msgstr "Escalera de Ladrillo de @1"
 
+#. TR: "@1" is one of "sandstone", "claystone", "siltstone" or "conglomerate"
 #: rock.lua
-msgid "@1 Block Stair"
-msgstr "Escalera de Bloque de @1"
+msgctxt "nn:stone_prod_lc"
+msgid "Inner @1 brick stair"
+msgstr "Escalera de Ladrillo de @1 Interno"
 
+#. TR: "@1" is one of "sandstone", "claystone", "siltstone" or "conglomerate"
 #: rock.lua
+msgctxt "nn:stone_prod_lc"
+msgid "Outer @1 brick stair"
+msgstr "Escalera de Ladrillo de @1 Externo"
+
+#. TR: "@1" is one of "Sandstone", "Claystone", "Siltstone" or "Conglomerate"
+#: rock.lua
+msgctxt "nn:stone_prod"
+msgid "@1 brick slab"
+msgstr "Losa de Ladrillo de @1"
+
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+#: rock.lua
+msgctxt "nn:rock_prod"
 msgid "@1 Boulder"
 msgstr "Roca de @1"
 
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
 #: rock.lua
-msgid "@1 Brick"
+msgctxt "nn:rock_prod"
+msgid "@1 brick"
 msgstr "Ladrillo de @1"
 
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
 #: rock.lua
-msgid "@1 Brick Slab"
-msgstr "Losa de Ladrillo de @1"
+msgctxt "nn:rock_prod"
+msgid "@1 block"
+msgstr "Bloque de @1"
 
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
 #: rock.lua
-msgid "@1 Brick Stair"
+msgctxt "nn:rock_prod"
+msgid "@1 brick stair"
 msgstr "Escalera de Ladrillo de @1"
 
+#. TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
 #: rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "Inner @1 brick stair"
+msgstr "Escalera de Ladrillo de @1 Interno"
+
+#. TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
+#: rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "Outer @1 brick stair"
+msgstr "Escalera de Ladrillo de @1 Externo"
+
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+#: rock.lua
+msgctxt "nn:rock_prod"
+msgid "@1 brick slab"
+msgstr "Losa de Ladrillo de @1"
+
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+#: rock.lua
+msgctxt "nn:rock_prod"
+msgid "@1 block stair"
+msgstr "Escalera de Bloque de @1"
+
+#. TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
+#: rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "Inner @1 block stair"
+msgstr "Escalera de Bloque de @1 Interno"
+
+#. TR: "@1" is one of "coquina", "limestone", ..., "gneiss" or "jade"
+#: rock.lua
+msgctxt "nn:rock_prod_lc"
+msgid "Outer @1 block stair"
+msgstr "Escalera de Bloque de @1 Externo"
+
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+#: rock.lua
+msgctxt "nn:rock_prod"
+msgid "@1 block slab"
+msgstr "Losa de Bloque de @1"
+
+#. TR: "@1" is one of "Coquina", "Limestone", ..., "Gneiss" or "Jade"
+#: rock.lua
+msgctxt "nn:rock_prod"
 msgid "@1 Cobble"
 msgstr "Canto de @1"
 
@@ -738,40 +1037,48 @@ msgid "<day>"
 msgstr "<día>"
 
 #: seasons.lua
-msgid "Date change requested!"
-msgstr "¡Solicitado Cambio de Fecha!"
+msgid "Sets date."
+msgstr "Cambia la fecha."
 
 #: seasons.lua
 msgid "I'm setting day, wait!"
 msgstr "Estoy cambiando la fecha, ¡espera!"
 
 #: seasons.lua
+msgid "Wrong argument, needs a number!"
+msgstr "Argumento incorrecto, ¡necesita un número!"
+
+#: seasons.lua
 msgid "Nothing to change, the date stays as is."
 msgstr "Nada que cambiar, la fecha permanece igual."
 
 #: seasons.lua
-msgid "Sets date."
-msgstr "Cambia la fecha."
-
-#: seasons.lua
-msgid "Wrong argument, needs a number!"
-msgstr "Argumento incorrecto, ¡necesita un número!"
+msgid "Date change requested!"
+msgstr "¡Solicitado Cambio de Fecha!"
 
 #: sediment_api.lua
-msgid "@1 Agricultural Soil"
-msgstr "Tierra Agrícola @1"
+msgid "Wet @1"
+msgstr "@1 Húmedo"
 
 #: sediment_api.lua
-msgid "@1 Fertile Agricultural Soil"
-msgstr "Tierra Fértil Agricultural @1"
+msgid "Salty Wet @1"
+msgstr "@1 Húmedo Salado"
 
 #: sediment_api.lua
-msgid "@1 Fertile Soil"
-msgstr "Tierra Fértil @1"
+msgid "@1 stair"
+msgstr "Escalera de @1"
 
 #: sediment_api.lua
-msgid "Depleted @1"
-msgstr "@1 Agotado"
+msgid "Inner @1 stair"
+msgstr "Escalera de @1 Interno"
+
+#: sediment_api.lua
+msgid "Outer @1 stair"
+msgstr "Escalera de @1 Externo"
+
+#: sediment_api.lua
+msgid "@1 slab"
+msgstr "Losa de @1"
 
 #: sediment_api.lua
 msgid "Frosty Winter @1"
@@ -782,36 +1089,28 @@ msgid "Frosty Winter Wet @1"
 msgstr "@1 Helado Invernal"
 
 #: sediment_api.lua
-msgid "Salty Wet @1"
-msgstr "@1 Húmedo Salado"
-
-#: sediment_api.lua
-msgid "Wet @1"
-msgstr "@1 Húmedo"
+msgid "Depleted @1"
+msgstr "@1 Agotado"
 
 #: sediment_api.lua
 msgid "Wet Depleted @1"
 msgstr "@1 Humedecido Agotado"
 
-#: sediment_data.lua
-msgid "@1 With Roots"
-msgstr "@1 Con Raíces"
+#: sediment_api.lua
+msgid "@1 Agricultural Soil"
+msgstr "Tierra Agrícola @1"
+
+#: sediment_api.lua
+msgid "@1 Fertile Soil"
+msgstr "Tierra Fértil @1"
+
+#: sediment_api.lua
+msgid "@1 Fertile Agricultural Soil"
+msgstr "Tierra Fértil Agricultural @1"
 
 #: sediment_data.lua
-msgid "Coastal Barren Grassland Soil"
-msgstr "Tierra de Pradera Costera Estéril"
-
-#: sediment_data.lua
-msgid "Coastal Duneland Soil"
-msgstr "Tierra de Dunas Costera"
-
-#: sediment_data.lua
-msgid "Upland Barren Grassland Soil"
-msgstr "Tierra de Alta Pradera Estéril"
-
-#: sediment_data.lua
-msgid "Upland Duneland Soil"
-msgstr "Tierra de Altas Dunas"
+msgid "Volcanic ash"
+msgstr "Ceniza Volcánica"
 
 #: sediment_data.lua
 msgid "Upland Grassland Soil"
@@ -822,29 +1121,53 @@ msgid "Upland Shrubland Soil"
 msgstr "Tierra de Alto Matorral"
 
 #: sediment_data.lua
-msgid "Volcanic ash"
-msgstr "Ceniza Volcánica"
+msgid "Coastal Barren Grassland Soil"
+msgstr "Tierra de Pradera Costera Estéril"
+
+#: sediment_data.lua
+msgid "Upland Barren Grassland Soil"
+msgstr "Tierra de Alta Pradera Estéril"
+
+#: sediment_data.lua
+msgid "Coastal Duneland Soil"
+msgstr "Tierra de Dunas Costera"
+
+#: sediment_data.lua
+msgid "Upland Duneland Soil"
+msgstr "Tierra de Altas Dunas"
+
+#: sediment_data.lua
+msgid "@1 With Roots"
+msgstr "@1 Con Raíces"
+
+#: trees.lua
+msgid "Tree Marker"
+msgstr "Marcador de Arbol"
 
 #: trees.lua
 msgid "@1 Leaves"
 msgstr "Ramas de @1"
 
 #: trees.lua
-msgid "@1 Log"
-msgstr "Tronco de @1"
-
-#: trees.lua
-msgid "@1 Log Slab"
-msgstr "Losa de Tronco de @1"
-
-#: trees.lua
-msgid "@1 Log Stair"
-msgstr "Escalera de Tronco de @1"
-
-#: trees.lua
 msgid "@1 Tree"
 msgstr "Árbol de @1"
 
 #: trees.lua
-msgid "Tree Marker"
-msgstr "Marcador de Arbol"
+msgid "@1 log"
+msgstr "Tronco de @1"
+
+#: trees.lua
+msgid "@1 log stair"
+msgstr "Escalera de Tronco de @1"
+
+#: trees.lua
+msgid "Inner @1 log stair"
+msgstr "Escalera de Tronco de @1 Interno"
+
+#: trees.lua
+msgid "Outer @1 log stair"
+msgstr "Escalera de Tronco de @1 Externo"
+
+#: trees.lua
+msgid "@1 log slab"
+msgstr "Losa de Tronco de @1"

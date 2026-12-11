@@ -96,7 +96,6 @@ end
 
 local base_undecomposed_compost = {
     name = "compost_undecomposed",
-    description = S("Undecomposed Compost"),
     groups = {
         crumbly = 3,
         fertility = 1,
@@ -106,6 +105,7 @@ local base_undecomposed_compost = {
     tiles = {"nodes_nature_compost_undecomposed.png"},
     sounds = sediment.sounds.dirt,
     stack_max = EXILE.stack_max_bulky,
+    -- TR: place tip of undecomposed / undecayed compost (placing starts decomposition)
     _place_tip = S("Set to decompose"),
     on_timer = function(pos, elapsed)
         return decompose_compost(pos, elapsed)
@@ -123,7 +123,6 @@ local base_undecomposed_compost = {
 
 local base_compost = {
     name = "compost",
-    description = S("Compost"),
     groups = {
         crumbly = 3,
         falling_node = 1,
@@ -141,13 +140,23 @@ local base_compost = {
             EXILE.item_pickup(user, pointed_thing)
         end
     end,
+    -- TR: "dig" tip for compost; soil can be fertilized with compost
     _dig_tip = S("Fertilize soil"),
 }
 
--- so lazy that I'd rather somewhat badly automate it
 -- decomposed compost
-for i = 1, 4 do
-    -- Another coder here, I believe "i" values mean this:
+local descr_decomposed = {
+        -- TR: compost, ready to use
+        S("Compost"),
+        -- TR: wet compost, ready to use, contains water
+        S("Wet compost"),
+        -- TR: compost, ready to use
+        S("Compost slab"),
+        -- TR: wet compost, ready to use, contains water
+        S("Wet compost slab"),
+    }
+
+for i, description in ipairs(descr_decomposed) do
     -- 1, 3 - dry
     -- 2, 4 - wet
     -- 1, 2 - normal node
@@ -158,11 +167,11 @@ for i = 1, 4 do
     if (i == 2 or i == 4) then
         reg_compost.tiles = {sediment.get_wet_texture_name(name)}
         name = name.."_wet"
-        reg_compost.description = S("Wet Compost")
         reg_compost.sounds = sediment.sounds.dirt_wet
         reg_compost.groups.compost = 2
         reg_compost.groups.wet_sediment = 1
 
+        -- TR: "dig" tip for wet compost (fertilize and soak soil a the same time)
         reg_compost._dig_tip = S("Fertilize and soak soil")
         reg_compost.on_use = function(itemstack, user, pointed_thing)
             if pointed_thing.type == "node" then
@@ -181,6 +190,7 @@ for i = 1, 4 do
 
     reg_compost.name = "nodes_nature:"..name
     if i <= 2 then
+        reg_compost.description = description
         core.register_node(reg_compost.name,reg_compost)
     else
         reg_compost._fertilize_replace_with = ""
@@ -192,8 +202,7 @@ for i = 1, 4 do
             {"mixing_spot","soil_mixing"},
             reg_compost.groups,
             reg_compost.tiles,
-            S("@1 Stair",reg_compost.description),
-            S("@1 Slab",reg_compost.description),
+            {slab = description},
             EXILE.stack_max_bulky * 2,
             reg_compost.sounds
         })
@@ -205,14 +214,24 @@ for i = 1, 4 do
 end
 
 -- undecomposed compost
-for i = 1, 4 do
+local descr_undecomposed = {
+        -- TR: bunch of material for compost
+        S("Undecomposed compost"),
+        -- TR: wet bunch of material for compost
+        S("Wet undecomposed compost"),
+        -- TR: bunch of material for compost
+        S("Undecomposed compost slab"),
+        -- TR: wet bunch of material for compost
+        S("Wet undecomposed compost slab"),
+    }
+
+for i, description in ipairs(descr_undecomposed) do
     local reg_compost = table.copy(base_undecomposed_compost)
     local name = reg_compost.name
     -- wet definitions
     if (i == 2 or i == 4) then
         reg_compost.tiles = {sediment.get_wet_texture_name(name)}
         name = name.."_wet"
-        reg_compost.description = S("Wet Undecomposed Compost")
         reg_compost.sounds = sediment.sounds.dirt_wet
         reg_compost.groups.undecomposed_compost = 2
         reg_compost.groups.wet_sediment = 1
@@ -221,6 +240,7 @@ for i = 1, 4 do
 
     reg_compost.name = "nodes_nature:"..name
     if i <= 2 then
+        reg_compost.description = description
         core.register_node(reg_compost.name, reg_compost)
     else
         stairs.register_slab({
@@ -231,8 +251,7 @@ for i = 1, 4 do
             {"mixing_spot","soil_mixing"},
             reg_compost.groups,
             reg_compost.tiles,
-            S("@1 Stair",reg_compost.description),
-            S("@1 Slab",reg_compost.description),
+            {slab = description},
             EXILE.stack_max_bulky * 2,
             reg_compost.sounds
         })

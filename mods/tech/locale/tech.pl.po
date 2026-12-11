@@ -44,49 +44,69 @@ msgstr ""
 msgid "Sleeping Spot"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone block with mortar", "Basalt block with mortar"
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar"
+msgctxt "tech:brick"
+msgid "@1 block with mortar"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone block with mortar slab", "Basalt block with mortar slab"
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar Slab"
+msgctxt "tech:brick"
+msgid "@1 block with mortar slab"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone block with mortar stair", "Basalt block with mortar stair"
 #: bricks_and_mortar.lua
-msgid "@1 Block with Mortar Stair"
+msgctxt "tech:brick"
+msgid "@1 block with mortar stair"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone brick with mortar", "Basalt brick with mortar"
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar"
+msgctxt "tech:brick"
+msgid "@1 brick with mortar"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone brick with mortar slab", "Basalt brick with mortar slab"
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar Slab"
+msgctxt "tech:brick"
+msgid "@1 brick with mortar slab"
 msgstr ""
 
+#. TR: "@1": a material, i.e. one of "Claystone", ..., "Sandstone", "Coquina", ..., "Jade"
+#. ex: "Sandstone brick with mortar stair", "Basalt brick with mortar stair"
 #: bricks_and_mortar.lua
-msgid "@1 Brick with Mortar Stair"
+msgctxt "tech:brick"
+msgid "@1 brick with mortar stair"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Basalt brick with mortar", "Basalt block with mortar stair"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Basalt"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar"
+msgid "Brick and mortar"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar Slab"
+msgid "Brick and mortar slab"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Brick and Mortar Stair"
+msgid "Brick and mortar stair"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Claystone brick with mortar", "Claystone block with mortar stair"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Claystone"
@@ -96,13 +116,15 @@ msgstr ""
 msgid "Combine with another slab"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Conglomerate block with mortar", "Conglomerate brick with mortar stair"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Conglomerate"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Coquina brick with mortar", "Coquina block with mortar stair"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Coquina"
@@ -116,25 +138,59 @@ msgstr ""
 msgid "Fill with mortar"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Gneiss brick with mortar", "Gneiss block with mortar slab"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Gneiss"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Granite block with mortar", "Granite brick with mortar stair"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Granite"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: "@1": a material, i.e. one of "claystone", ..., "sandstone", "coquina", ..., "jade"
+#. ex: "Inner sandstone block with mortar stair", "Inner basalt block with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "Inner @1 block with mortar stair"
+msgstr ""
+
+#. TR: "@1": a material, i.e. one of "claystone", ..., "sandstone", "coquina", ..., "jade"
+#. ex: "Inner sandstone brick with mortar stair", "Inner basalt brick with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "Inner @1 brick with mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner brick and mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner loose brick stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner tile stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Inner tile stair (loose)"
+msgstr ""
+
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Ironstone brick with mortar", "Ironstone block with mortar slab"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Ironstone"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Jade block with mortar", "Jade brick with mortar stair"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Jade"
@@ -148,26 +204,11 @@ msgstr ""
 msgid "Lime Mortar Slab"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Limestone block with mortar", "Limestone brick with mortar slab"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Limestone"
-msgstr ""
-
-#: bricks_and_mortar.lua
-msgid "Loose Brick Slab"
-msgstr ""
-
-#: bricks_and_mortar.lua
-msgid "Loose Brick Stair"
-msgstr ""
-
-#: bricks_and_mortar.lua
-msgid "Loose Bricks"
-msgstr ""
-
-#: bricks_and_mortar.lua
-msgid "Loose Bricks (unfired)"
 msgstr ""
 
 #: bricks_and_mortar.lua
@@ -179,7 +220,53 @@ msgid "Loose Roof Tile (unfired)"
 msgstr ""
 
 #: bricks_and_mortar.lua
+msgid "Loose brick slab"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Loose brick stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Loose bricks"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Loose bricks (unfired)"
+msgstr ""
+
+#: bricks_and_mortar.lua
 msgid "Mortar board"
+msgstr ""
+
+#. TR: "@1": a material, i.e. one of "claystone", ..., "sandstone", "coquina", ..., "jade"
+#. ex: "Outer sandstone block with mortar stair", "Outer basalt block with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "Outer @1 block with mortar stair"
+msgstr ""
+
+#. TR: "@1": a material, i.e. one of "claystone", ..., "sandstone", "coquina", ..., "jade"
+#. ex: "Outer sandstone brick with mortar stair", "Outer basalt brick with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "Outer @1 brick with mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer brick and mortar stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer loose brick stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair"
+msgstr ""
+
+#: bricks_and_mortar.lua
+msgid "Outer tile stair (loose)"
 msgstr ""
 
 #: bricks_and_mortar.lua
@@ -202,19 +289,22 @@ msgstr ""
 msgid "Roof Tile (outer corner)"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Sandstone brick with mortar", "Sandstone block with mortar slab"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Sandstone"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Scoria block with mortar", "Scoria brick with mortar slab"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Scoria"
 msgstr ""
 
-#. TR: in ""@1 Brick with mortar" or  ""@1 Block with mortar"
+#. TR: for mortared bricks and blocks, except for inner/outer stairs
+#. ex: "Siltstone block with mortar", "Siltstone brick with mortar slab"
 #: bricks_and_mortar.lua
 msgctxt "tech:brick"
 msgid "Siltstone"
@@ -229,31 +319,115 @@ msgid "Slaked Lime (ruined)"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Tile Block"
+msgid "Tile block"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Tile Block (Loose)"
+msgid "Tile block (loose)"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Tile Block (unfired)"
+msgid "Tile block (unfired)"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Tile Slab"
+msgid "Tile slab"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Tile Slab (Loose)"
+msgid "Tile slab (loose)"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Tile Stair"
+msgid "Tile stair"
 msgstr ""
 
 #: bricks_and_mortar.lua
-msgid "Tile Stair (Loose)"
+msgid "Tile stair (loose)"
+msgstr ""
+
+#. TR: lowercase version of Basalt, for inner and outer mortared stairs
+#. ex: "Inner basalt block with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "basalt"
+msgstr ""
+
+#. TR: lowercase version of Claystone, for inner and outer mortared stairs
+#. ex: "Inner claystone block with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "claystone"
+msgstr ""
+
+#. TR: lowercase version of Conglomerate, for inner and outer mortared stairs
+#. ex: "Outer conglomerate block with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "conglomerate"
+msgstr ""
+
+#. TR: lowercase version of Coquina, for inner and outer mortared stairs
+#. ex: "Inner coquina block with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "coquina"
+msgstr ""
+
+#. TR: lowercase version of Gneiss, for inner and outer mortared stairs
+#. ex: "Inner gneiss brick with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "gneiss"
+msgstr ""
+
+#. TR: lowercase version of Granite, for inner and outer mortared stairs
+#. ex: "Outer granite block with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "granite"
+msgstr ""
+
+#. TR: lowercase version of Ironstone, for inner and outer mortared stairs
+#. ex: "Inner ironstone brick with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "ironstone"
+msgstr ""
+
+#. TR: lowercase version of Jade, for inner and outer mortared stairs
+#. ex: "Outer jade block with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "jade"
+msgstr ""
+
+#. TR: lowercase version of Limestone, for inner and outer mortared stairs
+#. ex: "Outer limestone brick with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "limestone"
+msgstr ""
+
+#. TR: lowercase version of Sandstone, for inner and outer mortared stairs
+#. ex: "Inner sandstone brick with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "sandstone"
+msgstr ""
+
+#. TR: lowercase version of Scoria, for inner and outer mortared stairs
+#. ex: "Outer scoria brick with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "scoria"
+msgstr ""
+
+#. TR: lowercase version of Siltstone, for inner and outer mortared stairs
+#. ex: "Outer siltstone brick with mortar stair"
+#: bricks_and_mortar.lua
+msgctxt "tech:brick_lc"
+msgid "siltstone"
 msgstr ""
 
 #: chairs.lua
@@ -694,11 +868,27 @@ msgid "Drystack"
 msgstr ""
 
 #: earthen_building.lua
-msgid "Drystack Slab"
+msgid "Drystack slab"
 msgstr ""
 
 #: earthen_building.lua
-msgid "Drystack Stair"
+msgid "Drystack stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Inner drystack stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Inner mudbrick stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Inner rammed earth stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Inner thatch stair"
 msgstr ""
 
 #: earthen_building.lua
@@ -710,23 +900,39 @@ msgid "Mudbrick"
 msgstr ""
 
 #: earthen_building.lua
-msgid "Mudbrick Slab"
+msgid "Mudbrick slab"
 msgstr ""
 
 #: earthen_building.lua
-msgid "Mudbrick Stair"
+msgid "Mudbrick stair"
 msgstr ""
 
 #: earthen_building.lua
-msgid "Rammed Earth"
+msgid "Outer drystack stair"
 msgstr ""
 
 #: earthen_building.lua
-msgid "Rammed Earth Slab"
+msgid "Outer mudbrick stair"
 msgstr ""
 
 #: earthen_building.lua
-msgid "Rammed Earth Stair"
+msgid "Outer rammed earth stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Outer thatch stair"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Rammed earth"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Rammed earth slab"
+msgstr ""
+
+#: earthen_building.lua
+msgid "Rammed earth stair"
 msgstr ""
 
 #: earthen_building.lua
@@ -742,11 +948,11 @@ msgid "Thatch"
 msgstr ""
 
 #: earthen_building.lua
-msgid "Thatch Slab"
+msgid "Thatch slab"
 msgstr ""
 
 #: earthen_building.lua
-msgid "Thatch Stair"
+msgid "Thatch stair"
 msgstr ""
 
 #: earthen_building.lua
@@ -1147,6 +1353,10 @@ msgid "Grant key owner access."
 msgstr ""
 
 #: ironworking.lua
+msgid "Inner slag stair"
+msgstr ""
+
+#: ironworking.lua
 msgid "Iron Bloom"
 msgstr ""
 
@@ -1175,6 +1385,10 @@ msgid "Molten Slag"
 msgstr ""
 
 #: ironworking.lua
+msgid "Outer slag stair"
+msgstr ""
+
+#: ironworking.lua
 msgid "Protect Item"
 msgstr ""
 
@@ -1195,11 +1409,11 @@ msgid "Slag"
 msgstr ""
 
 #: ironworking.lua
-msgid "Slag Slab"
+msgid "Slag slab"
 msgstr ""
 
 #: ironworking.lua
-msgid "Slag Stair"
+msgid "Slag stair"
 msgstr ""
 
 #: lantern.lua

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exile 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-12 00:25+0200\n"
+"POT-Creation-Date: 2026-10-28 23:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,10 +17,22 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. TR: name for stair nodes (fallback)
 #: init.lua
-msgid "Inner @1"
+msgid "Stair"
 msgstr ""
 
+#. TR: name for slab nodes (fallback)
 #: init.lua
-msgid "Outer @1"
+msgid "Slab"
+msgstr ""
+
+#. TR: name for inner stair nodes (fallback)
+#: init.lua
+msgid "Inner stair"
+msgstr ""
+
+#. TR: name for outer stair nodes (fallback)
+#: init.lua
+msgid "Outer stair"
 msgstr ""
