@@ -158,7 +158,8 @@ function doors.door_toggle(pos, node, clicker, itemstack)
     local barred = meta:get_int("barred")
 
     if barred and barred == 1 then
-        if cdir == node.param2 and state == 0 then
+        -- closed doors have state 0 (right-knob) or 2 (left-knob)
+        if cdir == node.param2 and (state % 2) == 0 then
             -- ^^ are we behind a closed, barred door? Unbar it
             meta:set_int("barred", 0)
             if not EXILE.player_in_creative(clicker) then
@@ -181,7 +182,8 @@ function doors.door_toggle(pos, node, clicker, itemstack)
         return
     end
     if itemstack and itemstack:get_name() == "tech:stick" then
-        if cdir == node.param2 and state == 0 then
+        -- closed doors have state 0 (right-knob) or 2 (left-knob)
+        if cdir == node.param2 and (state % 2) == 0 then
             meta:set_int("barred", 1)
             core.chat_send_player(cname, S("You bar the door."))
             if not (EXILE.player_in_creative(clicker)) then
