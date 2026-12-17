@@ -973,6 +973,7 @@ end
 
 function core.check_single_for_falling(p)
     local n = core.get_node(p)
+    if core.is_protected(p) then return false end
     if core.get_item_group(n.name, "falling_node") ~= 0 then
         local p_bottom = vector.offset(p, 0, -1, 0)
         -- Only spawn falling node if node below is loaded
