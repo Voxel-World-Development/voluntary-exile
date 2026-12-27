@@ -1,13 +1,13 @@
 [submodule "mods/naturalslopeslib"]
 	path = mods/naturalslopeslib
 #	url  = https://files.creativekara.fr/git/naturalslopeslib.git
-	url = https://codeberg.org/Mantar/naturalslopeslib.git
+	url = https://github.com/Voxel-World-Development/naturalslopeslib.git
 [submodule "utilities/minetest_schemedit"]
 	path = utilities/minetest_schemedit
-	url = https://codeberg.org/Wuzzy/minetest_schemedit
+	url = https://github.com/Voxel-World-Development/minetest_schemedit.git
 [submodule "mods/mapchunk_shepherd"]
 	path = mods/mapchunk_shepherd
-	url = https://codeberg.org/perfect_city_game_studio/mapchunk_shepherd.git
+	url = https://github.com/Voxel-World-Development/mapchunk_shepherd.git
 [submodule "events_api"]
 	path = mods/events_api
-	url = https://codeberg.org/TPH/events_api
+	url = https://github.com/Voxel-World-Development/events_api.git
