@@ -1,22 +1,51 @@
-![Exile](menu/logo.png)
+# Voluntary Exile
 
-Developed by the Exile Team
+![Original Exile logo](menu/logo.png)
 
-for `Luanti 5.10+`
+Voluntary Exile is a development fork of [Exile](https://codeberg.org/Mantar/Exile), originally created by Dokimi and developed by the Exile Team.
 
-CAUTION: _Some people may find parts of this game difficult or disturbing._
+Developed for Luanti 5.10+.
+
+The project explores the possibilities of wilderness survival, geographical discovery, habitation and the development of civilization within a voxel-based world.
+
+**CAUTION:** *Some people may find parts of this game difficult or disturbing.*
+
+## Development Objectives
+
+Voluntary Exile seeks to build upon the existing foundations of Exile while exploring the following areas:
+
+- **Character development:** More intentional character creation, customization and development.
+- **Geographical discovery:** Investigation and development of world generation, including geographical correspondence with Minecraft and Mineclonia.
+- **Habitation and civilization:** Exploration of the progression from individual wilderness survival toward established habitation and civilization.
+- **Documentation:** Development of a comprehensive player manual and systematic documentation of the game world, its materials, processes and relationships.
+- **Semantic and museal research:** Exploration of the applicability of CIDOC CRM to the description and understanding of voxel-based worlds.
+- **Preservation:** Maintenance of source history, attribution, licensing and the continuity of development.
+
+These are development objectives rather than claims of presently implemented functionality.
+
+Voluntary Exile is maintained independently by [Voxel World Development](https://github.com/Voxel-World-Development).
 
 ## Installation
-Installation from the Luanti `ContentDB` is preferred; just add _Exile_ from the in-game menu &gg; `Content` &gg; `Browse online content` &gg; search in the textbox &gg; click on the `Install` plus sign.
 
-If extracting manually, _Exile_ should be placed in the `games` folder of your user’s Luanti settings, like so:
+Voluntary Exile is currently distributed as a development repository on GitHub.
 
-	Luanti > games > exile > mods/menu/.../etc.
+Clone the repository, including its bundled dependencies:
 
-Where `Luanti` is `~/.minetest` in most Linux, and macOS configurations, `~/.var/app/net.minetest.Minetest/.minetest` in Linux Flatpak, and `%USERHOME%\Roaming\Minetest` in most Windows versions.
+```sh
+git clone --recurse-submodules https://github.com/Voxel-World-Development/voluntary-exile.git voluntary_exile
+```
 
-Since `0.2.3`, _Exile_ requires `naturalslopeslib` (`nsl`). If you’re installing the source from `git`, you’ll need to install `nsl` as well. Extract it into the `./Exile/mods/` folder.
-you can use `git submodule init` and `git submodule update` if you have cloned the repository.
+Place the resulting `voluntary_exile` directory in the `games` directory of your Luanti user data directory.
+
+Typical user data locations include:
+
+- Windows: `%APPDATA%\Minetest`
+- Linux: `~/.minetest`
+- Linux Flatpak: `~/.var/app/net.minetest.Minetest/.minetest`
+
+The original Exile game remains independently available through Luanti's ContentDB.
+
+Voluntary Exile can be installed alongside Exile without replacing it.
 
 ## Gameplay
 Challenging, at times brutal, wilderness survival with simple technology.
@@ -114,18 +143,44 @@ v0.4.0 renamed the minimal mod to exile_game to avoid name collision with other 
 can be installed to satisfy the dependency.
 
 ## Development
-_Exile_ is open-source software — that means the game is as good as you choose to make it. It also means development can be erratic and haphazard at times, so be patient!
 
-_Exile_ is technically in “Alpha,” as there are still a number of missing features planned. Despite this status, it is as stable and as bug-free as we can make it, and we take great care to ensure compatibilty with existing worlds is maintained between releases.
+Voluntary Exile is open-source software and is currently in an early stage of independent development.
 
-Worlds from versions prior to v0.4.0 will require scanning to import them. This can be done with an external library such as lua-sql, or can be done on-the-fly by activating LBMs. See the instructions included in the game.
+The project retains the source history of upstream Exile and maintains independent mirrors of its Git submodules.
 
-See the [Codeberg repository](https://codeberg.org/Mantar/Exile) for known bugs, and to report new ones.
+Upstream Exile is technically in Alpha. Its developers have taken care to maintain compatibility with existing worlds between releases. Voluntary Exile does not yet guarantee compatibility with existing Exile worlds or between its own development revisions.
+
+Worlds from Exile versions prior to v0.4.0 require scanning to import them. This can be done with an external library such as lua-sql, or on the fly by activating LBMs. See the instructions included in the game.
+
+Project repositories:
+
+- [Voluntary Exile — GitHub](https://github.com/Voxel-World-Development/voluntary-exile)
+- [Upstream Exile — Codeberg](https://codeberg.org/Mantar/Exile)
+
+Issues specific to Voluntary Exile should be reported to its GitHub repository. Issues specific to upstream Exile should be reported to its Codeberg repository.
 
 ## Credits
+
 Exile was originally created by Dokimi, and is now developed by the Exile Team.
 
-Gratitude is due to all those whose mods have been adapted for use in _Exile_ (see `./mod/` folders for details).
+Gratitude is due to all those whose mods have been adapted for use in Exile (see the `mods/` directories for details).
 
 Thanks also to all who have given feedback, fixes, etc.
-A full, up-to-date list of contributors can be found on the GitHub repository, under the `Insights` tab.
+
+The original authorship and contributions are preserved in the inherited Git history, copyright notices and attribution records.
+
+See the [upstream Exile repository](https://codeberg.org/Mantar/Exile) for the original project and its contributors.
+
+Voluntary Exile is independently developed and maintained by Voxel World Development.
+
+## Licensing
+
+Voluntary Exile inherits its licensing from upstream Exile.
+
+The main project is distributed under the GNU General Public License, version 3. See [LICENSE.txt](LICENSE.txt).
+
+Individual components, bundled dependencies and media assets may be subject to separate licenses. Their respective copyright notices, licensing declarations and attribution requirements remain applicable.
+
+All inherited copyright notices, license files and attribution records are to be preserved.
+
+Voluntary Exile's development will respect the licensing requirements of upstream Exile and of any additional software or assets incorporated into the project.
