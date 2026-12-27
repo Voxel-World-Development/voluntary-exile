@@ -1,4 +1,6 @@
 -- Voluntary Exile geographical generator.
--- The imported upstream source remains inactive pending integration.
+-- Experimental development implementation.
 
-core.log("action", "[exile_levelgen] Experimental generator inactive")
+local modpath = core.get_modpath("exile_levelgen")
+
+dofile(modpath .. "/adapter/bootstrap.lua")
