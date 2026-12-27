@@ -1,78 +1,148 @@
-# Quick-Start Guide for Contributing to Exile
+# Contributing to Voluntary Exile
+
+Voluntary Exile is an independent development fork of Exile, originally created by Dokimi and developed by the Exile Team.
+
+These contribution guidelines are adapted from the original Exile contribution guidelines, retaining its established development practices and coding conventions wherever practical.
+
+## Project Repositories
+
+- Voluntary Exile: https://github.com/Voxel-World-Development/voluntary-exile
+- Upstream Exile: https://codeberg.org/Mantar/Exile
 
 ## Initial Setup
-Fork this repository on Codeberg, using the `fork` button.
-Then clone your fork locally:
 
-	$ git clone https://codeberg.org/YOUR_USERNAME/Exile.git --recurse-submodules
+Fork the Voluntary Exile repository on GitHub.
 
-Using `cd Exile`, move into the directory, and then `add` my repository as a `remote` codebase:
+Clone your fork locally, including its Git submodules:
 
-	$ git remote add -f upstream https://codeberg.org/Mantar/Exile
+```sh
+git clone --recurse-submodules https://github.com/YOUR_USERNAME/voluntary-exile.git
+```
 
-Having the `upstream` defined is necessary in order to have a fork into which your changes get pulled by the project maintainer.
+Enter the repository directory:
 
-If you are using Git Bash on windows, be sure to set
-        $ checkout.defaultRemote=origin
-in your configuration.
+```sh
+cd voluntary-exile
+```
+
+Add the main Voluntary Exile repository as a remote:
+
+```sh
+git remote add upstream https://github.com/Voxel-World-Development/voluntary-exile.git
+```
 
 ## Updating Your Local Copy
-Check-out the `branch` labeled `master`, which is where the main `upstream` resides:
 
-	$ git checkout master
+Switch to the master branch:
 
-Then `pull` from the corresponding `upstream` `branch`:
+```sh
+git checkout master
+```
 
-	$ git pull --ff-only upstream master
+Retrieve changes from the main Voluntary Exile repository:
 
-This ensures that your local copy of the `repo` correctly reflects the current state of the project maintainer’s copy.
+```sh
+git pull --ff-only upstream master
+```
+
+Update the bundled dependencies:
+
+```sh
+git submodule update --init --recursive
+```
 
 ## Making Changes
-Create a new `branch` for each `pull request` (`PR`) you plan to make:
 
-	$ git checkout -b BRANCH_NAME
+Create a separate branch for each feature or bug fix:
 
-Make your changes and `commit`(s), then `push` them:
+```sh
+git checkout -b BRANCH_NAME
+```
 
-	$ git push origin BRANCH_NAME
+Make and test your changes, then commit them with meaningful descriptions.
 
-Now you can go to your fork’s Codeberg page and submit a `PR` to `master`, via the handy web interface.
+Push your branch to your fork:
 
-# Some Simple PR Guidelines
-It's better to find out if a PR will be accepted before you do all the work than after. If you’re not sure about some change or whatever, open a discussion, or file an issue and we can talk it over. Or if the changes are simple enough, make a draft `PR` and we’ll figure it out.
+```sh
+git push -u origin BRANCH_NAME
+```
 
-Try to keep your `PR`s focused. Don’t be a politician and bundle your “fund the schools” `PR` together with your “build a bridge to my summer home” `PR`. One `PR` per feature/bugfix, please: No omnibus.
+Submit a pull request to the master branch of Voluntary Exile on GitHub.
 
-Try to keep your `commit`s manageably small. The platonic ideal is to have them be atomic, i.e. as small as possible without leaving the code in a broken state. `Git` allows you to find the exact `commit` that introduced a bug, via `git bisect`, which is more useful the smaller that `commit` turns out to be.
+## Contribution Guidelines
 
-That said, don’t worry about it too much, as long as your individual `commit`s aren’t something like seven hundred lines long each, I can probably deal with it.
+Discuss substantial or potentially controversial changes before undertaking extensive development.
 
+Keep pull requests focused on individual features or bug fixes.
 
-Since the old v4 development branch has been merged, we've decided to forego an explicit "development" branch in the future. Instead, stable changes will be merged direct to the new master branch, and anything experimental or potentially unstable will live either on the submitter's PR, or if multiple developers are involved, in a feature branch, and from there they will be temporarily merged into the "Testing" branch, which can be loaded on our testing servers. The Testing branch can be wiped and recreated as needed for testing the features until they're ready to merge to mainline.
+Keep commits manageably small and atomic wherever practical. Each commit should represent a coherent change without unnecessarily leaving the project in a broken state.
 
+Use meaningful commit descriptions that identify the purpose of each change.
 
-# Rebasing Stale Branches
-“The primary reason for rebasing is to maintain a linear project history.”<sup>[[†]](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)</sup>
+Stable changes may be merged into master. Experimental or potentially unstable changes should remain in feature branches until adequately tested.
 
-# Hiding reformatting commits in git-blame:
-We have an ignore-revs file for git blame. If needed, you can do 
-`git blame --ignore-revs-file .git-blame-ignore-revs <file>`
-or use
-`git config --global blame.ignoreRevsFile .git-blame-ignore-revs`
-to configure git to always use the file if present.
+## Testing
 
-## Style guidelines
-To match our codebase, configure your editor to use 4 spaces for indents
+Test functional changes before submitting or merging them.
 
-Try to keep lines below 80 columns when possible, and below 120 at the absolute widest.
-Narrow lines improve ease of reading, and aid clarity and comprehension. Also, Luacheck will produce warnings for lines wider than 130 columns.
+Use separate development worlds rather than personal or established gameplay worlds when testing potentially disruptive changes.
 
-When dealing with large "and/or" blocks, try to break them primarily before an "or", to keep "and" clauses on one line when possible.
-Grouping them on separate lines can improve clarity.
+Seed 0 is the standard reference seed for general development testing, unless a particular test requires another seed.
 
-If this puts the start of the "and/or" clauses on the same indent level as the code below, insert a line break for separation, or else enclose the block in parentheses and indent them to match.
+Personal player data, world data and user-specific configurations should not be committed to the repository.
 
-We prefer to use double quotes ("), with single quotes (') used
-for quotes inside other quotes.
+Intentionally created test fixtures may be included when they serve a documented development purpose and contain no private data.
 
-Please use #TODO for things that need doing later.
+## Preservation and Licensing
+
+Preserve inherited source history, copyright notices, license files and attribution records.
+
+Clearly identify new contributions and their relationship to existing work.
+
+Review licensing compatibility before incorporating external software, documentation or media assets.
+
+Maintain references to upstream projects and original authors wherever applicable.
+
+Do not remove or replace existing licensing declarations without an established legal basis.
+
+## Upstream Exile
+
+Voluntary Exile maintains its own development direction while acknowledging its foundations in upstream Exile.
+
+Changes incorporated from upstream Exile should retain their original authorship and applicable licensing.
+
+Improvements that may benefit upstream Exile can also be proposed to the original project through its own contribution process.
+
+## Rebasing Stale Branches
+
+Rebasing may be used to maintain a coherent development history.
+
+Avoid rewriting published shared history without coordination.
+
+## Hiding Reformatting Commits in Git Blame
+
+The inherited repository includes a file identifying formatting-only commits.
+
+To use it:
+
+```sh
+git blame --ignore-revs-file .git-blame-ignore-revs FILE
+```
+
+To configure it for this repository:
+
+```sh
+git config --local blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
+## Style Guidelines
+
+The following conventions are retained from upstream Exile.
+
+- Use four spaces for indentation.
+- Keep lines below 80 columns when practical, and below 120 columns at the absolute widest.
+- Luacheck produces warnings for lines wider than 130 columns.
+- When dealing with large "and/or" blocks, prefer breaking before an "or", keeping related "and" clauses together when possible.
+- Where necessary, use blank lines or parentheses and indentation to distinguish complex conditions from the code below.
+- Prefer double quotes, using single quotes for quotes inside other quotes.
+- Use #TODO for things that need doing later.
