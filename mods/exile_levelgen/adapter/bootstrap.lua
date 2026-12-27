@@ -4,7 +4,11 @@
 local modpath = core.get_modpath("exile_levelgen")
 local prefix = modpath .. "/upstream/mods/MAPGEN/mcl_levelgen"
 
-mcl_levelgen = {
+local materials = dofile(modpath .. "/adapter/materials.lua")
+local environment = dofile(modpath .. "/adapter/environment.lua")
+local env = environment.create(materials)
+
+local levelgen = {
     prefix = prefix,
     use_ffi = false,
     use_large_biomes = false,
@@ -12,31 +16,48 @@ mcl_levelgen = {
     lighting_disabled = false,
 }
 
-mcl_levelgen.report_consing = function()
+env.mcl_levelgen = levelgen
+
+levelgen.report_consing = function()
 end
 
-mcl_levelgen.md5 = dofile(prefix .. "/md5.lua")
-mcl_levelgen.sha = dofile(prefix .. "/sha2.lua")
+levelgen.md5 = env.dofile(prefix .. "/md5.lua")
+levelgen.sha = env.dofile(prefix .. "/sha2.lua")
 
-dofile(modpath .. "/upstream/mods/CORE/mcl_util/table.lua")
+env.dofile(modpath .. "/upstream/mods/CORE/mcl_util/table.lua")
 
-dofile(prefix .. "/util.lua")
-dofile(prefix .. "/random.lua")
-dofile(prefix .. "/noise.lua")
-dofile(prefix .. "/density_funcs.lua")
-dofile(prefix .. "/biomes.lua")
-dofile(prefix .. "/presets.lua")
+env.dofile(prefix .. "/util.lua")
+env.dofile(prefix .. "/random.lua")
+env.dofile(prefix .. "/noise.lua")
+env.dofile(prefix .. "/density_funcs.lua")
+env.dofile(prefix .. "/biomes.lua")
+env.dofile(prefix .. "/presets.lua")
+env.dofile(prefix .. "/biomegen.lua")
+env.dofile(prefix .. "/terrain.lua")
+env.dofile(prefix .. "/aquifer.lua")
+env.dofile(prefix .. "/surface_system.lua")
+env.dofile(prefix .. "/surface_presets.lua")
+env.dofile(prefix .. "/carvers.lua")
+env.dofile(prefix .. "/schematics.lua")
+env.dofile(prefix .. "/scripting.lua")
+env.dofile(prefix .. "/features.lua")
+env.dofile(prefix .. "/structures.lua")
 
-core.log("action", "[exile_levelgen] Geographical bootstrap loaded")
+core.log("action", "[exile_levelgen] Terrain components loaded")
+core.log("action", "[exile_levelgen] Isolated geographical bootstrap loaded")
 
-dofile(prefix .. "/biomegen.lua")
+levelgen.assign_biome_ids({})
 
-mcl_levelgen.assign_biome_ids({})
+local seed = levelgen.ull(0, 0)
+local preset = levelgen.make_overworld_preset(seed, false)
 
-local seed = mcl_levelgen.ull(0, 0)
-local preset = mcl_levelgen.make_overworld_preset(seed, false)
-
-core.log("action", "[exile_levelgen] Overworld preset initialized")
+core.log("action", "[exile_levelgen] Isolated Overworld preset initialized")
 core.log("action", "[exile_levelgen] Minimum Y: " .. preset.min_y)
 core.log("action", "[exile_levelgen] Height: " .. preset.height)
 core.log("action", "[exile_levelgen] Sea level: " .. preset.sea_level)
+
+local terrain = levelgen.make_terrain_generator(preset, 80, 80)
+
+assert(terrain)
+
+core.log("action", "[exile_levelgen] Overworld terrain generator initialized")
