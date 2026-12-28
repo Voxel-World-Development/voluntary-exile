@@ -214,3 +214,17 @@ core.log("action", string.format(
     "[exile_levelgen] Material group definitions: %d",
     material_group_count
 ))
+
+assert(type(levelgen.load_carvers) == "function")
+
+local carver_start = core.get_us_time()
+
+levelgen.load_carvers()
+
+local carver_elapsed =
+    (core.get_us_time() - carver_start) / 1000
+
+core.log("action", string.format(
+    "[exile_levelgen] Carvers initialized in %.2f ms",
+    carver_elapsed
+))
