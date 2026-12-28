@@ -61,3 +61,31 @@ local terrain = levelgen.make_terrain_generator(preset, 80, 80)
 assert(terrain)
 
 core.log("action", "[exile_levelgen] Overworld terrain generator initialized")
+
+local samples = {
+    {0, 0},
+    {100, 100},
+    {-100, -100},
+    {1000, 1000},
+    {-1000, -1000},
+    {10000, 10000},
+    {-10000, -10000},
+}
+
+for _, pos in ipairs(samples) do
+    local x = pos[1]
+    local z = pos[2]
+
+    local height = terrain:get_one_height(x, z)
+
+    assert(height >= preset.min_y)
+    assert(height <= preset.min_y + preset.height)
+
+    core.log("action", string.format(
+        "[exile_levelgen] Sample: MC (%d, %d, %d); Luanti (%d, %d, %d)",
+        x, height, z,
+        x, height - 64, -z - 1
+    ))
+end
+
+core.log("action", "[exile_levelgen] Geographical height sampling completed")
