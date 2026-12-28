@@ -27,7 +27,10 @@ return function(modpath, seed_text)
     levelgen.report_consing = function()
     end
 
-    levelgen.md5 = env.dofile(prefix .. "/md5.lua")
+    levelgen.md5 = dofile(
+        modpath .. "/adapter/md5_acceleration.lua"
+    )(modpath, env)
+
     levelgen.sha = env.dofile(prefix .. "/sha2.lua")
 
     env.dofile(

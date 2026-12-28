@@ -311,3 +311,63 @@ dofile(modpath .. "/adapter/deep_connectivity_probe.lua")(
     analyze_connectivity,
     preset.min_y - 64
 )
+
+-- Verify accelerated MD5 implementation.
+
+local original_md5 = env.dofile(
+    modpath .. "/upstream/mods/MAPGEN/mcl_levelgen/md5.lua"
+)
+
+local accelerated_md5 = dofile(
+    modpath .. "/adapter/md5_acceleration.lua"
+)(modpath, env)
+
+assert(accelerated_md5.sumhexa("") ==
+    "d41d8cd98f00b204e9800998ecf8427e")
+
+assert(accelerated_md5.sumhexa("abc") ==
+    "900150983cd24fb0d6963f7d28e17f72")
+
+local tested = 0
+local input = ""
+
+for length = 0, 130 do
+    assert(
+        original_md5.sum(input) ==
+        accelerated_md5.sum(input),
+        "MD5 disagreement at length " .. length
+    )
+
+    tested = tested + 1
+
+    input = input .. string.char(
+        (length * 73 + 19) % 256
+    )
+end
+
+core.log("action", string.format(
+    "[exile_md5] Verified %d identical binary digests",
+    tested
+))
+
+local network = dofile(
+    modpath .. "/adapter/deep_network.lua"
+)(preset)
+
+dofile(
+    modpath .. "/adapter/deep_network_profile.lua"
+)(preset, network)
+
+dofile(
+    modpath .. "/adapter/deep_network_probe.lua"
+)(network)
+
+-- Verify network enumeration and world seed precision.
+
+dofile(
+    modpath .. "/adapter/deep_network_seed_test.lua"
+)(
+    levelgen,
+    preset,
+    dofile(modpath .. "/adapter/deep_network.lua")
+)
