@@ -228,3 +228,100 @@ core.log("action", string.format(
     "[exile_levelgen] Carvers initialized in %.2f ms",
     carver_elapsed
 ))
+
+-- Experimental in-memory terrain generation.
+-- Minecraft coordinates, seed zero.
+
+local size = 80
+local volume = size * size * size
+
+local cids = {}
+local param2s = {}
+local structuremask = {}
+
+local function volume_index(x, y, z)
+    return z * size * size + y * size + x + 1
+end
+
+local generation_start = core.get_us_time()
+
+local generated = terrain:generate(
+    -32,
+    0,
+    -32,
+    cids,
+    param2s,
+    structuremask,
+    volume_index,
+    biomes
+)
+
+assert(generated, "Terrain generation unsuccessful")
+
+local generation_elapsed =
+    (core.get_us_time() - generation_start) / 1000
+
+core.log("action", string.format(
+    "[exile_levelgen] Terrain generated in %.2f ms",
+    generation_elapsed
+))
+
+local generated_counts = {}
+
+for i = 1, volume do
+    local cid = cids[i]
+
+    assert(cid ~= nil, "Missing material at index " .. i)
+
+    local name = materials.get_name_from_content_id(cid)
+
+    assert(name, "Unknown geographical material")
+
+    generated_counts[name] =
+        (generated_counts[name] or 0) + 1
+end
+
+local generated_names = {}
+
+for name in pairs(generated_counts) do
+    table.insert(generated_names, name)
+end
+
+table.sort(generated_names)
+
+for _, name in ipairs(generated_names) do
+    core.log("action", string.format(
+        "[exile_levelgen] Generated material: %s = %d",
+        name,
+        generated_counts[name]
+    ))
+end
+
+core.log("action", string.format(
+    "[exile_levelgen] Generated volume: %d blocks",
+    volume
+))
+
+-- Calculate a deterministic geographical fingerprint.
+-- Use material names rather than temporary content IDs.
+
+local fingerprint_parts = {}
+
+for i = 1, volume do
+    local name =
+        materials.get_name_from_content_id(cids[i])
+
+    local param2 = param2s[i] or 0
+
+    fingerprint_parts[i] =
+        name .. ":" .. param2 .. "\n"
+end
+
+local fingerprint = core.sha1(
+    table.concat(fingerprint_parts)
+)
+
+core.log("action",
+    "[exile_levelgen] Geographical fingerprint: "
+    .. fingerprint
+)
