@@ -89,3 +89,68 @@ for _, pos in ipairs(samples) do
 end
 
 core.log("action", "[exile_levelgen] Geographical height sampling completed")
+
+for _, pos in ipairs(samples) do
+    local x = pos[1]
+    local z = pos[2]
+
+    local column = terrain:get_one_column(x, z, {})
+    local counts = {}
+
+    assert(#column == preset.height)
+
+    core.log("action", string.format(
+        "[exile_levelgen] Column: MC X=%d Z=%d",
+        x, z
+    ))
+
+    local previous_name
+    local range_start
+
+    for i = 1, preset.height do
+        local cid, param2 = levelgen.decode_node(column[i])
+        local name = materials.get_name_from_content_id(cid)
+
+        assert(name, "Unknown material ID: " .. tostring(cid))
+
+        local y = preset.min_y + i - 1
+
+        counts[name] = (counts[name] or 0) + 1
+
+        if name ~= previous_name then
+            if previous_name then
+                core.log("action", string.format(
+                    "[exile_levelgen] Y %d to %d: %s",
+                    range_start, y - 1, previous_name
+                ))
+            end
+
+            previous_name = name
+            range_start = y
+        end
+    end
+
+    core.log("action", string.format(
+        "[exile_levelgen] Y %d to %d: %s",
+        range_start,
+        preset.min_y + preset.height - 1,
+        previous_name
+    ))
+
+    local names = {}
+
+    for name in pairs(counts) do
+        table.insert(names, name)
+    end
+
+    table.sort(names)
+
+    for _, name in ipairs(names) do
+        core.log("action", string.format(
+            "[exile_levelgen] Material total: %s = %d",
+            name, counts[name]
+        ))
+    end
+end
+
+core.log("action", "[exile_levelgen] Vertical column sampling completed")
