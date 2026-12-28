@@ -39,25 +39,13 @@ local coquina = core.get_content_id("nodes_nature:coquina")
 
 local coquina_min_y = 51
 
-local function underground_density(x, y, z)
-    local upper_weight = math.max(0, math.min(1,
-        (min_y - y) / deep_transition
-    ))
-
-    local lower_weight = math.max(0, math.min(1,
-        (y - deep_min_y) / deep_transition
-    ))
-
-    local weight = math.min(upper_weight, lower_weight)
-
-    if weight == 0 then
-        return 1.0
-    end
-
-    local density = deep_density(x, y, z)
-
-    return density * weight + 1.0 * (1.0 - weight)
-end
+local underground_density =
+    dofile(modpath .. "/adapter/deep_transition.lua")(
+        deep_density,
+        min_y,
+        deep_min_y,
+        deep_transition
+    )
 
 local data = {}
 local p2data = {}

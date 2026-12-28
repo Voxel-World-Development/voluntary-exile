@@ -18,26 +18,15 @@ return function(density, create_sampler, analyze, min_y)
         -2016,
     }
 
-    local function underground_density(x, y, z)
-        local upper_weight = math.max(0, math.min(1,
-            (min_y - y) / transition
-        ))
+    local modpath = core.get_modpath("exile_levelgen")
 
-        local lower_weight = math.max(0, math.min(1,
-            (y - deep_min_y) / transition
-        ))
-
-        local weight = math.min(
-            upper_weight, lower_weight
+    local underground_density =
+        dofile(modpath .. "/adapter/deep_transition.lua")(
+            density,
+            min_y,
+            deep_min_y,
+            transition
         )
-
-        if weight == 0 then
-            return 1.0
-        end
-
-        return density(x, y, z) * weight
-            + 1.0 * (1.0 - weight)
-    end
 
     core.log("action",
         "[exile_deep_connectivity] Beginning baseline")
