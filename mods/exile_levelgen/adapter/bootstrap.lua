@@ -329,3 +329,13 @@ core.log("action",
 -- Experimental investigation of deeper terrain mathematics.
 
 dofile(modpath .. "/adapter/deep_probe.lua")(preset)
+
+-- Experimental original deep terrain mathematics.
+
+local deep_density = dofile(
+    modpath .. "/adapter/deep_density.lua"
+)(levelgen, preset)
+
+dofile(
+    modpath .. "/adapter/deep_volume_probe.lua"
+)(deep_density)
