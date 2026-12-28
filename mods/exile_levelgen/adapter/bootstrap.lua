@@ -154,3 +154,48 @@ for _, pos in ipairs(samples) do
 end
 
 core.log("action", "[exile_levelgen] Vertical column sampling completed")
+
+assert(type(levelgen.generate_biomes) == "function")
+assert(type(levelgen.generate_biomes_at_block) == "function")
+
+local biomes = {}
+
+levelgen.generate_biomes_at_block(
+    preset,
+    biomes,
+    -2,
+    preset.min_y / 16,
+    -3,
+    5,
+    preset.height / 16
+)
+
+local biome_counts = {}
+local biome_total = 0
+
+for _, name in pairs(biomes) do
+    biome_counts[name] = (biome_counts[name] or 0) + 1
+    biome_total = biome_total + 1
+end
+
+assert(biome_total == 22 * 98 * 22)
+
+local biome_names = {}
+
+for name in pairs(biome_counts) do
+    table.insert(biome_names, name)
+end
+
+table.sort(biome_names)
+
+for _, name in ipairs(biome_names) do
+    core.log("action", string.format(
+        "[exile_levelgen] Biome: %s = %d",
+        name, biome_counts[name]
+    ))
+end
+
+core.log("action", string.format(
+    "[exile_levelgen] Biome samples: %d",
+    biome_total
+))

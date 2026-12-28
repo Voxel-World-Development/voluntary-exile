@@ -26,6 +26,9 @@ function environment.create(materials)
         get_content_id = materials.get_content_id,
         get_name_from_content_id = materials.get_name_from_content_id,
         registered_nodes = {},
+        save_gen_notify = function()
+            error("Mapgen notifications are not supported in this test")
+        end,
 
         ipc_get = function(key)
             return core.ipc_get("exile_levelgen:" .. key)
