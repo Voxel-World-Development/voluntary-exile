@@ -584,8 +584,8 @@ local erupt = function(pos, aname, h)
           {x = pos.x - 1, y = pos.y - 1, z = pos.z - 1},
           {x = pos.x + 1, y = pos.y + 1, z = pos.z + 1},
           {"nodes_nature:scoria"})
-    if scpos then
-          core.set_node(scpos, {name = "nodes_nature:lava_flowing"})
+    if scpos[1] then
+          core.set_node(scpos[1], {name = "nodes_nature:lava_flowing"})
     end
     --erupt
     while (aname == "air" or aname == "climate:air_temp"
