@@ -24,6 +24,10 @@ local max_y = min_y + preset.height - 1
 
 local air = core.get_content_id("air")
 local foundation = core.get_content_id("nodes_nature:granite")
+local limestone = core.get_content_id("nodes_nature:limestone")
+local coquina = core.get_content_id("nodes_nature:coquina")
+
+local coquina_min_y = 51
 
 local data = {}
 local p2data = {}
@@ -94,7 +98,14 @@ core.register_on_generated(function(vm, minp, maxp, blockseed)
                     assert(cid ~= nil,
                         "Missing generated geographical material")
 
-                    data[vi] = translate(cid)
+                    local material = translate(cid)
+
+                    if material == limestone
+                        and y >= coquina_min_y then
+                        material = coquina
+                    end
+
+                    data[vi] = material
                 end
 
                 p2data[vi] = 0
@@ -107,8 +118,20 @@ core.register_on_generated(function(vm, minp, maxp, blockseed)
     vm:set_param2_data(p2data)
 
     -- Apply Exile's registered surface geological deposits.
-    if minp.y >= min_y and minp.y <= max_y then
-        core.generate_ores(vm, minp, maxp)
+    if maxp.y >= min_y and minp.y <= max_y then
+        local ore_minp = {
+            x = minp.x,
+            y = math.max(minp.y, min_y),
+            z = minp.z,
+        }
+
+        local ore_maxp = {
+            x = maxp.x,
+            y = math.min(maxp.y, max_y),
+            z = maxp.z,
+        }
+
+        core.generate_ores(vm, ore_minp, ore_maxp)
     end
 
     vm:set_lighting({day = 0, night = 0}, minp, maxp)
