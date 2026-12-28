@@ -6,7 +6,7 @@ local create_generator =
     dofile(modpath .. "/adapter/generator.lua")
 
 local levelgen, preset, terrain, materials, env =
-    create_generator(modpath)
+    create_generator(modpath, "0")
 
 local samples = {
     {0, 0},

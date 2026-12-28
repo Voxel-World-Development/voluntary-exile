@@ -2,7 +2,7 @@
 -- Experimental integration of Mineclonia's mcl_levelgen.
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
-return function(modpath)
+return function(modpath, seed_text)
     local prefix =
         modpath .. "/upstream/mods/MAPGEN/mcl_levelgen"
 
@@ -59,7 +59,27 @@ return function(modpath)
 
     levelgen.assign_biome_ids({})
 
+    assert(type(seed_text) == "string")
+    assert(seed_text:match("^%d+$"), "Invalid world seed")
+
     local seed = levelgen.ull(0, 0)
+
+    assert(
+        levelgen.stringtoull(seed, seed_text),
+        "Unable to parse world seed: " .. seed_text
+    )
+
+    local parsed_seed = levelgen.tostringull(seed)
+
+    if parsed_seed == "" then
+        parsed_seed = "0"
+    end
+
+    assert(parsed_seed == seed_text, "Seed precision mismatch")
+
+    core.log("action",
+        "[exile_levelgen] Geographical seed: " .. parsed_seed)
+
     local preset =
         levelgen.make_overworld_preset(seed, false)
 

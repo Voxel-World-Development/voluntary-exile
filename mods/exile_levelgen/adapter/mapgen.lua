@@ -6,8 +6,10 @@ local modpath = core.get_modpath("exile_levelgen")
 local create_generator =
     dofile(modpath .. "/adapter/generator.lua")
 
+local seed_text = core.get_mapgen_setting("seed")
+
 local levelgen, preset, terrain, materials, env =
-    create_generator(modpath)
+    create_generator(modpath, seed_text)
 
 levelgen.load_carvers()
 
