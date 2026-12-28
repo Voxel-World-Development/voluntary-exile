@@ -199,3 +199,18 @@ core.log("action", string.format(
     "[exile_levelgen] Biome samples: %d",
     biome_total
 ))
+
+local material_group_count = 0
+
+for name, def in pairs(env.core.registered_nodes) do
+    assert(type(name) == "string")
+    assert(type(def.groups) == "table")
+    material_group_count = material_group_count + 1
+end
+
+assert(material_group_count == 46)
+
+core.log("action", string.format(
+    "[exile_levelgen] Material group definitions: %d",
+    material_group_count
+))

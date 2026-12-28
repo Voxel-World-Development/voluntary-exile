@@ -25,7 +25,10 @@ function environment.create(materials)
         CONTENT_AIR = materials.get_content_id("air"),
         get_content_id = materials.get_content_id,
         get_name_from_content_id = materials.get_name_from_content_id,
-        registered_nodes = {},
+        registered_nodes = dofile(
+            core.get_modpath("exile_levelgen")
+            .. "/adapter/material_groups.lua"
+        ),
         save_gen_notify = function()
             error("Mapgen notifications are not supported in this test")
         end,
