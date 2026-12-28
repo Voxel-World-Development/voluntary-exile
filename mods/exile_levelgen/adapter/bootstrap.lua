@@ -371,3 +371,27 @@ dofile(
     preset,
     dofile(modpath .. "/adapter/deep_network.lua")
 )
+
+-- Verify deterministic underground passage geometry.
+
+local passage_geometry = dofile(
+    modpath .. "/adapter/deep_passage.lua"
+)(preset, network)
+
+dofile(
+    modpath .. "/adapter/deep_passage_probe.lua"
+)(network, passage_geometry)
+
+-- Verify underground junction chamber geometry.
+
+local chamber_geometry = dofile(
+    modpath .. "/adapter/deep_chamber.lua"
+)
+
+dofile(
+    modpath .. "/adapter/deep_chamber_probe.lua"
+)(
+    network,
+    chamber_geometry,
+    analyze_connectivity
+)
