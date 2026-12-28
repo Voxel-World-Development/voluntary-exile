@@ -293,3 +293,21 @@ dofile(modpath .. "/adapter/deep_sampler_probe.lua")(
     deep_density,
     create_sampler
 )
+
+-- Verify underground connectivity analysis.
+
+local analyze_connectivity =
+    dofile(modpath .. "/adapter/deep_connectivity.lua")
+
+dofile(modpath .. "/adapter/deep_connectivity_test.lua")(
+    analyze_connectivity
+)
+
+-- Measure existing extended underground connectivity.
+
+dofile(modpath .. "/adapter/deep_connectivity_probe.lua")(
+    deep_density,
+    create_sampler,
+    analyze_connectivity,
+    preset.min_y - 64
+)
