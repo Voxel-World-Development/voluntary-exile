@@ -105,6 +105,12 @@ core.register_on_generated(function(vm, minp, maxp, blockseed)
 
     vm:set_data(data)
     vm:set_param2_data(p2data)
+
+    -- Apply Exile's registered surface geological deposits.
+    if minp.y >= min_y and minp.y <= max_y then
+        core.generate_ores(vm, minp, maxp)
+    end
+
     vm:set_lighting({day = 0, night = 0}, minp, maxp)
     vm:calc_lighting(minp, maxp)
     vm:update_liquids()
