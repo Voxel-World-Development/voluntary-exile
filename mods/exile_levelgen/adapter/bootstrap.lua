@@ -285,3 +285,11 @@ local deep_density = dofile(
 dofile(
     modpath .. "/adapter/deep_volume_probe.lua"
 )(deep_density)
+
+local create_sampler =
+    dofile(modpath .. "/adapter/deep_sampler.lua")
+
+dofile(modpath .. "/adapter/deep_sampler_probe.lua")(
+    deep_density,
+    create_sampler
+)
