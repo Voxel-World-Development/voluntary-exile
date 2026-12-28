@@ -325,3 +325,7 @@ core.log("action",
     "[exile_levelgen] Geographical fingerprint: "
     .. fingerprint
 )
+
+-- Experimental investigation of deeper terrain mathematics.
+
+dofile(modpath .. "/adapter/deep_probe.lua")(preset)
