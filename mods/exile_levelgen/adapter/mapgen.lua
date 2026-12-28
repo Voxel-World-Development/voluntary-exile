@@ -1,0 +1,116 @@
+-- Voluntary Exile asynchronous geographical mapgen.
+-- SPDX-License-Identifier: GPL-3.0-or-later
+
+local modpath = core.get_modpath("exile_levelgen")
+
+local create_generator =
+    dofile(modpath .. "/adapter/generator.lua")
+
+local levelgen, preset, terrain, materials, env =
+    create_generator(modpath)
+
+levelgen.load_carvers()
+
+local translate =
+    dofile(modpath .. "/adapter/translation.lua")(materials)
+
+local size = 80
+local y_offset = 64
+
+local min_y = preset.min_y - y_offset
+local max_y = min_y + preset.height - 1
+
+local air = core.get_content_id("air")
+local foundation = core.get_content_id("nodes_nature:granite")
+
+local data = {}
+local p2data = {}
+
+core.register_on_generated(function(vm, minp, maxp, blockseed)
+    assert(maxp.x - minp.x + 1 == size)
+    assert(maxp.y - minp.y + 1 == size)
+    assert(maxp.z - minp.z + 1 == size)
+
+    local emin, emax = vm:get_emerged_area()
+
+    local area = VoxelArea:new({
+        MinEdge = emin,
+        MaxEdge = emax,
+    })
+
+    vm:get_data(data)
+    vm:get_param2_data(p2data)
+
+    local generated = {}
+    local param2s = {}
+    local structuremask = {}
+    local biomes = {}
+
+    if maxp.y >= min_y and minp.y <= max_y then
+        levelgen.generate_biomes_at_block(
+            preset,
+            biomes,
+            minp.x / 16,
+            preset.min_y / 16,
+            minp.z / 16,
+            size / 16,
+            preset.height / 16
+        )
+
+        local function index(x, y, z)
+            return area:index(
+                minp.x + x,
+                minp.y + y,
+                maxp.z - z
+            )
+        end
+
+        assert(terrain:generate(
+            minp.x,
+            minp.y + y_offset,
+            -maxp.z - 1,
+            generated,
+            param2s,
+            structuremask,
+            index,
+            biomes
+        ))
+    end
+
+    for z = minp.z, maxp.z do
+        for y = minp.y, maxp.y do
+            local vi = area:index(minp.x, y, z)
+
+            for x = minp.x, maxp.x do
+                if y < min_y then
+                    data[vi] = foundation
+                elseif y > max_y then
+                    data[vi] = air
+                else
+                    local cid = generated[vi]
+
+                    assert(cid ~= nil,
+                        "Missing generated geographical material")
+
+                    data[vi] = translate(cid)
+                end
+
+                p2data[vi] = 0
+                vi = vi + 1
+            end
+        end
+    end
+
+    vm:set_data(data)
+    vm:set_param2_data(p2data)
+    vm:set_lighting({day = 0, night = 0}, minp, maxp)
+    vm:calc_lighting(minp, maxp)
+    vm:update_liquids()
+
+    core.log("action",
+        "[exile_mapgen] Generated terrain at "
+        .. core.pos_to_string(minp))
+end)
+
+core.log("action",
+    "[exile_mapgen] Live geographical generator initialized")
